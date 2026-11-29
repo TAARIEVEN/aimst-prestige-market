@@ -2460,6 +2460,20 @@
   .apm-premium-top{border-radius:21px;padding:23px;background:radial-gradient(circle at right top,#43634b,#132c31 68%);color:white;margin-bottom:17px}
   .apm-premium-top h2{font-size:clamp(20px,4vw,30px);font-weight:950;line-height:1.22;margin:5px 0}
   .apm-premium-top p{font-size:12px;color:#e0e9e3}
+
+/* APM single-use 24h Premium trial and opening-ceremony price */
+.apm-price-was{font-size:18px;color:#a05f5f;text-decoration:line-through;text-decoration-thickness:2px;opacity:.84}
+.apm-trial-button{display:none;width:100%;background:linear-gradient(112deg,#472486,#8c54d6);color:#fff;border:1px solid #c9aaf9;border-radius:13px;padding:13px 10px;font-size:13px;font-weight:850;margin:10px auto;box-shadow:0 7px 17px #4d25812b;cursor:pointer}
+.apm-trial-button:disabled{opacity:.65;cursor:wait}
+.apm-trial-note{font-size:11px;color:#556273;text-align:center;line-height:1.55;margin:8px 0}
+.apm-expiry-shell{width:min(94vw,420px);background:#fff;border-radius:24px;padding:29px 22px;text-align:center;box-shadow:0 24px 75px #100c2240;border:2px solid #e7d5ff;position:relative}
+.apm-expiry-shell h2{font-size:22px;font-weight:900;color:#2b1646;margin:14px 0 8px}
+.apm-expiry-shell p{font-size:13px;line-height:1.65;color:#525d70;margin-bottom:14px}
+.apm-expiry-shell button{padding:13px;border-radius:13px;font-weight:800;width:100%;margin-top:9px;cursor:pointer}
+.apm-expiry-shell .apm-renew{background:#572a9d;color:white}
+.apm-expiry-shell .apm-later{background:#eef0f5;color:#354052}
+.apm-offer-disclosure{line-height:1.5}
+
   .apm-premium-price{background:#f9e4b1;color:#184032;padding:12px 15px;border-radius:15px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:17px}
   .apm-premium-price strong{font-size:28px;line-height:1;font-weight:950}.apm-premium-price span{font-size:11px;font-weight:750}
   .apm-dialog-subtitle{font-size:15px;font-weight:900;margin:12px 0}
@@ -2755,7 +2769,7 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
       </div>
 
       <!-- SPONSORED ADS ELECTRIC-GATE CONTINUOUS SLIDER -->
-      <div id="apmPremiumOfferBanner" class="apm-ceremony-offer"><div><span class="apm-gold-kicker"><i class="fa-solid fa-sparkles"></i> PREMIUM SELLER MEMBERSHIP</span><h3>Premium Seller · <strong>RM5.00</strong> / 30 days</h3><p>Unlock your own campus mini-shop, seller tools and exclusive styling.</p></div><button type="button" onclick="window.openAPMOffers()">Explore Benefits <i class="fa-solid fa-arrow-right"></i></button></div>
+      <div id="apmPremiumOfferBanner" class="apm-ceremony-offer"><div><span class="apm-gold-kicker"><i class="fa-solid fa-sparkles"></i> NEW YEAR OPENING CEREMONY OFFER</span><h3>Premium Seller · <del class="apm-price-was">RM5.00</del> <strong>RM1.00</strong> / 30 days</h3><p>One-time 24-hour free trial for verified sellers · RM1 opening offer after trial.</p></div><button type="button" onclick="window.openAPMOffers()">Explore Benefits <i class="fa-solid fa-arrow-right"></i></button></div>
       <div id="sponsoredSection" class="mb-8 hidden overflow-hidden">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center space-x-2"><span class="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-black text-xs shadow-sm"><i class="fa-solid fa-bolt"></i></span><h3 class="text-xs sm:text-sm font-black text-slate-900 uppercase tracking-wide">Sponsored Featured Listings</h3></div>
@@ -2817,12 +2831,14 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
           <p class="text-xs text-slate-600">Active Listings Usage: <span id="meTabListingCount" class="font-bold text-slate-900">0 / 3 Used</span></p>
         </div>
         <div id="meTabProCountdownContainer" class="hidden mb-4 bg-purple-50 p-3 rounded-2xl border border-purple-200">
-          <p class="text-[11px] font-bold text-purple-900">👑 Premium Seller Countdown Remaining:</p>
+          <p class="text-[11px] font-bold text-purple-900">👑 Premium Seller Time Remaining:</p>
           <p id="meTabProCountdownTimer" class="text-sm font-black text-purple-700">--</p>
         </div>
         <div class="space-y-2">
           <button type="button" id="apmPremiumHubProfileBtn" onclick="window.openAPMPremiumHub()" class="apm-premium-profile-btn" style="display:none"><i class="fa-solid fa-crown"></i> Open My Premium Seller Hub <i class="fa-solid fa-arrow-right"></i></button>
-          <button id="meTabUpgradeBtn" onclick="openUpgradeModal()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-md transition-all flex items-center justify-center space-x-2"><i class="fa-solid fa-crown text-sm"></i><span>Upgrade to Premium Seller (RM5/mo - 7 Listings)</span></button>
+          <button type="button" id="apmProfileTrialBtn" class="apm-trial-button" onclick="window.apmStartTrial()"><i class="fa-solid fa-gift"></i> Start My Free 24-Hour Premium Trial</button>
+          <p id="apmProfileTrialStatus" class="apm-trial-note" style="display:none"></p>
+          <button id="meTabUpgradeBtn" onclick="openUpgradeModal()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-md transition-all flex items-center justify-center space-x-2"><i class="fa-solid fa-crown text-sm"></i><span>Premium Seller New Year Offer (RM1/30 days - 7 Listings)</span></button>
           <button type="button" onclick="openAPMFounderHelp()" class="w-full py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Contact Founder / Account Help</button>
           <button onclick="performLogout()" class="w-full py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs transition-all border border-rose-200">Log Out</button>
         </div>
@@ -3076,16 +3092,16 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
       <button onclick="closeLockedEditModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
       <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-3 shadow-inner"><i class="fa-solid fa-lock"></i></div>
       <h3 class="text-base font-black text-slate-900 mb-1">Premium Seller Subscription Required</h3>
-      <p class="text-xs text-slate-600 mb-4">Editing products is an exclusive feature for **APM Premium Seller** subscribers. Upgrade now for just **RM 5.00 / month** to unlock editing, 7 active listings, and more!</p>
+      <p class="text-xs text-slate-600 mb-4">Editing products is an exclusive feature for **APM Premium Seller** subscribers. New Year opening offer: regular <del>RM5.00</del>, now **RM1.00 / 30 days** to unlock editing, 7 active listings, and more!</p>
       <button type="button" onclick="window.closeLockedEditModal();window.openAPMOffers()" class="apm-review-benefits">← Review Premium Seller advantages</button>
       <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 mb-4">
-        <p class="text-[11px] font-bold text-slate-800 mb-2">Scan TNG eWallet QR to Pay RM5.00:</p>
+        <p class="text-[11px] font-bold text-slate-800 mb-2">Scan TNG eWallet QR to Pay RM1.00:</p>
         <div class="w-36 h-36 mx-auto bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden">
           <img src="tng.png" alt="TNG QR" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<i class=\'fa-solid fa-qrcode text-6xl text-slate-800\'></i>'">
         </div>
         <p class="text-[10px] text-slate-500 mt-2">DuitNow / TNG Reference: Founder Keven</p>
       </div>
-      <button onclick="requestProUpgradeFromLockedEdit()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-lg shadow-amber-500/30">I Have Paid RM5 — Send Verification</button>
+      <button onclick="requestProUpgradeFromLockedEdit()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-lg shadow-amber-500/30">I Have Paid RM1 — Send Verification</button>
     </div>
   </div>
 
@@ -3216,23 +3232,23 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
       <button onclick="closeUpgradeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
       <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-3 shadow-inner"><i class="fa-solid fa-crown"></i></div>
       <h3 class="text-base font-black text-slate-900 mb-1">Upgrade to APM Premium Seller</h3>
-      <p class="text-xs text-slate-600 mb-4">Unlock 7 active listings, an exclusive Premium Seller Hub, a mini-store and seller tools for <strong>RM5.00 / 30 days</strong> with our Premium Seller membership!</p>
+      <p class="text-xs text-slate-600 mb-4">Unlock 7 active listings, an exclusive Premium Seller Hub, a mini-store and seller tools for <del>RM5.00</del> <strong>RM1.00 / 30 days</strong> (New Year opening offer) with our Premium Seller membership!</p>
       <button type="button" onclick="window.closeUpgradeModal();window.openAPMOffers()" class="apm-review-benefits">← Review Premium Seller advantages</button>
       <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 mb-4">
-        <p class="text-[11px] font-bold text-slate-800 mb-2">Scan TNG eWallet QR to Pay RM5.00:</p>
+        <p class="text-[11px] font-bold text-slate-800 mb-2">Scan TNG eWallet QR to Pay RM1.00:</p>
         <div class="w-36 h-36 mx-auto bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden">
           <img src="tng.png" alt="TNG QR" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<i class=\'fa-solid fa-qrcode text-6xl text-slate-800\'></i>'">
         </div>
         <p class="text-[10px] text-slate-500 mt-2">DuitNow / TNG Reference: Founder Keven</p>
       </div>
-      <button onclick="requestProUpgrade()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-lg shadow-amber-500/30">I Have Paid RM5 — Send Verification to Founder</button>
+      <button onclick="requestProUpgrade()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-lg shadow-amber-500/30">I Have Paid RM1 — Send Verification to Founder</button>
     </div>
   </div>
 
   <!-- PREMIUM SELLER OPENING CEREMONY OFFER / BENEFITS -->
   <div id="apmOffersModal" class="apm-overlay" role="dialog" aria-modal="true" aria-labelledby="apmOfferTitle" style="display:none" onclick="if(event.target===this)window.closeAPMOffers()">
     <div class="apm-premium-dialog"><button class="apm-modal-x" type="button" onclick="window.closeAPMOffers()" aria-label="Close offers">×</button>
-      <div class="apm-premium-top"><span class="apm-gold-kicker"><i class="fa-solid fa-crown"></i> APM PREMIUM MEMBERSHIP</span><h2 id="apmOfferTitle">Become a Premium Seller</h2><p>More freedom to grow your campus business.</p><div class="apm-premium-price"><strong>RM5.00</strong><span>per 30-day subscription · current subscription price</span></div></div>
+      <div class="apm-premium-top"><span class="apm-gold-kicker"><i class="fa-solid fa-crown"></i> APM PREMIUM MEMBERSHIP</span><h2 id="apmOfferTitle">Become a Premium Seller</h2><p>More freedom to grow your campus business.</p><div class="apm-premium-price"><del class="apm-price-was">RM5.00</del><strong>RM1.00</strong><span>New Year opening ceremony · 30 days · no automatic renewal</span></div></div>
       <h3 class="apm-dialog-subtitle">Your Premium advantages</h3>
       <div class="apm-benefit-grid">
         <div><i class="fa-solid fa-layer-group"></i><b>7 active listings</b><small>More space to sell than the free 3-listing plan</small></div>
@@ -3242,10 +3258,24 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
         <div><i class="fa-solid fa-receipt"></i><b>Receipts &amp; exports</b><small>Printable receipts and CSV downloads</small></div>
         <div><i class="fa-solid fa-wand-magic-sparkles"></i><b>Exclusive premium design</b><small>Gold-and-violet Premium member styling</small></div>
       </div>
-      <p class="apm-offer-disclosure">Pay RM5 using the existing TNG payment flow. Subscription is activated only after Founder approval and lasts 30 days. No automatic renewal. Some studio tools store data on this browser only; priority promotion requires separate Founder approval.</p>
-      <button class="apm-primary-gold" type="button" onclick="window.closeAPMOffers();window.openAPMPremiumPayment()"><i class="fa-solid fa-crown"></i> Subscribe for RM5</button>
+      <button type="button" id="apmFreeTrialOfferBtn" class="apm-trial-button" onclick="window.apmStartTrial()"><i class="fa-solid fa-clock"></i> Activate Free 24-Hour Premium Trial</button>
+      <p id="apmTrialOfferStatus" class="apm-trial-note">Verified sellers can test Premium once for 24 hours. No payment required.</p>
+      <p class="apm-offer-disclosure">Pay RM1 during the opening ceremony using the existing TNG payment flow. Subscription is activated only after Founder approval and lasts 30 days. No automatic renewal. Some studio tools store data on this browser only; priority promotion requires separate Founder approval.</p>
+      <button class="apm-primary-gold" type="button" onclick="window.closeAPMOffers();window.openAPMPremiumPayment()"><i class="fa-solid fa-crown"></i> Subscribe for RM1</button>
     </div>
   </div>
+
+  <!-- Trial expired: displayed once per browser session after authenticated status sync -->
+  <div id="apmTrialExpiredModal" class="apm-overlay" role="dialog" aria-modal="true" aria-labelledby="apmTrialExpiredTitle" style="display:none">
+    <div class="apm-expiry-shell">
+      <div style="font-size:38px;color:#7c3bb9"><i class="fa-solid fa-hourglass-end"></i></div>
+      <h2 id="apmTrialExpiredTitle">Your Premium Trial Has Expired</h2>
+      <p>Your one-time 24-hour Premium Seller trial is finished. Your account is back to the free seller tier. You can renew with our <b>New Year opening ceremony offer of RM1 for 30 days</b> (regular price <del>RM5</del>).</p>
+      <button type="button" class="apm-renew" onclick="window.apmCloseTrialExpired();window.openAPMOffers()"><i class="fa-solid fa-crown"></i> Renew Premium for RM1</button>
+      <button type="button" class="apm-later" onclick="window.apmCloseTrialExpired()">Continue as Free Seller</button>
+    </div>
+  </div>
+
   <!-- PREMIUM SELLER HUB -->
   <div id="apmPremiumHubModal" class="apm-overlay" role="dialog" aria-modal="true" aria-labelledby="apmHubTitle" style="display:none" onclick="if(event.target===this)window.closeAPMPremiumHub()">
     <div class="apm-premium-dialog apm-hub-dialog"><button class="apm-modal-x" type="button" onclick="window.closeAPMPremiumHub()" aria-label="Close Premium Hub">×</button>
@@ -3343,7 +3373,7 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
   <!-- SCRIPT MODULES - PART 1 -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { initializeFirestore, memoryLocalCache, collection, getDocs, getDocsFromServer, getDocFromServer, addDoc, deleteDoc, doc, updateDoc, setDoc, query, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { initializeFirestore, memoryLocalCache, collection, runTransaction, Timestamp, serverTimestamp, getDocs, getDocsFromServer, getDocFromServer, addDoc, deleteDoc, doc, updateDoc, setDoc, query, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
@@ -3430,6 +3460,80 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
       // Multiple legacy documents may exist for the same account. A verified record wins.
       return matches.find(s => s.isVerified === true) || matches[0] || null;
     }
+    const APM_TRIAL_MS = 24 * 60 * 60 * 1000;
+    const apmMillis = value => value?.toMillis ? value.toMillis() : (typeof value === 'number' ? value : (value ? new Date(value).getTime() : NaN));
+    function apmPaidActive(s) {
+      return !!(s && s.tier === 'pro' && (!s.proExpiryDate || apmMillis(s.proExpiryDate) > Date.now()));
+    }
+    function apmTrialActive(s) {
+      return !!(s && s.isVerified === true && s.trialUsed === true && apmMillis(s.trialExpiresAt) > Date.now());
+    }
+    function apmPremiumActive(s) { return apmPaidActive(s) || apmTrialActive(s); }
+    function apmTrialEligible(s) {
+      return !!(auth.currentUser && s && s.isVerified === true &&
+        (s.uid === auth.currentUser.uid || (s.email || '').toLowerCase() === (auth.currentUser.email || '').toLowerCase()) &&
+        !s.trialUsed && !s.trialStartedAt && !s.trialExpiresAt && s.tier !== 'pro');
+    }
+        function apmTrialStatusUI() {
+      const seller = findSellerByEmail(currentUserEmail);
+      const eligible = !isFounderUser && apmTrialEligible(seller);
+      ['apmFreeTrialOfferBtn','apmProfileTrialBtn'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.style.display = eligible ? 'block' : 'none';
+      });
+      const message = apmTrialActive(seller) ? 'Free Premium trial active: ' + Math.max(0, Math.ceil((apmMillis(seller.trialExpiresAt)-Date.now())/60000)) + ' minutes remaining.' :
+        seller?.trialUsed ? 'Your one-time 24-hour free trial has been used.' :
+        eligible ? 'One free trial per verified seller. No payment needed.' :
+        !currentUser ? 'Log in as a verified seller to activate your free trial.' : 'Premium trial available to eligible verified sellers.';
+      for (const id of ['apmTrialOfferStatus','apmProfileTrialStatus']) {
+        const el=document.getElementById(id);if(el){el.textContent=message;if(id==='apmProfileTrialStatus')el.style.display=message?'block':'none';}
+      }
+    }
+    window.apmCloseTrialExpired = () => { const el=document.getElementById('apmTrialExpiredModal');if(el)el.style.display='none'; };
+    function apmCheckTrialExpired() {
+      const s=findSellerByEmail(currentUserEmail);
+      if (!auth.currentUser || !s || s.isVerified !== true || isFounderUser || apmPremiumActive(s) ||
+          s.trialUsed !== true || !Number.isFinite(apmMillis(s.trialExpiresAt)) || apmMillis(s.trialExpiresAt) > Date.now()) return;
+      applyUserTheme(false);
+      window.apmUpdatePremiumEntry?.();
+      const key='apm_trial_expiry_notice_'+auth.currentUser.uid+'_'+apmMillis(s.trialExpiresAt);
+      try { if(sessionStorage.getItem(key)) return;sessionStorage.setItem(key,'1'); } catch(_) {}
+      const popup=document.getElementById('apmTrialExpiredModal'); if(popup)popup.style.display='flex';
+      if(!document.getElementById('viewMe')?.classList.contains('hidden'))renderMeTabDetails();
+    }
+    let apmTrialSubmitting=false;
+    window.apmStartTrial=async function(){
+      if(apmTrialSubmitting)return;
+      const seller=findSellerByEmail(currentUserEmail);
+      if(!apmTrialEligible(seller)){alert('The free trial is available once to verified sellers who are not already subscribed.');apmTrialStatusUI();return;}
+      if(!confirm('Activate your one-time 24-hour Premium Seller trial now? It starts immediately and cannot be restarted.'))return;
+      apmTrialSubmitting=true;
+      for(const id of ['apmFreeTrialOfferBtn','apmProfileTrialBtn']){const el=document.getElementById(id);if(el)el.disabled=true;}
+      try {
+        // Transaction ensures two tabs cannot start separate trials on the same account.
+        // IMPORTANT: Firestore rules must also prevent clients resetting trialUsed or editing its dates.
+        const ref=doc(db,'verified_sellers',seller.id);
+        await runTransaction(db,async tx=>{
+          const snap=await tx.get(ref);
+          if(!snap.exists())throw new Error('Seller account missing.');
+          const stored=snap.data();
+          if(stored.isVerified!==true || stored.trialUsed || stored.trialStartedAt || stored.trialExpiresAt || stored.tier==='pro')
+            throw new Error('Trial already used or account is not eligible.');
+          if(stored.uid && stored.uid!==auth.currentUser.uid)throw new Error('Account owner does not match.');
+          tx.update(ref, {trialUsed:true,trialStartedAt:serverTimestamp(),trialExpiresAt:Timestamp.fromMillis(Date.now()+APM_TRIAL_MS)});
+        });
+        incrementQuota('write');
+        window.closeAPMOffers?.();
+        alert('Your Premium Seller free trial is now active for 24 hours! Enjoy the Premium Seller Hub.');
+      }catch(err){alert('Trial was NOT activated: '+(err.code||err.message)+'. If access is denied, the Firestore trial permissions must be configured first.');}
+      finally{apmTrialSubmitting=false;for(const id of ['apmFreeTrialOfferBtn','apmProfileTrialBtn']){const el=document.getElementById(id);if(el)el.disabled=false;}apmTrialStatusUI();}
+    };
+    // Client checks respond even when no database changes occur during a long open session.
+    setInterval(()=>{if(!auth.currentUser)return;const seller=findSellerByEmail(currentUserEmail);if(seller){
+      if(apmTrialActive(seller) || (seller.trialUsed && !apmPaidActive(seller))){
+        window.apmUpdatePremiumEntry?.();apmTrialStatusUI();apmCheckTrialExpired();
+      }
+    }},15000);
+
     function showFounderSyncError(message) {
       const el = document.getElementById('apmFounderSyncWarning');
       if (!el) return;
@@ -3463,7 +3567,8 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
           alert('Your seller account is awaiting Founder approval.');
           signOut(auth); return;
         }
-        applyUserTheme(updated.tier === 'pro' && (!updated.proExpiryDate || new Date(updated.proExpiryDate) > new Date()));
+        applyUserTheme(apmPremiumActive(updated));
+        window.apmUpdatePremiumEntry?.();apmTrialStatusUI();apmCheckTrialExpired();
         if (!document.getElementById('viewMe')?.classList.contains('hidden')) renderMeTabDetails();
         if (!document.getElementById('viewMyProducts')?.classList.contains('hidden')) renderMyProductsTab();
       }, error => {
@@ -3630,7 +3735,7 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
       }
       document.querySelectorAll('.tab-view-page').forEach(el => el.classList.add('hidden'));
       const sellerProfile = allSellers.find(s => s.email.toLowerCase() === currentUserEmail);
-      const isPro = sellerProfile && sellerProfile.tier === 'pro' && (!sellerProfile.proExpiryDate || new Date(sellerProfile.proExpiryDate) > new Date());
+      const isPro = apmPremiumActive(sellerProfile);
       const activeClass = isPro ? 'active-pro-tab' : 'active-tab';
 
       document.querySelectorAll('.nav-bottom-btn').forEach(btn => { btn.classList.remove('active-tab'); btn.classList.remove('active-pro-tab'); });
@@ -3686,7 +3791,7 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
       }
       const now = new Date();
       const sellerProfile = allSellers.find(s => (s.email || '').toLowerCase() === currentUserEmail);
-      const isPro = (sellerProfile && sellerProfile.tier === 'pro' && (!sellerProfile.proExpiryDate || new Date(sellerProfile.proExpiryDate) > new Date())) || isFounderUser;
+      const isPro = (apmPremiumActive(sellerProfile)) || isFounderUser;
 
       container.innerHTML = myListings.map(item => {
         let boostStatusHTML = '';
@@ -3728,12 +3833,12 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
     }
 
     function renderMeTabDetails() {
-      window.apmUpdatePremiumEntry?.();
+      window.apmUpdatePremiumEntry?.();apmTrialStatusUI();
       if (!currentUser) return;
       document.getElementById('meTabUsername').innerText = currentUser;
       document.getElementById('meTabEmail').innerText = currentUserEmail || `${currentUser}@apm.com`;
       const sellerProfile = allSellers.find(s => s.email.toLowerCase() === currentUserEmail);
-      const isPro = sellerProfile && sellerProfile.tier === 'pro' && (!sellerProfile.proExpiryDate || new Date(sellerProfile.proExpiryDate) > new Date());
+      const isPro = apmPremiumActive(sellerProfile);
       const tierBadge = document.getElementById('meTabTierBadge');
       const upgradeBtn = document.getElementById('meTabUpgradeBtn');
       const proCountdown = document.getElementById('meTabProCountdownContainer');
@@ -3748,17 +3853,17 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
       if (profileCountdownInterval) clearInterval(profileCountdownInterval);
 
       if (isPro) {
-        tierBadge.innerText = "APM PREMIUM SELLER (ACTIVE)";
+        tierBadge.innerText = apmTrialActive(sellerProfile) && !apmPaidActive(sellerProfile) ? "APM PREMIUM SELLER (24-HOUR FREE TRIAL)" : "APM PREMIUM SELLER (ACTIVE)";
         tierBadge.className = "inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs border border-amber-300 mb-3 uppercase tracking-wider";
         if (upgradeBtn) upgradeBtn.classList.add('hidden');
         if (proCountdown) proCountdown.classList.remove('hidden');
 
         function updateTimer() {
           const now = new Date();
-          const expiry = new Date(sellerProfile.proExpiryDate);
-          const diffMs = expiry - now;
+          const expiryMs = apmTrialActive(sellerProfile) && !apmPaidActive(sellerProfile) ? apmMillis(sellerProfile.trialExpiresAt) : apmMillis(sellerProfile.proExpiryDate);
+          const diffMs = expiryMs - now;
           if (diffMs <= 0) {
-            sellerProfile.tier = 'free'; syncLocalStorage(); applyUserTheme(false);
+            applyUserTheme(false); apmCheckTrialExpired();
             clearInterval(profileCountdownInterval); renderMeTabDetails(); return;
           }
           const hours = Math.floor(diffMs / (1000 * 60 * 60));
@@ -4068,11 +4173,11 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
       try {
         await addDoc(collection(db, 'payment_alerts'), {
           type:'Premium Upgrade', sellerId:seller.id, seller:currentUser,
-          email:currentUserEmail, amount:'5.00', status:'pending', createdAt:new Date().toISOString()
+          email:currentUserEmail, amount:'1.00', status:'pending', createdAt:new Date().toISOString()
         });
         incrementQuota('write');
       } catch(err) { console.warn('Premium alert not delivered:', err); }
-      const waMsg = `Hi Founder Keven, I have paid RM5 for the APM Premium Seller upgrade. Here is my payment receipt screenshot. Seller Account: ${currentUserEmail}`;
+      const waMsg = `Hi Founder Keven, I have paid RM1 for the APM Premium Seller opening ceremony upgrade. Here is my payment receipt screenshot. Seller Account: ${currentUserEmail}`;
       closeUpgradeModal();
       window.open(`https://wa.me/60126384757?text=${encodeURIComponent(waMsg)}`, '_blank');
       alert('Premium upgrade request saved. Awaiting Founder approval.');
@@ -4261,8 +4366,8 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
           alert(sellerProfile.approvalStatus === 'rejected' ? 'Your account request was rejected or revoked. Please contact the Founder.' : 'Your account is awaiting Founder verification. Please check back after approval.');
           return;
         }
-        const isPro = sellerProfile?.tier === 'pro' && (!sellerProfile.proExpiryDate || new Date(sellerProfile.proExpiryDate) > new Date());
-        applyUserTheme(!!isPro);
+        const isPro = apmPremiumActive(sellerProfile);
+        applyUserTheme(!!isPro);apmTrialStatusUI();apmCheckTrialExpired();
         document.getElementById('floatingPostBtn').style.display = 'block';
         document.getElementById('addClubBtn').style.display = 'flex';
         if (isFounderUser) {
@@ -4707,7 +4812,7 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
         sellerProfilesLoadError?'<tr><td colspan="3" class="p-3 text-rose-600">Unable to load verified users from Firebase.</td></tr>':
         !verified.length?'<tr><td colspan="3" class="p-3 text-slate-500">No verified users.</td></tr>':
         verified.map(s=>{
-          const isPro=s.tier==='pro' && (!s.proExpiryDate || new Date(s.proExpiryDate)>now);
+          const isPro=apmPremiumActive(s);
           const tier=isPro?'PREMIUM':'FREE';
           return `<tr class="border-b border-slate-100"><td class="p-3"><div class="font-bold break-words">${safe(s.username||'Member')}</div><div class="text-[10px] text-slate-500 break-all">${safe(s.email||'')}</div></td><td class="p-3 text-center font-bold">${tier}</td><td class="p-3 text-right"><button onclick="rejectSeller('${safe(s.id)}')" class="rounded-lg bg-rose-600 px-2.5 py-1.5 text-white text-[10px] font-bold">Revoke</button></td></tr>`;
         }).join('');
@@ -4857,7 +4962,7 @@ Check Firestore Rules and your Founder account permissions.`);
       }
 
       const sellerProfile = allSellers.find(s => (s.email || '').toLowerCase() === currentUserEmail);
-      const isPro = sellerProfile && sellerProfile.tier === 'pro' && (!sellerProfile.proExpiryDate || new Date(sellerProfile.proExpiryDate) > new Date());
+      const isPro = apmPremiumActive(sellerProfile);
 
       const founderEmails = ['keventhiran_e25101420@apm.com', 'taarisini_e25101220@apm.com'];
       const isFounder = founderEmails.includes((currentUserEmail || '').toLowerCase());
@@ -4871,7 +4976,7 @@ Check Firestore Rules and your Founder account permissions.`);
 
         if (myListings.length >= maxAllowed) {
           if (!isPro) { 
-            alert(`⚠️ Active Listing Limit Reached!\n\nFree Tier sellers can list up to 3 active products. Upgrade to Premium Seller (RM5/month) for 7 listings!`); 
+            alert(`⚠️ Active Listing Limit Reached!\n\nFree Tier sellers can list up to 3 active products. Upgrade to Premium Seller (opening offer RM1/30 days) for 7 listings!`); 
             openUpgradeModal(); 
           } else { 
             alert(`⚠️ Maximum Listing Exceeded!\n\nYou have reached the absolute maximum limit of 7 active listings.`); 
@@ -5083,8 +5188,7 @@ Check Firestore Rules and your Founder account permissions.`);
     function apmPremiumProfile() {
       if (isFounderUser && auth.currentUser) return {tier:'pro',username:currentUser||'Founder'};
       const seller=findSellerByEmail(currentUserEmail);
-      return auth.currentUser && seller?.isVerified === true && seller.tier === 'pro' &&
-        (!seller.proExpiryDate || new Date(seller.proExpiryDate)>new Date()) ? seller : null;
+      return auth.currentUser && seller?.isVerified === true && apmPremiumActive(seller) ? seller : null;
     }
     const apmOwnProducts = () => allListings.filter(item => {
       if (!auth.currentUser || !currentUser) return false;
@@ -5103,8 +5207,9 @@ Check Firestore Rules and your Founder account permissions.`);
       ['apmPremiumHubProfileBtn','apmPremiumHubCard'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=active?(id==='apmPremiumHubCard'?'flex':'block'):'none';});
       ['apmPremiumOfferBanner','apmOffersHeaderBtn'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=active?'none':'';});
       if(!active)window.closeAPMPremiumHub?.();
+      apmTrialStatusUI();
     };
-    window.openAPMOffers=function(){if(apmPremiumProfile()){window.openAPMPremiumHub();return;}document.getElementById('apmOffersModal').style.display='flex';};
+    window.openAPMOffers=function(){if(apmPremiumProfile()){window.openAPMPremiumHub();return;}apmTrialStatusUI();document.getElementById('apmOffersModal').style.display='flex';};
     window.closeAPMOffers=function(){document.getElementById('apmOffersModal').style.display='none';};
     window.closeAPMPremiumHub=function(){document.getElementById('apmPremiumHubModal').style.display='none';};
     window.openAPMPremiumHub=function(){
