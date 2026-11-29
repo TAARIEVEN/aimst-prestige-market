@@ -2547,6 +2547,31 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
 @media(max-width:360px){header>div>div:first-child{flex-basis:100%}header>div>div:last-child{flex-basis:100%}.apm-benefit-grid{grid-template-columns:1fr 1fr}}
 
 </style>
+<style id="apm-terms-privacy-css">
+  /* APM registration privacy gate - scoped to prevent mobile layout changes */
+  .apm-terms-mini{display:inline-flex;align-items:center;gap:7px;max-width:100%;border:1px solid #c9e9db;border-radius:999px;background:#f0fdf6;padding:6px 10px 6px 6px;color:#086b51;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px #0f766e10}
+  .apm-terms-mini img{width:22px;height:22px;object-fit:contain;border-radius:50%;background:white;flex-shrink:0}
+  .apm-terms-mini:focus-visible,.apm-terms-primary:focus-visible{outline:3px solid #16a34a;outline-offset:2px}
+  .apm-terms-gate{border:1px solid #d3e6de;border-radius:14px;background:#f8fffb;padding:9px 10px;margin-top:3px}
+  .apm-terms-gate .apm-terms-state{font-size:10px;color:#64748b;margin-top:5px}
+  .apm-terms-gate[data-accepted="true"]{background:#edfff6;border-color:#8bd6b2}
+  #apmRegistrationFields:disabled{opacity:.49;filter:grayscale(.17)}
+  #apmRegistrationFields{border:0;min-width:0;margin:0;padding:0;display:grid;gap:12px}
+  #apmTermsModal{position:fixed;inset:0;z-index:2147483300;background:rgba(15,23,42,.72);display:none;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
+  #apmTermsModal.apm-terms-open{display:flex}
+  .apm-terms-panel{background:white;width:min(100%,480px);max-height:min(88dvh,740px);display:flex;flex-direction:column;border-radius:22px;overflow:hidden;box-shadow:0 24px 65px #0005;color:#0f172a}
+  .apm-terms-header{display:flex;gap:10px;align-items:center;padding:16px 17px;border-bottom:1px solid #e2e8f0;background:linear-gradient(120deg,#f0fdf4,#fff)}
+  .apm-terms-header img{width:39px;height:39px;object-fit:contain}
+  .apm-terms-scroll{overflow-y:auto;padding:16px 19px;font-size:12px;line-height:1.6}
+  .apm-terms-scroll p{margin:0 0 12px}.apm-terms-scroll h4{font-weight:800;color:#065f46;margin:12px 0 5px}
+  .apm-terms-footer{padding:13px 16px;border-top:1px solid #e2e8f0;background:#fafafa;display:grid;gap:10px}
+  .apm-terms-footer label{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.45;color:#334155}
+  .apm-terms-footer input{margin-top:2px;width:17px;height:17px;accent-color:#059669;flex:0 0 auto}
+  .apm-terms-actions{display:flex;gap:8px}.apm-terms-actions button{border-radius:12px;padding:11px 12px;font-size:12px;font-weight:800}
+  .apm-terms-primary{flex:1;background:#047857;color:white}.apm-terms-primary:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
+  .apm-terms-later{background:#e2e8f0;color:#334155}
+  @media(max-width:380px){.apm-terms-header{padding:12px}.apm-terms-scroll{padding:12px 15px}.apm-terms-footer{padding:11px 13px}}
+</style>
 </head>
 <body id="appBodyTag" class="apm-splash-active min-h-screen font-sans selection:bg-amber-400 selection:text-slate-950 pb-32">
 
@@ -2940,14 +2965,23 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
         <button onclick="handleLogin()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md">Login to APM</button>
       </div>
       <div id="registerFormContainer" class="space-y-3 hidden">
+        <div class="apm-terms-gate" id="apmTermsGate" data-accepted="false">
+          <button type="button" class="apm-terms-mini" onclick="window.openAPMTerms()" aria-haspopup="dialog" aria-controls="apmTermsModal">
+            <img src="market-logo.png" alt="APM" onerror="this.style.display='none'">
+            <span>📜 Terms &amp; Privacy</span><span aria-hidden="true">›</span>
+          </button>
+          <p class="apm-terms-state" id="apmTermsState" aria-live="polite">Review and accept to unlock registration.</p>
+        </div>
+        <fieldset id="apmRegistrationFields" disabled>
         <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 text-left">
           <p class="text-[11px] font-bold text-emerald-900 mb-1"><i class="fa-solid fa-circle-info text-emerald-600"></i> Registration Criteria:</p>
           <p class="text-[10px] text-emerald-800 leading-relaxed">Do <strong>NOT</strong> use personal Gmail. Your email <strong>MUST</strong> follow the format: <code class="bg-emerald-100 px-1 py-0.5 rounded font-bold">Firstname_matrixID@apm.com</code> (e.g., <span class="font-semibold">keventhiran_e25101420@apm.com</span>). If criteria are not met, registration will fail!</p>
         </div>
         <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Student Email (Firstname_matrixID@apm.com)</label><input type="text" id="regUser" placeholder="e.g. keventhiran_e25101420" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500"></div>
         <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Create Password</label><input type="password" id="regPass" placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500"></div>
-        <div id="registerError" class="text-[11px] text-rose-500 font-bold hidden"></div>
-        <button onclick="handleRegister()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-md">Register Account</button>
+        <button type="button" onclick="handleRegister()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-md">Register Account</button>
+        </fieldset>
+        <div id="registerError" class="text-[11px] text-rose-500 font-bold hidden" role="alert"></div>
       </div>
       <!-- Small, permanent support link for new and existing account holders. -->
       <div class="apm-founder-help-footer">
@@ -2994,6 +3028,54 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
       <p class="apm-contact-note">A message is prepared for you. Press Send in WhatsApp to contact the Founder. Never share your password.</p>
     </div>
   </div>
+
+
+  <!-- Small registration-only Privacy & Terms dialog; no changes to login or existing account access. -->
+  <div id="apmTermsModal" role="dialog" aria-modal="true" aria-labelledby="apmTermsTitle" aria-hidden="true">
+    <div class="apm-terms-panel">
+      <div class="apm-terms-header">
+        <img src="market-logo.png" alt="APM logo" onerror="this.style.display='none'">
+        <div style="flex:1;min-width:0"><div id="apmTermsTitle" style="font-size:15px;font-weight:900">APM Terms &amp; Privacy</div><div style="font-size:11px;color:#64748b">Please read before creating a seller account</div></div>
+        <button type="button" onclick="window.closeAPMTerms()" aria-label="Close privacy notice" style="font-size:22px;padding:0 5px;color:#64748b">×</button>
+      </div>
+      <div class="apm-terms-scroll" tabindex="0">
+        <h4>Privacy and Data Protection Notice</h4>
+        <p>AIMST Prestige Market (APM) is committed to protecting personal information and using it responsibly.</p>
+        <p>For account registration and seller verification, APM asks for a first name and matriculation ID to create an APM login identifier. APM may also process seller contact information, listings and account activity needed to operate the marketplace.</p>
+        <p>This information helps identify accounts, reduce false registrations, and respond to reports of prohibited or fraudulent listings. A matriculation ID alone is not proof of university enrolment; seller approval may involve additional verification.</p>
+        <p>Passwords are managed by Firebase Authentication and are not available to the APM founder in plaintext. However, no online service can promise absolute security.</p>
+        <p>APM aims to keep matriculation IDs and account verification information out of public listings, and to restrict access to authorized administration. Sellers choose what public product and contact details to provide.</p>
+        <p>APM does not sell user personal information. Relevant data is processed by service providers needed to run the website, including Firebase and the website host, under their applicable terms.</p>
+        <p>Users can contact the APM founder to request access, corrections or deletion of account information, subject to legitimate retention needs and applicable law.</p>
+        <h4>Marketplace Terms of Use</h4>
+        <p>Only provide accurate registration details and use your own account. Never sell illegal, prohibited or unsafe items. Sellers are responsible for truthful descriptions, fair dealings, and respecting the rights and safety of other students.</p>
+        <p>APM may review reports, restrict listings, suspend accounts or refer serious concerns to appropriate authorities or university representatives where justified. APM is a student-managed project unless and until the university formally approves a partnership.</p>
+        <p>Paid Premium membership is optional. The platform must clearly disclose its current price, promotional offers, membership duration, and founder-verification process before payment.</p>
+        <p><strong>Note:</strong> This is a concise registration notice. A fuller privacy policy and data retention procedure should be published before a broader launch.</p>
+      </div>
+      <div class="apm-terms-footer">
+        <label><input type="checkbox" id="apmTermsCheckbox" onchange="window.updateAPMTermsAccept()"><span>I have read the Privacy Notice and Terms of Use and agree to them for creating my APM account.</span></label>
+        <div class="apm-terms-actions">
+          <button class="apm-terms-later" type="button" onclick="window.closeAPMTerms()">Not now</button>
+          <button class="apm-terms-primary" id="apmTermsAgreeBtn" type="button" onclick="window.acceptAPMTerms()" disabled>Agree &amp; Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script id="apmTermsGateScript">
+  (function(){
+    'use strict';
+    let accepted = false;
+    const gate=()=>document.getElementById('apmTermsGate');
+    window.apmHasRegistrationConsent=()=>accepted;
+    window.openAPMTerms=function(){const m=document.getElementById('apmTermsModal');m.classList.add('apm-terms-open');m.setAttribute('aria-hidden','false');document.getElementById('apmTermsCheckbox').checked=accepted;window.updateAPMTermsAccept();document.getElementById('apmTermsCheckbox').focus();};
+    window.closeAPMTerms=function(){const m=document.getElementById('apmTermsModal');m.classList.remove('apm-terms-open');m.setAttribute('aria-hidden','true');};
+    window.updateAPMTermsAccept=function(){document.getElementById('apmTermsAgreeBtn').disabled=!document.getElementById('apmTermsCheckbox').checked;};
+    window.acceptAPMTerms=function(){if(!document.getElementById('apmTermsCheckbox').checked)return;accepted=true;document.getElementById('apmRegistrationFields').disabled=false;gate().dataset.accepted='true';document.getElementById('apmTermsState').textContent='✓ Accepted. You can now register.';window.closeAPMTerms();document.getElementById('regUser').focus();};
+    document.getElementById('apmTermsModal').addEventListener('click',e=>{if(e.target.id==='apmTermsModal')window.closeAPMTerms()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('apmTermsModal').classList.contains('apm-terms-open'))window.closeAPMTerms()});
+  })();
+  </script>
 
   <!-- ADD LISTING MODAL -->
   <div id="addListingModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
@@ -4276,6 +4358,13 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
     };
 
     window.handleRegister = async function() {
+      if (!window.apmHasRegistrationConsent || !window.apmHasRegistrationConsent()) {
+        const errEl = document.getElementById('registerError');
+        errEl.textContent = 'Please review and accept the APM Terms & Privacy Notice first.';
+        errEl.classList.remove('hidden');
+        window.openAPMTerms();
+        return;
+      }
       let rawUser = document.getElementById('regUser').value.trim().toLowerCase();
       const pass = document.getElementById('regPass').value.trim();
       const errEl = document.getElementById('registerError');
