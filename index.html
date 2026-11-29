@@ -2410,6 +2410,38 @@
     }
     @media (prefers-reduced-motion:reduce) {#apmLaunchSplash .intro-stage *:not(.intro-progress-fill) {animation:none !important;transition:none !important;} }
   </style>
+
+  <!-- APM founder contact dialogs: isolated styles to preserve the rest of the UI -->
+  <style id="apm-founder-verification-styles">
+    .apm-founder-help-footer {margin-top:15px;padding-top:12px;border-top:1px solid #e6eaf0;display:flex;align-items:center;justify-content:center;gap:5px 9px;flex-wrap:wrap;font:600 11px/1.5 system-ui,sans-serif;color:#64748b;text-align:center}
+    .apm-founder-help-footer button {border:0;background:transparent;color:#047857;font-weight:800;cursor:pointer;padding:4px 3px;text-decoration:underline;text-underline-offset:3px}
+    .apm-contact-backdrop {position:fixed;inset:0;z-index:2147481000;background:rgba(12,23,46,.68);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+    .apm-contact-backdrop.hidden {display:none!important}
+    .apm-contact-card {position:relative;width:min(100%,385px);max-height:calc(100dvh - 32px);overflow-y:auto;border-radius:24px;background:#fff;box-shadow:0 24px 70px rgba(0,15,44,.3);padding:24px 22px;color:#0f172a;text-align:center;font:400 13px/1.48 system-ui,-apple-system,sans-serif}
+    .apm-contact-close {position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;background:transparent;color:#64748b;font-size:26px;cursor:pointer}
+    .apm-contact-mark {height:46px;width:46px;margin:0 auto 11px;border-radius:15px;background:#dcfce7;color:#15803d;display:grid;place-items:center;font-size:23px;font-weight:900}
+    .apm-contact-mark.help {background:#dcfce7;color:#059669}
+    .apm-contact-card h3 {font-size:19px;font-weight:850;margin:0 0 5px;letter-spacing:-.4px}
+    .apm-contact-lead {color:#64748b;font-size:12px;margin:0 0 19px}
+    .apm-contact-steps {border:1px solid #e2e8f0;border-radius:16px;padding:12px 13px;text-align:left;display:grid;gap:14px;margin-bottom:17px;background:#fafcff}
+    .apm-contact-steps>div {display:flex;align-items:flex-start;gap:11px}
+    .apm-step-number {width:27px;height:27px;flex:none;border-radius:50%;background:#0f766e;color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
+    .apm-step-number.done {background:#dcfce7;color:#15803d}
+    .apm-contact-steps strong {font-size:12px;display:block}
+    .apm-contact-steps small {font-size:11px;display:block;color:#64748b;overflow-wrap:anywhere;margin-top:2px}
+    .apm-contact-primary {display:flex;justify-content:center;align-items:center;gap:9px;width:100%;padding:12px 13px;border-radius:13px;background:#059669;color:#fff;font-weight:800;font-size:12px;border:0;cursor:pointer;box-shadow:0 5px 11px rgba(5,150,105,.18)}
+    .apm-contact-primary:hover {background:#047857}
+    .apm-contact-later {width:100%;background:transparent;border:0;padding:10px;color:#475569;font-weight:700;font-size:11px;cursor:pointer}
+    .apm-contact-note {color:#64748b;font-size:10px;margin:12px 0 0;line-height:1.5}
+    .apm-contact-card label {display:block;font-size:11px;font-weight:800;text-align:left;margin:12px 0 5px;color:#334155}
+    .apm-contact-card select,.apm-contact-card input {width:100%;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:11px;color:#0f172a;font-size:12px;outline-offset:2px}
+    .apm-contact-card select {margin-bottom:2px}
+    .apm-contact-card input {margin-bottom:13px}
+    .apm-contact-error {color:#be123c;text-align:left;font-size:11px;font-weight:700;margin:0 0 9px}
+    #apmLaunchSplash .apm-intro-enable-sound {display:flex;align-items:center;gap:7px;justify-content:center;margin:3px auto 2px;padding:8px 14px;border-radius:999px;background:#fff;color:#164579;border:1px solid #aad3ed;box-shadow:0 3px 13px #123e6b1a;font:750 11px system-ui,-apple-system,sans-serif;cursor:pointer}
+    #apmLaunchSplash .apm-intro-enable-sound[hidden] {display:none!important}
+    @media(max-width:420px) {.apm-contact-card {padding:23px 17px}.apm-contact-backdrop {padding:13px}}
+  </style>
 </head>
 <body id="appBodyTag" class="apm-splash-active min-h-screen font-sans selection:bg-amber-400 selection:text-slate-950 pb-32">
 
@@ -2452,7 +2484,7 @@
           <div class="intro-book" aria-hidden="true">📖</div>
         </div>
         <div class="intro-bottom">
-          <div class="intro-audio-hint" id="apmIntroAudioHint" aria-live="polite">Tap the artwork to hear the soundtrack</div>
+          <button id="apmSplashSoundStart" class="apm-intro-enable-sound" type="button" hidden aria-label="Start the splash music">🔊 Tap to start intro with sound</button>
           <div class="intro-dots" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="intro-launch-text">Launching APM...</div>
           <div class="intro-progress-track" aria-hidden="true"><div class="intro-progress-fill"></div></div>
@@ -2466,21 +2498,25 @@
     (() => {
       const overlay=document.getElementById('apmLaunchSplash');
       const audio=document.getElementById('apmSplashMusic');
-      const hint=document.getElementById('apmIntroAudioHint');
+      const soundStart=document.getElementById('apmSplashSoundStart');
       let done=false;
       let audioUnavailable=false;
       let timeout;
-      const hideHint=()=>hint&&hint.classList.remove('visible');
-      const showHint=()=>{if(hint&&!done&&!audioUnavailable)hint.classList.add('visible');};
+      const hideSoundPrompt=()=>{if(soundStart)soundStart.hidden=true;};
+      const showSoundPrompt=()=>{if(soundStart&&!done&&!audioUnavailable)soundStart.hidden=false;};
       function tryStartMusic(){
         if(done||!audio||audioUnavailable||!audio.paused)return;
+        audio.muted=false;
         audio.volume=.65;
         try {
+          // On iPhone Home Screen apps, play() must run directly from a real tap.
           const attempt=audio.play();
           if(attempt&&typeof attempt.then==='function'){
-            attempt.then(hideHint).catch(err=>{if(!done&&err?.name==='NotAllowedError')showHint();});
+            attempt.then(hideSoundPrompt).catch(err=>{
+              if(!done && (err?.name==='NotAllowedError' || err?.name==='AbortError'))showSoundPrompt();
+            });
           }
-        } catch(err){ if(!done)showHint(); }
+        } catch(err){ if(!done)showSoundPrompt(); }
       }
       window.finishAPMLaunchSplash=()=>{
         if(done)return;
@@ -2492,13 +2528,23 @@
         window.dispatchEvent(new Event('apm:splash-finished'));
         window.setTimeout(()=>overlay?.remove(),470);
       };
-      audio?.addEventListener('error',()=>{audioUnavailable=true;hideHint();});
-      audio?.addEventListener('playing',hideHint);
-      // Browser autoplay policy: touch/click on artwork is a genuine user gesture.
-      overlay?.addEventListener('pointerdown',event=>{
+      audio?.addEventListener('error',()=>{
+        audioUnavailable=true;
+        if(soundStart){soundStart.textContent='Soundtrack unavailable';soundStart.disabled=true;soundStart.hidden=false;}
+      });
+      audio?.addEventListener('playing',hideSoundPrompt);
+      // This button is shown only when audio requires a tap (typically iPhone/PWA).
+      soundStart?.addEventListener('click',event=>{
+        event.stopPropagation();
+        tryStartMusic(); // The play() call occurs inside the real user event.
+      });
+      // Tapping the illustration also enables sound, without a permanent music control.
+      overlay?.addEventListener('click',event=>{
         if(event.target.closest('button'))return;
         tryStartMusic();
-      },{passive:true});
+      });
+      const isiOS=/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+      if(isiOS && (navigator.standalone===true || window.matchMedia('(display-mode: standalone)').matches)) showSoundPrompt();
       timeout=window.setTimeout(window.finishAPMLaunchSplash,60000);
       tryStartMusic();
     })();
@@ -2682,6 +2728,7 @@
         </div>
         <div class="space-y-2">
           <button id="meTabUpgradeBtn" onclick="openUpgradeModal()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-md transition-all flex items-center justify-center space-x-2"><i class="fa-solid fa-crown text-sm"></i><span>Upgrade to Pro Tier (RM5/mo - 7 Listings)</span></button>
+          <button type="button" onclick="openAPMFounderHelp()" class="w-full py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Contact Founder / Account Help</button>
           <button onclick="performLogout()" class="w-full py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs transition-all border border-rose-200">Log Out</button>
         </div>
       </div>
@@ -2790,6 +2837,49 @@
         <div id="registerError" class="text-[11px] text-rose-500 font-bold hidden"></div>
         <button onclick="handleRegister()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-md">Register Account</button>
       </div>
+      <!-- Small, permanent support link for new and existing account holders. -->
+      <div class="apm-founder-help-footer">
+        <span>Need verification or account help?</span>
+        <button type="button" onclick="openAPMFounderHelp()"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Contact Founder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTRATION: TWO-STEP FOUNDER VERIFICATION -->
+  <div id="apmVerificationSuccess" class="apm-contact-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="apmVerifyHeading">
+    <div class="apm-contact-card">
+      <button type="button" class="apm-contact-close" onclick="closeAPMVerificationSuccess()" aria-label="Close">&times;</button>
+      <div class="apm-contact-mark">✓</div>
+      <h3 id="apmVerifyHeading">Registration complete!</h3>
+      <p class="apm-contact-lead">Just one more step before you can sell.</p>
+      <div class="apm-contact-steps">
+        <div><span class="apm-step-number done">1</span><div><strong>Account registered</strong><small id="apmVerifiedEmail">yourname_matrixid@apm.com</small></div></div>
+        <div><span class="apm-step-number">2</span><div><strong>Contact Founder</strong><small>Send your APM email on WhatsApp for manual verification.</small></div></div>
+      </div>
+      <button type="button" class="apm-contact-primary" onclick="sendAPMVerificationWhatsApp()"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Contact Founder — Step 2</button>
+      <button type="button" class="apm-contact-later" onclick="closeAPMVerificationSuccess()">I'll do this later</button>
+      <p class="apm-contact-note">Your seller account stays pending until the Founder approves it. Never share your password.</p>
+    </div>
+  </div>
+
+  <!-- SUPPORT FOR EXISTING / PREVIOUSLY REGISTERED ACCOUNTS -->
+  <div id="apmFounderHelpModal" class="apm-contact-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="apmHelpHeading">
+    <div class="apm-contact-card">
+      <button type="button" class="apm-contact-close" onclick="closeAPMFounderHelp()" aria-label="Close">&times;</button>
+      <div class="apm-contact-mark help"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></div>
+      <h3 id="apmHelpHeading">Contact APM Founder</h3>
+      <p class="apm-contact-lead">Tell us why you're contacting us.</p>
+      <label for="apmFounderHelpReason">Reason</label>
+      <select id="apmFounderHelpReason">
+        <option value="verify">Complete seller verification</option>
+        <option value="change">Deactivate old account &amp; register again</option>
+        <option value="login">Login or account help</option>
+      </select>
+      <label for="apmFounderHelpEmail">Registered APM email</label>
+      <input id="apmFounderHelpEmail" type="text" inputmode="email" autocapitalize="none" autocomplete="email" placeholder="firstname_matrixid@apm.com" />
+      <p id="apmFounderHelpError" class="apm-contact-error hidden" role="alert"></p>
+      <button type="button" class="apm-contact-primary" onclick="sendAPMFounderHelpWhatsApp()"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send WhatsApp Message</button>
+      <p class="apm-contact-note">A message is prepared for you. Press Send in WhatsApp to contact the Founder. Never share your password.</p>
     </div>
   </div>
 
@@ -3990,8 +4080,9 @@
           incrementQuota('write');
         } catch(err) { console.warn('Registration alert unavailable:', err); }
         allSellers = [...allSellers.filter(s => s.id !== seller.id), seller];
-        alert('Registration saved successfully! Founder approval is pending.');
         switchAuthTab('login');
+        closeAuthModal();
+        openAPMVerificationSuccess(rawUser);
       } catch(err) {
         errEl.innerText = `Registration Error: ${err.message}`;
         errEl.classList.remove('hidden');
@@ -4527,6 +4618,66 @@ Check Firestore Rules and your Founder account permissions.`);
         allListings = allListings.filter(item => item.id !== id);
         soldCount += 1; syncLocalStorage(); renderListings(); renderMyProductsTab(); updateMetrics();
       } catch (e) { alert("Error: " + e.message); }
+    };
+
+
+    // Founder support is intentionally WhatsApp-only; registration still needs manual approval in Firebase.
+    const APM_FOUNDER_WHATSAPP = '60126384757'; // Existing Founder number already used by APM
+    let apmJustRegisteredEmail = '';
+    const apmNormalizeContactEmail = (value) => {
+      let email = String(value || '').trim().toLowerCase();
+      if (email && !email.includes('@')) email += '@apm.com';
+      return email;
+    };
+    function openAPMWhatsAppMessage(message) {
+      const url = 'https://wa.me/' + APM_FOUNDER_WHATSAPP + '?text=' + encodeURIComponent(message);
+      // Called synchronously from a user tap so mobile pop-up blockers don't block WhatsApp.
+      const tab = window.open(url, '_blank');
+      if (tab) tab.opener = null;
+      else window.location.assign(url);
+    }
+    window.openAPMVerificationSuccess = function(email) {
+      apmJustRegisteredEmail = apmNormalizeContactEmail(email);
+      document.getElementById('apmVerifiedEmail').textContent = apmJustRegisteredEmail;
+      document.getElementById('apmVerificationSuccess').classList.remove('hidden');
+    };
+    window.closeAPMVerificationSuccess = function() {
+      document.getElementById('apmVerificationSuccess').classList.add('hidden');
+    };
+    window.sendAPMVerificationWhatsApp = function() {
+      if (!apmJustRegisteredEmail) return;
+      openAPMWhatsAppMessage('Good day Founder, I have completed Step 1 registration for AIMST Prestige Market (APM).\nMy registered APM email: ' + apmJustRegisteredEmail + '\nI would like to complete Step 2 manual seller verification. Please guide me. Thank you.');
+      closeAPMVerificationSuccess();
+    };
+    window.openAPMFounderHelp = function() {
+      const registering = !document.getElementById('registerFormContainer')?.classList.contains('hidden');
+      const typedEmail = registering ? document.getElementById('regUser')?.value : document.getElementById('loginUser')?.value;
+      const knownEmail = currentUserEmail || typedEmail || apmJustRegisteredEmail || '';
+      document.getElementById('apmFounderHelpEmail').value = apmNormalizeContactEmail(knownEmail);
+      document.getElementById('apmFounderHelpReason').value = 'verify';
+      document.getElementById('apmFounderHelpError').classList.add('hidden');
+      document.getElementById('apmFounderHelpModal').classList.remove('hidden');
+    };
+    window.closeAPMFounderHelp = function() {
+      document.getElementById('apmFounderHelpModal').classList.add('hidden');
+    };
+    window.sendAPMFounderHelpWhatsApp = function() {
+      const email = apmNormalizeContactEmail(document.getElementById('apmFounderHelpEmail').value);
+      const error = document.getElementById('apmFounderHelpError');
+      if (!/^[a-z][a-z0-9]*_[a-z][a-z0-9]+@apm\.com$/.test(email)) {
+        error.textContent = 'Please enter your registered Firstname_MatrixID@apm.com email.';
+        error.classList.remove('hidden');
+        return;
+      }
+      error.classList.add('hidden');
+      const reason = document.getElementById('apmFounderHelpReason').value;
+      const messages = {
+        verify: 'Good day Founder, I have registered with APM and would like to complete Step 2 seller verification.',
+        change: 'Good day Founder, I would like to deactivate my previous registered APM account and create a new one. Please guide me through the process.',
+        login: 'Good day Founder, I need help with my APM account or login.'
+      };
+      openAPMWhatsAppMessage((messages[reason] || messages.login) + '\nMy registered APM email: ' + email + '\nThank you.');
+      closeAPMFounderHelp();
     };
 
     window.handleLogin = async function() {
