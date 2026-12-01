@@ -4006,7 +4006,9 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
     ];
 
     let allListings = [];
-    let allClubs = JSON.parse(localStorage.getItem('aimst_clubs')) || [];
+    // Club access is scoped by Firestore; never reuse a previous visitor's cached private submissions.
+    let allClubs = [];
+    try { localStorage.removeItem('aimst_clubs'); } catch (_) {}
     // Seller approval is never trusted from localStorage (browser data is user-editable).
     let allSellers = [];
     try { localStorage.removeItem('aimst_sellers'); } catch (_) {}
@@ -4628,7 +4630,7 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
     window.scrollToClubs=function(){switchMainTab('clubs');};
 
     function syncLocalStorage() {
-      localStorage.setItem('aimst_clubs', JSON.stringify(allClubs));
+      // Do not persist pending/owner-only club submissions in browser storage.
       // Do not cache private seller verification or email records on shared devices.
       try { localStorage.removeItem('aimst_sellers'); } catch (_) {}
       localStorage.setItem('aimst_sold_count', soldCount.toString());
@@ -4918,6 +4920,7 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
         currentUserEmail=(user.email||'').toLowerCase();
         isFounderUser = false; // fail closed while refreshing claims for this login
         allSellers = []; // never carry another user's private profiles between sessions
+        loadClubs(); // immediately clear the previous login's private club subscription
         // Stage 5: the two Founders have Firebase Admin SDK custom claims.
         // Email/name checks in public JavaScript are NOT a trust boundary.
         let apmClaims = {};
@@ -4945,7 +4948,7 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
           document.getElementById('sellerManagerNavBtn').style.display='none';
           apmUpdateApprovalUI(profile);
           if(profile)startCurrentSellerListener(profile.id,user.uid);
-          apmListenEvents();updateNavTabVisuals();renderListings();renderClubs();window.apmRenderEvents();
+          loadClubs();apmListenEvents();updateNavTabVisuals();renderListings();renderClubs();window.apmRenderEvents();
           return;
         }
         apmPendingAccount=false;
@@ -4966,7 +4969,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
         document.getElementById('sellerManagerNavBtn').style.display='none';
         founderProfilesReady=false;apmUpdateApprovalUI(null);
       }
-      apmListenEvents();updateNavTabVisuals();window.apmRenderSettings?.();renderListings();renderClubs();window.apmRenderEvents();apmRenderUniversityLinks();loadContributors();if(isFounderUser)apmRenderFounderOverview();
+      loadClubs();apmListenEvents();updateNavTabVisuals();window.apmRenderSettings?.();renderListings();renderClubs();window.apmRenderEvents();apmRenderUniversityLinks();loadContributors();if(isFounderUser)apmRenderFounderOverview();
       if(isFounderUser)queueFounderHubRender();
     });
 
@@ -5160,15 +5163,61 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
     // One-off load is no longer needed: listenToListings() is the single live source of truth.
     async function loadListings() { listenToListings(); }
 
-    let unsubscribeClubs = null;
+    // Club privacy: Firestore rules are NOT result filters. Every public query must
+    // explicitly request approved clubs; own/founder records use a separate listener.
+    let apmPublicClubs = [], apmPrivateClubs = [];
+    let apmClubsPublicUnsub = null, apmClubsPrivateUnsub = null;
+    let apmClubsPrivateKey = '', apmClubsPrivateGeneration = 0;
+    let apmClubsPublicError = '', apmClubsPrivateError = '';
+    function apmCombineClubStreams() {
+      const byId = new Map();
+      for (const club of apmPublicClubs) byId.set(club.id, club);
+      for (const club of apmPrivateClubs) byId.set(club.id, club);
+      allClubs = [...byId.values()];
+      renderClubs();
+      if (isFounderUser) { apmRenderFounderReviews(); apmRenderFounderOverview(); }
+    }
     async function loadClubs() {
-      if (unsubscribeClubs) return;
-      unsubscribeClubs = onSnapshot(collection(db, 'clubs'), snapshot => {
-        allClubs = snapshot.docs.map(d => ({ id:d.id, ...d.data() }));
-        // Avoid unnecessary localStorage writes on every product update.
-        renderClubs();
-        if(isFounderUser){apmRenderFounderReviews();apmRenderFounderOverview();}
-      }, err => { console.warn('Clubs sync:', err.code || err.message); unsubscribeClubs=null; });
+      if (!apmClubsPublicUnsub) {
+        // Only approved clubs are available to an unauthenticated visitor.
+        const approved = query(collection(db, 'clubs'), where('status', '==', 'approved'));
+        apmClubsPublicUnsub = onSnapshot(approved, snapshot => {
+          apmClubsPublicError = '';
+          apmPublicClubs = snapshot.docs.map(d => ({...d.data(), id:d.id}));
+          apmCombineClubStreams();
+        }, err => {
+          console.warn('Approved clubs unavailable:', err.code || err.message);
+          apmClubsPublicError = err.code || err.message;
+          apmPublicClubs = [];
+          apmClubsPublicUnsub = null;
+          apmCombineClubStreams();
+        });
+      }
+      const user = auth.currentUser;
+      const key = !user ? 'guest' : (isFounderUser ? 'founder:' : 'owner:') + user.uid;
+      if (apmClubsPrivateKey === key) return;
+      if (apmClubsPrivateUnsub) { apmClubsPrivateUnsub(); apmClubsPrivateUnsub = null; }
+      const generation = ++apmClubsPrivateGeneration;
+      apmClubsPrivateKey = key;
+      apmClubsPrivateError = '';
+      apmPrivateClubs = []; // Do not show private submissions from the last login.
+      apmCombineClubStreams();
+      if (!user) return;
+      const source = isFounderUser ? collection(db, 'clubs') :
+        query(collection(db, 'clubs'), where('ownerUid', '==', user.uid));
+      apmClubsPrivateUnsub = onSnapshot(source, snapshot => {
+        if (generation !== apmClubsPrivateGeneration) return;
+        apmClubsPrivateError = '';
+        apmPrivateClubs = snapshot.docs.map(d => ({...d.data(), id:d.id}));
+        apmCombineClubStreams();
+      }, err => {
+        if (generation !== apmClubsPrivateGeneration) return;
+        console.warn('Own/founder clubs unavailable:', err.code || err.message);
+        apmClubsPrivateError = err.code || err.message;
+        apmPrivateClubs = [];
+        apmClubsPrivateUnsub = null;
+        apmCombineClubStreams();
+      });
     }
 
     let pendingSellersFetch = null;
@@ -5333,9 +5382,9 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
     window.renderClubs = function() {
       const grid=document.getElementById('clubsGrid');
       const needle=(document.getElementById('apmClubSearch')?.value||'').trim().toLocaleLowerCase();
-      const visible=allClubs.filter(x=>x.status!=='rejected' && x.status!=='terminated' && (x.status!=='pending' || isFounderUser || (auth.currentUser && x.ownerUid===auth.currentUser.uid)))
+      const visible=allClubs.filter(x=>x.status==='approved' || ((x.status==='pending') && (isFounderUser || (auth.currentUser && x.ownerUid===auth.currentUser.uid))))
         .filter(x=>!needle || [x.name,x.category,x.desc].some(value=>String(value||'').toLocaleLowerCase().includes(needle)));
-      if(!visible.length){grid.innerHTML=needle?'<p class="apm-empty-note">No matching clubs found.</p>':'<p class="apm-empty-note">No clubs listed yet. Verified members can suggest a club.</p>';apmRenderFounderReviews();return;}
+      if(!visible.length){grid.innerHTML=apmClubsPublicError?'<p class="apm-empty-note">Clubs cannot load. Check connection and Firestore rules.</p>':needle?'<p class="apm-empty-note">No matching clubs found.</p>':'<p class="apm-empty-note">No clubs listed yet. Verified members can suggest a club.</p>';apmRenderFounderReviews();return;}
       grid.innerHTML=visible.map(club=>{
         const href=apmLinkFor(club.contact);
         const badge=club.status==='pending'?'<span class="apm-review-badge">Awaiting Founder Approval</span>':'';
@@ -5991,7 +6040,7 @@ Check Firestore Rules and your Founder account permissions.`);
       document.getElementById('apmEventsPendingCount').textContent=events.length;
       const mkItem=(main,desc,buttons)=>`<div class="apm-founder-review-item"><strong>${apmEsc(main)}</strong><p>${apmEsc(desc)}</p>${buttons}</div>`;
       document.getElementById('apmFounderReports').innerHTML=reports.length?reports.map(x=>mkItem(x.listingTitle||x.listingId,`${x.reason||'Report'} · ${x.details||'No extra details'} · By: ${x.reporterEmail||'unknown'}`,`<button onclick="apmResolveReport('${apmEsc(x.id)}')">Mark Reviewed</button><button onclick="apmRemoveReportedListing('${apmEsc(x.id)}')">Remove Product</button>`)).join(''):'<p class="apm-empty-note">No pending product reports.</p>';
-      document.getElementById('apmFounderClubReviews').innerHTML=clubs.length?clubs.map(x=>mkItem(x.name,`${x.category||'Club'} · By ${x.createdBy||'member'}`,`<button onclick="apmModerateCampus('clubs','${apmEsc(x.id)}','approved')">Approve</button><button onclick="apmModerateCampus('clubs','${apmEsc(x.id)}','rejected')">Reject</button>`)).join(''):'<p class="apm-empty-note">No pending clubs.</p>';
+      document.getElementById('apmFounderClubReviews').innerHTML=apmClubsPrivateError?'<p class="apm-empty-note">Club reviews unavailable. Check Founder permissions.</p>':clubs.length?clubs.map(x=>mkItem(x.name,`${x.category||'Club'} · By ${x.createdBy||'member'}`,`<button onclick="apmModerateCampus('clubs','${apmEsc(x.id)}','approved')">Approve</button><button onclick="apmModerateCampus('clubs','${apmEsc(x.id)}','rejected')">Reject</button>`)).join(''):'<p class="apm-empty-note">No pending clubs.</p>';
       apmRenderFounderManageCampus();
       document.getElementById('apmFounderEventReviews').innerHTML=events.length?events.map(x=>mkItem(x.title,`${apmFormatDate(x.eventAt)} · ${x.venue||'AIMST'}`,`<button onclick="apmModerateCampus('campus_events','${apmEsc(x.id)}','approved')">Approve</button><button onclick="apmModerateCampus('campus_events','${apmEsc(x.id)}','rejected')">Reject</button>`)).join(''):'<p class="apm-empty-note">No pending events.</p>';
     }
