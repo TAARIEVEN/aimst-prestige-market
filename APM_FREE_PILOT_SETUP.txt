@@ -1,0 +1,31 @@
+AIMST PRESTIGE MARKET (APM) — FREE UNIVERSITY PILOT
+Updated: 1 December 2026
+
+WHAT CHANGED
+- Guest: green + light-blue surfaces. Founder-approved members: gold + silver surfaces. Text is black.
+- Up to five active free listings per verified seller. Sellers can edit, delete or mark their listings sold.
+- My Listings Dashboard, Report Product, campus Clubs and Events, and Approval Notifications.
+- New clubs and events are held for Founder review before appearing publicly.
+- Seller approval updates live while the pending seller is signed in and APM is open.
+- Subscription offers, paid boosts, sponsored cards and promotional popups are paused/hidden in the pilot.
+- The existing PWA splash and audio files are unchanged.
+
+HOW TO DEPLOY
+1. Save a backup of the current GitHub index.html.
+2. Upload the updated index.html to the same repository folder, replacing the old file.
+3. Keep existing files such as market-logo.png, manifest.json, sw.js and splashscreenbgm.mp3 in their original locations.
+4. When GitHub Pages updates, refresh the app. On an installed iPhone/Android PWA, fully close and reopen it. A service-worker cache may continue serving the old version until it updates.
+
+IMPORTANT: FIREBASE IS NOT CHANGED BY UPLOADING HTML
+The updated page writes to Firestore collections "product_reports" and "campus_events" and adds a pending approval state to new club submissions in "clubs". The new Firestore operations need security rules permitting only appropriate users to create submissions, and only authorized Founders to approve or remove reports, clubs and events.
+
+Do not keep Firestore rules such as "allow read, write: if true" for real campus use. The user interface limits sellers to 5 listings, but this limit is NOT secure against direct API access or multi-device races until you enforce it on the backend, such as with a trusted server-controlled listing counter and Firestore Security Rules. Manual Founder approval must likewise be enforced by Firestore rules.
+
+Approval notifications are in-app, while the application is open and the account stays signed in; these are not operating-system push notifications when the application is closed.
+
+TESTED HERE
+- Parsed HTML and confirmed unique IDs.
+- JavaScript syntax passed node --check.
+- Tested guest, verified, pending and Founder flows in Chromium at 390px mobile and 1366px desktop widths with a MOCK Firebase backend.
+- Verified mock listing edits, product report submission, event submission, and pending-to-approved live status changes.
+- Did not connect to the real Firebase project or physically test Safari on iPhone / Chrome on Android. Verify both before campus launch.
