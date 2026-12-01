@@ -2656,11 +2656,99 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
 }
 @media(max-width:480px){.apm-section-header{align-items:flex-start}.apm-section-header h3{font-size:15px}.apm-events-section{margin-top:24px}.apm-pilot-modal{padding:19px 16px}.apm-pilot-btn{padding:9px 10px}.apm-approval-strip{padding:9px 12px}.apm-pilot-toast{font-size:11px}}
 </style>
+<style id="apm-campus-clean-navigation">
+/* Compact five-tab nav and a small overflow menu. Safe-area keeps controls above iPhone home bar. */
+#apmBottomNav{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+.apm-clean-bottom-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center}
+.apm-clean-bottom-nav .nav-bottom-btn{position:relative;min-width:0;min-height:53px;padding:7px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:13px;color:#111!important;font-size:10px;font-weight:800}
+.apm-clean-bottom-nav .nav-bottom-btn i{font-size:17px}.apm-clean-bottom-nav .nav-bottom-btn span{white-space:nowrap;font-size:10px;letter-spacing:0;line-height:1.1;color:#111!important}
+.apm-clean-bottom-nav .nav-bottom-btn.active-tab{background:#d2fae8;border:1px solid #8dd7b3}
+body.apm-verified .apm-clean-bottom-nav .nav-bottom-btn.active-tab{background:#f6df9b;border:1px solid #c89b35}
+.apm-heart-count{display:none;position:absolute;top:0;right:7px;background:#be123c;border-radius:999px;color:#fff!important;min-width:15px;padding:1px 3px;font-size:9px}
+.apm-heart-count:not(:empty){display:block}
+.apm-more-toggle{display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:11px;border:1px solid #cbd5e1;background:#fff;color:#111!important;font-size:15px}
+.apm-more-backdrop{position:fixed;inset:0;z-index:43;background:rgba(0,0,0,.19)}
+.apm-more-menu{position:fixed;z-index:44;top:74px;right:12px;width:min(260px,calc(100vw - 24px));background:#fff;border:1px solid #d1d5db;border-radius:18px;box-shadow:0 20px 38px #1115;padding:9px;color:#111}
+.apm-more-head{display:flex;justify-content:space-between;align-items:center;padding:6px 9px 10px;border-bottom:1px solid #e2e8f0;margin-bottom:4px}
+.apm-more-head button{font-size:23px;width:30px}.apm-more-menu>button{display:flex;align-items:center;gap:13px;width:100%;text-align:left;font-size:13px;font-weight:800;padding:13px 11px;border-radius:11px;min-height:46px}
+.apm-more-menu>button:hover,.apm-more-menu>button:focus{background:#eaf8f4}.apm-more-menu>button i{width:19px;text-align:center}
+.apm-community-view{padding-bottom:16px}.apm-community-view #clubsSection{margin:0!important;padding:0!important;border:0!important}
+.apm-community-view #clubsSection>div:first-child,.apm-community-view .apm-section-header{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap!important;margin-bottom:15px}
+.apm-community-view #clubsSection>div:first-child>div{flex:1 1 175px;min-width:0}
+.apm-community-view #addClubBtn,.apm-community-view #apmAddEventBtn{white-space:nowrap;min-height:41px;flex:none;align-items:center;gap:5px;padding:10px 12px!important}
+.apm-community-view .apm-events-section{margin:0;padding:0;border:0}
+#clubsGrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr))!important;gap:13px!important;min-width:0}
+.apm-club-card{display:flex;flex-direction:column;gap:10px;min-width:0;overflow:hidden;padding:15px!important}
+.apm-club-intro{display:flex;align-items:center;gap:11px;min-width:0}
+.apm-club-logo{display:block!important;flex:0 0 62px!important;width:62px!important;height:62px!important;max-width:62px!important;min-width:62px!important;object-fit:cover!important;border-radius:13px;border:1px solid #d7dde2;background:#fff}
+.apm-club-ico{display:grid;place-items:center;flex:0 0 62px;width:62px;height:62px;border-radius:13px;background:#d5f5ea;font-size:24px}
+.apm-club-name{font-size:14px;font-weight:900;line-height:1.35;overflow-wrap:anywhere;word-break:normal}
+.apm-club-desc{font-size:12px;line-height:1.5;overflow-wrap:anywhere;white-space:normal;max-height:5.9em;overflow:hidden}
+.apm-club-card .apm-club-contact{display:inline-flex!important;align-items:center;justify-content:center;gap:5px;max-width:100%;white-space:normal;margin-top:auto!important;padding:10px 11px!important;background:#edf6f3;border-radius:11px}
+.apm-event-poster{display:block;width:100%!important;max-height:215px;aspect-ratio:16/9;object-fit:cover;border-radius:13px;background:#edf1f5;margin:0 0 10px;}
+.apm-poster-form-preview{display:block;width:100%;max-height:180px;object-fit:contain;margin:8px auto;border:1px solid #ddd;border-radius:12px;background:#fff}
+.apm-event-card{min-width:0;overflow:hidden}.apm-event-card h4,.apm-event-card p{overflow-wrap:anywhere}
+.apm-page-head{margin:7px 0 16px}.apm-page-head h2{font-size:20px;font-weight:900;display:flex;align-items:center;gap:10px}.apm-page-head p{font-size:12px;margin-top:3px;color:#475569}
+.apm-settings-page{max-width:730px;margin:auto}.apm-settings-card{background:#fff;border:1px solid #d4d9df;border-radius:18px;padding:19px;margin-bottom:14px;box-shadow:0 3px 14px #17203308}
+.apm-setting-profile{display:flex;align-items:center;gap:13px;min-width:0}.apm-profile-icon{height:52px;width:52px;flex:0 0 52px;border-radius:15px;display:grid;place-items:center;background:#dff7e9;font-size:22px}
+.apm-profile-meta{min-width:0}.apm-profile-meta h3{font-size:17px;font-weight:900;overflow-wrap:anywhere}.apm-profile-meta p{font-size:12px;color:#444;margin-top:3px}
+.apm-account-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:15px;margin-top:15px;border-top:1px solid #e5e7eb}.apm-account-facts>div{min-width:0;display:grid;gap:3px}.apm-account-facts span{font-size:11px;color:#4b5563}.apm-account-facts strong{font-size:12px;font-weight:850;overflow-wrap:anywhere}
+.apm-settings-title{font-size:15px;font-weight:900;display:flex;gap:8px;align-items:center}.apm-setting-hint{font-size:12px;line-height:1.5;color:#475569;margin:6px 0 12px}.apm-settings-message{margin-top:10px;padding:10px;border-radius:12px;background:#f0f7f5;font-size:12px}
+.apm-theme-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.apm-theme-tile{padding:10px;border:2px solid #d8dee3;border-radius:15px;background:#fff;display:grid;gap:8px;font-size:12px;color:#111!important;min-height:104px}.apm-theme-tile[aria-pressed="true"]{border-color:#a67c22;box-shadow:0 0 0 2px #eedaab}.apm-theme-tile:disabled{opacity:.45;cursor:not-allowed}
+.apm-theme-preview{display:flex;height:48px;width:100%;overflow:hidden;border-radius:9px;border:1px solid #d8d8d8}.apm-theme-preview span{flex:1}.apm-preview-gold span:first-child{background:#d2d6df}.apm-preview-gold span:last-child{background:#edc96f}.apm-preview-pink span:first-child{background:#f6afd1}.apm-preview-pink span:last-child{background:#fff}
+.apm-settings-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.apm-settings-actions>button{border-radius:12px;border:1px solid #cbd5e1;background:#f1f5f9;padding:12px 8px;min-height:46px;font-size:12px;font-weight:850}.apm-settings-actions>button i{margin-right:5px}
+.apm-deals-card{display:flex;flex-wrap:wrap;gap:22px;align-items:center;padding:20px;border-radius:20px;border:1px solid #d2d5da;background:linear-gradient(130deg,#f4f8fb,#ece4c8);overflow:hidden}
+.apm-deals-founder,.apm-deals-fallback{width:min(100%,235px);height:235px;object-fit:cover;object-position:center 28%;border-radius:16px;border:3px solid #fff;box-shadow:0 4px 18px #0002;flex:none}.apm-deals-fallback{display:grid;place-items:center;font-size:60px;background:#e6edee}
+.apm-deals-content{flex:1 1 220px;min-width:0}.apm-deals-tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#d9f2e7;font-size:10px;font-weight:900}
+.apm-deals-content h3{font-size:20px;font-weight:900;margin:11px 0 8px}.apm-deals-content p{font-size:13px;line-height:1.6;margin-bottom:18px}.apm-deals-content a{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:11px 16px;background:#065f46;border-radius:12px;color:#fff!important;font-size:13px;font-weight:850;min-height:45px}
+.apm-deals-footnote{font-size:12px;color:#555;margin-top:13px}
+/* Readable contrast: light surfaces get black; saturated dark red/blue/green buttons get white. */
+body :is(.bg-rose-600,.bg-rose-500,.bg-rose-700,.bg-slate-900,.bg-slate-800,.bg-purple-700) ,body :is(.bg-rose-600,.bg-rose-500,.bg-rose-700,.bg-slate-900,.bg-slate-800,.bg-purple-700) :is(span,i,small,strong){color:#fff!important}
+body :is(button.bg-rose-600,button.bg-rose-500,button.bg-rose-700,button.bg-slate-900,button.bg-slate-800,button.bg-purple-700) :is(span,i){color:#fff!important}
+body .apm-more-menu :is(button,span,i),body .apm-settings-page :is(h2,h3,p,span,strong,button),body .apm-community-view :is(h3,h4,p,button){color:#111!important}
+body :is(.apm-deals-content a,.apm-deals-content a i){color:#fff!important}
+body :is(#registerError.apm-info-notice){color:#065f46!important;background:#dcfce7;border:1px solid #86efac;padding:10px;border-radius:10px}
+@media(max-width:420px){header>div{padding:10px 9px!important} header>div>div:first-child{gap:6px!important;min-width:0}header>div>div:first-child h1{font-size:10px!important}header>div>div:last-child{gap:5px!important;flex:none} #headerAuthBtn{padding:7px 9px!important;max-width:102px;overflow:hidden}#headerAuthText{max-width:58px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.apm-more-toggle{width:35px;height:35px}.apm-clean-bottom-nav .nav-bottom-btn span{font-size:9px}}
+@media(max-width:600px){.apm-deals-card{padding:15px;justify-content:center;text-align:center}.apm-deals-founder,.apm-deals-fallback{width:100%;max-width:100%;height:195px}.apm-deals-content h3{font-size:18px}.apm-deals-content a{width:100%}.apm-account-facts{gap:7px}.apm-account-facts strong{font-size:11px}}
+
+/* Verified-only personal theme: pink & white (guest stays green). */
+body.apm-verified.apm-theme-pink{background:linear-gradient(145deg,#fff 0%,#fff0f8 55%,#f6cde2 100%)!important}
+body.apm-verified.apm-theme-pink header,body.apm-verified.apm-theme-pink nav{background:rgba(255,249,253,.97)!important;border-color:#ecb4ce!important}
+body.apm-verified.apm-theme-pink #viewHome>div:first-child{background:linear-gradient(120deg,#ffe0ef,#ffffff,#fbd1e5)!important;border-color:#f0b0cf!important}
+body.apm-verified.apm-theme-pink :is(.apm-settings-card,.grab-card,.apm-event-card){background:#fff!important;border-color:#efd0e0!important}
+body.apm-verified.apm-theme-pink :is(.active-tab,.active-pro-tab),body.apm-verified.apm-theme-pink .apm-clean-bottom-nav .nav-bottom-btn.active-tab{background:#ffc8e3!important;border-color:#d98eaf!important;box-shadow:inset 0 0 0 1px #d98eaf!important}
+body.apm-verified.apm-theme-pink :is(#headerAuthBtn,#floatingPostBtn,#apmAddEventBtn,#addClubBtn){background:#f4b7d4!important;border-color:#d88eae!important;color:#111!important}
+body.apm-verified.apm-theme-pink :is(#installBanner,#liveSyncBanner){background:linear-gradient(95deg,#fff,#ffe0f0)!important;border-color:#eab1cf!important}
+/* Always keep white foreground on genuinely dark action buttons, including red terminate. */
+body :is(button.bg-rose-600,button.bg-rose-500,button.bg-rose-700,button.bg-slate-900,button.bg-slate-800,a.bg-rose-600,a.bg-slate-900){color:#fff!important}
+body :is(button.bg-rose-600,button.bg-rose-500,button.bg-rose-700,button.bg-slate-900,button.bg-slate-800,a.bg-rose-600,a.bg-slate-900) :is(span,i,small,strong){color:#fff!important}
+body.apm-guest :is(button.bg-teal-600,button.bg-emerald-600,button.bg-emerald-500,#floatingPostBtn,#headerAuthBtn),body.apm-guest :is(button.bg-teal-600,button.bg-emerald-600,button.bg-emerald-500,#floatingPostBtn,#headerAuthBtn) :is(i,span,strong){color:#fff!important}
+body.apm-verified :is(button.bg-teal-600,button.bg-emerald-600,button.bg-emerald-500,#floatingPostBtn,#headerAuthBtn),body.apm-verified :is(button.bg-teal-600,button.bg-emerald-600,button.bg-emerald-500,#floatingPostBtn,#headerAuthBtn) :is(i,span,strong){color:#111!important}
+body :is(.apm-settings-page,.apm-community-view) button.apm-pilot-btn,body :is(.apm-settings-page,.apm-community-view) button.apm-pilot-primary{color:#111!important}
+
+/* Floating post control belongs to shopping pages only, never club/event/settings cards. */
+body:not([data-apm-tab="home"]):not([data-apm-tab="myproducts"]) #floatingPostBtnContainer{display:none!important}
+/* Keep the mobile header on one row even on a 320px-wide phone. */
+@media(max-width:375px){
+ header>div{display:flex!important;flex-wrap:nowrap!important;gap:4px;padding:9px 7px!important}
+ header>div>div:first-child{flex:1 1 0!important;min-width:0!important;gap:4px!important}
+ header>div>div:first-child img{width:24px!important;height:24px!important;flex-shrink:0}
+ header>div>div:first-child>div{min-width:0!important}
+ header>div>div:first-child h1{font-size:8.5px!important;line-height:1.14!important;white-space:normal}
+ #navSubTitle{font-size:6px!important;letter-spacing:0!important}
+ header>div>div:last-child{display:flex!important;flex:0 0 auto!important;gap:4px!important;flex-wrap:nowrap!important;min-width:0}
+ #headerAuthBtn{padding:6px!important;min-width:0!important;font-size:9px!important;max-width:73px!important}
+ #headerAuthBtn #headerAuthText{max-width:42px!important}
+ #apmMoreButton{width:31px!important;height:33px!important}
+ #apmApprovalBell{width:31px!important;height:33px!important;min-width:31px!important}
+ #sellerManagerNavBtn{width:31px!important;min-width:31px!important;padding:5px!important}
+}
+</style>
 </head>
 
 
 
-<body id="appBodyTag" class="apm-splash-active apm-guest min-h-screen font-sans selection:bg-amber-400 selection:text-slate-950 pb-32">
+<body id="appBodyTag" data-apm-tab="home" class="apm-splash-active apm-guest min-h-screen font-sans selection:bg-amber-400 selection:text-slate-950 pb-32">
 
   <!-- APM cinematic shopping intro, assembled from independent continuously animated layers. -->
   <div id="apmLaunchSplash" role="region" aria-label="AIMST Prestige Market opening animation">
@@ -2782,7 +2870,6 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
         <div id="welcomeBadgeDiv" class="inline-block px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs sm:text-sm border border-emerald-200">Your campus shopping, made easy.</div>
       </div>
       <p class="relative z-10 text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 px-2">Discover great finds, study materials, belongings rentals, and campus announcements directly from verified students.</p>
-      <p class="relative z-10 text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 px-2"> great finds, study materials, belongings rentals, and campus announcements directly from verified students.</p>
       <button id="welcomeStartBtn" onclick="window.closeWelcomeModal()" class="relative z-10 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-xl shadow-emerald-600/20 flex items-center justify-center space-x-3 transition-all hover:scale-[1.02]">
         <i class="fa-solid fa-cart-shopping text-base"></i>
         <span class="tracking-wider uppercase">START SHOPPING</span>
@@ -2832,10 +2919,19 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
         <button id="sellerManagerNavBtn" onclick="openSellerManagerModal()" class="hidden px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs items-center space-x-1 border border-amber-300 shadow-sm"><i class="fa-solid fa-shield-halved"></i><span class="hidden sm:inline">Admin Hub</span></button>
         <button type="button" id="apmOffersHeaderBtn" onclick="window.openAPMOffers()" class="apm-offers-trigger"><i class="fa-solid fa-gift"></i><span>Offers</span></button>
         <button type="button" id="apmApprovalBell" onclick="openAPMApprovalPanel()" class="apm-notification-bell hidden" title="Approval notifications" aria-label="Approval notifications"><i class="fa-solid fa-bell"></i><span id="apmApprovalBadge" class="apm-notification-dot hidden"></span></button>
+        <button id="apmMoreButton" type="button" onclick="apmToggleMoreMenu()" aria-label="More pages" aria-expanded="false" aria-controls="apmMoreMenu" class="apm-more-toggle"><i class="fa-solid fa-bars"></i></button>
         <button id="headerAuthBtn" onclick="handleAuthClick()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs flex items-center space-x-1.5 shadow-sm transition-all"><i id="headerAuthIcon" class="fa-solid fa-right-to-bracket"></i><span id="headerAuthText">Login</span></button>
       </div>
     </div>
   </header>
+  <div id="apmMoreBackdrop" class="apm-more-backdrop hidden" onclick="apmCloseMoreMenu()"></div>
+  <aside id="apmMoreMenu" class="apm-more-menu hidden" aria-label="More APM pages">
+    <div class="apm-more-head"><strong>More</strong><button onclick="apmCloseMoreMenu()" type="button" aria-label="Close menu">×</button></div>
+    <button type="button" onclick="switchMainTab('myproducts')"><i class="fa-solid fa-box"></i> My Listings</button>
+    <button type="button" onclick="switchMainTab('deals')"><i class="fa-solid fa-handshake"></i> Deals</button>
+    <button type="button" onclick="switchMainTab('about')"><i class="fa-solid fa-circle-info"></i> About APM</button>
+    <button type="button" onclick="switchMainTab('settings')"><i class="fa-solid fa-gear"></i> Settings</button>
+  </aside>
 
   <div id="apmApprovalBanner" class="apm-approval-strip hidden" role="status" aria-live="polite"><span id="apmApprovalBannerText">Founder verification pending.</span><div><button type="button" onclick="openAPMApprovalPanel()">View status</button><button type="button" onclick="performLogout()">Log out</button></div></div>
 
@@ -2851,7 +2947,7 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">A marketplace for AIMST students and staff to buy, sell, and rent items easily and safely.</p>
           <div class="flex flex-wrap items-center gap-3">
             <button onclick="openAddListingModal()" class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs shadow-lg shadow-emerald-500/30 transition-all flex items-center space-x-2"><i class="fa-solid fa-plus"></i><span>Post Listing Now</span></button>
-            <button onclick="scrollToClubs()" class="px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs backdrop-blur-md transition-all border border-white/20 flex items-center space-x-1.5"><i class="fa-solid fa-users"></i><span>Campus Clubs Hub</span></button>
+            <button onclick="scrollToClubs()" class="px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs backdrop-blur-md transition-all border border-white/20 flex items-center space-x-1.5"><i class="fa-solid fa-users"></i><span>Browse Clubs</span></button>
           </div>
         </div>
       </div>
@@ -2901,18 +2997,26 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
       <div id="listingsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
       <div id="apmLoadMoreWrap" class="hidden pt-5 pb-2 text-center"><button type="button" onclick="showMoreAPMListings()" class="rounded-2xl border border-emerald-300 bg-white px-6 py-3 text-xs sm:text-sm font-bold text-emerald-800 shadow-sm active:scale-95 transition-transform">Show More Products</button></div>
 
+    </div>
+
+    <!-- CAMPUS COMMUNITY: ONLY CLUBS -->
+    <div id="viewClubs" class="tab-view-page hidden apm-community-view">
       <div id="clubsSection" class="mt-12 pt-8 border-t border-slate-200">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h3 class="text-base sm:text-lg font-black text-slate-900">AIMST Campus Clubs & Societies</h3>
-            <p class="text-xs text-slate-500">Connect with student leaders and join official WhatsApp community groups.</p>
+            <h3 class="text-base sm:text-lg font-black text-slate-900">Campus Clubs</h3>
+            <p class="text-xs text-slate-500">Find and join student clubs.</p>
           </div>
           <button id="addClubBtn" onclick="openAddClubModal()" class="hidden px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-md transition-all flex items-center space-x-1.5"><i class="fa-solid fa-plus"></i><span>Add Club</span></button>
         </div>
         <div id="clubsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"></div>
       </div>
+    </div>
+
+    <!-- CAMPUS COMMUNITY: ONLY EVENTS -->
+    <div id="viewEvents" class="tab-view-page hidden apm-community-view">
       <section id="apmEventsSection" class="apm-events-section" aria-labelledby="apmEventsHeading">
-        <div class="apm-section-header"><div><h3 id="apmEventsHeading"><i class="fa-solid fa-calendar-days"></i> Upcoming AIMST Events</h3><p>Discover campus programmes, workshops and student activities.</p></div><button id="apmAddEventBtn" class="apm-pilot-btn hidden" onclick="openAPMEventModal()" type="button"><i class="fa-solid fa-plus"></i> Add Event</button></div>
+        <div class="apm-section-header"><div><h3 id="apmEventsHeading"><i class="fa-solid fa-calendar-days"></i> Campus Events</h3><p>See what’s happening at AIMST.</p></div><button id="apmAddEventBtn" class="apm-pilot-btn hidden" onclick="openAPMEventModal()" type="button"><i class="fa-solid fa-plus"></i> Add Event</button></div>
         <div id="apmEventsGrid" class="apm-event-grid" aria-live="polite"><p class="apm-empty-note">Loading upcoming events...</p></div>
       </section>
     </div>
@@ -2963,6 +3067,44 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
         </div>
       </div>
     </div>
+
+    <!-- SETTINGS — PRIVATE ACCOUNT DETAILS & APPROVED SELLER THEMES -->
+    <section id="viewSettings" class="tab-view-page hidden apm-settings-page" aria-labelledby="apmSettingsTitle">
+      <div class="apm-page-head"><h2 id="apmSettingsTitle"><i class="fa-solid fa-gear"></i> Settings</h2><p>Your APM account and appearance.</p></div>
+      <div class="apm-settings-card">
+        <div class="apm-setting-profile"><div class="apm-profile-icon"><i class="fa-solid fa-user-check"></i></div><div class="apm-profile-meta"><h3 id="apmSettingsName">Guest</h3><p id="apmSettingsStatus">Browse APM for free</p></div></div>
+        <div class="apm-account-facts"><div><span>Joined</span><strong id="apmSettingsJoined">—</strong></div><div><span>Seller status</span><strong id="apmSettingsSellerStatus">Guest</strong></div><div><span>My listings</span><strong id="apmSettingsListingCount">—</strong></div></div>
+        <div id="apmSettingsGuestMessage" class="apm-settings-message">Sign in for seller settings.</div>
+      </div>
+      <div class="apm-settings-card">
+        <h3 class="apm-settings-title"><i class="fa-solid fa-palette"></i> App Theme</h3>
+        <p class="apm-setting-hint">Approved sellers can choose a theme.</p>
+        <div class="apm-theme-choices" role="group" aria-label="Theme choices">
+          <button id="apmThemeGold" type="button" onclick="apmSetTheme('gold')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-gold"><span></span><span></span></span><strong>Gold &amp; Silver</strong></button>
+          <button id="apmThemePink" type="button" onclick="apmSetTheme('pink')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-pink"><span></span><span></span></span><strong>Pink &amp; White</strong></button>
+        </div>
+        <p id="apmThemeNote" class="apm-setting-hint">Guests use the green and light-blue theme.</p>
+      </div>
+      <div class="apm-settings-card apm-settings-actions">
+        <button type="button" onclick="switchMainTab('myproducts')"><i class="fa-solid fa-box"></i> My Listings</button>
+        <button type="button" onclick="switchMainTab('deals')"><i class="fa-solid fa-handshake"></i> Deals</button>
+        <button type="button" onclick="switchMainTab('about')"><i class="fa-solid fa-circle-info"></i> About APM</button>
+        <button type="button" onclick="openAPMFounderHelp()"><i class="fa-brands fa-whatsapp"></i> Account Help</button>
+        <button id="apmSettingsLogin" type="button" onclick="openAuthModal()"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+        <button id="apmSettingsLogout" type="button" onclick="performLogout()" class="hidden"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</button>
+      </div>
+    </section>
+
+    <!-- DEALS / PARTNERSHIPS — NO PAID ADS IN THE PILOT -->
+    <section id="viewDeals" class="tab-view-page hidden" aria-labelledby="apmDealsTitle">
+      <div class="apm-page-head"><h2 id="apmDealsTitle"><i class="fa-solid fa-handshake"></i> Deals</h2><p>Have an idea? Let's talk.</p></div>
+      <div class="apm-deals-card">
+        <img src="founder1.jpg" alt="APM Founder" class="apm-deals-founder" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="apm-deals-fallback" style="display:none"><i class="fa-solid fa-user-tie"></i></div>
+        <div class="apm-deals-content"><span class="apm-deals-tag">Talk to the Founder</span><h3>Keventhiran Devandren</h3><p>Partnerships, student projects and new ideas.</p><a id="apmDealsContact" rel="noopener noreferrer" target="_blank" href="https://wa.me/60126384757?text=Good%20day%20Founder%2C%20I%20would%20like%20to%20discuss%20an%20APM%20collaboration."><i class="fa-brands fa-whatsapp"></i> Contact Founder</a></div>
+      </div>
+      <p class="apm-deals-footnote">APM's university pilot has no paid ads or subscriptions.</p>
+    </section>
 
     <!-- ABOUT APM & FOUNDERS TAB VIEW PAGE -->
     <div id="viewAbout" class="tab-view-page hidden">
@@ -3022,14 +3164,14 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
     </div>
   </main>
 
-  <!-- SHOPEE STYLE BOTTOM NAVIGATION BAR -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-2xl py-2 px-2">
-    <div class="max-w-md mx-auto grid grid-cols-5 gap-1 text-center">
-      <button id="navBottomHome" onclick="switchMainTab('home')" class="nav-bottom-btn active-tab flex flex-col items-center justify-center py-1 rounded-xl"><i class="fa-solid fa-store text-base mb-0.5"></i><span class="text-[9px] font-bold tracking-wide">Home</span></button>
-      <button id="navBottomMyProducts" onclick="switchMainTab('myproducts')" class="nav-bottom-btn disabled-tab flex flex-col items-center justify-center py-1 rounded-xl"><i class="fa-solid fa-box-archive text-base mb-0.5"></i><span class="text-[9px] font-bold tracking-wide">My Listings</span></button>
-      <button id="navBottomWishlist" onclick="switchMainTab('wishlist')" class="nav-bottom-btn disabled-tab flex flex-col items-center justify-center py-1 rounded-xl relative"><i class="fa-solid fa-heart text-base mb-0.5"></i><span class="text-[9px] font-bold tracking-wide">Favourite</span><span id="wishlistCountBadge" class="absolute top-0 right-4 px-1 bg-rose-500 text-white text-[8px] font-black rounded-full">0</span></button>
-      <button id="navBottomMe" onclick="switchMainTab('me')" class="nav-bottom-btn disabled-tab flex flex-col items-center justify-center py-1 rounded-xl"><i class="fa-solid fa-user text-base mb-0.5"></i><span class="text-[9px] font-bold tracking-wide">Me</span></button>
-      <button id="navBottomAbout" onclick="switchMainTab('about')" class="nav-bottom-btn flex flex-col items-center justify-center py-1 rounded-xl"><i class="fa-solid fa-circle-info text-base mb-0.5"></i><span class="text-[9px] font-bold tracking-wide">About APM</span></button>
+  <!-- CAMPUS NAVIGATION: FIVE CLEAN TABS -->
+  <nav id="apmBottomNav" aria-label="Main navigation" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-2xl py-2 px-2">
+    <div class="apm-clean-bottom-nav max-w-md mx-auto">
+      <button id="navBottomHome" onclick="switchMainTab('home')" class="nav-bottom-btn active-tab" type="button"><i class="fa-solid fa-house"></i><span>Home</span></button>
+      <button id="navBottomClubs" onclick="switchMainTab('clubs')" class="nav-bottom-btn" type="button"><i class="fa-solid fa-users"></i><span>Clubs</span></button>
+      <button id="navBottomEvents" onclick="switchMainTab('events')" class="nav-bottom-btn" type="button"><i class="fa-solid fa-calendar-days"></i><span>Events</span></button>
+      <button id="navBottomWishlist" onclick="switchMainTab('wishlist')" class="nav-bottom-btn relative" type="button"><i class="fa-solid fa-heart"></i><span>Favourite</span><small id="wishlistCountBadge" class="apm-heart-count">0</small></button>
+      <button id="navBottomSettings" onclick="switchMainTab('settings')" class="nav-bottom-btn" type="button"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
     </div>
   </nav>
 
@@ -3289,7 +3431,7 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
   </div>
 
   <!-- FREE PILOT: CAMPUS EVENTS -->
-  <div id="apmEventModal" class="apm-pilot-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="apmEventFormHeading"><div class="apm-pilot-modal"><button type="button" class="apm-modal-x" onclick="closeAPMEventModal()" aria-label="Close event form">×</button><h3 id="apmEventFormHeading"><i class="fa-solid fa-calendar-plus"></i> Suggest Campus Event</h3><p class="apm-modal-subtitle">Founder approval is required before public display.</p><form id="apmEventForm" onsubmit="submitAPMEvent(event)"><label for="apmEventTitle">Event name</label><input id="apmEventTitle" maxlength="90" required placeholder="e.g. AIMST Science Workshop"><label for="apmEventDate">Date and time</label><input id="apmEventDate" type="datetime-local" required><label for="apmEventVenue">Venue</label><input id="apmEventVenue" maxlength="90" required placeholder="e.g. University Auditorium"><label for="apmEventContact">Organizer WhatsApp number/link</label><input id="apmEventContact" required maxlength="180" placeholder="https://wa.me/60..."><label for="apmEventDetails">Short description</label><textarea id="apmEventDetails" rows="3" maxlength="500" required placeholder="What should students know?"></textarea><p id="apmEventError" class="apm-inline-error hidden" role="alert"></p><button id="apmEventSave" type="submit" class="apm-pilot-primary">Submit Event for Review</button></form></div></div>
+  <div id="apmEventModal" class="apm-pilot-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="apmEventFormHeading"><div class="apm-pilot-modal"><button type="button" class="apm-modal-x" onclick="closeAPMEventModal()" aria-label="Close event form">×</button><h3 id="apmEventFormHeading"><i class="fa-solid fa-calendar-plus"></i> Suggest Campus Event</h3><p class="apm-modal-subtitle">Founder approval is required before public display.</p><form id="apmEventForm" onsubmit="submitAPMEvent(event)"><label for="apmEventTitle">Event name</label><input id="apmEventTitle" maxlength="90" required placeholder="e.g. AIMST Science Workshop"><label for="apmEventDate">Date and time</label><input id="apmEventDate" type="datetime-local" required><label for="apmEventVenue">Venue</label><input id="apmEventVenue" maxlength="90" required placeholder="e.g. University Auditorium"><label for="apmEventContact">Organizer WhatsApp number/link</label><input id="apmEventContact" required maxlength="180" placeholder="https://wa.me/60..."><label for="apmEventPoster">Event poster (optional)</label><input id="apmEventPoster" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onchange="apmPreviewEventPoster(event)"><p class="apm-form-help">JPG, PNG or iPhone photo · max 8 MB</p><img id="apmEventPosterPreview" class="apm-poster-form-preview hidden" alt="Poster preview"><label for="apmEventDetails">Short description</label><textarea id="apmEventDetails" rows="3" maxlength="500" required placeholder="What should students know?"></textarea><p id="apmEventError" class="apm-inline-error hidden" role="alert"></p><button id="apmEventSave" type="submit" class="apm-pilot-primary">Submit Event for Review</button></form></div></div>
 
   <!-- FREE PILOT: APPROVAL STATUS -->
   <div id="apmApprovalModal" class="apm-pilot-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="apmApprovalHeading"><div class="apm-pilot-modal"><button type="button" class="apm-modal-x" onclick="closeAPMApprovalPanel()" aria-label="Close notifications">×</button><h3 id="apmApprovalHeading"><i class="fa-solid fa-bell"></i> Approval Notifications</h3><p id="apmApprovalInfo" class="apm-approval-info">Register first to request seller verification.</p><div class="apm-action-row"><button type="button" class="apm-pilot-secondary" onclick="openAPMFounderHelp();closeAPMApprovalPanel()"><i class="fa-brands fa-whatsapp"></i> Contact Founder</button><button type="button" class="apm-pilot-primary" onclick="closeAPMApprovalPanel()">OK</button></div></div></div>
@@ -3923,49 +4065,54 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
     function getWishlist() { return JSON.parse(localStorage.getItem(getWishlistKey())) || []; }
 
     window.switchMainTab = function(tabName) {
-      if (!currentUser && (tabName === 'myproducts' || tabName === 'wishlist' || tabName === 'me')) {
-        alert("🔒 Verification Required!\n\nTo access this tab, please log in as a Verified APM Seller/Buyer.");
-        openAuthModal(); return;
-      }
+      window.apmCloseMoreMenu?.();
+      document.body.dataset.apmTab=tabName;
+      if (tabName==='myproducts' && !currentUser) { if(apmPendingAccount)openAPMApprovalPanel();else openAuthModal();return; }
       document.querySelectorAll('.tab-view-page').forEach(el => el.classList.add('hidden'));
-      const sellerProfile = allSellers.find(s => s.email.toLowerCase() === currentUserEmail);
-      const activeClass = 'active-tab';
-
-      document.querySelectorAll('.nav-bottom-btn').forEach(btn => { btn.classList.remove('active-tab'); btn.classList.remove('active-pro-tab'); });
-
-      if (tabName === 'home') {
-        document.getElementById('viewHome').classList.remove('hidden');
-        document.getElementById('navBottomHome').classList.add(activeClass);
-      } else if (tabName === 'myproducts') {
-        document.getElementById('viewMyProducts').classList.remove('hidden');
-        document.getElementById('navBottomMyProducts').classList.add(activeClass);
-        renderMyProductsTab();
-      } else if (tabName === 'wishlist') {
-        document.getElementById('viewWishlist').classList.remove('hidden');
-        document.getElementById('navBottomWishlist').classList.add(activeClass);
-        renderWishlistTab();
-      } else if (tabName === 'me') {
-        document.getElementById('viewMe').classList.remove('hidden');
-        document.getElementById('navBottomMe').classList.add(activeClass);
-        renderMeTabDetails();
-      } else if (tabName === 'about') {
-        document.getElementById('viewAbout').classList.remove('hidden');
-        document.getElementById('navBottomAbout').classList.add(activeClass);
-        loadContributors();
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.querySelectorAll('.nav-bottom-btn').forEach(btn => { btn.classList.remove('active-tab','active-pro-tab'); });
+      const routes={home:['viewHome','navBottomHome'],clubs:['viewClubs','navBottomClubs'],events:['viewEvents','navBottomEvents'],wishlist:['viewWishlist','navBottomWishlist'],settings:['viewSettings','navBottomSettings'],myproducts:['viewMyProducts',null],me:['viewMe',null],about:['viewAbout',null],deals:['viewDeals',null]};
+      const route=routes[tabName]||routes.home;
+      document.getElementById(route[0])?.classList.remove('hidden');
+      if(route[1])document.getElementById(route[1])?.classList.add('active-tab');
+      if (tabName==='myproducts')renderMyProductsTab();
+      if (tabName==='wishlist')renderWishlistTab();
+      if (tabName==='settings')window.apmRenderSettings?.();
+      if (tabName==='me')renderMeTabDetails();
+      if (tabName==='about')loadContributors();
+      window.scrollTo({top:0,behavior:'smooth'});
     };
 
+    window.apmToggleMoreMenu=function(){const m=document.getElementById('apmMoreMenu'),b=document.getElementById('apmMoreBackdrop'),open=m.classList.contains('hidden');m.classList.toggle('hidden',!open);b.classList.toggle('hidden',!open);document.getElementById('apmMoreButton')?.setAttribute('aria-expanded',String(open));};
+    window.apmCloseMoreMenu=function(){document.getElementById('apmMoreMenu')?.classList.add('hidden');document.getElementById('apmMoreBackdrop')?.classList.add('hidden');document.getElementById('apmMoreButton')?.setAttribute('aria-expanded','false');};
+    document.addEventListener('keydown',ev=>{if(ev.key==='Escape')window.apmCloseMoreMenu();});
+
+    window.apmRenderSettings=function(){
+      const seller=allSellers.find(x=>(x.email||'').toLowerCase()===(currentUserEmail||'').toLowerCase());
+      const approved=!!auth.currentUser && !!currentUser && (isFounderUser || seller?.isVerified===true);
+      const raw=(seller?.username||currentUser||'Guest').replace(/_.*$/,'');
+      document.getElementById('apmSettingsName').textContent=approved?raw.charAt(0).toUpperCase()+raw.slice(1):'Guest';
+      document.getElementById('apmSettingsStatus').textContent=approved?'Verified APM Seller':(apmPendingAccount?'Waiting for Founder approval':'Browse APM for free');
+      const joinDate=seller?.createdAt?new Date(seller.createdAt):null;
+      document.getElementById('apmSettingsJoined').textContent=(joinDate&&!isNaN(joinDate))?joinDate.toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'}):'—';
+      document.getElementById('apmSettingsSellerStatus').textContent=approved?'Verified':(apmPendingAccount?'Pending':'Guest');
+      document.getElementById('apmSettingsListingCount').textContent=approved?apmMyListingCount()+' / 5':'—';
+      document.getElementById('apmSettingsGuestMessage').classList.toggle('hidden',approved);
+      document.getElementById('apmSettingsGuestMessage').textContent=apmPendingAccount?'Your seller approval is pending.':'Guests use the green theme. Sign in for seller features.';
+      document.getElementById('apmSettingsLogin').classList.toggle('hidden',!!auth.currentUser);
+      document.getElementById('apmSettingsLogout').classList.toggle('hidden',!auth.currentUser);
+      document.querySelectorAll('.apm-theme-tile').forEach(btn=>{btn.disabled=!approved;});
+      const selected=approved?window.apmGetCurrentTheme():'green';
+      document.getElementById('apmThemeGold').setAttribute('aria-pressed',String(selected==='gold'));
+      document.getElementById('apmThemePink').setAttribute('aria-pressed',String(selected==='pink'));
+      document.getElementById('apmThemeNote').textContent=approved?'Choose your preferred colours.':'Only verified sellers can choose themes.';
+    };
+    window.apmGetCurrentTheme=function(){if(!currentUserEmail)return 'green';return localStorage.getItem('apm_seller_theme_'+currentUserEmail)==='pink'?'pink':'gold';};
+    window.apmSetTheme=function(theme){if(!auth.currentUser||!currentUser)return apmPilotToast('Themes are for verified sellers.');if(!['pink','gold'].includes(theme))return;localStorage.setItem('apm_seller_theme_'+currentUserEmail,theme);applyUserTheme(false);window.apmRenderSettings();};
+
     function updateNavTabVisuals() {
-      const isLogged = !!currentUser;
-      const tabMyProducts = document.getElementById('navBottomMyProducts');
-      const tabWishlist = document.getElementById('navBottomWishlist');
-      const tabMe = document.getElementById('navBottomMe');
-      if (!isLogged) {
-        tabMyProducts?.classList.add('disabled-tab'); tabWishlist?.classList.add('disabled-tab'); tabMe?.classList.add('disabled-tab');
-      } else {
-        tabMyProducts?.classList.remove('disabled-tab'); tabWishlist?.classList.remove('disabled-tab'); tabMe?.classList.remove('disabled-tab');
-      }
+      const isLogged=!!currentUser;
+      document.getElementById('navBottomWishlist')?.classList.remove('disabled-tab');
+      if(!document.getElementById('viewSettings')?.classList.contains('hidden'))window.apmRenderSettings?.();
       const authBtnText = document.getElementById('headerAuthText');
       const authBtnIcon = document.getElementById('headerAuthIcon');
       if (isLogged) { authBtnText.innerText = currentUser.substring(0, 8); authBtnIcon.className = 'fa-solid fa-user-check'; }
@@ -4120,6 +4267,9 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
       document.body.classList.remove('apm-premium-active');
       document.body.classList.toggle('apm-verified', !!currentUser && !!auth.currentUser);
       document.body.classList.toggle('apm-guest', !currentUser || !auth.currentUser);
+      const selectedTheme=(currentUser && auth.currentUser)?window.apmGetCurrentTheme?.():'green';
+      document.body.classList.toggle('apm-theme-pink',selectedTheme==='pink');
+      const meta=document.getElementById('metaThemeColor');if(meta)meta.content=selectedTheme==='pink'?'#f472b6':(selectedTheme==='gold'?'#d2ac50':'#059669');
       window.apmUpdatePremiumEntry?.();
       const banner = document.getElementById('installBanner');
       const subTitle = document.getElementById('navSubTitle');
@@ -4199,10 +4349,7 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
       }
     }
 
-    window.scrollToClubs = function() {
-      const el = document.getElementById('clubsSection');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
+    window.scrollToClubs=function(){switchMainTab('clubs');};
 
     function syncLocalStorage() {
       localStorage.setItem('aimst_clubs', JSON.stringify(allClubs));
@@ -4220,10 +4367,7 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
     }
 
     window.toggleWishlist = function(itemId) {
-      if (!currentUser) {
-        alert("🔒 Login Required!\n\nGuest buyers can directly contact sellers on WhatsApp, but saving items to Favourite requires registering and logging in as a Verified APM Buyer/Seller.");
-        openAuthModal(); return;
-      }
+      // Guests may save favourites on this device, without creating a seller account.
       const wishlist = getWishlist();
       const idx = wishlist.indexOf(itemId);
       if (idx > -1) { wishlist.splice(idx, 1); } else { wishlist.push(itemId); playWishlistBellSound(); }
@@ -4429,7 +4573,7 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
       let rawUser = document.getElementById('regUser').value.trim().toLowerCase();
       const pass = document.getElementById('regPass').value.trim();
       const errEl = document.getElementById('registerError');
-      errEl.classList.add('hidden');
+      errEl.classList.add('hidden');errEl.classList.remove('apm-info-notice');
       if (!rawUser || !pass) {
         errEl.innerText = 'Please fill in all registration fields.';
         errEl.classList.remove('hidden'); return;
@@ -4440,6 +4584,7 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
         errEl.innerText = 'Use the format Firstname_MatrixID@apm.com, for example keventhiran_e25101420@apm.com.';
         errEl.classList.remove('hidden'); return;
       }
+      if (registrationInProgress) { errEl.textContent='Please finish your registration request first.';errEl.classList.remove('hidden');return; }
       registrationInProgress = true;
       try {
         const credential = await createUserWithEmailAndPassword(auth, rawUser, pass);
@@ -4469,15 +4614,24 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
         closeAuthModal();
         openAPMVerificationSuccess(rawUser);
       } catch(err) {
-        errEl.innerText = `Registration Error: ${err.message}`;
-        errEl.classList.remove('hidden');
+        if (err.code === 'auth/email-already-in-use') {
+          errEl.textContent = 'Thank you! This APM email is already registered. If your approval is pending, please contact the Founder.';
+          errEl.classList.remove('hidden');
+          errEl.classList.add('apm-info-notice');
+        } else if (err.code === 'auth/weak-password') {
+          errEl.textContent = 'Please use a stronger password (at least 6 characters).';
+          errEl.classList.remove('hidden');errEl.classList.remove('apm-info-notice');
+        } else {
+          errEl.textContent = 'Could not register. Check your APM email, password and connection.';
+          errEl.classList.remove('hidden');errEl.classList.remove('apm-info-notice');
+        }
       } finally {
         try { await signOut(auth); } catch(err) { console.warn('Signout after registration:',err); }
         registrationInProgress = false;
       }
     };
 
-    window.handleAuthClick = function() { if (currentUser) switchMainTab('me'); else if (apmPendingAccount) openAPMApprovalPanel(); else openAuthModal(); };
+    window.handleAuthClick = function() { if (currentUser) switchMainTab('settings'); else if (apmPendingAccount) openAPMApprovalPanel(); else openAuthModal(); };
 
     onAuthStateChanged(auth, async (user) => {
       if(!unsubscribeListings)listenToListings();
@@ -4527,7 +4681,7 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
         document.getElementById('sellerManagerNavBtn').style.display='none';
         founderProfilesReady=false;apmUpdateApprovalUI(null);
       }
-      updateNavTabVisuals();renderListings();renderClubs();window.apmRenderEvents();loadContributors();
+      updateNavTabVisuals();window.apmRenderSettings?.();renderListings();renderClubs();window.apmRenderEvents();loadContributors();
       if(isFounderUser)queueFounderHubRender();
     });
 
@@ -4886,8 +5040,8 @@ body.apm-guest #floatingPostBtn,body.apm-verified #floatingPostBtn,body.apm-gues
       grid.innerHTML=visible.map(club=>{
         const href=apmLinkFor(club.contact);
         const badge=club.status==='pending'?'<span class="apm-review-badge">Awaiting Founder Approval</span>':'';
-        const logo=club.logo?`<img src="${apmEsc(club.logo)}" alt="${apmEsc(club.name)}" loading="lazy" decoding="async" class="w-11 h-11 rounded-xl object-cover">`:'<i class="fa-solid fa-users text-xl"></i>';
-        return `<article class="grab-card rounded-2xl p-4 border border-slate-200"><div class="flex gap-3 items-center mb-3">${logo}<div class="min-w-0"><h4 class="font-black text-sm" style="overflow-wrap:anywhere">${apmEsc(club.name)}</h4><p class="text-xs">${apmEsc(club.category||'Campus Club')}</p></div></div><p class="text-xs">${apmEsc(club.desc||'')}</p>${badge}<div>${href?`<a class="apm-listing-action" style="display:inline-block;margin-top:10px" rel="noopener noreferrer" target="_blank" href="${apmEsc(href)}">Join / Contact Club <i class="fa-brands fa-whatsapp"></i></a>`:''}</div></article>`;
+        const logo=club.logo?`<img src="${apmEsc(club.logo)}" alt="${apmEsc(club.name)} logo" loading="lazy" decoding="async" class="apm-club-logo">`:'<span class="apm-club-ico"><i class="fa-solid fa-users"></i></span>';
+        return `<article class="grab-card apm-club-card"><div class="apm-club-intro">${logo}<div style="min-width:0;flex:1"><h4 class="apm-club-name">${apmEsc(club.name)}</h4><p class="text-xs">${apmEsc(club.category||'Campus Club')}</p></div></div>${club.desc?`<p class="apm-club-desc">${apmEsc(club.desc)}</p>`:''}${badge}${href?`<a class="apm-club-contact" rel="noopener noreferrer" target="_blank" href="${apmEsc(href)}">Join / Contact <i class="fa-brands fa-whatsapp"></i></a>`:''}</article>`;
       }).join('');
       apmRenderFounderReviews();
     };
@@ -5088,7 +5242,7 @@ Check Firestore Rules and your Founder account permissions.`);
       const pass = document.getElementById('loginPass').value.trim();
       const formatted = email.includes('@') ? email : `${email}@apm.com`;
       try { await signInWithEmailAndPassword(auth, formatted, pass); closeAuthModal(); } catch (err) {
-        document.getElementById('loginError').innerText = "Invalid credentials.";
+        document.getElementById('loginError').innerText = (err.code==='auth/invalid-email'||!formatted.endsWith('@apm.com')) ? 'Use your APM email: firstname_matrixid@apm.com.' : 'Email or password not recognised. Check your @apm.com account and try again.';
         document.getElementById('loginError').classList.remove('hidden');
       }
     };
@@ -5386,6 +5540,13 @@ Check Firestore Rules and your Founder account permissions.`);
       document.getElementById('apmEventError').classList.add('hidden');
       document.getElementById('apmEventModal').classList.remove('hidden');
     };
+    window.apmPreviewEventPoster=function(e){
+      const file=e?.target?.files?.[0], preview=document.getElementById('apmEventPosterPreview');
+      if(!file){preview.classList.add('hidden');preview.removeAttribute('src');return;}
+      const err=document.getElementById('apmEventError');err.classList.add('hidden');
+      if(!file.type.startsWith('image/') || file.size>8*1024*1024){err.textContent='Choose an image under 8 MB.';err.classList.remove('hidden');e.target.value='';preview.classList.add('hidden');return;}
+      const reader=new FileReader();reader.onload=()=>{preview.src=reader.result;preview.classList.remove('hidden');};reader.readAsDataURL(file);
+    };
     window.closeAPMEventModal=function(){document.getElementById('apmEventModal').classList.add('hidden');};
     window.submitAPMEvent=async function(e){
       e?.preventDefault();
@@ -5395,17 +5556,24 @@ Check Firestore Rules and your Founder account permissions.`);
       const venue=document.getElementById('apmEventVenue').value.trim();
       const contact=document.getElementById('apmEventContact').value.trim();
       const details=document.getElementById('apmEventDetails').value.trim();
+      const file=document.getElementById('apmEventPoster').files[0];
       const err=document.getElementById('apmEventError');err.classList.add('hidden');
       if(!eventName || !date || !venue || !contact || !details || Date.parse(date)<Date.now()-60000){err.textContent='Enter all details and choose a future event date.';err.classList.remove('hidden');return;}
       const btn=document.getElementById('apmEventSave');btn.disabled=true;
       try{
+        let poster='';
+        if(file){
+          if(!file.type.startsWith('image/')||file.size>8*1024*1024)throw new Error('Please select an image under 8 MB.');
+          poster=await optimizeAPMImage(file,720,.66);
+          if(poster.length>650000)throw new Error('Poster is too large after compression. Try a smaller image.');
+        }
         await addDoc(collection(db,'campus_events'),{
-          title:eventName.slice(0,90),eventAt:new Date(date).toISOString(),venue:venue.slice(0,90),
+          poster, title:eventName.slice(0,90),eventAt:new Date(date).toISOString(),venue:venue.slice(0,90),
           contact:contact.slice(0,180),desc:details.slice(0,500),
           createdBy:currentUser,ownerUid:auth.currentUser.uid,
           status:'pending',createdAt:new Date().toISOString()
         });
-        incrementQuota('write');closeAPMEventModal();document.getElementById('apmEventForm').reset();
+        incrementQuota('write');closeAPMEventModal();document.getElementById('apmEventForm').reset();document.getElementById('apmEventPosterPreview').classList.add('hidden');
         apmPilotToast('Event submitted. Founder will review it before publishing.');
       }catch(ex){err.textContent='Could not submit event ('+(ex.code||ex.message)+').';err.classList.remove('hidden');}
       finally{btn.disabled=false;}
@@ -5423,7 +5591,7 @@ Check Firestore Rules and your Founder account permissions.`);
       }).sort((a,b)=>Date.parse(a.eventAt)-Date.parse(b.eventAt));
       el.innerHTML=list.length?list.map(x=>{
         const link=apmLinkFor(x.contact);
-        return `<article class="apm-event-card"><h4>${apmEsc(x.title||'Campus Event')}</h4><div class="apm-event-time"><i class="fa-solid fa-calendar-day"></i> ${apmEsc(apmFormatDate(x.eventAt))}</div><p><i class="fa-solid fa-location-dot"></i> ${apmEsc(x.venue||'AIMST')}</p><p>${apmEsc(x.desc||'')}</p>${x.status!=='approved'?'<span class="apm-review-badge">Awaiting Founder Approval</span>':''}${link?`<a rel="noopener noreferrer" target="_blank" href="${apmEsc(link)}">Contact Organizer <i class="fa-brands fa-whatsapp"></i></a>`:''}</article>`;
+        return `<article class="apm-event-card">${x.poster?`<img class="apm-event-poster" loading="lazy" decoding="async" alt="${apmEsc(x.title||'Event')} poster" src="${apmEsc(x.poster)}">`:''}<h4>${apmEsc(x.title||'Campus Event')}</h4><div class="apm-event-time"><i class="fa-solid fa-calendar-day"></i> ${apmEsc(apmFormatDate(x.eventAt))}</div><p><i class="fa-solid fa-location-dot"></i> ${apmEsc(x.venue||'AIMST')}</p><p>${apmEsc(x.desc||'')}</p>${x.status!=='approved'?'<span class="apm-review-badge">Awaiting Founder Approval</span>':''}${link?`<a rel="noopener noreferrer" target="_blank" href="${apmEsc(link)}">Contact Organizer <i class="fa-brands fa-whatsapp"></i></a>`:''}</article>`;
       }).join(''):'<p class="apm-empty-note">No upcoming events yet. Verified members can suggest an event.</p>';
     };
     function apmListenEvents(){
