@@ -5775,11 +5775,14 @@ Check Firestore Rules and your Founder account permissions.`);
       clearTimeout(apmToastTimeout);apmToastTimeout=setTimeout(()=>node.classList.add('hidden'),5000);
     }
     function apmApprovalState(profile) {
+      // Founder identity comes from refreshed Firebase Auth custom claims, not seller records.
+      if (isFounderUser && auth.currentUser) return 'approved';
       if (!profile) return 'pending';
       if (profile.approvalStatus==='rejected') return 'rejected';
       return profile.isVerified===true?'approved':'pending';
     }
     function apmApprovalMessage(profile) {
+      if (isFounderUser && auth.currentUser) return 'Founder account verified. Admin Hub access is enabled.';
       const status=apmApprovalState(profile);
       if(status==='approved') return 'Your APM account has been approved. You can now post up to 5 items for free.';
       if(status==='rejected') return 'Your APM registration was rejected or revoked. Contact the Founder for help.';
