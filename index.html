@@ -2818,6 +2818,105 @@ body.apm-guest #installBanner button:has(.fa-apple),body.apm-verified #installBa
   #apmEventsGrid .apm-card-mod-tools .apm-terminate-btn{color:#fff!important}
   #apmEventsGrid .apm-card-mod-tools .apm-terminate-btn :is(i,span){color:#fff!important}
 </style>
+
+<style id="apm-compact-portrait-community-cards">
+/* Compact product-sized cards for Clubs and Events: two columns on phones. */
+#clubsGrid, #apmEventsGrid.apm-event-grid {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch;
+  gap:11px!important;
+  min-width:0;
+}
+@media (min-width:680px) {
+  #clubsGrid, #apmEventsGrid.apm-event-grid {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;}
+}
+@media (min-width:1024px) {
+  #clubsGrid, #apmEventsGrid.apm-event-grid {grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+}
+#clubsGrid .apm-club-card, #apmEventsGrid .apm-event-card {
+  display:flex!important;flex-direction:column!important;min-width:0;
+  height:100%;padding:0!important;gap:0!important;
+  overflow:hidden;border-radius:16px;
+  background:#fff;border:1px solid #d8dee3;box-shadow:0 3px 10px rgba(15,23,42,.08);
+}
+.apm-club-cover, .apm-event-cover {
+  width:100%;aspect-ratio:4/5;
+  max-height:250px;min-height:0;
+  background:linear-gradient(130deg,#f2f7f8,#e8edf1);
+  display:grid;place-items:center;overflow:hidden;
+  border-bottom:1px solid #e4e8ec;
+}
+#clubsGrid .apm-club-cover .apm-club-logo,
+#apmEventsGrid .apm-event-cover .apm-event-poster {
+  display:block!important;width:100%!important;height:100%!important;min-width:0!important;
+  max-width:100%!important;max-height:100%!important;flex:none!important;
+  object-fit:contain!important;object-position:center!important;
+  border:0!important;border-radius:0!important;margin:0!important;
+  background:transparent!important;
+}
+#clubsGrid .apm-club-cover .apm-club-ico {
+  display:grid!important;place-items:center;
+  width:100%!important;height:100%!important;flex:none!important;
+  border-radius:0!important;font-size:40px;
+  background:#ecfaf4;
+}
+.apm-event-placeholder{font-size:38px;color:#63867c}
+.apm-club-body,.apm-event-body{
+  flex:1;display:flex;flex-direction:column;align-items:stretch;
+  padding:11px 10px 12px;gap:6px;min-width:0;
+}
+#clubsGrid .apm-club-name,#apmEventsGrid .apm-event-card h4 {
+  margin:0!important;font-size:12px!important;line-height:1.3!important;
+  color:#111!important;font-weight:900;overflow-wrap:anywhere;
+}
+.apm-community-subtitle{margin:0!important;font-size:10px!important;color:#3b4855!important;line-height:1.3!important;overflow-wrap:anywhere}
+#clubsGrid .apm-club-desc,#apmEventsGrid .apm-event-desc {
+  font-size:10.5px!important;line-height:1.45!important;color:#303a44!important;
+  margin:0!important;display:-webkit-box;-webkit-box-orient:vertical;
+  -webkit-line-clamp:3;line-clamp:3;overflow:hidden;
+  max-height:none!important;
+}
+#apmEventsGrid .apm-event-time,#apmEventsGrid .apm-event-venue {
+  font-size:10px!important;line-height:1.35!important;color:#252b31!important;
+  margin:0!important;overflow-wrap:anywhere;
+}
+.apm-community-card-footer{margin-top:auto;display:flex;flex-direction:column;gap:7px;padding-top:7px;}
+#clubsGrid .apm-club-contact,#apmEventsGrid .apm-event-link {
+  display:flex!important;align-items:center;justify-content:center;gap:5px;
+  text-align:center;width:100%;max-width:100%;min-height:38px;
+  padding:9px 5px!important;margin:0!important;
+  font-size:10.5px!important;font-weight:850!important;line-height:1.2!important;
+  border-radius:10px;background:#def7ec!important;border:1px solid #a1d7be!important;
+  color:#111!important;white-space:normal!important;overflow-wrap:anywhere;
+  text-decoration:none;
+}
+#clubsGrid .apm-club-contact i,#apmEventsGrid .apm-event-link i {color:#111!important}
+#clubsGrid .apm-card-mod-tools,#apmEventsGrid .apm-card-mod-tools {
+  display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:0!important;
+}
+#clubsGrid .apm-card-mod-tools button,#apmEventsGrid .apm-card-mod-tools button {
+  font-size:10px!important;white-space:normal!important;min-height:34px;
+  width:100%;padding:7px 5px!important;
+}
+#clubsGrid .apm-review-badge,#apmEventsGrid .apm-review-badge{align-self:flex-start;font-size:9px!important;line-height:1.2!important;margin:0!important;}
+@media(max-width:360px) {
+  #clubsGrid, #apmEventsGrid.apm-event-grid {gap:8px!important;}
+  .apm-club-body,.apm-event-body{padding:9px 8px 10px;gap:5px;}
+}
+body.apm-verified.apm-theme-pink :is(#clubsGrid .apm-club-card,#apmEventsGrid .apm-event-card){background:#fff!important;border-color:#efd0e0!important}
+
+/* Dark moderation actions always retain readable white labels. */
+body .apm-community-view #clubsGrid .apm-terminate-btn,
+body .apm-community-view #apmEventsGrid .apm-terminate-btn,
+body .apm-community-view #apmEventsGrid .apm-approve-btn,
+body .apm-community-view #clubsGrid .apm-terminate-btn :is(i,span),
+body .apm-community-view #apmEventsGrid .apm-terminate-btn :is(i,span),
+body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+.apm-old-cleanup-btn{width:100%;background:#fff3f3;border:1px solid #e0aaa9;color:#991b1b!important;border-radius:9px;padding:10px 8px;font-size:11px;font-weight:800;min-height:40px}
+</style>
 </head>
 
 
@@ -5224,7 +5323,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
         const href=apmLinkFor(club.contact);
         const badge=club.status==='pending'?'<span class="apm-review-badge">Awaiting Founder Approval</span>':'';
         const logo=club.logo?`<img src="${apmEsc(club.logo)}" alt="${apmEsc(club.name)} logo" loading="lazy" decoding="async" class="apm-club-logo">`:'<span class="apm-club-ico"><i class="fa-solid fa-users"></i></span>';
-        return `<article class="grab-card apm-club-card"><div class="apm-club-intro">${logo}<div style="min-width:0;flex:1"><h4 class="apm-club-name">${apmEsc(club.name)}</h4><p class="text-xs">${apmEsc(club.category||'Campus Club')}</p></div></div>${club.desc?`<p class="apm-club-desc">${apmEsc(club.desc)}</p>`:''}${badge}${isFounderUser?`<div class="apm-card-mod-tools"><button type="button" class="apm-terminate-btn" onclick="apmTerminateCampus('clubs','${apmEsc(club.id)}')"><i class="fa-solid fa-ban"></i> Terminate</button></div>`:''}${href?`<a class="apm-club-contact" rel="noopener noreferrer" target="_blank" href="${apmEsc(href)}">Join / Contact <i class="fa-brands fa-whatsapp"></i></a>`:''}</article>`;
+        return `<article class="grab-card apm-club-card"><div class="apm-club-cover">${logo}</div><div class="apm-club-body"><h4 class="apm-club-name">${apmEsc(club.name)}</h4><p class="apm-community-subtitle">${apmEsc(club.category||'Campus Club')}</p>${club.desc?`<p class="apm-club-desc">${apmEsc(club.desc)}</p>`:''}<div class="apm-community-card-footer">${badge}${isFounderUser?`<div class="apm-card-mod-tools"><button type="button" class="apm-terminate-btn" onclick="apmTerminateCampus('clubs','${apmEsc(club.id)}')"><i class="fa-solid fa-trash-can"></i> Delete Club</button></div>`:''}${href?`<a class="apm-club-contact" rel="noopener noreferrer" target="_blank" href="${apmEsc(href)}">Join / Contact <i class="fa-brands fa-whatsapp"></i></a>`:''}</div></div></article>`;
       }).join('');
       apmRenderFounderReviews();
     };
@@ -5814,8 +5913,8 @@ Check Firestore Rules and your Founder account permissions.`);
       el.innerHTML=list.map(x=>{
         const link=apmLinkFor(x.contact);
         const pending=x.status==='pending';
-        const founderActions=isFounderUser?`<div class="apm-card-mod-tools">${pending?`<button type="button" class="apm-approve-btn" onclick="apmModerateCampus('campus_events','${apmEsc(x.id)}','approved')"><i class="fa-solid fa-check-circle"></i> Approve &amp; Publish</button>`:''}<button type="button" class="apm-terminate-btn" onclick="apmTerminateCampus('campus_events','${apmEsc(x.id)}')"><i class="fa-solid fa-ban"></i> Terminate</button></div>`:'';
-        return `<article class="apm-event-card">${x.poster?`<img class="apm-event-poster" loading="lazy" decoding="async" alt="${apmEsc(x.title||'Event')} poster" src="${apmEsc(x.poster)}">`:''}<h4>${apmEsc(x.title||'Campus Event')}</h4><div class="apm-event-time"><i class="fa-solid fa-calendar-day"></i> ${apmEsc(apmFormatDate(x.eventAt))}</div><p><i class="fa-solid fa-location-dot"></i> ${apmEsc(x.venue||'AIMST')}</p><p>${apmEsc(x.desc||'')}</p>${pending?'<span class="apm-review-badge">Awaiting Founder Approval</span>':''}${founderActions}${link?`<a rel="noopener noreferrer" target="_blank" href="${apmEsc(link)}">Contact Organizer <i class="fa-brands fa-whatsapp"></i></a>`:''}</article>`;
+        const founderActions=isFounderUser?`<div class="apm-card-mod-tools">${pending?`<button type="button" class="apm-approve-btn" onclick="apmModerateCampus('campus_events','${apmEsc(x.id)}','approved')"><i class="fa-solid fa-check-circle"></i> Approve</button>`:''}<button type="button" class="apm-terminate-btn" onclick="apmTerminateCampus('campus_events','${apmEsc(x.id)}')"><i class="fa-solid fa-trash-can"></i> Delete Event</button></div>`:'';
+        return `<article class="apm-event-card"><div class="apm-event-cover">${x.poster?`<img class="apm-event-poster" loading="lazy" decoding="async" alt="${apmEsc(x.title||'Event')} poster" src="${apmEsc(x.poster)}">`:'<i class="fa-solid fa-calendar-days apm-event-placeholder" aria-hidden="true"></i>'}</div><div class="apm-event-body"><h4>${apmEsc(x.title||'Campus Event')}</h4><div class="apm-event-time"><i class="fa-solid fa-calendar-day"></i> ${apmEsc(apmFormatDate(x.eventAt))}</div><p class="apm-event-venue"><i class="fa-solid fa-location-dot"></i> ${apmEsc(x.venue||'AIMST')}</p>${x.desc?`<p class="apm-event-desc">${apmEsc(x.desc)}</p>`:''}<div class="apm-community-card-footer">${pending?'<span class="apm-review-badge">Awaiting Approval</span>':''}${founderActions}${link?`<a class="apm-event-link" rel="noopener noreferrer" target="_blank" href="${apmEsc(link)}">Contact Organizer <i class="fa-brands fa-whatsapp"></i></a>`:''}</div></div></article>`;
       }).join('');
     };
     function apmListenEvents(){
@@ -5885,29 +5984,61 @@ Check Firestore Rules and your Founder account permissions.`);
       if(!founderOnlyAction()||!['clubs','campus_events'].includes(coll)||!['approved','rejected'].includes(status))return;
       try{await updateDoc(doc(db,coll,id),{status,reviewedAt:new Date().toISOString(),reviewedBy:auth.currentUser.uid});apmPilotToast(status==='approved'?'Approved! This is now public.':'Submission rejected.');}catch(err){alert('Could not update request: '+(err.code||err.message));}
     };
-    // Founder controls: 'terminated' hides a club or event from the public without deleting history.
+    // Founder deletion: TERMINATE is now a permanent Firestore document delete.
+    // The database must allow deletes only for the Founder through Security Rules.
     window.apmTerminateCampus=async function(coll,id){
       if(!founderOnlyAction()||!['clubs','campus_events'].includes(coll))return;
       const record=(coll==='clubs'?allClubs:allAPMEvents).find(x=>x.id===id);
-      if(!record||record.status==='terminated')return;
-      if(!confirm('Terminate '+(record.name||record.title||'this item')+'? It will no longer appear publicly.'))return;
-      try{await updateDoc(doc(db,coll,id),{status:'terminated',terminatedAt:serverTimestamp(),terminatedBy:auth.currentUser.uid});apmPilotToast('Removed from public view.');}
-      catch(err){alert('Could not terminate: '+(err.code||err.message));}
+      if(!record)return;
+      const label=record.name||record.title||'this entry';
+      if(!confirm('Permanently delete "'+label+'"?\n\nThis cannot be undone.'))return;
+      try{
+        await deleteDoc(doc(db,coll,id));
+        if(coll==='clubs'){
+          allClubs=allClubs.filter(x=>x.id!==id);
+          renderClubs();
+        }else{
+          apmPublicEvents=apmPublicEvents.filter(x=>x.id!==id);
+          apmPrivateEvents=apmPrivateEvents.filter(x=>x.id!==id);
+          apmCombineEventStreams();
+        }
+        apmRenderFounderReviews();
+        apmPilotToast('Deleted permanently.');
+      }catch(err){
+        alert('Could not delete. Check Founder Firestore delete permissions: '+(err.code||err.message));
+      }
     };
-    window.apmRestoreCampus=async function(coll,id){
-      if(!founderOnlyAction()||!['clubs','campus_events'].includes(coll))return;
-      const record=(coll==='clubs'?allClubs:allAPMEvents).find(x=>x.id===id);
-      if(!record||record.status!=='terminated')return;
-      if(!confirm('Restore '+(record.name||record.title||'this item')+'?'))return;
-      try{await updateDoc(doc(db,coll,id),{status:'approved',restoredAt:serverTimestamp()});apmPilotToast('Restored.');}
-      catch(err){alert('Could not restore: '+(err.code||err.message));}
+    // One-time cleanup for records previously "terminated" by older APM versions.
+    // Do not silently delete them. The Founder must confirm this irreversible action.
+    window.apmDeletePastTerminated=async function(){
+      if(!founderOnlyAction())return;
+      const old=[
+        ...allClubs.filter(x=>x.status==='terminated').map(x=>({coll:'clubs',id:x.id})),
+        ...allAPMEvents.filter(x=>x.status==='terminated').map(x=>({coll:'campus_events',id:x.id}))
+      ];
+      if(!old.length)return apmPilotToast('No old terminated entries.');
+      if(!confirm('Permanently delete '+old.length+' previously terminated clubs/events?\n\nThis cannot be undone.'))return;
+      const outcome=await Promise.allSettled(old.map(x=>deleteDoc(doc(db,x.coll,x.id))));
+      const failed=outcome.filter(x=>x.status==='rejected').length;
+      const removed=new Set(old.filter((x,i)=>outcome[i].status==='fulfilled').map(x=>x.coll+':'+x.id));
+      allClubs=allClubs.filter(x=>!removed.has('clubs:'+x.id));
+      apmPublicEvents=apmPublicEvents.filter(x=>!removed.has('campus_events:'+x.id));
+      apmPrivateEvents=apmPrivateEvents.filter(x=>!removed.has('campus_events:'+x.id));
+      renderClubs();apmCombineEventStreams();apmRenderFounderReviews();
+      if(failed)alert((old.length-failed)+' deleted. '+failed+' could not be deleted; check Firestore permissions.');
+      else apmPilotToast('Old terminated entries deleted.');
     };
     function apmRenderFounderManageCampus(){
       const el=document.getElementById('apmFounderManageCampus');if(!el||!isFounderUser)return;
-      const entries=[...allClubs.map(x=>({...x,apmColl:'clubs',kind:'Club',apmName:x.name})),...allAPMEvents.map(x=>({...x,apmColl:'campus_events',kind:'Event',apmName:x.title}))]
-        .filter(x=>['approved','pending','terminated'].includes(x.status))
+      const entries=[
+        ...allClubs.map(x=>({...x,apmColl:'clubs',kind:'Club',apmName:x.name})),
+        ...allAPMEvents.map(x=>({...x,apmColl:'campus_events',kind:'Event',apmName:x.title}))
+      ];
+      const active=entries.filter(x=>x.status==='approved'||x.status==='pending')
         .sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))).slice(0,70);
-      el.innerHTML=entries.length?entries.map(x=>`<div class="apm-founder-manage-item"><div><strong>${apmEsc(x.apmName||'Untitled')}</strong><small>${x.kind} · ${apmEsc(x.status||'pending')}</small></div>${x.status==='terminated'?`<button class="apm-restore-btn" type="button" onclick="apmRestoreCampus('${x.apmColl}','${apmEsc(x.id)}')">Restore</button>`:`<button class="apm-terminate-btn" type="button" onclick="apmTerminateCampus('${x.apmColl}','${apmEsc(x.id)}')">Terminate</button>`}</div>`).join(''):'<p class="apm-empty-note">No clubs or events yet.</p>';
+      const old=entries.filter(x=>x.status==='terminated');
+      el.innerHTML=(active.length?active.map(x=>`<div class="apm-founder-manage-item"><div><strong>${apmEsc(x.apmName||'Untitled')}</strong><small>${x.kind} · ${apmEsc(x.status||'pending')}</small></div><button class="apm-terminate-btn" type="button" onclick="apmTerminateCampus('${x.apmColl}','${apmEsc(x.id)}')">Terminate</button></div>`).join(''):'<p class="apm-empty-note">No active clubs or events to manage.</p>')
+        +(old.length?`<button class="apm-old-cleanup-btn" type="button" onclick="apmDeletePastTerminated()"><i class="fa-solid fa-trash-can"></i> Delete ${old.length} old terminated record${old.length===1?'':'s'} permanently</button>`:'');
     }
 
     // University resources are link cards; only the primary Founder may publish or remove them.
