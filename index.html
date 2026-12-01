@@ -2685,6 +2685,13 @@ body.apm-verified .apm-clean-bottom-nav .nav-bottom-btn.active-tab{background:#f
 .apm-club-name{font-size:14px;font-weight:900;line-height:1.35;overflow-wrap:anywhere;word-break:normal}
 .apm-club-desc{font-size:12px;line-height:1.5;overflow-wrap:anywhere;white-space:normal;max-height:5.9em;overflow:hidden}
 .apm-club-card .apm-club-contact{display:inline-flex!important;align-items:center;justify-content:center;gap:5px;max-width:100%;white-space:normal;margin-top:auto!important;padding:10px 11px!important;background:#edf6f3;border-radius:11px}
+.apm-community-search{display:flex;align-items:center;gap:10px;width:100%;min-height:47px;background:#fff;border:1px solid #cbd5e1;border-radius:13px;padding:0 14px;margin:4px 0 16px;color:#111827;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.apm-community-search:focus-within{border-color:#059669;outline:2px solid rgba(5,150,105,.14)}
+.apm-community-search i{color:#576576;font-size:15px;flex:none}
+.apm-community-search input{flex:1;min-width:0;width:100%;border:0!important;outline:0!important;background:transparent!important;color:#111!important;font-size:14px;font-weight:500;padding:12px 0;box-shadow:none!important;border-radius:0!important;-webkit-appearance:none;appearance:none}
+.apm-community-search input::placeholder{color:#64748b!important;opacity:1}
+.apm-community-search input::-webkit-search-cancel-button{-webkit-appearance:searchfield-cancel-button}
+@media(max-width:420px){.apm-community-search{min-height:45px;padding-inline:12px;margin-bottom:13px}}
 .apm-event-poster{display:block;width:100%!important;max-height:215px;aspect-ratio:16/9;object-fit:cover;border-radius:13px;background:#edf1f5;margin:0 0 10px;}
 .apm-poster-form-preview{display:block;width:100%;max-height:180px;object-fit:contain;margin:8px auto;border:1px solid #ddd;border-radius:12px;background:#fff}
 .apm-event-card{min-width:0;overflow:hidden}.apm-event-card h4,.apm-event-card p{overflow-wrap:anywhere}
@@ -3084,7 +3091,11 @@ body.apm-guest #installBanner button:has(.fa-apple),body.apm-verified #installBa
           </div>
           <button id="addClubBtn" onclick="openAddClubModal()" class="hidden px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-md transition-all flex items-center space-x-1.5"><i class="fa-solid fa-plus"></i><span>Add Club</span></button>
         </div>
-        <div id="clubsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"></div>
+        <label class="apm-community-search" for="apmClubSearch">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="apmClubSearch" type="search" inputmode="search" autocomplete="off" placeholder="Search clubs..." aria-label="Search clubs" oninput="renderClubs()">
+        </label>
+        <div id="clubsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4" aria-live="polite"></div>
       </div>
     </div>
 
@@ -3092,6 +3103,10 @@ body.apm-guest #installBanner button:has(.fa-apple),body.apm-verified #installBa
     <div id="viewEvents" class="tab-view-page hidden apm-community-view">
       <section id="apmEventsSection" class="apm-events-section" aria-labelledby="apmEventsHeading">
         <div class="apm-section-header"><div><h3 id="apmEventsHeading"><i class="fa-solid fa-calendar-days"></i> Campus Events</h3><p>See what’s happening at AIMST.</p></div><button id="apmAddEventBtn" class="apm-pilot-btn hidden" onclick="openAPMEventModal()" type="button"><i class="fa-solid fa-plus"></i> Add Event</button></div>
+        <label class="apm-community-search" for="apmEventSearch">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="apmEventSearch" type="search" inputmode="search" autocomplete="off" placeholder="Search events..." aria-label="Search events" oninput="apmRenderEvents()">
+        </label>
         <div id="apmEventsGrid" class="apm-event-grid" aria-live="polite"><p class="apm-empty-note">Loading upcoming events...</p></div>
       </section>
     </div>
@@ -4064,6 +4079,7 @@ body.apm-guest #installBanner button:has(.fa-apple),body.apm-verified #installBa
         pendingListingRender = 0;
         sortListingsNewestFirst();
         updateMetrics();
+        renderCourseFilterPills();
         renderListings();
         if (!document.getElementById('viewMyProducts')?.classList.contains('hidden')) renderMyProductsTab();
         if (!document.getElementById('viewWishlist')?.classList.contains('hidden')) renderWishlistTab();
@@ -4968,9 +4984,18 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
       const container = document.getElementById('coursePillsContainer');
       const searchTxt = (document.getElementById('courseSearchInput')?.value || '').toLowerCase();
       const filtered = AIMST_COURSES.filter(c => c.name.toLowerCase().includes(searchTxt) || c.nick.toLowerCase().includes(searchTxt));
+      // Count Firestore-synced public academic listings, not hard-coded numbers.
+      // Sold listings still count as posted; disabled listings are excluded.
+      const courseCounts = Object.create(null);
+      allListings.forEach(item => {
+        if (item.category !== 'academic' || item.isDisabled === true) return;
+        const id = String(item.courseId || '').trim();
+        if (id) courseCounts[id] = (courseCounts[id] || 0) + 1;
+      });
       container.innerHTML = filtered.map(c => {
         const isSelected = selectedCourses.has(c.id);
-        return `<button onclick="toggleCourseFilter('${c.id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all border flex items-center space-x-1.5 ${isSelected ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}"><span>${c.nick}</span>${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}</button>`;
+        const count = courseCounts[c.id] || 0;
+        return `<button type="button" onclick="toggleCourseFilter('${c.id}')" aria-pressed="${isSelected}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all border flex items-center space-x-1.5 ${isSelected ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}"><span>${c.nick} (${count})</span>${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}</button>`;
       }).join('');
     };
 
@@ -5191,8 +5216,10 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
 
     window.renderClubs = function() {
       const grid=document.getElementById('clubsGrid');
-      const visible=allClubs.filter(x=>x.status!=='rejected' && x.status!=='terminated' && (x.status!=='pending' || isFounderUser || (auth.currentUser && x.ownerUid===auth.currentUser.uid)));
-      if(!visible.length){grid.innerHTML='<p class="apm-empty-note">No clubs listed yet. Verified members can suggest a club.</p>';apmRenderFounderReviews();return;}
+      const needle=(document.getElementById('apmClubSearch')?.value||'').trim().toLocaleLowerCase();
+      const visible=allClubs.filter(x=>x.status!=='rejected' && x.status!=='terminated' && (x.status!=='pending' || isFounderUser || (auth.currentUser && x.ownerUid===auth.currentUser.uid)))
+        .filter(x=>!needle || [x.name,x.category,x.desc].some(value=>String(value||'').toLocaleLowerCase().includes(needle)));
+      if(!visible.length){grid.innerHTML=needle?'<p class="apm-empty-note">No matching clubs found.</p>':'<p class="apm-empty-note">No clubs listed yet. Verified members can suggest a club.</p>';apmRenderFounderReviews();return;}
       grid.innerHTML=visible.map(club=>{
         const href=apmLinkFor(club.contact);
         const badge=club.status==='pending'?'<span class="apm-review-badge">Awaiting Founder Approval</span>':'';
@@ -5774,12 +5801,14 @@ Check Firestore Rules and your Founder account permissions.`);
     }
     window.apmRenderEvents=function(){
       const el=document.getElementById('apmEventsGrid');if(!el)return;
+      const needle=(document.getElementById('apmEventSearch')?.value||'').trim().toLocaleLowerCase();
       const list=allAPMEvents.filter(x=>{
         if(x.status==='terminated'||x.status==='rejected'||!x.eventAt||new Date(x.eventAt).getTime()<Date.now()-3600000)return false;
         return x.status==='approved' || isFounderUser || (auth.currentUser && x.ownerUid===auth.currentUser.uid);
-      }).sort((a,b)=>Date.parse(a.eventAt)-Date.parse(b.eventAt));
+      }).filter(x=>!needle || [x.title,x.venue,x.desc,apmFormatDate(x.eventAt)].some(value=>String(value||'').toLocaleLowerCase().includes(needle)))
+        .sort((a,b)=>Date.parse(a.eventAt)-Date.parse(b.eventAt));
       if(!list.length){
-        el.innerHTML='<p class="apm-empty-note">'+(apmEventsPublicError?'Events cannot load. Please check Firebase permissions and your connection.':!apmEventsPublicReady?'Loading upcoming events...':'No upcoming events yet. Verified members can suggest an event.')+'</p>';
+        el.innerHTML='<p class="apm-empty-note">'+(apmEventsPublicError?'Events cannot load. Please check Firebase permissions and your connection.':!apmEventsPublicReady?'Loading upcoming events...':needle?'No matching events found.':'No upcoming events yet. Verified members can suggest an event.')+'</p>';
         return;
       }
       el.innerHTML=list.map(x=>{
