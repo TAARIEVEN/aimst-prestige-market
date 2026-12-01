@@ -3950,6 +3950,8 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
     </div>
   </div>
 
+  <!-- APM SECURITY DRAFT: Requires canonical seller UID migration and matching Firestore Rules.
+       Do NOT publish this HTML before testing Security Rules with authenticated test accounts. -->
   <!-- SCRIPT MODULES - PART 1 -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -4005,7 +4007,9 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
 
     let allListings = [];
     let allClubs = JSON.parse(localStorage.getItem('aimst_clubs')) || [];
-    let allSellers = JSON.parse(localStorage.getItem('aimst_sellers')) || [];
+    // Seller approval is never trusted from localStorage (browser data is user-editable).
+    let allSellers = [];
+    try { localStorage.removeItem('aimst_sellers'); } catch (_) {}
     let soldCount = parseInt(localStorage.getItem('aimst_sold_count')) || 0;
     let allContributors = [];
     let deferredPrompt = null;
@@ -4038,7 +4042,9 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
     function findSellerByEmail(email) {
       const matches = allSellers.filter(s => (s.email || '').trim().toLowerCase() === (email || '').trim().toLowerCase());
       // Multiple legacy documents may exist for the same account. A verified record wins.
-      return matches.find(s => s.isVerified === true) || matches[0] || null;
+      // Prefer the canonical Firebase-auth-UID record; legacy duplicates may still exist.
+      const canonical = auth.currentUser ? 'seller-' + auth.currentUser.uid : '';
+      return matches.find(s => s.id === canonical) || matches.find(s => s.isVerified === true) || matches[0] || null;
     }
     const APM_TRIAL_MS = 24 * 60 * 60 * 1000;
     const apmMillis = value => value?.toMillis ? value.toMillis() : (typeof value === 'number' ? value : (value ? new Date(value).getTime() : NaN));
@@ -4392,10 +4398,9 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
     }
 
     function isAPMOwner(item) {
-      if (!auth.currentUser || !currentUser || !item) return false;
-      if (item.ownerUid) return item.ownerUid === auth.currentUser.uid;
-      // Support older products without ownerUid. New products always record ownerUid.
-      return String(item.seller || '').toLowerCase() === String(currentUser).toLowerCase();
+      // Never trust a public seller display name for ownership.
+      return !!(auth.currentUser && currentUser && item &&
+                item.ownerUid === auth.currentUser.uid);
     }
     function apmMyListingCount() { return allListings.filter(item => isAPMOwner(item) && !item.isDisabled).length; }
     function renderMyProductsTab() {
@@ -4624,7 +4629,8 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
 
     function syncLocalStorage() {
       localStorage.setItem('aimst_clubs', JSON.stringify(allClubs));
-      localStorage.setItem('aimst_sellers', JSON.stringify(allSellers));
+      // Do not cache private seller verification or email records on shared devices.
+      try { localStorage.removeItem('aimst_sellers'); } catch (_) {}
       localStorage.setItem('aimst_sold_count', soldCount.toString());
       updateMetrics();
     }
@@ -4842,7 +4848,7 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
         return;
       }
       let rawUser = document.getElementById('regUser').value.trim().toLowerCase();
-      const pass = document.getElementById('regPass').value.trim();
+      const pass = document.getElementById('regPass').value;
       const errEl = document.getElementById('registerError');
       errEl.classList.add('hidden');errEl.classList.remove('apm-info-notice');
       if (!rawUser || !pass) {
@@ -4910,7 +4916,15 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
       if(unsubscribeCurrentSeller){unsubscribeCurrentSeller();unsubscribeCurrentSeller=null;}
       if(user){
         currentUserEmail=(user.email||'').toLowerCase();
-        isFounderUser=['keventhiran_e25101420@apm.com','taarisini_e25101220@apm.com'].includes(currentUserEmail);
+        isFounderUser = false; // fail closed while refreshing claims for this login
+        allSellers = []; // never carry another user's private profiles between sessions
+        // Stage 5: the two Founders have Firebase Admin SDK custom claims.
+        // Email/name checks in public JavaScript are NOT a trust boundary.
+        let apmClaims = {};
+        try { apmClaims = (await user.getIdTokenResult(true)).claims || {}; }
+        catch (err) { console.warn('Could not refresh Firebase roles; Founder access denied.', err.code || err.message); }
+        if (auth.currentUser?.uid !== user.uid) return;
+        isFounderUser = apmClaims.founder === true && apmClaims.admin === true;
         currentUser=currentUserEmail.split('@')[0];
         const profilesReady=await loadSellers();
         if(auth.currentUser?.uid!==user.uid)return;
@@ -4944,7 +4958,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
         apmUpdateApprovalUI(profile);
       }else{
         stopFounderRealtimeListeners();apmStopReportsListener();if(apmOverviewUnsub){apmOverviewUnsub();apmOverviewUnsub=null;}apmOverviewDay='';
-        currentUser=null;currentUserEmail=null;isFounderUser=false;apmPendingAccount=false;apmPendingLastStatus='';
+        currentUser=null;currentUserEmail=null;isFounderUser=false;allSellers=[];apmPendingAccount=false;apmPendingLastStatus='';
         applyUserTheme(false);
         document.getElementById('floatingPostBtn').style.display='none';
         document.getElementById('addClubBtn').style.display='none';
@@ -5162,7 +5176,14 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
       if (pendingSellersFetch) return pendingSellersFetch;
       pendingSellersFetch = (async () => {
         try {
-          const snapshot=await getDocsFromServer(collection(db, 'verified_sellers'));
+          // Ordinary users can retrieve ONLY their own records; Founders can review all.
+          // Firestore rules enforce access independently of this UI code.
+          const user = auth.currentUser;
+          if (!user) { allSellers=[]; return true; }
+          const source=isFounderUser ? collection(db, 'verified_sellers') :
+            query(collection(db, 'verified_sellers'), where('email', '==', (user.email||'').toLowerCase()));
+          const snapshot=await getDocsFromServer(source);
+          if (auth.currentUser?.uid !== user.uid) return false;
           allSellers=snapshot.docs.map(d=>({ ...d.data(),id:d.id,email:(d.data().email||'').toLowerCase() }));
           sellerProfilesLoadError='';
           syncLocalStorage();
@@ -5185,14 +5206,10 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
 
     window.handleChatClick = async function(id, contactUrl) {
       const targetItem = allListings.find(item => item.id === id);
-      if (targetItem) {
-        targetItem.clicksCount = (targetItem.clicksCount || 0) + 1;
-        try {
-          incrementQuota('write');
-          await updateDoc(doc(db, "listings", id), { clicksCount: increment(1) });
-        } catch(e) {}
-      }
-      window.open(contactUrl, '_blank');
+      // Public browsers cannot safely write analytics counters directly to Firestore.
+      // Use a rate-limited trusted backend for persistent click analytics later.
+      if (targetItem) targetItem.clicksCount = (targetItem.clicksCount || 0) + 1;
+      window.open(contactUrl, '_blank', 'noopener,noreferrer');
     };
 
     window.setCategory = function(cat, btn) {
@@ -5355,7 +5372,8 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
         const email=(s.email||'').toLowerCase();
         if (s.isVerified!==false || s.approvalStatus==='rejected' || (email && approvedEmails.has(email))) return;
         const key=email || s.id;
-        if (!uniquePending.has(key)) uniquePending.set(key,s);
+        const previous=uniquePending.get(key);
+        if (!previous || (s.uid && s.id==='seller-'+s.uid && previous.id!==s.id)) uniquePending.set(key,s);
       });
       const pendingStudents=[...uniquePending.values()].filter(s=>
         `${s.username||''} ${s.email||''}`.toLowerCase().includes(studentSearch));
@@ -5370,7 +5388,8 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
         const email=(s.email||'').toLowerCase();
         if (s.proUpgradeStatus!=='pending' || s.tier==='pro' || !s.isVerified) return;
         const key=email || s.id;
-        if (!uniquePro.has(key)) uniquePro.set(key,s);
+        const previous=uniquePro.get(key);
+        if (!previous || (s.uid && s.id==='seller-'+s.uid && previous.id!==s.id)) uniquePro.set(key,s);
       });
       const pendingPro=[...uniquePro.values()].filter(s=>
         `${s.username||''} ${s.email||''}`.toLowerCase().includes(proSearch));
@@ -5387,7 +5406,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
 
       const now=new Date();
       const verifiedByEmail=new Map();
-      allSellers.filter(s=>s.isVerified===true).forEach(s=>{const key=s.email||s.id;if (!verifiedByEmail.has(key)) verifiedByEmail.set(key,s);});
+      allSellers.filter(s=>s.isVerified===true).forEach(s=>{const key=s.email||s.id;const old=verifiedByEmail.get(key);if(!old || (s.uid && s.id==='seller-'+s.uid && old.id!==s.id)) verifiedByEmail.set(key,s);});
       const verified=[...verifiedByEmail.values()].filter(s=>`${s.username||''} ${s.email||''}`.toLowerCase().includes(verifiedSearch));
       tbody.innerHTML=loading?'<tr><td colspan="3" class="p-3 text-slate-500">Loading verified users...</td></tr>':
         sellerProfilesLoadError?'<tr><td colspan="3" class="p-3 text-rose-600">Unable to load verified users from Firebase.</td></tr>':
@@ -5521,7 +5540,7 @@ Check Firestore Rules and your Founder account permissions.`);
 
     window.handleLogin = async function() {
       const email = document.getElementById('loginUser').value.trim().toLowerCase();
-      const pass = document.getElementById('loginPass').value.trim();
+      const pass = document.getElementById('loginPass').value;
       const formatted = email.includes('@') ? email : `${email}@apm.com`;
       try { await signInWithEmailAndPassword(auth, formatted, pass); closeAuthModal(); } catch (err) {
         document.getElementById('loginError').innerText = (err.code==='auth/invalid-email'||!formatted.endsWith('@apm.com')) ? 'Use your APM email: firstname_matrixid@apm.com.' : 'Email or password not recognised. Check your @apm.com account and try again.';
@@ -6098,12 +6117,9 @@ Check Firestore Rules and your Founder account permissions.`);
     };
     let apmDailySnapshot={visits:0,uniqueDevices:0},apmOverviewUnsub=null,apmOverviewDay='';
     async function apmRecordVisit(){
-      if(location.protocol==='file:')return;
-      const day=apmMYDate(),key='apm_daily_browser_seen_'+day;
-      let newDevice=false;try{newDevice=localStorage.getItem(key)!=='1';}catch{}
-      try{await setDoc(doc(db,'apm_daily_visits',day),{date:day,visits:increment(1),uniqueDevices:increment(newDevice?1:0),updatedAt:serverTimestamp()},{merge:true});
-        if(newDevice)try{localStorage.setItem(key,'1');}catch{}
-      }catch(ex){console.warn('Daily visitor count unavailable:',ex.code||ex.message);}
+      // Disabled direct client writes: users could forge visit totals or overload Firestore.
+      // Restore counting only via a rate-limited server endpoint or managed analytics.
+      return;
     }
     function apmWatchOverviewDay(){
       if(!isFounderUser || !auth.currentUser)return;
