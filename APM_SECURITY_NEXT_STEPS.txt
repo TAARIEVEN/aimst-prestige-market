@@ -1,0 +1,61 @@
+AIMST PRESTIGE MARKET (APM)
+SECURITY ROADMAP — BEFORE PUBLIC UNIVERSITY LAUNCH
+Prepared: 1 December 2026
+
+IMPORTANT: No website can be promised to be "100% secure." Editing index.html alone cannot secure Firebase. The event and text fixes in this update are UI/data-flow fixes, NOT a security certification. Do not open APM to the whole university until the Firebase checks below are completed.
+
+1. BACK UP BEFORE CHANGING RULES
+   - Export Firestore data and save a private copy of the original GitHub website.
+   - Check the exact current Firestore rules in Firebase Console > Firestore Database > Rules.
+   - If you see "allow read, write: if true", the data is NOT protected. Replace it as part of a planned, tested rules migration, not with a random one-line rule that could break APM.
+
+2. FIX THE FOUNDER'S ADMIN IDENTITY (CRITICAL)
+   - The current HTML decides "Founder" using an email string. A browser check is only for the interface; it must NEVER grant real database rights.
+   - Grant admin access using the existing Firebase Authentication account's unique UID and preferably a trusted server-set custom claim (e.g., admin: true).
+   - Only server-side Admin SDK / trusted backend should set admin claims, approval status, seller tiers, termination fields, or admin-only information.
+   - Do NOT place your Founder password, secret keys, service-account JSON or private credentials into index.html, JavaScript, or a public GitHub repository.
+
+3. PROTECT FIRESTORE BY COLLECTION AND ROLE (CRITICAL)
+   - Public guests should read only approved public listings, clubs, events, and published university links.
+   - Verified sellers should create their own listing and pending club/event proposals only; they should not approve themselves or edit anyone else's content.
+   - Only your trusted Founder UID/claim should approve or terminate events/clubs, and read private reports.
+   - User profiles and verification records should be readable only by their owner or the Founder; email, ID and verification data must not be public.
+   - Current index.html loads the ENTIRE verified_sellers collection on login; refactor that read to a single seller-UID document before enforcing owner-only profile rules. Otherwise login will fail.
+   - Enforce the 5-active-listing limit in trusted backend logic (a browser-only check can be bypassed).
+   - Public read queries should filter for approved content: Firestore rules are NOT automatic filters.
+   - Test permissions in the Firebase Emulator Suite or Rules Playground for guest, pending user, approved seller, and Founder BEFORE publishing the rules.
+
+4. DEFEND USER REGISTRATION
+   - A typed @apm.com username is not proof that someone belongs to AIMST or owns that email.
+   - Continue manual checks, but consider a verified real university email/SSO or Founder-issued accounts after checking identity offline. Do not collect or publish unnecessary student identity photos.
+   - Use Firebase Authentication's password policy; consider email enumeration protection, abusive-signup protection, and stronger authentication for the Founder.
+   - Do not send any passwords via WhatsApp or put passwords into alerts, listings, or logs.
+
+5. PROTECT YOUR PERSONAL ACCOUNTS
+   - Turn on two-factor authentication/passkeys for the Google account managing Firebase and for GitHub.
+   - Use unique strong passwords in a password manager; check recovery options.
+   - Give collaborators the minimum required access; do not share your admin login.
+   - Review Firebase project IAM roles and GitHub collaborator permissions.
+
+6. HARDEN THE APP AGAINST MALICIOUS UPLOADS AND CODE
+   - Escape user-generated text before inserting it into innerHTML. Some original product rendering uses raw user values: audit these paths for cross-site scripting (XSS) before launch.
+   - Validate file MIME/type, maximum dimensions/size, and allowed links in a trusted backend where possible, not only on the phone.
+   - Consider a restrictive Content Security Policy (CSP) after checking and testing all existing CDN/Firebase resources. Avoid adding secrets or inline tokens to JavaScript.
+   - Consider Firebase App Check with reCAPTCHA Enterprise on web. Monitor traffic before enforcing, so iPhone and Android users are not accidentally blocked.
+   - Put limits on abuse-prone writes (including daily visit counters); unprotected counters can be spammed. Treat 'unique devices' as estimates rather than verified individual users.
+
+7. MONITOR AND RECOVER
+   - Enable Firebase/Google Cloud usage and budget alerts.
+   - Record moderation actions securely and keep regular backups.
+   - Test the following: Guest CANNOT read pending events; Seller CANNOT approve self; Seller CANNOT delete another seller's listing; Guest CANNOT modify Firebase; Founder CAN review and approve; Approved event APPEARS on a different phone.
+   - After changing GitHub, update the service-worker cache if old pages remain on installed PWAs; close/reopen the installed app to test.
+
+NEXT STEP FOR APM:
+Open Firebase Console > Firestore Database > Rules. Inspect and BACK UP your current rules, then develop and test a complete least-privilege ruleset matched to APM's collections. Do not deploy sample rules blindly or launch on 'allow read, write: if true'.
+
+OFFICIAL DOCUMENTATION:
+https://firebase.google.com/docs/firestore/security/rules-query
+https://firebase.google.com/docs/firestore/security/insecure-rules
+https://firebase.google.com/docs/rules/rules-and-auth
+https://firebase.google.com/docs/app-check
+https://firebase.google.com/support/guides/security-checklist

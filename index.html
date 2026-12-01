@@ -2785,6 +2785,32 @@ body.apm-guest #installBanner button:has(.fa-apple),body.apm-verified #installBa
 .apm-gate-modal p{font-size:13px;line-height:1.6;margin-bottom:11px}
 @media(max-width:390px){.apm-more-menu{right:8px;top:max(66px,env(safe-area-inset-top,0px));width:min(270px,calc(100vw - 16px))}.apm-overview-stats{gap:9px}.apm-overview-stat{padding:14px 10px}.apm-resource-card{padding:13px}}
 </style>
+
+  <!-- APM accessibility fix: dark Register button needs visible white text on all themes. -->
+  <style id="apm-register-contrast-fix">
+    body #authModal #registerFormContainer button[onclick="handleRegister()"],
+    body #authModal #registerFormContainer button[onclick="handleRegister()"] :is(span, strong, i) {
+      color: #fff !important;
+      -webkit-text-fill-color: #fff !important;
+    }
+    body #authModal #registerFormContainer button[onclick="handleRegister()"] {
+      background: #0f172a !important;
+      border: 1px solid #0f172a !important;
+    }
+    #apmEventPosterPreview.hidden, #apmUniversityPreview.hidden {display:none!important;}
+    body #authModal #registerFormContainer button[onclick="handleRegister()"]:focus-visible {
+      outline: 3px solid #38bdf8;
+      outline-offset: 3px;
+    }
+  </style>
+
+<style id="apm-event-action-contrast">
+  .apm-approve-btn{border:1px solid #047857;background:#047857;color:#fff!important;border-radius:11px;padding:9px 12px;font-size:12px;font-weight:800;min-height:40px}
+  .apm-approve-btn :is(i,span){color:#fff!important}
+  #apmEventsGrid .apm-card-mod-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+  #apmEventsGrid .apm-card-mod-tools .apm-terminate-btn{color:#fff!important}
+  #apmEventsGrid .apm-card-mod-tools .apm-terminate-btn :is(i,span){color:#fff!important}
+</style>
 </head>
 
 
@@ -3501,7 +3527,7 @@ body.apm-guest #installBanner button:has(.fa-apple),body.apm-verified #installBa
   </div>
 
   <!-- FREE PILOT: CAMPUS EVENTS -->
-  <div id="apmEventModal" class="apm-pilot-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="apmEventFormHeading"><div class="apm-pilot-modal"><button type="button" class="apm-modal-x" onclick="closeAPMEventModal()" aria-label="Close event form">×</button><h3 id="apmEventFormHeading"><i class="fa-solid fa-calendar-plus"></i> Suggest Campus Event</h3><p class="apm-modal-subtitle">Founder approval is required before public display.</p><form id="apmEventForm" onsubmit="submitAPMEvent(event)"><label for="apmEventTitle">Event name</label><input id="apmEventTitle" maxlength="90" required placeholder="e.g. AIMST Science Workshop"><label for="apmEventDate">Date and time</label><input id="apmEventDate" type="datetime-local" required><label for="apmEventVenue">Venue</label><input id="apmEventVenue" maxlength="90" required placeholder="e.g. University Auditorium"><label for="apmEventContact">Organizer WhatsApp number/link</label><input id="apmEventContact" required maxlength="180" placeholder="https://wa.me/60..."><label for="apmEventPoster">Event poster (optional)</label><input id="apmEventPoster" type="file" accept="image/*,.heic,.heif" onchange="apmPreviewEventPoster(event)"><p class="apm-form-help">JPG, PNG or iPhone photo · max 8 MB</p><img id="apmEventPosterPreview" class="apm-poster-form-preview hidden" alt="Poster preview"><label for="apmEventDetails">Short description</label><textarea id="apmEventDetails" rows="3" maxlength="500" required placeholder="What should students know?"></textarea><p id="apmEventError" class="apm-inline-error hidden" role="alert"></p><button id="apmEventSave" type="submit" class="apm-pilot-primary">Submit Event for Review</button></form></div></div>
+  <div id="apmEventModal" class="apm-pilot-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="apmEventFormHeading"><div class="apm-pilot-modal"><button type="button" class="apm-modal-x" onclick="closeAPMEventModal()" aria-label="Close event form">×</button><h3 id="apmEventFormHeading"><i class="fa-solid fa-calendar-plus"></i> Suggest Campus Event</h3><p class="apm-modal-subtitle" id="apmEventReviewHint">Founder approval is required before public display.</p><form id="apmEventForm" onsubmit="submitAPMEvent(event)"><label for="apmEventTitle">Event name</label><input id="apmEventTitle" maxlength="90" required placeholder="e.g. AIMST Science Workshop"><label for="apmEventDate">Date and time</label><input id="apmEventDate" type="datetime-local" required><label for="apmEventVenue">Venue</label><input id="apmEventVenue" maxlength="90" required placeholder="e.g. University Auditorium"><label for="apmEventContact">Organizer WhatsApp number/link</label><input id="apmEventContact" required maxlength="180" placeholder="https://wa.me/60..."><label for="apmEventPoster">Event poster (optional)</label><input id="apmEventPoster" type="file" accept="image/*,.heic,.heif" onchange="apmPreviewEventPoster(event)"><p class="apm-form-help">JPG, PNG or iPhone photo · max 8 MB</p><img id="apmEventPosterPreview" class="apm-poster-form-preview hidden" alt="Poster preview"><label for="apmEventDetails">Short description</label><textarea id="apmEventDetails" rows="3" maxlength="500" required placeholder="What should students know?"></textarea><p id="apmEventError" class="apm-inline-error hidden" role="alert"></p><button id="apmEventSave" type="submit" class="apm-pilot-primary">Submit Event for Review</button></form></div></div>
 
   <!-- FOR GUESTS / PENDING USERS: friendly free verified-seller invitation -->
   <div id="apmVerifiedGate" class="apm-pilot-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="apmGateTitle">
@@ -3813,7 +3839,7 @@ body.apm-guest #installBanner button:has(.fa-apple),body.apm-verified #installBa
   <!-- SCRIPT MODULES - PART 1 -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { initializeFirestore, memoryLocalCache, collection, runTransaction, Timestamp, serverTimestamp, getDocs, getDocsFromServer, getDocFromServer, addDoc, deleteDoc, doc, updateDoc, setDoc, query, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { initializeFirestore, memoryLocalCache, collection, runTransaction, Timestamp, serverTimestamp, getDocs, getDocsFromServer, getDocFromServer, addDoc, deleteDoc, doc, updateDoc, setDoc, query, where, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
@@ -4790,7 +4816,7 @@ body.apm-guest #installBanner button:has(.fa-apple),body.apm-verified #installBa
           document.getElementById('sellerManagerNavBtn').style.display='none';
           apmUpdateApprovalUI(profile);
           if(profile)startCurrentSellerListener(profile.id,user.uid);
-          updateNavTabVisuals();renderListings();renderClubs();window.apmRenderEvents();
+          apmListenEvents();updateNavTabVisuals();renderListings();renderClubs();window.apmRenderEvents();
           return;
         }
         apmPendingAccount=false;
@@ -4811,7 +4837,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
         document.getElementById('sellerManagerNavBtn').style.display='none';
         founderProfilesReady=false;apmUpdateApprovalUI(null);
       }
-      updateNavTabVisuals();window.apmRenderSettings?.();renderListings();renderClubs();window.apmRenderEvents();apmRenderUniversityLinks();loadContributors();if(isFounderUser)apmRenderFounderOverview();
+      apmListenEvents();updateNavTabVisuals();window.apmRenderSettings?.();renderListings();renderClubs();window.apmRenderEvents();apmRenderUniversityLinks();loadContributors();if(isFounderUser)apmRenderFounderOverview();
       if(isFounderUser)queueFounderHubRender();
     });
 
@@ -5596,7 +5622,7 @@ Check Firestore Rules and your Founder account permissions.`);
     let allAPMEvents = [];
     let allAPMProductReports = [];
     let apmReportsUnsubscribe = null;
-    let apmEventsUnsubscribe = null;
+    // Event subscriptions are managed separately for public and private views.
     let apmToastTimeout = 0;
     function apmPilotToast(message) {
       const node=document.getElementById('apmPilotToast');if(!node)return;
@@ -5672,6 +5698,9 @@ Check Firestore Rules and your Founder account permissions.`);
       const profile=findSellerByEmail(currentUserEmail);
       if(!isFounderUser && profile?.isVerified!==true){openAPMApprovalPanel();return;}
       document.getElementById('apmEventError').classList.add('hidden');
+      const reviewHint=document.getElementById('apmEventReviewHint');
+      if(reviewHint) reviewHint.textContent=isFounderUser ? 'Founder event · publishes immediately.' : 'Founder approval is required before public display.';
+      document.getElementById('apmEventSave').textContent=isFounderUser ? 'Publish Event' : 'Submit Event for Review';
       document.getElementById('apmEventModal').classList.remove('hidden');
     };
     let apmEventPosterPromise=null;
@@ -5715,10 +5744,13 @@ Check Firestore Rules and your Founder account permissions.`);
           poster, title:eventName.slice(0,90),eventAt:new Date(date).toISOString(),venue:venue.slice(0,90),
           contact:contact.slice(0,180),desc:details.slice(0,500),
           createdBy:currentUser,ownerUid:auth.currentUser.uid,
-          status:'pending',createdAt:new Date().toISOString()
+          // The Founder can publish official APM events; other sellers require review.
+          // Firebase Security Rules MUST enforce who may set status='approved'.
+          status:isFounderUser?'approved':'pending',createdAt:new Date().toISOString(),
+          ...(isFounderUser?{reviewedAt:new Date().toISOString(),reviewedBy:auth.currentUser.uid}:{})
         });
         incrementQuota('write');closeAPMEventModal();document.getElementById('apmEventForm').reset();document.getElementById('apmEventPosterPreview').classList.add('hidden');apmEventPosterPromise=null;
-        apmPilotToast('Event submitted. Founder will review it before publishing.');
+        apmPilotToast(isFounderUser?'Event published! Everyone can see it.':'Event submitted. Founder will review it before publishing.');
       }catch(ex){err.textContent='Could not submit event ('+(ex.code||ex.message)+').';err.classList.remove('hidden');}
       finally{btn.disabled=false;}
     };
@@ -5727,22 +5759,70 @@ Check Firestore Rules and your Founder account permissions.`);
       const tel=v.replace(/[^0-9]/g,'');return tel.length>=9 && tel.length<=15?'https://wa.me/'+tel:'';
     }
     function apmFormatDate(date){try{return new Date(date).toLocaleString('en-MY',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});}catch{return 'Date unavailable';}}
+    // Public event stream never needs private/pending event documents.
+    // Seller's own submissions and Founder review use separate authenticated streams.
+    let apmPublicEvents=[],apmPrivateEvents=[];
+    let apmEventsPublicUnsub=null,apmEventsPrivateUnsub=null;
+    let apmEventsPrivateKey='uninitialized',apmEventsPublicReady=false,apmEventsPublicError='';
+    function apmCombineEventStreams(){
+      const combined=new Map();
+      apmPublicEvents.forEach(x=>combined.set(x.id,x));
+      apmPrivateEvents.forEach(x=>combined.set(x.id,x));
+      allAPMEvents=[...combined.values()];
+      window.apmRenderEvents();
+      if(isFounderUser)apmRenderFounderReviews();
+    }
     window.apmRenderEvents=function(){
       const el=document.getElementById('apmEventsGrid');if(!el)return;
       const list=allAPMEvents.filter(x=>{
         if(x.status==='terminated'||x.status==='rejected'||!x.eventAt||new Date(x.eventAt).getTime()<Date.now()-3600000)return false;
-        return x.status==='approved' || (auth.currentUser && x.ownerUid===auth.currentUser.uid);
+        return x.status==='approved' || isFounderUser || (auth.currentUser && x.ownerUid===auth.currentUser.uid);
       }).sort((a,b)=>Date.parse(a.eventAt)-Date.parse(b.eventAt));
-      el.innerHTML=list.length?list.map(x=>{
+      if(!list.length){
+        el.innerHTML='<p class="apm-empty-note">'+(apmEventsPublicError?'Events cannot load. Please check Firebase permissions and your connection.':!apmEventsPublicReady?'Loading upcoming events...':'No upcoming events yet. Verified members can suggest an event.')+'</p>';
+        return;
+      }
+      el.innerHTML=list.map(x=>{
         const link=apmLinkFor(x.contact);
-        return `<article class="apm-event-card">${x.poster?`<img class="apm-event-poster" loading="lazy" decoding="async" alt="${apmEsc(x.title||'Event')} poster" src="${apmEsc(x.poster)}">`:''}<h4>${apmEsc(x.title||'Campus Event')}</h4><div class="apm-event-time"><i class="fa-solid fa-calendar-day"></i> ${apmEsc(apmFormatDate(x.eventAt))}</div><p><i class="fa-solid fa-location-dot"></i> ${apmEsc(x.venue||'AIMST')}</p><p>${apmEsc(x.desc||'')}</p>${x.status!=='approved'?'<span class="apm-review-badge">Awaiting Founder Approval</span>':''}${isFounderUser?`<div class="apm-card-mod-tools"><button type="button" class="apm-terminate-btn" onclick="apmTerminateCampus('campus_events','${apmEsc(x.id)}')"><i class="fa-solid fa-ban"></i> Terminate</button></div>`:''}${link?`<a rel="noopener noreferrer" target="_blank" href="${apmEsc(link)}">Contact Organizer <i class="fa-brands fa-whatsapp"></i></a>`:''}</article>`;
-      }).join(''):'<p class="apm-empty-note">No upcoming events yet. Verified members can suggest an event.</p>';
+        const pending=x.status==='pending';
+        const founderActions=isFounderUser?`<div class="apm-card-mod-tools">${pending?`<button type="button" class="apm-approve-btn" onclick="apmModerateCampus('campus_events','${apmEsc(x.id)}','approved')"><i class="fa-solid fa-check-circle"></i> Approve &amp; Publish</button>`:''}<button type="button" class="apm-terminate-btn" onclick="apmTerminateCampus('campus_events','${apmEsc(x.id)}')"><i class="fa-solid fa-ban"></i> Terminate</button></div>`:'';
+        return `<article class="apm-event-card">${x.poster?`<img class="apm-event-poster" loading="lazy" decoding="async" alt="${apmEsc(x.title||'Event')} poster" src="${apmEsc(x.poster)}">`:''}<h4>${apmEsc(x.title||'Campus Event')}</h4><div class="apm-event-time"><i class="fa-solid fa-calendar-day"></i> ${apmEsc(apmFormatDate(x.eventAt))}</div><p><i class="fa-solid fa-location-dot"></i> ${apmEsc(x.venue||'AIMST')}</p><p>${apmEsc(x.desc||'')}</p>${pending?'<span class="apm-review-badge">Awaiting Founder Approval</span>':''}${founderActions}${link?`<a rel="noopener noreferrer" target="_blank" href="${apmEsc(link)}">Contact Organizer <i class="fa-brands fa-whatsapp"></i></a>`:''}</article>`;
+      }).join('');
     };
     function apmListenEvents(){
-      if(apmEventsUnsubscribe)return;
-      apmEventsUnsubscribe=onSnapshot(collection(db,'campus_events'),snapshot=>{
-        allAPMEvents=snapshot.docs.map(d=>({id:d.id,...d.data()}));window.apmRenderEvents();apmRenderFounderReviews();
-      },err=>{console.warn('Campus events sync unavailable:',err.code||err.message);apmEventsUnsubscribe=null;document.getElementById('apmEventsGrid').innerHTML='<p class="apm-empty-note">Events are temporarily unavailable. Check Firestore collection permissions.</p>';});
+      // Query ONLY approved events for guests. This also works with restrictive read rules.
+      if(!apmEventsPublicUnsub){
+        apmEventsPublicUnsub=onSnapshot(query(collection(db,'campus_events'),where('status','==','approved')),snapshot=>{
+          apmEventsPublicError='';apmEventsPublicReady=true;
+          apmPublicEvents=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+          apmCombineEventStreams();
+        },err=>{
+          console.warn('Public events sync unavailable:',err.code||err.message);
+          apmEventsPublicError=String(err.code||err.message||'error');apmEventsPublicReady=true;
+          apmPublicEvents=[];apmCombineEventStreams();
+        });
+      }
+      const u=auth.currentUser;
+      const key=!u?'guest':(isFounderUser?'founder:':'owner:')+u.uid;
+      if(key===apmEventsPrivateKey)return;
+      if(apmEventsPrivateUnsub){apmEventsPrivateUnsub();apmEventsPrivateUnsub=null;}
+      apmEventsPrivateKey=key;apmPrivateEvents=[];apmCombineEventStreams();
+      if(!u)return;
+      const source=isFounderUser?collection(db,'campus_events'):
+        query(collection(db,'campus_events'),where('ownerUid','==',u.uid));
+      apmEventsPrivateUnsub=onSnapshot(source,snapshot=>{
+        if(apmEventsPrivateKey!==key)return;
+        apmPrivateEvents=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+        apmCombineEventStreams();
+      },err=>{
+        if(apmEventsPrivateKey!==key)return;
+        console.warn('Event review/own submissions sync unavailable:',err.code||err.message);
+        apmPrivateEvents=[];apmCombineEventStreams();
+        if(isFounderUser){
+          const reviews=document.getElementById('apmFounderEventReviews');
+          if(reviews)reviews.textContent='Cannot load event reviews. Check Founder permissions.';
+        }
+      });
     }
     function apmStartReportsListener(){
       if(apmReportsUnsubscribe || !isFounderUser || !auth.currentUser)return;
@@ -5774,7 +5854,7 @@ Check Firestore Rules and your Founder account permissions.`);
     };
     window.apmModerateCampus=async function(coll,id,status){
       if(!founderOnlyAction()||!['clubs','campus_events'].includes(coll)||!['approved','rejected'].includes(status))return;
-      try{await updateDoc(doc(db,coll,id),{status,reviewedAt:new Date().toISOString()});apmPilotToast('Submission '+status+'.');}catch(err){alert('Could not update request: '+(err.code||err.message));}
+      try{await updateDoc(doc(db,coll,id),{status,reviewedAt:new Date().toISOString(),reviewedBy:auth.currentUser.uid});apmPilotToast(status==='approved'?'Approved! This is now public.':'Submission rejected.');}catch(err){alert('Could not update request: '+(err.code||err.message));}
     };
     // Founder controls: 'terminated' hides a club or event from the public without deleting history.
     window.apmTerminateCampus=async function(coll,id){
