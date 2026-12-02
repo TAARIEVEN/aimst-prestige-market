@@ -2917,6 +2917,19 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
 }
 .apm-old-cleanup-btn{width:100%;background:#fff3f3;border:1px solid #e0aaa9;color:#991b1b!important;border-radius:9px;padding:10px 8px;font-size:11px;font-weight:800;min-height:40px}
 </style>
+<style id="apm-presentation-free-only">
+/* APM university pilot: premium / trial / paid boost interfaces are disabled. */
+#apmPremiumOfferBanner,#apmOffersHeaderBtn,#sponsoredSection,
+#apmFreeTrialOfferBtn,#apmPremiumHubCard,#apmPremiumHubProfileBtn,
+#apmProfileTrialBtn,#apmProfileTrialStatus,#meTabUpgradeBtn,
+#meTabProCountdownContainer,#apmTrialExpiredModal,#apmOffersModal,
+#upgradeModal,#boostBenefitsModal,#boostDaysModal,#boostPaymentModal,
+#lockedEditModal,#apmPremiumHubModal,#randomBoostPopupModal,
+#pendingProUpgradeSection,#pendingBoostSection,
+button[onclick*="requestProUpgrade"],button[onclick*="apmStartTrial"],
+button[onclick*="openAPMPremium"],button[onclick*="openUpgradeModal"],
+button[onclick*="openBoostBenefitsModal"] { display:none !important; }
+</style>
 </head>
 
 
@@ -3161,7 +3174,7 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
       </div>
 
       <!-- SPONSORED ADS ELECTRIC-GATE CONTINUOUS SLIDER -->
-      <div id="apmPremiumOfferBanner" class="apm-ceremony-offer"><div><span class="apm-gold-kicker"><i class="fa-solid fa-sparkles"></i> NEW YEAR OPENING CEREMONY OFFER</span><h3>Premium Seller · <del class="apm-price-was">RM5.00</del> <strong>RM1.00</strong> / 30 days</h3><p>One-time 24-hour free trial for verified sellers · RM1 opening offer after trial.</p></div><button type="button" onclick="window.openAPMOffers()">Explore Benefits <i class="fa-solid fa-arrow-right"></i></button></div>
+      <div id="apmPremiumOfferBanner" class="apm-ceremony-offer"><div><span class="apm-gold-kicker"><i class="fa-solid fa-sparkles"></i> APM PREMIUM MEMBERSHIP</span><h3>Premium Seller · <strong>RM5.00</strong> / 30 days</h3><p>One-time 24-hour free trial for verified sellers · Standard monthly price RM5.</p></div><button type="button" onclick="window.openAPMOffers()">Explore Benefits <i class="fa-solid fa-arrow-right"></i></button></div>
       <div id="sponsoredSection" class="mb-8 hidden overflow-hidden">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center space-x-2"><span class="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-black text-xs shadow-sm"><i class="fa-solid fa-bolt"></i></span><h3 class="text-xs sm:text-sm font-black text-slate-900 uppercase tracking-wide">Sponsored Featured Listings</h3></div>
@@ -3271,7 +3284,7 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
           <button type="button" id="apmPremiumHubProfileBtn" onclick="window.openAPMPremiumHub()" class="apm-premium-profile-btn" style="display:none"><i class="fa-solid fa-crown"></i> Open My Premium Seller Hub <i class="fa-solid fa-arrow-right"></i></button>
           <button type="button" id="apmProfileTrialBtn" class="apm-trial-button" onclick="window.apmStartTrial()"><i class="fa-solid fa-gift"></i> Start My Free 24-Hour Premium Trial</button>
           <p id="apmProfileTrialStatus" class="apm-trial-note" style="display:none"></p>
-          <button id="meTabUpgradeBtn" onclick="openUpgradeModal()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-md transition-all flex items-center justify-center space-x-2"><i class="fa-solid fa-crown text-sm"></i><span>Premium Seller New Year Offer (RM1/30 days - 7 Listings)</span></button>
+          <button id="meTabUpgradeBtn" onclick="openUpgradeModal()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-md transition-all flex items-center justify-center space-x-2"><i class="fa-solid fa-crown text-sm"></i><span>Premium Seller (RM5/30 days) · Upgrades currently paused</span></button>
           <button type="button" onclick="openAPMFounderHelp()" class="w-full py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Contact Founder / Account Help</button>
           <button onclick="performLogout()" class="w-full py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs transition-all border border-rose-200">Log Out</button>
         </div>
@@ -3620,16 +3633,16 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
       <button onclick="closeLockedEditModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
       <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-3 shadow-inner"><i class="fa-solid fa-lock"></i></div>
       <h3 class="text-base font-black text-slate-900 mb-1">Premium Seller Subscription Required</h3>
-      <p class="text-xs text-slate-600 mb-4">Editing products is an exclusive feature for **APM Premium Seller** subscribers. New Year opening offer: regular <del>RM5.00</del>, now **RM1.00 / 30 days** to unlock editing, 7 active listings, and more!</p>
+      <p class="text-xs text-slate-600 mb-4">Editing products is an exclusive feature for **APM Premium Seller** subscribers. Standard rate: **RM5.00 / 30 days**. Paid upgrades are paused during the free pilot.</p>
       <button type="button" onclick="window.closeLockedEditModal();window.openAPMOffers()" class="apm-review-benefits">← Review Premium Seller advantages</button>
       <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 mb-4">
-        <p class="text-[11px] font-bold text-slate-800 mb-2">Scan TNG eWallet QR to Pay RM1.00:</p>
+        <p class="text-[11px] font-bold text-slate-800 mb-2">Scan TNG eWallet QR to Pay RM5.00:</p>
         <div class="w-36 h-36 mx-auto bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden">
           <img src="tng.png" alt="TNG QR" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<i class=\'fa-solid fa-qrcode text-6xl text-slate-800\'></i>'">
         </div>
         <p class="text-[10px] text-slate-500 mt-2">DuitNow / TNG Reference: Founder Keven</p>
       </div>
-      <button onclick="requestProUpgradeFromLockedEdit()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-lg shadow-amber-500/30">I Have Paid RM1 — Send Verification</button>
+      <button onclick="requestProUpgradeFromLockedEdit()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-lg shadow-amber-500/30">I Have Paid RM5 — Send Verification</button>
     </div>
   </div>
 
@@ -3812,26 +3825,26 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
       <button onclick="closeUpgradeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
       <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-3 shadow-inner"><i class="fa-solid fa-crown"></i></div>
       <h3 class="text-base font-black text-slate-900 mb-1">Upgrade to APM Premium Seller</h3>
-      <p class="text-xs text-slate-600 mb-4">Unlock 7 active listings, an exclusive Premium Seller Hub, a mini-store and seller tools for <del>RM5.00</del> <strong>RM1.00 / 30 days</strong> (New Year opening offer) with our Premium Seller membership!</p>
+      <p class="text-xs text-slate-600 mb-4">Premium membership normally costs <strong>RM5.00 / 30 days</strong>. Upgrades are currently paused during the free university pilot; listing quotas remain 5 until secure quotas are available.</p>
       <button type="button" onclick="window.closeUpgradeModal();window.openAPMOffers()" class="apm-review-benefits">← Review Premium Seller advantages</button>
       <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 mb-4">
-        <p class="text-[11px] font-bold text-slate-800 mb-2">Scan TNG eWallet QR to Pay RM1.00:</p>
+        <p class="text-[11px] font-bold text-slate-800 mb-2">Scan TNG eWallet QR to Pay RM5.00:</p>
         <div class="w-36 h-36 mx-auto bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden">
           <img src="tng.png" alt="TNG QR" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<i class=\'fa-solid fa-qrcode text-6xl text-slate-800\'></i>'">
         </div>
         <p class="text-[10px] text-slate-500 mt-2">DuitNow / TNG Reference: Founder Keven</p>
       </div>
-      <button onclick="requestProUpgrade()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-lg shadow-amber-500/30">I Have Paid RM1 — Send Verification to Founder</button>
+      <button onclick="requestProUpgrade()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-lg shadow-amber-500/30">I Have Paid RM5 — Send Verification to Founder</button>
     </div>
   </div>
 
   <!-- PREMIUM SELLER OPENING CEREMONY OFFER / BENEFITS -->
   <div id="apmOffersModal" class="apm-overlay" role="dialog" aria-modal="true" aria-labelledby="apmOfferTitle" style="display:none" onclick="if(event.target===this)window.closeAPMOffers()">
     <div class="apm-premium-dialog"><button class="apm-modal-x" type="button" onclick="window.closeAPMOffers()" aria-label="Close offers">×</button>
-      <div class="apm-premium-top"><span class="apm-gold-kicker"><i class="fa-solid fa-crown"></i> APM PREMIUM MEMBERSHIP</span><h2 id="apmOfferTitle">Become a Premium Seller</h2><p>More freedom to grow your campus business.</p><div class="apm-premium-price"><del class="apm-price-was">RM5.00</del><strong>RM1.00</strong><span>New Year opening ceremony · 30 days · no automatic renewal</span></div></div>
+      <div class="apm-premium-top"><span class="apm-gold-kicker"><i class="fa-solid fa-crown"></i> APM PREMIUM MEMBERSHIP</span><h2 id="apmOfferTitle">Become a Premium Seller</h2><p>More freedom to grow your campus business.</p><div class="apm-premium-price"><del class="apm-price-was">RM5.00</del><strong>RM1.00</strong><span>30 days · no automatic renewal</span></div></div>
       <h3 class="apm-dialog-subtitle">Your Premium advantages</h3>
       <div class="apm-benefit-grid">
-        <div><i class="fa-solid fa-layer-group"></i><b>7 active listings</b><small>More space to sell than the free 3-listing plan</small></div>
+        <div><i class="fa-solid fa-layer-group"></i><b>Listing upgrades</b><small>Extra slots are paused until server-side quotas are enabled</small></div>
         <div><i class="fa-solid fa-store"></i><b>Mini-store &amp; share link</b><small>Share your own campus storefront</small></div>
         <div><i class="fa-solid fa-chart-line"></i><b>Seller studio</b><small>Product and enquiry insights</small></div>
         <div><i class="fa-solid fa-tags"></i><b>Promotions &amp; bundles</b><small>Create local offer plans and bundle messages</small></div>
@@ -3840,8 +3853,8 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
       </div>
       <button type="button" id="apmFreeTrialOfferBtn" class="apm-trial-button" onclick="window.apmStartTrial()"><i class="fa-solid fa-clock"></i> Activate Free 24-Hour Premium Trial</button>
       <p id="apmTrialOfferStatus" class="apm-trial-note">Verified sellers can test Premium once for 24 hours. No payment required.</p>
-      <p class="apm-offer-disclosure">Pay RM1 during the opening ceremony using the existing TNG payment flow. Subscription is activated only after Founder approval and lasts 30 days. No automatic renewal. Some studio tools store data on this browser only; priority promotion requires separate Founder approval.</p>
-      <button class="apm-primary-gold" type="button" onclick="window.closeAPMOffers();window.openAPMPremiumPayment()"><i class="fa-solid fa-crown"></i> Subscribe for RM1</button>
+      <p class="apm-offer-disclosure">Standard price RM5 per 30 days. Paid upgrades are paused during the university pilot. Subscription is activated only after Founder approval and lasts 30 days. No automatic renewal. Some studio tools store data on this browser only; priority promotion requires separate Founder approval.</p>
+      <button class="apm-primary-gold" type="button" onclick="window.closeAPMOffers();window.openAPMPremiumPayment()"><i class="fa-solid fa-crown"></i> Subscribe for RM5</button>
     </div>
   </div>
 
@@ -3850,8 +3863,8 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
     <div class="apm-expiry-shell">
       <div style="font-size:38px;color:#7c3bb9"><i class="fa-solid fa-hourglass-end"></i></div>
       <h2 id="apmTrialExpiredTitle">Your Premium Trial Has Expired</h2>
-      <p>Your one-time 24-hour Premium Seller trial is finished. Your account is back to the free seller tier. You can renew with our <b>New Year opening ceremony offer of RM1 for 30 days</b> (regular price <del>RM5</del>).</p>
-      <button type="button" class="apm-renew" onclick="window.apmCloseTrialExpired();window.openAPMOffers()"><i class="fa-solid fa-crown"></i> Renew Premium for RM1</button>
+      <p>Your one-time 24-hour Premium Seller trial is finished. Your account is back to the free seller tier. Paid upgrades are paused during the free university pilot; the standard price is <b>RM5 per 30 days</b>.</p>
+      <button type="button" class="apm-renew" onclick="window.apmCloseTrialExpired();window.openAPMOffers()"><i class="fa-solid fa-crown"></i> Renew Premium for RM5</button>
       <button type="button" class="apm-later" onclick="window.apmCloseTrialExpired()">Continue as Free Seller</button>
     </div>
   </div>
@@ -3950,10 +3963,12 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
     </div>
   </div>
 
+  <!-- APM V5 LOCAL ONLY: slot-claim migration required before release.
+       Do NOT publish before 40+ emulator tests and legacy seller migration. -->
   <!-- SCRIPT MODULES - PART 1 -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { initializeFirestore, memoryLocalCache, collection, runTransaction, Timestamp, serverTimestamp, getDocs, getDocsFromServer, getDocFromServer, addDoc, deleteDoc, doc, updateDoc, setDoc, query, where, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { initializeFirestore, memoryLocalCache, collection, runTransaction, Timestamp, serverTimestamp, getDocs, getDocsFromServer, getDocFromServer, addDoc, deleteDoc, doc, updateDoc, setDoc, query, where, increment, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
@@ -4004,8 +4019,12 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
     ];
 
     let allListings = [];
-    let allClubs = JSON.parse(localStorage.getItem('aimst_clubs')) || [];
-    let allSellers = JSON.parse(localStorage.getItem('aimst_sellers')) || [];
+    // Club access is scoped by Firestore; never reuse a previous visitor's cached private submissions.
+    let allClubs = [];
+    try { localStorage.removeItem('aimst_clubs'); } catch (_) {}
+    // Seller approval is never trusted from localStorage (browser data is user-editable).
+    let allSellers = [];
+    try { localStorage.removeItem('aimst_sellers'); } catch (_) {}
     let soldCount = parseInt(localStorage.getItem('aimst_sold_count')) || 0;
     let allContributors = [];
     let deferredPrompt = null;
@@ -4038,7 +4057,9 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
     function findSellerByEmail(email) {
       const matches = allSellers.filter(s => (s.email || '').trim().toLowerCase() === (email || '').trim().toLowerCase());
       // Multiple legacy documents may exist for the same account. A verified record wins.
-      return matches.find(s => s.isVerified === true) || matches[0] || null;
+      // Prefer the canonical Firebase-auth-UID record; legacy duplicates may still exist.
+      const canonical = auth.currentUser ? 'seller-' + auth.currentUser.uid : '';
+      return matches.find(s => s.id === canonical) || matches.find(s => s.isVerified === true) || matches[0] || null;
     }
     const APM_TRIAL_MS = 24 * 60 * 60 * 1000;
     const apmMillis = value => value?.toMillis ? value.toMillis() : (typeof value === 'number' ? value : (value ? new Date(value).getTime() : NaN));
@@ -4392,10 +4413,9 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
     }
 
     function isAPMOwner(item) {
-      if (!auth.currentUser || !currentUser || !item) return false;
-      if (item.ownerUid) return item.ownerUid === auth.currentUser.uid;
-      // Support older products without ownerUid. New products always record ownerUid.
-      return String(item.seller || '').toLowerCase() === String(currentUser).toLowerCase();
+      // Never trust a public seller display name for ownership.
+      return !!(auth.currentUser && currentUser && item &&
+                item.ownerUid === auth.currentUser.uid);
     }
     function apmMyListingCount() { return allListings.filter(item => isAPMOwner(item) && !item.isDisabled).length; }
     function renderMyProductsTab() {
@@ -4409,10 +4429,65 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
       }
       container.innerHTML = own.map(item => {
         const label = apmEsc(item.title || 'Untitled');
-        const img = apmEsc(item.image || 'market-logo.png');
+        const img = apmEsc(apmSafeImageSrc(item.image, 'market-logo.png'));
         const id = apmEsc(item.id);
-        return `<article class="grab-card rounded-2xl p-3 border border-slate-200"><div class="flex gap-3 mb-3"><img src="${img}" alt="${label}" loading="lazy" decoding="async" class="w-16 h-16 rounded-xl object-cover shrink-0"><div class="min-w-0 flex-1"><h4 class="text-xs font-black text-slate-900" style="overflow-wrap:anywhere">${label}</h4><p class="text-xs font-extrabold mt-1">RM ${(Number(item.price)||0).toFixed(2)}</p><span class="apm-review-badge">${item.isDisabled ? 'Hidden' : 'Active'}</span></div></div><div class="grid grid-cols-3 gap-2"><button class="apm-listing-action apm-edit" onclick="openEditListingModal('${id}')" type="button"><i class="fa-solid fa-pen"></i> Edit</button><button class="apm-listing-action apm-sold" onclick="markItemSold('${id}')" type="button"><i class="fa-solid fa-check"></i> Sold</button><button class="apm-listing-action apm-delete" onclick="terminateListing('${id}')" type="button"><i class="fa-solid fa-trash"></i> Delete</button></div></article>`;
+        return `<article class="grab-card rounded-2xl p-3 border border-slate-200"><div class="flex gap-3 mb-3"><img src="${img}" alt="${label}" loading="lazy" decoding="async" class="w-16 h-16 rounded-xl object-cover shrink-0"><div class="min-w-0 flex-1"><h4 class="text-xs font-black text-slate-900" style="overflow-wrap:anywhere">${label}</h4><p class="text-xs font-extrabold mt-1">RM ${(Number(item.price)||0).toFixed(2)}</p><span class="apm-review-badge">${item.isDisabled ? 'Hidden' : 'Active'}</span></div></div><div class="grid grid-cols-3 gap-2"><button class="apm-listing-action apm-edit" onclick="${apmSafeInlineCall('openEditListingModal', item.id)}" type="button"><i class="fa-solid fa-pen"></i> Edit</button><button class="apm-listing-action apm-sold" onclick="${apmSafeInlineCall('markItemSold', item.id)}" type="button"><i class="fa-solid fa-check"></i> Sold</button><button class="apm-listing-action apm-delete" onclick="${apmSafeInlineCall('terminateListing', item.id)}" type="button"><i class="fa-solid fa-trash"></i> Delete</button></div></article>`;
       }).join('');
+    }
+
+    // APM Security Stage 1: treat every Firestore/user-controlled string as untrusted.
+    // Escaping for HTML and JS event attributes is NOT interchangeable.
+    function apmSafeInlineCall(fn, ...args) {
+      const allowed = new Set(['openEditListingModal', 'markItemSold', 'terminateListing',
+        'handleChatClick', 'toggleWishlist', 'toggleDescription', 'openAPMReportModal',
+        'deleteContributor']);
+      if (!allowed.has(fn)) throw new Error('Unapproved listing handler');
+      const invocation = fn + '(' + args.map(x => JSON.stringify(String(x ?? ''))).join(',') + ')';
+      return apmEsc(invocation); // Escape whole attribute; browser decodes only after HTML parsing.
+    }
+    // Stage 2: Founder controls use delegated events, never generated inline JavaScript.
+    // Both the action name and its arguments are treated as data, not source code.
+    const apmModerationActions = new Set([
+      'approveSeller', 'rejectSeller', 'approveProUpgrade', 'rejectProUpgrade',
+      'approveBoost', 'rejectBoost', 'apmResolveReport', 'apmRemoveReportedListing',
+      'apmModerateCampus', 'apmTerminateCampus', 'apmRemoveUniversityLink'
+    ]);
+    function apmActionAttrs(action, ...args) {
+      if (!apmModerationActions.has(action)) throw new Error('Disallowed moderation action');
+      const encoded = JSON.stringify(args.map(value => String(value ?? '')));
+      return `data-apm-action="${apmEsc(action)}" data-apm-args="${apmEsc(encoded)}"`;
+    }
+    document.addEventListener('click', event => {
+      const button = event.target?.closest?.('button[data-apm-action]');
+      if (!button || button.disabled) return;
+      const action = button.getAttribute('data-apm-action');
+      if (!apmModerationActions.has(action)) return;
+      let args;
+      try { args = JSON.parse(button.getAttribute('data-apm-args') || '[]'); }
+      catch (_) { return; }
+      if (!Array.isArray(args) || args.length > 3 || !args.every(x => typeof x === 'string')) return;
+      const handler = window[action];
+      if (typeof handler === 'function') handler(...args);
+    });
+
+    function apmSafeImageSrc(candidate, fallback = 'market-logo.png') {
+      const value = String(candidate ?? '').trim();
+      if (value === 'market-logo.png' || value === './market-logo.png') return value;
+      if (/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(value) && value.length < 1048576) return value;
+      try { const url = new URL(value); if (url.protocol === 'https:' && !url.username && !url.password) return url.href; }
+      catch (_) {}
+      return fallback;
+    }
+    function apmSafeContactUrl(raw, message = '') {
+      const value = String(raw ?? '').trim();
+      // Allow HTTPS hyperlinks only. Never trust raw URL strings in href or window.open.
+      if (/^https?:\/\//i.test(value)) {
+        try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : ''; }
+        catch (_) { return ''; }
+      }
+      const digits = value.replace(/[^0-9]/g, '');
+      if (digits.length < 9 || digits.length > 15) return '';
+      return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(message);
     }
 
     function renderWishlistTab() {
@@ -4425,8 +4500,8 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
       }
       container.innerHTML = savedItems.map(item => {
         const rawContact = item.contact || '';
-        const contactHref = rawContact.startsWith('http') ? rawContact : `https://wa.me/${rawContact.replace(/[^0-9]/g, '')}?text=Hi%20${encodeURIComponent(item.seller || 'Seller')},%20I%20am%20interested%20in%20your%20favourite%20item:%20${encodeURIComponent(item.title || 'Item')}`;
-        return `<div class="grab-card rounded-2xl p-3 border border-slate-200 flex items-center justify-between space-x-3"><div class="flex items-center space-x-3 min-w-0"><img src="${item.image || 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=800'}" alt="${item.title}" loading="lazy" decoding="async" class="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0"><div class="min-w-0"><h4 class="font-bold text-xs text-slate-900 truncate mb-0.5">${item.title}</h4><p class="text-[10px] text-emerald-700 font-extrabold mb-0.5">RM ${Number(item.price).toFixed(2)}</p><p class="text-[9px] text-slate-500">Seller: ${item.seller}</p></div></div><div class="flex items-center space-x-1.5 shrink-0"><button onclick="handleChatClick('${item.id}', '${contactHref}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-[10px] shadow-sm flex items-center space-x-1"><i class="fa-brands fa-whatsapp text-xs"></i><span>Chat</span></button><button onclick="toggleWishlist('${item.id}')" class="px-2 py-1.5 rounded-xl bg-slate-100 text-rose-500 hover:bg-rose-50 text-xs"><i class="fa-solid fa-trash-can"></i></button></div></div>`;
+        const contactHref = apmSafeContactUrl(rawContact, `Hi ${item.seller || 'Seller'}, I am interested in your favourite item: ${item.title || 'Item'}`);
+        return `<div class="grab-card rounded-2xl p-3 border border-slate-200 flex items-center justify-between space-x-3"><div class="flex items-center space-x-3 min-w-0"><img src="${apmEsc(apmSafeImageSrc(item.image))}" alt="${apmEsc(item.title)}" loading="lazy" decoding="async" class="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0"><div class="min-w-0"><h4 class="font-bold text-xs text-slate-900 truncate mb-0.5">${apmEsc(item.title)}</h4><p class="text-[10px] text-emerald-700 font-extrabold mb-0.5">RM ${Number(item.price).toFixed(2)}</p><p class="text-[9px] text-slate-500">Seller: ${apmEsc(item.seller)}</p></div></div><div class="flex items-center space-x-1.5 shrink-0"><button onclick="${apmSafeInlineCall('handleChatClick', item.id, contactHref)}" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-[10px] shadow-sm flex items-center space-x-1"><i class="fa-brands fa-whatsapp text-xs"></i><span>Chat</span></button><button onclick="${apmSafeInlineCall('toggleWishlist', item.id)}" class="px-2 py-1.5 rounded-xl bg-slate-100 text-rose-500 hover:bg-rose-50 text-xs"><i class="fa-solid fa-trash-can"></i></button></div></div>`;
       }).join('');
     }
 
@@ -4471,8 +4546,8 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
       const displayedContributors = allContributors.filter(c => [c.name,c.program].some(v => String(v||'').toLocaleLowerCase().includes(nameSearch)));
       if (displayedContributors.length === 0) { container.innerHTML = `<div class="col-span-full py-8 text-center text-slate-400"><p class="text-xs font-bold text-slate-600">No matching contributors found.</p></div>`; return; }
       container.innerHTML = displayedContributors.map(c => {
-        const initials = (c.name || 'C').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-        return `<div class="grab-card rounded-2xl p-3.5 border border-slate-200 flex flex-col justify-between"><div class="flex items-start space-x-3 mb-2">${c.photo ? `<img src="${c.photo}" alt="${c.name}" loading="lazy" decoding="async" class="w-10 h-10 rounded-xl object-cover shrink-0 border border-slate-200 shadow-sm">` : `<div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 font-black flex items-center justify-center text-xs shrink-0 shadow-sm">${initials}</div>`}<div class="min-w-0"><h4 class="font-black text-xs text-slate-900 truncate">${c.name}</h4><p class="text-[10px] font-bold text-emerald-700">${c.program}</p></div></div><p class="text-[10px] text-slate-600 leading-relaxed bg-slate-50 p-2 rounded-xl border border-slate-100">💡 "${c.desc}"</p>${isFounderUser ? `<button onclick="deleteContributor('${c.id}')" title="Remove" class="text-rose-500 hover:text-rose-700 text-right text-[10px] font-bold mt-2"><i class="fa-solid fa-trash-can"></i> Remove</button>` : ''}</div>`;
+        const initials = apmEsc((c.name || 'C').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase());
+        return `<div class="grab-card rounded-2xl p-3.5 border border-slate-200 flex flex-col justify-between"><div class="flex items-start space-x-3 mb-2">${c.photo ? `<img src="${apmEsc(apmSafeImageSrc(c.photo))}" alt="${apmEsc(c.name)}" loading="lazy" decoding="async" class="w-10 h-10 rounded-xl object-cover shrink-0 border border-slate-200 shadow-sm">` : `<div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 font-black flex items-center justify-center text-xs shrink-0 shadow-sm">${initials}</div>`}<div class="min-w-0"><h4 class="font-black text-xs text-slate-900 truncate">${apmEsc(c.name)}</h4><p class="text-[10px] font-bold text-emerald-700">${apmEsc(c.program)}</p></div></div><p class="text-[10px] text-slate-600 leading-relaxed bg-slate-50 p-2 rounded-xl border border-slate-100">💡 "${apmEsc(c.desc)}"</p>${isFounderUser ? `<button onclick="${apmSafeInlineCall('deleteContributor', c.id)}" title="Remove" class="text-rose-500 hover:text-rose-700 text-right text-[10px] font-bold mt-2"><i class="fa-solid fa-trash-can"></i> Remove</button>` : ''}</div>`;
       }).join('');
     }
 
@@ -4623,8 +4698,9 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
     window.scrollToClubs=function(){switchMainTab('clubs');};
 
     function syncLocalStorage() {
-      localStorage.setItem('aimst_clubs', JSON.stringify(allClubs));
-      localStorage.setItem('aimst_sellers', JSON.stringify(allSellers));
+      // Do not persist pending/owner-only club submissions in browser storage.
+      // Do not cache private seller verification or email records on shared devices.
+      try { localStorage.removeItem('aimst_sellers'); } catch (_) {}
       localStorage.setItem('aimst_sold_count', soldCount.toString());
       updateMetrics();
     }
@@ -4735,11 +4811,11 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
       try {
         await addDoc(collection(db, 'payment_alerts'), {
           type:'Premium Upgrade', sellerId:seller.id, seller:currentUser,
-          email:currentUserEmail, amount:'1.00', status:'pending', createdAt:new Date().toISOString()
+          email:currentUserEmail, amount:'5.00', status:'pending', createdAt:new Date().toISOString()
         });
         incrementQuota('write');
       } catch(err) { console.warn('Premium alert not delivered:', err); }
-      const waMsg = `Hi Founder Keven, I have paid RM1 for the APM Premium Seller opening ceremony upgrade. Here is my payment receipt screenshot. Seller Account: ${currentUserEmail}`;
+      const waMsg = `Hi Founder Keven, I have paid RM5 for the APM Premium Seller upgrade. Here is my payment receipt screenshot. Seller Account: ${currentUserEmail}`;
       closeUpgradeModal();
       window.open(`https://wa.me/60126384757?text=${encodeURIComponent(waMsg)}`, '_blank');
       alert('Premium upgrade request saved. Awaiting Founder approval.');
@@ -4800,7 +4876,9 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
       founderActionsRunning.add('pro:'+sellerId); queueFounderHubRender();
       try {
         await updateDoc(doc(db, 'verified_sellers', sellerId), {
-          tier:'pro', proUpgradeStatus:'approved', proExpiryDate:expiry
+          tier:'pro', proUpgradeStatus:'approved', proExpiryDate:expiry,
+          // Server rules validate this Timestamp; the string above is for UI display.
+          proExpiryAt:Timestamp.fromMillis(new Date(expiry).getTime())
         });
         incrementQuota('write');
         alert('Premium upgrade approved in Firebase for '+seller.username+'.');
@@ -4842,7 +4920,7 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
         return;
       }
       let rawUser = document.getElementById('regUser').value.trim().toLowerCase();
-      const pass = document.getElementById('regPass').value.trim();
+      const pass = document.getElementById('regPass').value;
       const errEl = document.getElementById('registerError');
       errEl.classList.add('hidden');errEl.classList.remove('apm-info-notice');
       if (!rawUser || !pass) {
@@ -4879,7 +4957,7 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
             createdAt:new Date().toISOString()
           });
           incrementQuota('write');
-        } catch(err) { console.warn('Registration alert unavailable:', err); }
+        } catch(err) { console.warn('Registration alert unavailable:', err); alert('Account saved as pending. Founder notification may be delayed: please use Contact Founder so your account can be verified.'); }
         allSellers = [...allSellers.filter(s => s.id !== seller.id), seller];
         switchAuthTab('login');
         closeAuthModal();
@@ -4910,7 +4988,16 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
       if(unsubscribeCurrentSeller){unsubscribeCurrentSeller();unsubscribeCurrentSeller=null;}
       if(user){
         currentUserEmail=(user.email||'').toLowerCase();
-        isFounderUser=['keventhiran_e25101420@apm.com','taarisini_e25101220@apm.com'].includes(currentUserEmail);
+        isFounderUser = false; // fail closed while refreshing claims for this login
+        allSellers = []; // never carry another user's private profiles between sessions
+        loadClubs(); // immediately clear the previous login's private club subscription
+        // Stage 5: the two Founders have Firebase Admin SDK custom claims.
+        // Email/name checks in public JavaScript are NOT a trust boundary.
+        let apmClaims = {};
+        try { apmClaims = (await user.getIdTokenResult(true)).claims || {}; }
+        catch (err) { console.warn('Could not refresh Firebase roles; Founder access denied.', err.code || err.message); }
+        if (auth.currentUser?.uid !== user.uid) return;
+        isFounderUser = apmClaims.founder === true && apmClaims.admin === true;
         currentUser=currentUserEmail.split('@')[0];
         const profilesReady=await loadSellers();
         if(auth.currentUser?.uid!==user.uid)return;
@@ -4931,7 +5018,7 @@ body .apm-community-view #apmEventsGrid .apm-approve-btn :is(i,span) {
           document.getElementById('sellerManagerNavBtn').style.display='none';
           apmUpdateApprovalUI(profile);
           if(profile)startCurrentSellerListener(profile.id,user.uid);
-          apmListenEvents();updateNavTabVisuals();renderListings();renderClubs();window.apmRenderEvents();
+          loadClubs();apmListenEvents();updateNavTabVisuals();renderListings();renderClubs();window.apmRenderEvents();
           return;
         }
         apmPendingAccount=false;
@@ -4944,7 +5031,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
         apmUpdateApprovalUI(profile);
       }else{
         stopFounderRealtimeListeners();apmStopReportsListener();if(apmOverviewUnsub){apmOverviewUnsub();apmOverviewUnsub=null;}apmOverviewDay='';
-        currentUser=null;currentUserEmail=null;isFounderUser=false;apmPendingAccount=false;apmPendingLastStatus='';
+        currentUser=null;currentUserEmail=null;isFounderUser=false;allSellers=[];apmPendingAccount=false;apmPendingLastStatus='';
         applyUserTheme(false);
         document.getElementById('floatingPostBtn').style.display='none';
         document.getElementById('addClubBtn').style.display='none';
@@ -4952,7 +5039,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
         document.getElementById('sellerManagerNavBtn').style.display='none';
         founderProfilesReady=false;apmUpdateApprovalUI(null);
       }
-      apmListenEvents();updateNavTabVisuals();window.apmRenderSettings?.();renderListings();renderClubs();window.apmRenderEvents();apmRenderUniversityLinks();loadContributors();if(isFounderUser)apmRenderFounderOverview();
+      loadClubs();apmListenEvents();updateNavTabVisuals();window.apmRenderSettings?.();renderListings();renderClubs();window.apmRenderEvents();apmRenderUniversityLinks();loadContributors();if(isFounderUser)apmRenderFounderOverview();
       if(isFounderUser)queueFounderHubRender();
     });
 
@@ -5065,9 +5152,9 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
     function showRandomBoostPopup(item) {
       const container = document.getElementById('randomBoostPopupContent');
       const rawContact = item.contact || '';
-      const contactHref = rawContact.startsWith('http') ? rawContact : `https://wa.me/${rawContact.replace(/[^0-9]/g, '')}?text=Hi%20${encodeURIComponent(item.seller || 'Seller')},%20I%20saw%20your%20boosted%20ad%20on%20APM%20and%20want%20to%20buy:%20${encodeURIComponent(item.title || 'Item')}`;
+      const contactHref = apmSafeContactUrl(rawContact, `Hi ${item.seller || 'Seller'}, I saw your boosted ad on APM and want to buy: ${item.title || 'Item'}`);
       const safePrice = Number(item.price) || 0;
-      container.innerHTML = `<div class="relative w-full aspect-square rounded-2xl overflow-hidden mb-3 bg-slate-100 border border-slate-200"><img src="${item.image || 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=800'}" alt="${item.title}" loading="lazy" decoding="async" class="w-full h-full object-cover"></div><h4 class="font-black text-base text-slate-900 mb-1 line-clamp-1">${item.title}</h4><p class="text-xs text-emerald-700 font-extrabold mb-3">RM ${safePrice.toFixed(2)}</p><a href="${contactHref}" target="_blank" onclick="closeRandomBoostPopup()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-lg shadow-emerald-600/30 flex items-center justify-center space-x-2 transition-all"><i class="fa-brands fa-whatsapp text-base"></i><span>BUY NOW !! CLICK TO CHAT</span></a>`;
+      container.innerHTML = `<div class="relative w-full aspect-square rounded-2xl overflow-hidden mb-3 bg-slate-100 border border-slate-200"><img src="${apmEsc(apmSafeImageSrc(item.image))}" alt="${apmEsc(item.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover"></div><h4 class="font-black text-base text-slate-900 mb-1 line-clamp-1">${apmEsc(item.title)}</h4><p class="text-xs text-emerald-700 font-extrabold mb-3">RM ${safePrice.toFixed(2)}</p><a href="${apmEsc(contactHref)}" rel="noopener noreferrer" target="_blank" onclick="closeRandomBoostPopup()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-lg shadow-emerald-600/30 flex items-center justify-center space-x-2 transition-all"><i class="fa-brands fa-whatsapp text-base"></i><span>BUY NOW !! CLICK TO CHAT</span></a>`;
       document.getElementById('randomBoostPopupModal').classList.remove('hidden');
     }
 
@@ -5146,15 +5233,61 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
     // One-off load is no longer needed: listenToListings() is the single live source of truth.
     async function loadListings() { listenToListings(); }
 
-    let unsubscribeClubs = null;
+    // Club privacy: Firestore rules are NOT result filters. Every public query must
+    // explicitly request approved clubs; own/founder records use a separate listener.
+    let apmPublicClubs = [], apmPrivateClubs = [];
+    let apmClubsPublicUnsub = null, apmClubsPrivateUnsub = null;
+    let apmClubsPrivateKey = '', apmClubsPrivateGeneration = 0;
+    let apmClubsPublicError = '', apmClubsPrivateError = '';
+    function apmCombineClubStreams() {
+      const byId = new Map();
+      for (const club of apmPublicClubs) byId.set(club.id, club);
+      for (const club of apmPrivateClubs) byId.set(club.id, club);
+      allClubs = [...byId.values()];
+      renderClubs();
+      if (isFounderUser) { apmRenderFounderReviews(); apmRenderFounderOverview(); }
+    }
     async function loadClubs() {
-      if (unsubscribeClubs) return;
-      unsubscribeClubs = onSnapshot(collection(db, 'clubs'), snapshot => {
-        allClubs = snapshot.docs.map(d => ({ id:d.id, ...d.data() }));
-        // Avoid unnecessary localStorage writes on every product update.
-        renderClubs();
-        if(isFounderUser){apmRenderFounderReviews();apmRenderFounderOverview();}
-      }, err => { console.warn('Clubs sync:', err.code || err.message); unsubscribeClubs=null; });
+      if (!apmClubsPublicUnsub) {
+        // Only approved clubs are available to an unauthenticated visitor.
+        const approved = query(collection(db, 'clubs'), where('status', '==', 'approved'));
+        apmClubsPublicUnsub = onSnapshot(approved, snapshot => {
+          apmClubsPublicError = '';
+          apmPublicClubs = snapshot.docs.map(d => ({...d.data(), id:d.id}));
+          apmCombineClubStreams();
+        }, err => {
+          console.warn('Approved clubs unavailable:', err.code || err.message);
+          apmClubsPublicError = err.code || err.message;
+          apmPublicClubs = [];
+          apmClubsPublicUnsub = null;
+          apmCombineClubStreams();
+        });
+      }
+      const user = auth.currentUser;
+      const key = !user ? 'guest' : (isFounderUser ? 'founder:' : 'owner:') + user.uid;
+      if (apmClubsPrivateKey === key) return;
+      if (apmClubsPrivateUnsub) { apmClubsPrivateUnsub(); apmClubsPrivateUnsub = null; }
+      const generation = ++apmClubsPrivateGeneration;
+      apmClubsPrivateKey = key;
+      apmClubsPrivateError = '';
+      apmPrivateClubs = []; // Do not show private submissions from the last login.
+      apmCombineClubStreams();
+      if (!user) return;
+      const source = isFounderUser ? collection(db, 'clubs') :
+        query(collection(db, 'clubs'), where('ownerUid', '==', user.uid));
+      apmClubsPrivateUnsub = onSnapshot(source, snapshot => {
+        if (generation !== apmClubsPrivateGeneration) return;
+        apmClubsPrivateError = '';
+        apmPrivateClubs = snapshot.docs.map(d => ({...d.data(), id:d.id}));
+        apmCombineClubStreams();
+      }, err => {
+        if (generation !== apmClubsPrivateGeneration) return;
+        console.warn('Own/founder clubs unavailable:', err.code || err.message);
+        apmClubsPrivateError = err.code || err.message;
+        apmPrivateClubs = [];
+        apmClubsPrivateUnsub = null;
+        apmCombineClubStreams();
+      });
     }
 
     let pendingSellersFetch = null;
@@ -5162,7 +5295,14 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
       if (pendingSellersFetch) return pendingSellersFetch;
       pendingSellersFetch = (async () => {
         try {
-          const snapshot=await getDocsFromServer(collection(db, 'verified_sellers'));
+          // Ordinary users can retrieve ONLY their own records; Founders can review all.
+          // Firestore rules enforce access independently of this UI code.
+          const user = auth.currentUser;
+          if (!user) { allSellers=[]; return true; }
+          const source=isFounderUser ? collection(db, 'verified_sellers') :
+            query(collection(db, 'verified_sellers'), where('email', '==', (user.email||'').toLowerCase()));
+          const snapshot=await getDocsFromServer(source);
+          if (auth.currentUser?.uid !== user.uid) return false;
           allSellers=snapshot.docs.map(d=>({ ...d.data(),id:d.id,email:(d.data().email||'').toLowerCase() }));
           sellerProfilesLoadError='';
           syncLocalStorage();
@@ -5185,14 +5325,12 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
 
     window.handleChatClick = async function(id, contactUrl) {
       const targetItem = allListings.find(item => item.id === id);
-      if (targetItem) {
-        targetItem.clicksCount = (targetItem.clicksCount || 0) + 1;
-        try {
-          incrementQuota('write');
-          await updateDoc(doc(db, "listings", id), { clicksCount: increment(1) });
-        } catch(e) {}
-      }
-      window.open(contactUrl, '_blank');
+      // Public browsers cannot safely write analytics counters directly to Firestore.
+      // Use a rate-limited trusted backend for persistent click analytics later.
+      if (targetItem) targetItem.clicksCount = (targetItem.clicksCount || 0) + 1;
+      const safeUrl = apmSafeContactUrl(contactUrl);
+      if (!safeUrl) { alert('This contact link is unavailable or unsafe.'); return; }
+      window.open(safeUrl, '_blank', 'noopener,noreferrer');
     };
 
     window.setCategory = function(cat, btn) {
@@ -5283,19 +5421,19 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
 
     function createSponsoredCardHTML(item, now) {
       const rawContact = item.contact || '';
-      const contactHref = rawContact.startsWith('http') ? rawContact : `https://wa.me/${rawContact.replace(/[^0-9]/g, '')}?text=Hi%20${encodeURIComponent(item.seller || 'Seller')},%20I%20saw%20your%20sponsored%20ad%20on%20APM:%20${encodeURIComponent(item.title || 'Item')}`;
+      const contactHref = apmSafeContactUrl(rawContact, `Hi ${item.seller || 'Seller'}, I saw your sponsored ad on APM: ${item.title || 'Item'}`);
       const safePrice = Number(item.price) || 0;
       const apmSale=apmDiscountDetails(item);
       const diffMs = new Date(item.boostExpiryDate) - now;
       const diffHrs = Math.floor(diffMs / (1000 * 60 * 60));
       const diffMins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
 
-      return `<div class="shrink-0 w-64 sm:w-72 boosted-card rounded-2xl overflow-hidden p-3 flex flex-col justify-between relative shadow-lg"><div><div class="relative w-full h-36 rounded-xl overflow-hidden bg-slate-100 mb-2"><img src="${item.image || 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=800'}" alt="${item.title}" loading="lazy" decoding="async" class="w-full h-full object-cover"><span class="absolute top-2 left-2 bg-amber-500 text-slate-950 font-black text-[8px] py-0.5 px-2 rounded-md uppercase tracking-wider shadow-md"><i class="fa-solid fa-bolt"></i> SPONSORED</span><span class="absolute bottom-2 right-2 bg-slate-900/90 text-amber-400 font-bold text-[9px] py-0.5 px-2 rounded-md shadow-md backdrop-blur-sm"><i class="fa-solid fa-clock"></i> ${diffHrs}h ${diffMins}m</span>${apmSale ? `<span class="apm-sale-tag apm-sale-tag-sponsored">${apmSale.percent}% DISCOUNT</span>` : ''}</div><h4 class="font-black text-xs text-slate-900 truncate mb-0.5">${item.title}</h4><p class="apm-offer-price-tag text-[10px] text-emerald-700 font-extrabold mb-2">${apmDiscountPriceHTML(item)}</p></div><a href="${contactHref}" target="_blank" onclick="handleChatClick('${item.id}', '${contactHref}')" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center space-x-1.5"><i class="fa-brands fa-whatsapp text-sm"></i><span>BUY NOW & CHAT</span></a></div>`;
+      return `<div class="shrink-0 w-64 sm:w-72 boosted-card rounded-2xl overflow-hidden p-3 flex flex-col justify-between relative shadow-lg"><div><div class="relative w-full h-36 rounded-xl overflow-hidden bg-slate-100 mb-2"><img src="${apmEsc(apmSafeImageSrc(item.image))}" alt="${apmEsc(item.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover"><span class="absolute top-2 left-2 bg-amber-500 text-slate-950 font-black text-[8px] py-0.5 px-2 rounded-md uppercase tracking-wider shadow-md"><i class="fa-solid fa-bolt"></i> SPONSORED</span><span class="absolute bottom-2 right-2 bg-slate-900/90 text-amber-400 font-bold text-[9px] py-0.5 px-2 rounded-md shadow-md backdrop-blur-sm"><i class="fa-solid fa-clock"></i> ${diffHrs}h ${diffMins}m</span>${apmSale ? `<span class="apm-sale-tag apm-sale-tag-sponsored">${apmSale.percent}% DISCOUNT</span>` : ''}</div><h4 class="font-black text-xs text-slate-900 truncate mb-0.5">${apmEsc(item.title)}</h4><p class="apm-offer-price-tag text-[10px] text-emerald-700 font-extrabold mb-2">${apmDiscountPriceHTML(item)}</p></div><a href="${apmEsc(contactHref)}" rel="noopener noreferrer" target="_blank" onclick="${apmSafeInlineCall('handleChatClick', item.id, contactHref)}" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center space-x-1.5"><i class="fa-brands fa-whatsapp text-sm"></i><span>BUY NOW & CHAT</span></a></div>`;
     }
 
     function createCardHTML(item) {
       const rawContact = item.contact || '';
-      const contactHref = rawContact.startsWith('http') ? rawContact : `https://wa.me/${rawContact.replace(/[^0-9]/g, '')}?text=Hi%20${encodeURIComponent(item.seller || 'Seller')},%20I%20am%20interested%20in%20your%20listing:%20${encodeURIComponent(item.title || 'Item')}`;
+      const contactHref = apmSafeContactUrl(rawContact, `Hi ${item.seller || 'Seller'}, I am interested in your listing: ${item.title || 'Item'}`);
       const safePrice = Number(item.price) || 0;
       const apmSale=apmDiscountDetails(item);
       const itemSeller = item.seller || 'AIMST Member';
@@ -5308,22 +5446,22 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
       const isRental = item.category === 'rentals';
       const priceUnit = isRental ? '/ day' : '';
 
-      const courseBadge = item.courseNick ? `<span class="absolute top-8 left-2.5 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 text-[8px] font-black uppercase tracking-wider shadow-sm border border-emerald-200">${item.courseNick}</span>` : '';
+      const courseBadge = item.courseNick ? `<span class="absolute top-8 left-2.5 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 text-[8px] font-black uppercase tracking-wider shadow-sm border border-emerald-200">${apmEsc(item.courseNick)}</span>` : '';
 
-      return `<div class="grab-card rounded-2xl overflow-hidden transition-all group flex flex-col justify-between relative text-left"><div><div class="relative w-full aspect-square overflow-hidden bg-slate-100"><img src="${item.image || 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=800'}" alt="${item.title}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300"><span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-white/95 backdrop-blur-md text-[9px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm border border-slate-200">${item.category === 'rentals' ? 'Belongings Rental' : (item.category || 'general')}</span>${courseBadge}${apmSale ? `<span class="apm-sale-tag">${apmSale.percent}% DISCOUNT</span>` : ''}<button onclick="toggleWishlist('${item.id}')" title="Save to Favourite" class="absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-full bg-white/95 backdrop-blur-md shadow-md flex items-center justify-center transition-all hover:scale-110"><i class="fa-solid fa-heart ${isWishlisted ? 'text-rose-500' : 'text-slate-300'} text-xs"></i></button>${(isFounderUser || isOwner) ? `<button onclick="terminateListing('${item.id}')" class="absolute top-11 right-2.5 px-2 py-0.5 rounded-lg bg-rose-600 text-white font-bold text-[9px] shadow-md hover:bg-rose-700 z-10 transition-all">${isFounderUser ? 'TERMINATE' : 'Delete'}</button>` : ''}</div><div class="p-2.5 sm:p-3"><h4 class="font-bold text-xs sm:text-sm text-slate-900 mb-1 line-clamp-2 leading-snug">${item.title || 'Item Title'}</h4><div class="text-[10px] text-slate-500 mb-2 leading-relaxed">${isExpanded || !shouldTruncate ? fullDesc : fullDesc.substring(0, 55) + '...'}${shouldTruncate ? `<button onclick="toggleDescription('${item.id}')" class="text-emerald-700 font-bold hover:underline ml-1 focus:outline-none">${isExpanded ? 'Show Less' : 'Show More'}</button>` : ''}</div><div class="flex items-baseline justify-between mb-1"><div class="flex items-baseline space-x-1"><span class="apm-offer-price-tag">${apmSale ? `<span class="apm-sale-price text-base sm:text-lg">RM ${apmSale.price.toFixed(2)}</span><span class="apm-old-price">RM ${safePrice.toFixed(2)}</span>` : `<span class="text-base sm:text-lg font-black text-emerald-700">RM ${safePrice.toFixed(2)}</span>`}</span>${priceUnit ? `<span class="text-[9px] text-slate-500 font-bold">${priceUnit}</span>` : ''}</div><span class="text-[9px] text-slate-400 flex items-center space-x-1"><i class="fa-solid fa-location-dot text-emerald-500 text-[8px]"></i><span>AIMST</span></span></div></div></div><div class="p-2.5 sm:p-3 pt-0 mt-auto"><div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-[10px]"><span class="text-slate-600 truncate max-w-[50%] font-semibold">${itemSeller}</span><div class="flex items-center space-x-1 shrink-0">${(isOwner || isFounderUser) ? `<button onclick="markItemSold('${item.id}')" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-600 hover:text-white font-bold text-[9px] transition-all border border-slate-200">Sold</button>` : ''}<button onclick="handleChatClick('${item.id}', '${contactHref}')" class="px-2 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 font-bold transition-all border border-slate-200 flex items-center space-x-1 text-[10px] shadow-sm"><i class="fa-brands fa-whatsapp text-xs"></i><span>Chat</span></button><button type="button" onclick="openAPMReportModal('${item.id}')" title="Report unsafe or incorrect listing" aria-label="Report ${apmEsc(item.title||'product')}" class="apm-listing-action"><i class="fa-solid fa-flag"></i></button></div></div></div></div>`;
+      return `<div class="grab-card rounded-2xl overflow-hidden transition-all group flex flex-col justify-between relative text-left"><div><div class="relative w-full aspect-square overflow-hidden bg-slate-100"><img src="${apmEsc(apmSafeImageSrc(item.image))}" alt="${apmEsc(item.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300"><span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-white/95 backdrop-blur-md text-[9px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm border border-slate-200">${item.category === 'rentals' ? 'Belongings Rental' : apmEsc(item.category || 'general')}</span>${courseBadge}${apmSale ? `<span class="apm-sale-tag">${apmSale.percent}% DISCOUNT</span>` : ''}<button onclick="${apmSafeInlineCall('toggleWishlist', item.id)}" title="Save to Favourite" class="absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-full bg-white/95 backdrop-blur-md shadow-md flex items-center justify-center transition-all hover:scale-110"><i class="fa-solid fa-heart ${isWishlisted ? 'text-rose-500' : 'text-slate-300'} text-xs"></i></button>${(isFounderUser || isOwner) ? `<button onclick="${apmSafeInlineCall('terminateListing', item.id)}" class="absolute top-11 right-2.5 px-2 py-0.5 rounded-lg bg-rose-600 text-white font-bold text-[9px] shadow-md hover:bg-rose-700 z-10 transition-all">${isFounderUser ? 'TERMINATE' : 'Delete'}</button>` : ''}</div><div class="p-2.5 sm:p-3"><h4 class="font-bold text-xs sm:text-sm text-slate-900 mb-1 line-clamp-2 leading-snug">${apmEsc(item.title || 'Item Title')}</h4><div class="text-[10px] text-slate-500 mb-2 leading-relaxed">${apmEsc(isExpanded || !shouldTruncate ? fullDesc : fullDesc.substring(0, 55) + '...')}${shouldTruncate ? `<button onclick="${apmSafeInlineCall('toggleDescription', item.id)}" class="text-emerald-700 font-bold hover:underline ml-1 focus:outline-none">${isExpanded ? 'Show Less' : 'Show More'}</button>` : ''}</div><div class="flex items-baseline justify-between mb-1"><div class="flex items-baseline space-x-1"><span class="apm-offer-price-tag">${apmSale ? `<span class="apm-sale-price text-base sm:text-lg">RM ${apmSale.price.toFixed(2)}</span><span class="apm-old-price">RM ${safePrice.toFixed(2)}</span>` : `<span class="text-base sm:text-lg font-black text-emerald-700">RM ${safePrice.toFixed(2)}</span>`}</span>${priceUnit ? `<span class="text-[9px] text-slate-500 font-bold">${priceUnit}</span>` : ''}</div><span class="text-[9px] text-slate-400 flex items-center space-x-1"><i class="fa-solid fa-location-dot text-emerald-500 text-[8px]"></i><span>AIMST</span></span></div></div></div><div class="p-2.5 sm:p-3 pt-0 mt-auto"><div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-[10px]"><span class="text-slate-600 truncate max-w-[50%] font-semibold">${apmEsc(itemSeller)}</span><div class="flex items-center space-x-1 shrink-0">${(isOwner || isFounderUser) ? `<button onclick="${apmSafeInlineCall('markItemSold', item.id)}" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-600 hover:text-white font-bold text-[9px] transition-all border border-slate-200">Sold</button>` : ''}<button onclick="${apmSafeInlineCall('handleChatClick', item.id, contactHref)}" class="px-2 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 font-bold transition-all border border-slate-200 flex items-center space-x-1 text-[10px] shadow-sm"><i class="fa-brands fa-whatsapp text-xs"></i><span>Chat</span></button><button type="button" onclick="${apmSafeInlineCall('openAPMReportModal', item.id)}" title="Report unsafe or incorrect listing" aria-label="Report ${apmEsc(item.title||'product')}" class="apm-listing-action"><i class="fa-solid fa-flag"></i></button></div></div></div></div>`;
     }
 
     window.renderClubs = function() {
       const grid=document.getElementById('clubsGrid');
       const needle=(document.getElementById('apmClubSearch')?.value||'').trim().toLocaleLowerCase();
-      const visible=allClubs.filter(x=>x.status!=='rejected' && x.status!=='terminated' && (x.status!=='pending' || isFounderUser || (auth.currentUser && x.ownerUid===auth.currentUser.uid)))
+      const visible=allClubs.filter(x=>x.status==='approved' || ((x.status==='pending') && (isFounderUser || (auth.currentUser && x.ownerUid===auth.currentUser.uid))))
         .filter(x=>!needle || [x.name,x.category,x.desc].some(value=>String(value||'').toLocaleLowerCase().includes(needle)));
-      if(!visible.length){grid.innerHTML=needle?'<p class="apm-empty-note">No matching clubs found.</p>':'<p class="apm-empty-note">No clubs listed yet. Verified members can suggest a club.</p>';apmRenderFounderReviews();return;}
+      if(!visible.length){grid.innerHTML=apmClubsPublicError?'<p class="apm-empty-note">Clubs cannot load. Check connection and Firestore rules.</p>':needle?'<p class="apm-empty-note">No matching clubs found.</p>':'<p class="apm-empty-note">No clubs listed yet. Verified members can suggest a club.</p>';apmRenderFounderReviews();return;}
       grid.innerHTML=visible.map(club=>{
         const href=apmLinkFor(club.contact);
         const badge=club.status==='pending'?'<span class="apm-review-badge">Awaiting Founder Approval</span>':'';
-        const logo=club.logo?`<img src="${apmEsc(club.logo)}" alt="${apmEsc(club.name)} logo" loading="lazy" decoding="async" class="apm-club-logo">`:'<span class="apm-club-ico"><i class="fa-solid fa-users"></i></span>';
-        return `<article class="grab-card apm-club-card"><div class="apm-club-cover">${logo}</div><div class="apm-club-body"><h4 class="apm-club-name">${apmEsc(club.name)}</h4><p class="apm-community-subtitle">${apmEsc(club.category||'Campus Club')}</p>${club.desc?`<p class="apm-club-desc">${apmEsc(club.desc)}</p>`:''}<div class="apm-community-card-footer">${badge}${isFounderUser?`<div class="apm-card-mod-tools"><button type="button" class="apm-terminate-btn" onclick="apmTerminateCampus('clubs','${apmEsc(club.id)}')"><i class="fa-solid fa-trash-can"></i> Delete Club</button></div>`:''}${href?`<a class="apm-club-contact" rel="noopener noreferrer" target="_blank" href="${apmEsc(href)}">Join / Contact <i class="fa-brands fa-whatsapp"></i></a>`:''}</div></div></article>`;
+        const logo=club.logo?`<img src="${apmEsc(apmSafeImageSrc(club.logo))}" alt="${apmEsc(club.name)} logo" loading="lazy" decoding="async" class="apm-club-logo">`:'<span class="apm-club-ico"><i class="fa-solid fa-users"></i></span>';
+        return `<article class="grab-card apm-club-card"><div class="apm-club-cover">${logo}</div><div class="apm-club-body"><h4 class="apm-club-name">${apmEsc(club.name)}</h4><p class="apm-community-subtitle">${apmEsc(club.category||'Campus Club')}</p>${club.desc?`<p class="apm-club-desc">${apmEsc(club.desc)}</p>`:''}<div class="apm-community-card-footer">${badge}${isFounderUser?`<div class="apm-card-mod-tools"><button type="button" class="apm-terminate-btn" ${apmActionAttrs('apmTerminateCampus','clubs',club.id)}><i class="fa-solid fa-trash-can"></i> Delete Club</button></div>`:''}${href?`<a class="apm-club-contact" rel="noopener noreferrer" target="_blank" href="${apmEsc(href)}">Join / Contact <i class="fa-brands fa-whatsapp"></i></a>`:''}</div></div></article>`;
       }).join('');
       apmRenderFounderReviews();
     };
@@ -5345,8 +5483,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
       const actionBtns=(kind,id,accept,reject)=>{
         const busy=founderActionsRunning.has(kind+':'+id);
         const disabled=busy?'disabled aria-disabled="true"':'';
-        const saved=safe(id);
-        return `<div class="flex shrink-0 gap-1.5"><button ${disabled} onclick="${accept}('${saved}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[10px] font-bold disabled:opacity-50">${busy?'Saving...':'Accept'}</button><button ${disabled} onclick="${reject}('${saved}')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-[10px] font-bold disabled:opacity-50">Reject</button></div>`;
+        return `<div class="flex shrink-0 gap-1.5"><button ${disabled} ${apmActionAttrs(accept,id)} class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[10px] font-bold disabled:opacity-50">${busy?'Saving...':'Accept'}</button><button ${disabled} ${apmActionAttrs(reject,id)} class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-[10px] font-bold disabled:opacity-50">Reject</button></div>`;
       };
       const approvedEmails=new Set(allSellers.filter(s=>s.isVerified===true).map(s=>(s.email||'').toLowerCase()));
       const uniquePending=new Map();
@@ -5355,7 +5492,8 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
         const email=(s.email||'').toLowerCase();
         if (s.isVerified!==false || s.approvalStatus==='rejected' || (email && approvedEmails.has(email))) return;
         const key=email || s.id;
-        if (!uniquePending.has(key)) uniquePending.set(key,s);
+        const previous=uniquePending.get(key);
+        if (!previous || (s.uid && s.id==='seller-'+s.uid && previous.id!==s.id)) uniquePending.set(key,s);
       });
       const pendingStudents=[...uniquePending.values()].filter(s=>
         `${s.username||''} ${s.email||''}`.toLowerCase().includes(studentSearch));
@@ -5370,7 +5508,8 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
         const email=(s.email||'').toLowerCase();
         if (s.proUpgradeStatus!=='pending' || s.tier==='pro' || !s.isVerified) return;
         const key=email || s.id;
-        if (!uniquePro.has(key)) uniquePro.set(key,s);
+        const previous=uniquePro.get(key);
+        if (!previous || (s.uid && s.id==='seller-'+s.uid && previous.id!==s.id)) uniquePro.set(key,s);
       });
       const pendingPro=[...uniquePro.values()].filter(s=>
         `${s.username||''} ${s.email||''}`.toLowerCase().includes(proSearch));
@@ -5387,7 +5526,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
 
       const now=new Date();
       const verifiedByEmail=new Map();
-      allSellers.filter(s=>s.isVerified===true).forEach(s=>{const key=s.email||s.id;if (!verifiedByEmail.has(key)) verifiedByEmail.set(key,s);});
+      allSellers.filter(s=>s.isVerified===true).forEach(s=>{const key=s.email||s.id;const old=verifiedByEmail.get(key);if(!old || (s.uid && s.id==='seller-'+s.uid && old.id!==s.id)) verifiedByEmail.set(key,s);});
       const verified=[...verifiedByEmail.values()].filter(s=>`${s.username||''} ${s.email||''}`.toLowerCase().includes(verifiedSearch));
       tbody.innerHTML=loading?'<tr><td colspan="3" class="p-3 text-slate-500">Loading verified users...</td></tr>':
         sellerProfilesLoadError?'<tr><td colspan="3" class="p-3 text-rose-600">Unable to load verified users from Firebase.</td></tr>':
@@ -5395,7 +5534,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
         verified.map(s=>{
           const isPro=apmPremiumActive(s);
           const tier=isPro?'PREMIUM':'FREE';
-          return `<tr class="border-b border-slate-100"><td class="p-3"><div class="font-bold break-words">${safe(s.username||'Member')}</div><div class="text-[10px] text-slate-500 break-all">${safe(s.email||'')}</div></td><td class="p-3 text-center font-bold">${tier}</td><td class="p-3 text-right"><button onclick="rejectSeller('${safe(s.id)}')" class="rounded-lg bg-rose-600 px-2.5 py-1.5 text-white text-[10px] font-bold">Revoke</button></td></tr>`;
+          return `<tr class="border-b border-slate-100"><td class="p-3"><div class="font-bold break-words">${safe(s.username||'Member')}</div><div class="text-[10px] text-slate-500 break-all">${safe(s.email||'')}</div></td><td class="p-3 text-center font-bold">${tier}</td><td class="p-3 text-right"><button ${apmActionAttrs('rejectSeller',s.id)} class="rounded-lg bg-rose-600 px-2.5 py-1.5 text-white text-[10px] font-bold">Revoke</button></td></tr>`;
         }).join('');
     };
 
@@ -5435,13 +5574,50 @@ Check Firestore Rules and your Founder account permissions.`);
       finally {founderActionsRunning.delete('seller:'+id);queueFounderHubRender();}
     };
 
+    // V5 local candidate: an ordinary seller reserves one of 5 unique slots.
+    // The Firestore server rules require an atomic batch; frontend counters are only UI.
+    async function apmCreateListingWithinQuota(item) {
+      if (isFounderUser) return await addDoc(collection(db, 'listings'), item);
+      const uid = auth.currentUser.uid;
+      for (let s=1; s<=5; s++) {
+        const slotId=String(s);
+        const slotRef=doc(db,'seller_listing_slots',uid,'slots',slotId);
+        const prior=await getDocFromServer(slotRef);
+        if (prior.exists()) continue;
+        const listingRef=doc(collection(db,'listings'));
+        const b=writeBatch(db);
+        b.set(listingRef, {...item, quotaSlot:slotId});
+        b.set(slotRef,{ownerUid:uid,listingId:listingRef.id});
+        // If another tab took this slot meanwhile, the server denies the batch.
+        await b.commit();
+        return listingRef;
+      }
+      throw new Error('Your five Free listing slots are already occupied.');
+    }
+
+    async function apmDeleteListingAndSlot(listingId) {
+      const listingRef=doc(db,'listings',listingId);
+      const snap=await getDocFromServer(listingRef);
+      if (!snap.exists()) throw new Error('Listing not found. Refresh the website.');
+      const data=snap.data();
+      if (data.quotaSlot && data.ownerUid) {
+        const b=writeBatch(db);
+        b.delete(listingRef);
+        b.delete(doc(db,'seller_listing_slots',data.ownerUid,'slots',String(data.quotaSlot)));
+        await b.commit();
+      } else {
+        // Founder-owned items need no slot. Older seller items REQUIRE migration first.
+        await deleteDoc(listingRef);
+      }
+    }
+
     window.terminateListing = async function(id) {
       const item=allListings.find(x=>x.id===id);
       if(!item || (!isAPMOwner(item) && !isFounderUser)) {alert('Only the owner or Founder can remove a listing.');return;}
       if (!confirm("Delete listing?")) return;
       try {
         incrementQuota('delete');
-        await deleteDoc(doc(db, "listings", id));
+        await apmDeleteListingAndSlot(id);
         allListings = allListings.filter(item => item.id !== id);
         renderListings(); renderMyProductsTab(); updateMetrics();
       } catch (e) { alert("Error: " + e.message); }
@@ -5453,7 +5629,7 @@ Check Firestore Rules and your Founder account permissions.`);
       if (!confirm("Mark as sold? This removes the listing and frees its slot.")) return;
       try {
         incrementQuota('delete');
-        await deleteDoc(doc(db, "listings", id));
+        await apmDeleteListingAndSlot(id);
         allListings = allListings.filter(item => item.id !== id);
         soldCount += 1; syncLocalStorage(); renderListings(); renderMyProductsTab(); updateMetrics();
       } catch (e) { alert("Error: " + e.message); }
@@ -5521,7 +5697,7 @@ Check Firestore Rules and your Founder account permissions.`);
 
     window.handleLogin = async function() {
       const email = document.getElementById('loginUser').value.trim().toLowerCase();
-      const pass = document.getElementById('loginPass').value.trim();
+      const pass = document.getElementById('loginPass').value;
       const formatted = email.includes('@') ? email : `${email}@apm.com`;
       try { await signInWithEmailAndPassword(auth, formatted, pass); closeAuthModal(); } catch (err) {
         document.getElementById('loginError').innerText = (err.code==='auth/invalid-email'||!formatted.endsWith('@apm.com')) ? 'Use your APM email: firstname_matrixid@apm.com.' : 'Email or password not recognised. Check your @apm.com account and try again.';
@@ -5613,6 +5789,7 @@ Check Firestore Rules and your Founder account permissions.`);
 
         const file = fileInput.files[0];
         const base64Image = await optimizeAPMImage(file, 900, .75);
+        if(base64Image.length > 780000) throw new Error('Product image is too large after compression. Choose a smaller photo.');
         if(!isFounderUser && apmMyListingCount()>=5)throw new Error('All 5 free listing slots are used.');
 
         const newItem = { 
@@ -5634,14 +5811,16 @@ Check Firestore Rules and your Founder account permissions.`);
         };
 
         incrementQuota('write');
-        const docRef = await addDoc(collection(db, "listings"), newItem);
+        const docRef = await apmCreateListingWithinQuota(newItem);
         newItem.id = docRef.id;
         // onSnapshot publishes this new listing to every connected visitor automatically.
 
         try {
           incrementQuota('write');
           await addDoc(collection(db, "payment_alerts"), {
-            type: "New Product Listing", seller: currentUser, email: currentUserEmail, title: title, amount: price.toFixed(2), createdAt: new Date().toISOString()
+            type: "New Product Listing", seller: currentUser, email: currentUserEmail,
+            uid:auth.currentUser.uid, sellerId:'seller-'+auth.currentUser.uid,
+            listingId:docRef.id, title: title, amount: price.toFixed(2), createdAt: new Date().toISOString()
           });
         } catch(e){}
 
@@ -5705,6 +5884,7 @@ Check Firestore Rules and your Founder account permissions.`);
         if (fileInput.files[0]) {
           const file = fileInput.files[0];
           logo = await optimizeAPMImage(file, 480, .78);
+          if(logo.length > 700000) throw new Error('Club logo is too large after compression. Choose a smaller image.');
         }
 
         const newClub = { name, category, contact, desc, logo, createdBy: currentUser, ownerUid: auth.currentUser.uid, status:'pending', createdAt:new Date().toISOString() };
@@ -5756,11 +5936,14 @@ Check Firestore Rules and your Founder account permissions.`);
       clearTimeout(apmToastTimeout);apmToastTimeout=setTimeout(()=>node.classList.add('hidden'),5000);
     }
     function apmApprovalState(profile) {
+      // Founder identity comes from refreshed Firebase Auth custom claims, not seller records.
+      if (isFounderUser && auth.currentUser) return 'approved';
       if (!profile) return 'pending';
       if (profile.approvalStatus==='rejected') return 'rejected';
       return profile.isVerified===true?'approved':'pending';
     }
     function apmApprovalMessage(profile) {
+      if (isFounderUser && auth.currentUser) return 'Founder account verified. Admin Hub access is enabled.';
       const status=apmApprovalState(profile);
       if(status==='approved') return 'Your APM account has been approved. You can now post up to 5 items for free.';
       if(status==='rejected') return 'Your APM registration was rejected or revoked. Contact the Founder for help.';
@@ -5913,8 +6096,8 @@ Check Firestore Rules and your Founder account permissions.`);
       el.innerHTML=list.map(x=>{
         const link=apmLinkFor(x.contact);
         const pending=x.status==='pending';
-        const founderActions=isFounderUser?`<div class="apm-card-mod-tools">${pending?`<button type="button" class="apm-approve-btn" onclick="apmModerateCampus('campus_events','${apmEsc(x.id)}','approved')"><i class="fa-solid fa-check-circle"></i> Approve</button>`:''}<button type="button" class="apm-terminate-btn" onclick="apmTerminateCampus('campus_events','${apmEsc(x.id)}')"><i class="fa-solid fa-trash-can"></i> Delete Event</button></div>`:'';
-        return `<article class="apm-event-card"><div class="apm-event-cover">${x.poster?`<img class="apm-event-poster" loading="lazy" decoding="async" alt="${apmEsc(x.title||'Event')} poster" src="${apmEsc(x.poster)}">`:'<i class="fa-solid fa-calendar-days apm-event-placeholder" aria-hidden="true"></i>'}</div><div class="apm-event-body"><h4>${apmEsc(x.title||'Campus Event')}</h4><div class="apm-event-time"><i class="fa-solid fa-calendar-day"></i> ${apmEsc(apmFormatDate(x.eventAt))}</div><p class="apm-event-venue"><i class="fa-solid fa-location-dot"></i> ${apmEsc(x.venue||'AIMST')}</p>${x.desc?`<p class="apm-event-desc">${apmEsc(x.desc)}</p>`:''}<div class="apm-community-card-footer">${pending?'<span class="apm-review-badge">Awaiting Approval</span>':''}${founderActions}${link?`<a class="apm-event-link" rel="noopener noreferrer" target="_blank" href="${apmEsc(link)}">Contact Organizer <i class="fa-brands fa-whatsapp"></i></a>`:''}</div></div></article>`;
+        const founderActions=isFounderUser?`<div class="apm-card-mod-tools">${pending?`<button type="button" class="apm-approve-btn" ${apmActionAttrs('apmModerateCampus','campus_events',x.id,'approved')}><i class="fa-solid fa-check-circle"></i> Approve</button>`:''}<button type="button" class="apm-terminate-btn" ${apmActionAttrs('apmTerminateCampus','campus_events',x.id)}><i class="fa-solid fa-trash-can"></i> Delete Event</button></div>`:'';
+        return `<article class="apm-event-card"><div class="apm-event-cover">${x.poster?`<img class="apm-event-poster" loading="lazy" decoding="async" alt="${apmEsc(x.title||'Event')} poster" src="${apmEsc(apmSafeImageSrc(x.poster))}">`:'<i class="fa-solid fa-calendar-days apm-event-placeholder" aria-hidden="true"></i>'}</div><div class="apm-event-body"><h4>${apmEsc(x.title||'Campus Event')}</h4><div class="apm-event-time"><i class="fa-solid fa-calendar-day"></i> ${apmEsc(apmFormatDate(x.eventAt))}</div><p class="apm-event-venue"><i class="fa-solid fa-location-dot"></i> ${apmEsc(x.venue||'AIMST')}</p>${x.desc?`<p class="apm-event-desc">${apmEsc(x.desc)}</p>`:''}<div class="apm-community-card-footer">${pending?'<span class="apm-review-badge">Awaiting Approval</span>':''}${founderActions}${link?`<a class="apm-event-link" rel="noopener noreferrer" target="_blank" href="${apmEsc(link)}">Contact Organizer <i class="fa-brands fa-whatsapp"></i></a>`:''}</div></div></article>`;
       }).join('');
     };
     function apmListenEvents(){
@@ -5968,17 +6151,17 @@ Check Firestore Rules and your Founder account permissions.`);
       document.getElementById('apmClubsPendingCount').textContent=clubs.length;
       document.getElementById('apmEventsPendingCount').textContent=events.length;
       const mkItem=(main,desc,buttons)=>`<div class="apm-founder-review-item"><strong>${apmEsc(main)}</strong><p>${apmEsc(desc)}</p>${buttons}</div>`;
-      document.getElementById('apmFounderReports').innerHTML=reports.length?reports.map(x=>mkItem(x.listingTitle||x.listingId,`${x.reason||'Report'} · ${x.details||'No extra details'} · By: ${x.reporterEmail||'unknown'}`,`<button onclick="apmResolveReport('${apmEsc(x.id)}')">Mark Reviewed</button><button onclick="apmRemoveReportedListing('${apmEsc(x.id)}')">Remove Product</button>`)).join(''):'<p class="apm-empty-note">No pending product reports.</p>';
-      document.getElementById('apmFounderClubReviews').innerHTML=clubs.length?clubs.map(x=>mkItem(x.name,`${x.category||'Club'} · By ${x.createdBy||'member'}`,`<button onclick="apmModerateCampus('clubs','${apmEsc(x.id)}','approved')">Approve</button><button onclick="apmModerateCampus('clubs','${apmEsc(x.id)}','rejected')">Reject</button>`)).join(''):'<p class="apm-empty-note">No pending clubs.</p>';
+      document.getElementById('apmFounderReports').innerHTML=reports.length?reports.map(x=>mkItem(x.listingTitle||x.listingId,`${x.reason||'Report'} · ${x.details||'No extra details'} · By: ${x.reporterEmail||'unknown'}`,`<button ${apmActionAttrs('apmResolveReport',x.id)}>Mark Reviewed</button><button ${apmActionAttrs('apmRemoveReportedListing',x.id)}>Remove Product</button>`)).join(''):'<p class="apm-empty-note">No pending product reports.</p>';
+      document.getElementById('apmFounderClubReviews').innerHTML=apmClubsPrivateError?'<p class="apm-empty-note">Club reviews unavailable. Check Founder permissions.</p>':clubs.length?clubs.map(x=>mkItem(x.name,`${x.category||'Club'} · By ${x.createdBy||'member'}`,`<button ${apmActionAttrs('apmModerateCampus','clubs',x.id,'approved')}>Approve</button><button ${apmActionAttrs('apmModerateCampus','clubs',x.id,'rejected')}>Reject</button>`)).join(''):'<p class="apm-empty-note">No pending clubs.</p>';
       apmRenderFounderManageCampus();
-      document.getElementById('apmFounderEventReviews').innerHTML=events.length?events.map(x=>mkItem(x.title,`${apmFormatDate(x.eventAt)} · ${x.venue||'AIMST'}`,`<button onclick="apmModerateCampus('campus_events','${apmEsc(x.id)}','approved')">Approve</button><button onclick="apmModerateCampus('campus_events','${apmEsc(x.id)}','rejected')">Reject</button>`)).join(''):'<p class="apm-empty-note">No pending events.</p>';
+      document.getElementById('apmFounderEventReviews').innerHTML=events.length?events.map(x=>mkItem(x.title,`${apmFormatDate(x.eventAt)} · ${x.venue||'AIMST'}`,`<button ${apmActionAttrs('apmModerateCampus','campus_events',x.id,'approved')}>Approve</button><button ${apmActionAttrs('apmModerateCampus','campus_events',x.id,'rejected')}>Reject</button>`)).join(''):'<p class="apm-empty-note">No pending events.</p>';
     }
     window.apmResolveReport=async function(id){if(!founderOnlyAction())return;try{await updateDoc(doc(db,'product_reports',id),{status:'resolved',reviewedAt:new Date().toISOString()});apmPilotToast('Report reviewed.');}catch(err){alert('Review failed: '+(err.code||err.message));}};
     window.apmRemoveReportedListing=async function(id){
       if(!founderOnlyAction())return;
       const report=allAPMProductReports.find(x=>x.id===id);if(!report)return;
       if(!confirm('Remove reported product from the marketplace?'))return;
-      try{await deleteDoc(doc(db,'listings',report.listingId));await updateDoc(doc(db,'product_reports',id),{status:'resolved',action:'product_removed',reviewedAt:new Date().toISOString()});apmPilotToast('Product removed and report closed.');}catch(err){alert('Action failed: '+(err.code||err.message));}
+      try{await apmDeleteListingAndSlot(report.listingId);await updateDoc(doc(db,'product_reports',id),{status:'resolved',action:'product_removed',reviewedAt:new Date().toISOString()});apmPilotToast('Product removed and report closed.');}catch(err){alert('Action failed: '+(err.code||err.message));}
     };
     window.apmModerateCampus=async function(coll,id,status){
       if(!founderOnlyAction()||!['clubs','campus_events'].includes(coll)||!['approved','rejected'].includes(status))return;
@@ -6037,7 +6220,7 @@ Check Firestore Rules and your Founder account permissions.`);
       const active=entries.filter(x=>x.status==='approved'||x.status==='pending')
         .sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))).slice(0,70);
       const old=entries.filter(x=>x.status==='terminated');
-      el.innerHTML=(active.length?active.map(x=>`<div class="apm-founder-manage-item"><div><strong>${apmEsc(x.apmName||'Untitled')}</strong><small>${x.kind} · ${apmEsc(x.status||'pending')}</small></div><button class="apm-terminate-btn" type="button" onclick="apmTerminateCampus('${x.apmColl}','${apmEsc(x.id)}')">Terminate</button></div>`).join(''):'<p class="apm-empty-note">No active clubs or events to manage.</p>')
+      el.innerHTML=(active.length?active.map(x=>`<div class="apm-founder-manage-item"><div><strong>${apmEsc(x.apmName||'Untitled')}</strong><small>${x.kind} · ${apmEsc(x.status||'pending')}</small></div><button class="apm-terminate-btn" type="button" ${apmActionAttrs('apmTerminateCampus',x.apmColl,x.id)}>Terminate</button></div>`).join(''):'<p class="apm-empty-note">No active clubs or events to manage.</p>')
         +(old.length?`<button class="apm-old-cleanup-btn" type="button" onclick="apmDeletePastTerminated()"><i class="fa-solid fa-trash-can"></i> Delete ${old.length} old terminated record${old.length===1?'':'s'} permanently</button>`:'');
     }
 
@@ -6049,8 +6232,8 @@ Check Firestore Rules and your Founder account permissions.`);
       document.getElementById('apmAddUniversityBtn')?.classList.toggle('hidden',!primaryFounder());
       const list=apmUniversityEntries.filter(x=>x.status!=='removed').sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
       grid.innerHTML=list.length?list.map(x=>{
-        let href='';try{const url=new URL(x.url);if(url.protocol==='https:')href=url.href;}catch{}
-        return `<article class="apm-resource-card">${x.image?`<img src="${apmEsc(x.image)}" class="apm-resource-image" alt="${apmEsc(x.title||'University link')}" loading="lazy">`:''}<h3>${apmEsc(x.title||'Useful link')}</h3><p>${apmEsc(x.description||'Official university resource')}</p>${href?`<a class="apm-resource-link" href="${apmEsc(href)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Website</a>`:''}${primaryFounder()?`<div class="apm-card-mod-tools"><button type="button" class="apm-terminate-btn" onclick="apmRemoveUniversityLink('${apmEsc(x.id)}')">Remove</button></div>`:''}</article>`;
+        let href='';try{const url=new URL(x.url);if(url.protocol==='https:' && !url.username && !url.password)href=url.href;}catch{}
+        return `<article class="apm-resource-card">${x.image?`<img src="${apmEsc(apmSafeImageSrc(x.image))}" class="apm-resource-image" alt="${apmEsc(x.title||'University link')}" loading="lazy">`:''}<h3>${apmEsc(x.title||'Useful link')}</h3><p>${apmEsc(x.description||'Official university resource')}</p>${href?`<a class="apm-resource-link" href="${apmEsc(href)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Website</a>`:''}${primaryFounder()?`<div class="apm-card-mod-tools"><button type="button" class="apm-terminate-btn" ${apmActionAttrs('apmRemoveUniversityLink',x.id)}>Remove</button></div>`:''}</article>`;
       }).join(''):'<p class="apm-empty-note">No links added yet.</p>';
     }
     function apmListenUniversity(){
@@ -6098,12 +6281,9 @@ Check Firestore Rules and your Founder account permissions.`);
     };
     let apmDailySnapshot={visits:0,uniqueDevices:0},apmOverviewUnsub=null,apmOverviewDay='';
     async function apmRecordVisit(){
-      if(location.protocol==='file:')return;
-      const day=apmMYDate(),key='apm_daily_browser_seen_'+day;
-      let newDevice=false;try{newDevice=localStorage.getItem(key)!=='1';}catch{}
-      try{await setDoc(doc(db,'apm_daily_visits',day),{date:day,visits:increment(1),uniqueDevices:increment(newDevice?1:0),updatedAt:serverTimestamp()},{merge:true});
-        if(newDevice)try{localStorage.setItem(key,'1');}catch{}
-      }catch(ex){console.warn('Daily visitor count unavailable:',ex.code||ex.message);}
+      // Disabled direct client writes: users could forge visit totals or overload Firestore.
+      // Restore counting only via a rate-limited server endpoint or managed analytics.
+      return;
     }
     function apmWatchOverviewDay(){
       if(!isFounderUser || !auth.currentUser)return;
@@ -6267,6 +6447,23 @@ Check Firestore Rules and your Founder account permissions.`);
       badge.innerHTML='<div><span class="apm-gold-kicker">SELLER STOREFRONT</span><h3>Welcome to '+apmEsc(apmShareSeller)+'’s APM shop</h3><p>Browse this seller’s public items below.</p></div><button type="button" onclick="window.location.href=window.location.pathname">Browse All APM</button>';
       document.getElementById('listingsGrid')?.parentNode?.insertBefore(badge,document.getElementById('listingsGrid'));
     }
+
+
+    // PRESENTATION FREE-ONLY PILOT: no Premium/trial/paid boost actions.
+    // Security is enforced by firestore.rules too; browser UI is not an authority.
+    const apmPremiumPaused = () => {
+      const msg = 'Premium, trials and paid boosts are not available during the APM university pilot.';
+      const toast = document.getElementById('apmPilotToast');
+      if (toast) { toast.textContent=msg; toast.classList.remove('hidden'); }
+      else alert(msg);
+    };
+    for (const name of [
+      'requestProUpgrade','requestProUpgradeFromLockedEdit',
+      'approveProUpgrade','rejectProUpgrade',
+      'openUpgradeModal','openAPMPremiumPayment','openAPMPremiumHub',
+      'openBoostBenefitsModal','openBoostDaysModal','openBoostPaymentModal',
+      'apmStartTrial'
+    ]) window[name] = apmPremiumPaused;
 
 </script>
 </body>
