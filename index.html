@@ -2977,12 +2977,53 @@ button[onclick*="openBoostBenefitsModal"] { display:none !important; }
   #apmBottomNav .apm-clean-bottom-nav .nav-bottom-btn span {font-size:9px!important;}
 }
 </style>
+
+<style id="apm-dec03-blue-bg-four-themes">
+/* Soft light-blue page replaces the previous white/grey backdrop. Cards stay white for readability. */
+body.apm-guest {background:linear-gradient(150deg,#e8f7ff 0%,#d8efff 57%,#eaf8ff 100%)!important;}
+body.apm-verified:not(.apm-theme-pink):not(.apm-theme-emerald):not(.apm-theme-orange) {
+  background:linear-gradient(155deg,#e5f5ff 0%,#dceefb 50%,#e7e9ed 100%)!important;
+}
+/* New settings tiles and selectable states. */
+.apm-preview-emerald span:first-child {background:#078564;}
+.apm-preview-emerald span:last-child {background:#d2d7da;}
+.apm-preview-orange span:first-child {background:#f48c35;}
+.apm-preview-orange span:last-child {background:#cfd5d9;}
+.apm-theme-tile[aria-pressed="true"] {outline:2px solid #475569;outline-offset:1px;}
+/* Emerald green + grey: cool, clean and distinct from Gold & Silver. */
+body.apm-verified.apm-theme-emerald {background:linear-gradient(155deg,#d3eee6,#e7f6f3 52%,#d9dfe3 100%)!important;}
+body.apm-verified.apm-theme-emerald :is(header,nav) {background:rgba(231,245,242,.97)!important;border-color:#6eab98!important;}
+body.apm-verified.apm-theme-emerald #viewHome>div:first-child {background:linear-gradient(120deg,#9ddbc9,#eaf7f2,#d1d9df)!important;border-color:#41987d!important;}
+body.apm-verified.apm-theme-emerald :is(.active-tab,.active-pro-tab),
+body.apm-verified.apm-theme-emerald .apm-clean-bottom-nav .nav-bottom-btn.active-tab {background:#a5dfcb!important;border-color:#4ca889!important;box-shadow:inset 0 0 0 1px #4ca889!important;}
+body.apm-verified.apm-theme-emerald :is(#headerAuthBtn,#floatingPostBtn,#apmAddEventBtn,#addClubBtn) {background:#95d5bd!important;border-color:#39896f!important;color:#111!important;}
+body.apm-verified.apm-theme-emerald :is(#installBanner,#liveSyncBanner) {background:linear-gradient(100deg,#cef0e4,#e2e6e9)!important;border-color:#7cbda6!important;}
+body.apm-verified.apm-theme-emerald :is(.apm-settings-card,.grab-card,.apm-event-card,#clubsGrid .apm-club-card,#apmEventsGrid .apm-event-card) {border-color:#b9d5ce!important;}
+body.apm-verified.apm-theme-emerald #apmMoreButton.apm-more-current,
+body.apm-verified.apm-theme-emerald .apm-more-scroll>button[aria-current="page"] {background:#b0e4d0!important;border-color:#399477!important;color:#145c46!important;}
+/* Orange + grey: warm accent with soft neutral surfaces. */
+body.apm-verified.apm-theme-orange {background:linear-gradient(155deg,#f4e2d1,#f8f0e9 47%,#d7dce1 100%)!important;}
+body.apm-verified.apm-theme-orange :is(header,nav) {background:rgba(250,242,232,.97)!important;border-color:#e0a76e!important;}
+body.apm-verified.apm-theme-orange #viewHome>div:first-child {background:linear-gradient(120deg,#ffd1a6,#fff3e5,#cfd6dd)!important;border-color:#e49b54!important;}
+body.apm-verified.apm-theme-orange :is(.active-tab,.active-pro-tab),
+body.apm-verified.apm-theme-orange .apm-clean-bottom-nav .nav-bottom-btn.active-tab {background:#ffd2a7!important;border-color:#d68a45!important;box-shadow:inset 0 0 0 1px #d68a45!important;}
+body.apm-verified.apm-theme-orange :is(#headerAuthBtn,#floatingPostBtn,#apmAddEventBtn,#addClubBtn) {background:#ffba78!important;border-color:#db8c42!important;color:#111!important;}
+body.apm-verified.apm-theme-orange :is(#installBanner,#liveSyncBanner) {background:linear-gradient(100deg,#ffe3c3,#e2e6e9)!important;border-color:#e7b480!important;}
+body.apm-verified.apm-theme-orange :is(.apm-settings-card,.grab-card,.apm-event-card,#clubsGrid .apm-club-card,#apmEventsGrid .apm-event-card) {border-color:#e4cabb!important;}
+body.apm-verified.apm-theme-orange #apmMoreButton.apm-more-current,
+body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] {background:#ffe0b6!important;border-color:#d9944d!important;color:#88480b!important;}
+/* Keep community links readable on all themes. */
+#clubsGrid .apm-club-contact,#apmEventsGrid .apm-event-link {color:#111!important;}
+@media(max-width:370px){.apm-theme-choices{gap:7px}.apm-theme-tile{padding:7px;min-height:99px;font-size:11px;}}
+</style>
+
 </head>
 
 
 
 <body id="appBodyTag" data-apm-tab="home" class="apm-splash-active apm-guest min-h-screen font-sans selection:bg-amber-400 selection:text-slate-950 pb-32">
 
+  <!-- Dec 2026 UI update: WhatsApp group links + four account themes + blue canvas. -->
   <!-- APM cinematic shopping intro, assembled from independent continuously animated layers. -->
   <div id="apmLaunchSplash" role="region" aria-label="AIMST Prestige Market opening animation">
     <div class="intro-stage">
@@ -3352,6 +3393,8 @@ button[onclick*="openBoostBenefitsModal"] { display:none !important; }
         <div class="apm-theme-choices" role="group" aria-label="Theme choices">
           <button id="apmThemeGold" type="button" onclick="apmSetTheme('gold')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-gold"><span></span><span></span></span><strong>Gold &amp; Silver</strong></button>
           <button id="apmThemePink" type="button" onclick="apmSetTheme('pink')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-pink"><span></span><span></span></span><strong>Pink &amp; White</strong></button>
+          <button id="apmThemeEmerald" type="button" onclick="apmSetTheme('emerald')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-emerald"><span></span><span></span></span><strong>Emerald Green &amp; Grey</strong></button>
+          <button id="apmThemeOrange" type="button" onclick="apmSetTheme('orange')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-orange"><span></span><span></span></span><strong>Orange &amp; Grey</strong></button>
         </div>
         <p id="apmThemeNote" class="apm-setting-hint">Guests use the green and light-blue theme.</p>
       </div>
@@ -4442,10 +4485,16 @@ button[onclick*="openBoostBenefitsModal"] { display:none !important; }
       const selected=approved?window.apmGetCurrentTheme():'green';
       document.getElementById('apmThemeGold').setAttribute('aria-pressed',String(selected==='gold'));
       document.getElementById('apmThemePink').setAttribute('aria-pressed',String(selected==='pink'));
+      document.getElementById('apmThemeEmerald').setAttribute('aria-pressed',String(selected==='emerald'));
+      document.getElementById('apmThemeOrange').setAttribute('aria-pressed',String(selected==='orange'));
       document.getElementById('apmThemeNote').textContent=approved?'Choose your preferred colours.':'Only verified sellers can choose themes.';
     };
-    window.apmGetCurrentTheme=function(){if(!currentUserEmail)return 'green';return localStorage.getItem('apm_seller_theme_'+currentUserEmail)==='pink'?'pink':'gold';};
-    window.apmSetTheme=function(theme){if(!auth.currentUser||!currentUser)return apmPilotToast('Themes are for verified sellers.');if(!['pink','gold'].includes(theme))return;localStorage.setItem('apm_seller_theme_'+currentUserEmail,theme);applyUserTheme(false);window.apmRenderSettings();};
+    window.apmGetCurrentTheme=function(){
+      if(!currentUserEmail)return 'green';
+      const saved=localStorage.getItem('apm_seller_theme_'+currentUserEmail);
+      return ['pink','gold','emerald','orange'].includes(saved)?saved:'gold';
+    };
+    window.apmSetTheme=function(theme){if(!auth.currentUser||!currentUser)return apmPilotToast('Themes are for verified sellers.');if(!['pink','gold','emerald','orange'].includes(theme))return;localStorage.setItem('apm_seller_theme_'+currentUserEmail,theme);applyUserTheme(false);window.apmRenderSettings();};
 
     function updateNavTabVisuals() {
       const isLogged=!!currentUser;
@@ -4531,12 +4580,41 @@ button[onclick*="openBoostBenefitsModal"] { display:none !important; }
     function apmValidPhone60(value) {
       return /^601[0-9]{8,9}$/.test(String(value ?? '').trim());
     }
+    // One canonical converter for both saving and rendering club / event WhatsApp links.
+    // Users often copy group invitations without the https:// prefix or with explanatory text.
+    // Only trusted WhatsApp hosts and strict Malaysian 60-prefixed numbers are accepted.
+    function apmCommunityWhatsAppHref(raw) {
+      const value = String(raw ?? '').trim().replace(/&amp;/gi, '&');
+      if (apmValidPhone60(value)) return 'https://wa.me/' + value;
+      const found = value.match(/(?:https?:\/\/)?(?:www\.)?(?:chat\.whatsapp\.com|wa\.me|api\.whatsapp\.com)\/[^\s<>'"\u201c\u201d]+/i);
+      if (!found) return '';
+      const candidate = found[0].replace(/[),.;!]+$/, '');
+      let parsed;
+      try { parsed = new URL(/^https?:\/\//i.test(candidate) ? candidate : 'https://' + candidate); }
+      catch (_) { return ''; }
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+      if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) return '';
+      if (host === 'chat.whatsapp.com') {
+        if (!/^\/[a-z0-9_-]{10,}\/?$/i.test(parsed.pathname)) return '';
+        parsed.protocol = 'https:';
+        parsed.hostname = 'chat.whatsapp.com';
+        parsed.hash = '';
+        return parsed.href;
+      }
+      if (host === 'wa.me') {
+        const digits = parsed.pathname.replace(/^\/|\/$/g, '');
+        if (!apmValidPhone60(digits)) return '';
+        return 'https://wa.me/' + digits;
+      }
+      if (host === 'api.whatsapp.com' && parsed.pathname === '/send') {
+        const digits = parsed.searchParams.get('phone') || '';
+        return apmValidPhone60(digits) ? 'https://wa.me/' + digits : '';
+      }
+      return '';
+    }
     function apmValidWhatsAppContact(value, allowGroupLink = false) {
-      const v = String(value ?? '').trim();
-      if (apmValidPhone60(v)) return true;
-      if (allowGroupLink && /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{10,}(?:\?[A-Za-z0-9_=&%-]*)?$/i.test(v)) return true;
-      const direct = v.match(/^https:\/\/wa\.me\/(601[0-9]{8,9})(?:\?[A-Za-z0-9_=&%-]*)?$/i);
-      return allowGroupLink && !!direct && apmValidPhone60(direct[1]);
+      if (apmValidPhone60(value)) return true;
+      return allowGroupLink && !!apmCommunityWhatsAppHref(value);
     }
     function apmSafeContactUrl(raw, message = '') {
       const value = String(raw ?? '').trim();
@@ -4674,8 +4752,11 @@ button[onclick*="openBoostBenefitsModal"] { display:none !important; }
       document.body.classList.toggle('apm-verified', !!currentUser && !!auth.currentUser);
       document.body.classList.toggle('apm-guest', !currentUser || !auth.currentUser);
       const selectedTheme=(currentUser && auth.currentUser)?window.apmGetCurrentTheme?.():'green';
-      document.body.classList.toggle('apm-theme-pink',selectedTheme==='pink');
-      const meta=document.getElementById('metaThemeColor');if(meta)meta.content=selectedTheme==='pink'?'#f472b6':(selectedTheme==='gold'?'#d2ac50':'#059669');
+      for (const theme of ['pink','emerald','orange']) {
+        document.body.classList.toggle('apm-theme-'+theme, selectedTheme===theme);
+      }
+      const apmThemeMeta={pink:'#f472b6',gold:'#d2ac50',emerald:'#047857',orange:'#ea580c',green:'#059669'};
+      const meta=document.getElementById('metaThemeColor');if(meta)meta.content=apmThemeMeta[selectedTheme]||apmThemeMeta.green;
       window.apmUpdatePremiumEntry?.();
       const banner = document.getElementById('installBanner');
       const subTitle = document.getElementById('navSubTitle');
@@ -4732,7 +4813,7 @@ button[onclick*="openBoostBenefitsModal"] { display:none !important; }
         if (welcomeBadgeDiv) welcomeBadgeDiv.className = "inline-block px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs sm:text-sm border border-emerald-200";
         if (welcomeStartBtn) welcomeStartBtn.className = "relative z-10 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-xl shadow-emerald-600/20 flex items-center justify-center space-x-3 transition-all hover:scale-[1.02]";
       }
-      if (metaThemeColor) metaThemeColor.content = currentUser ? '#c89b35' : '#059669';
+      if (metaThemeColor) metaThemeColor.content = apmThemeMeta[selectedTheme] || apmThemeMeta.green;
     }
 
     function sanitizeInput(str) {
@@ -5935,7 +6016,7 @@ Check Firestore Rules and your Founder account permissions.`);
       const submitBtn = document.getElementById('saveClubSubmitBtn');
       const name = sanitizeInput(document.getElementById('clubName').value);
       const category = sanitizeInput(document.getElementById('clubCategory').value);
-      const contact = sanitizeInput(document.getElementById('clubContact').value);
+      const contact = document.getElementById('clubContact').value.trim();
       const desc = sanitizeInput(document.getElementById('clubDesc').value);
       const fileInput = document.getElementById('clubLogoFile');
       if (!apmValidWhatsAppContact(contact, true)) {
@@ -6140,8 +6221,7 @@ Check Firestore Rules and your Founder account permissions.`);
       finally{btn.disabled=false;}
     };
     function apmLinkFor(contact){
-      const v=String(contact||'').trim();if(/^https:\/\/(wa\.me|chat\.whatsapp\.com|api\.whatsapp\.com)\//i.test(v))return v;
-      const tel=v.replace(/[^0-9]/g,'');return tel.length>=9 && tel.length<=15?'https://wa.me/'+tel:'';
+      return apmCommunityWhatsAppHref(contact);
     }
     function apmFormatDate(date){try{return new Date(date).toLocaleString('en-MY',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});}catch{return 'Date unavailable';}}
     // Public event stream never needs private/pending event documents.
