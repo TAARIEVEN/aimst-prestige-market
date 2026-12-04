@@ -1,0 +1,477 @@
+rules_version = '2';
+
+// APM PRESENTATION — FREE ONLY — LOCAL TEST CANDIDATE, December 2026.
+// NEVER publish directly. Run emulator and reconcile with real data and UI first.
+// REVIEW AND TEST IN FIREBASE EMULATOR BEFORE PUBLISHING.
+// LIMIT: Free sellers use five exclusive slot claims atomically with listing changes.
+// IMPORTANT: EXISTING seller listings must be backfilled and audited before production.
+// Migration to verified_sellers/seller-<Firebase Auth UID> is required for old accounts.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function loggedIn() {
+      return request.auth != null;
+    }
+
+    // Only Firebase Admin SDK can issue these claims. A Firestore isFounder field is NOT authority.
+    function founder() {
+      return loggedIn()
+        && request.auth.token.founder == true
+        && request.auth.token.admin == true;
+    }
+
+    function ownEmail(data) {
+      return loggedIn()
+        && data.get('email', '') == request.auth.token.email;
+    }
+
+    function ownSeller(data) {
+      return loggedIn() && (
+        data.get('uid', '') == request.auth.uid || ownEmail(data)
+      );
+    }
+
+    function canonicalSeller() {
+      let sellerDocId = 'seller-' + request.auth.uid;
+      return /databases/$(database)/documents/verified_sellers/$(sellerDocId);
+    }
+
+    function verifiedSeller() {
+      return loggedIn()
+        && exists(canonicalSeller())
+        && get(canonicalSeller()).data.uid == request.auth.uid
+        && get(canonicalSeller()).data.email == request.auth.token.email
+        && get(canonicalSeller()).data.isVerified == true
+        && get(canonicalSeller()).data.get('approvalStatus', 'pending') == 'approved';
+    }
+
+    function verifiedOrFounder() {
+      return founder() || verifiedSeller();
+    }
+
+    function ownListing(data) {
+      return loggedIn() && data.get('ownerUid', '') == request.auth.uid;
+    }
+
+    function ownPublicSubmission(data) {
+      return loggedIn() && data.get('ownerUid', '') == request.auth.uid;
+    }
+
+    function changedOnly(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+
+    // Premium privileges must come from the canonical profile, never from page UI.
+    // The Founder writes proExpiryAt as a Firestore Timestamp; old proExpiryDate
+    // ISO strings are retained for display but are NOT an authorization source.
+    // Presentation pilot: no Premium privileges (including old paid/trial metadata).
+    function activePremiumSeller() {
+      return false;
+    }
+
+    // Promotions use a validated 0-90 whole-number discount and optional date.
+    function validPromotion() {
+      return request.resource.data.get('promotionPercent', -1) is int
+        && request.resource.data.promotionPercent >= 0
+        && request.resource.data.promotionPercent <= 90
+        && (
+          request.resource.data.get('promotionEndsAt', null) == null
+          || (
+            request.resource.data.promotionEndsAt is string
+            && request.resource.data.promotionEndsAt.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          )
+        );
+    }
+
+    // V5: quota slots are unique documents. Each Free seller has exactly 5 usable IDs.
+    // A listing and its slot claim must be created/deleted in the SAME batch.
+    // This is a hard limit even when the browser is modified or requests are concurrent.
+    function freeSlot(slotId) {
+      return slotId in ['1', '2', '3', '4', '5'];
+    }
+
+    function slotPath(uid, slotId) {
+      return /databases/$(database)/documents/seller_listing_slots/$(uid)/slots/$(slotId);
+    }
+
+    function listingPath(listingId) {
+      return /databases/$(database)/documents/listings/$(listingId);
+    }
+
+    function slotClaimedForCreate(listingId) {
+      let slotId = request.resource.data.get('quotaSlot', '');
+      let p = slotPath(request.auth.uid, slotId);
+      return freeSlot(slotId)
+        && !exists(p)
+        && getAfter(p).data.ownerUid == request.auth.uid
+        && getAfter(p).data.listingId == listingId;
+    }
+
+    function slotReleasedForDelete(listingId) {
+      let slotId = resource.data.get('quotaSlot', '');
+      let p = slotPath(request.auth.uid, slotId);
+      return freeSlot(slotId)
+        && exists(p)
+        && get(p).data.ownerUid == request.auth.uid
+        && get(p).data.listingId == listingId
+        && !existsAfter(p);
+    }
+
+    // Stage 4: strict bounds on client-controlled data (still NOT HTML sanitization).
+    function textAtMost(data, key, maxLen) {
+      return data.get(key, '') is string && data.get(key, '').size() <= maxLen;
+    }
+    function requiredText(data, key, maxLen) {
+      return textAtMost(data, key, maxLen) && data.get(key, '').size() > 0;
+    }
+    function imageData(data, key, maxLen) {
+      return textAtMost(data, key, maxLen)
+        && (data.get(key, '') == ''
+          || data.get(key, '').matches('data:image/(jpeg|png|webp);base64,.*'));
+    }
+    function validListingCore() {
+      let d = request.resource.data;
+      return requiredText(d, 'title', 130)
+        && d.get('price', -1) is number && d.price >= 0 && d.price <= 1000000
+        && textAtMost(d, 'category', 80)
+        && textAtMost(d, 'courseId', 100)
+        && textAtMost(d, 'courseName', 140)
+        && textAtMost(d, 'courseNick', 100)
+        && textAtMost(d, 'contact', 250)
+        && textAtMost(d, 'desc', 3000)
+        && textAtMost(d, 'seller', 120)
+        && textAtMost(d, 'createdAt', 50)
+        && imageData(d, 'image', 780000)
+        && d.get('ownerUid', '') is string
+        && d.get('sellerId', '') is string
+        && d.get('isDisabled', false) is bool
+        && d.get('isBoosted', false) is bool;
+    }
+    function validClubSubmission() {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'name','category','contact','desc','logo','createdBy','ownerUid',
+          'status','createdAt'
+        ])
+        && requiredText(d, 'name', 120)
+        && requiredText(d, 'category', 80)
+        && textAtMost(d, 'contact', 250)
+        && textAtMost(d, 'desc', 3000)
+        && imageData(d, 'logo', 700000)
+        && requiredText(d, 'createdBy', 120)
+        && textAtMost(d, 'createdAt', 50);
+    }
+    function validEventSubmission() {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'poster','title','eventAt','venue','contact','desc',
+          'createdBy','ownerUid','status','createdAt'
+        ])
+        && requiredText(d, 'title', 90)
+        && requiredText(d, 'eventAt', 50)
+        && requiredText(d, 'venue', 90)
+        && requiredText(d, 'contact', 180)
+        && textAtMost(d, 'desc', 500)
+        && requiredText(d, 'createdBy', 120)
+        && textAtMost(d, 'createdAt', 50)
+        && imageData(d, 'poster', 650000);
+    }
+    // Frontend alerts are requests, never proof of payment or verification.
+    function validPaymentAlert(alertId) {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'type','sellerId','uid','seller','email','title','listingId',
+          'amount','status','createdAt'
+        ])
+        && d.get('email', '') == request.auth.token.email
+        && d.get('status', 'pending') == 'pending'
+        && requiredText(d, 'type', 60)
+        && d.type in [
+          'New Student Verification','New Product Listing'
+        ]
+        && textAtMost(d, 'seller', 120)
+        && textAtMost(d, 'title', 130)
+        && textAtMost(d, 'amount', 32)
+        && textAtMost(d, 'createdAt', 50)
+        && textAtMost(d, 'listingId', 200)
+        && textAtMost(d, 'sellerId', 160)
+        && textAtMost(d, 'uid', 160)
+        && d.get('uid', request.auth.uid) == request.auth.uid
+        && d.get('sellerId', 'seller-' + request.auth.uid) == 'seller-' + request.auth.uid
+        && (
+           (d.type == 'New Student Verification'
+             && alertId == 'registration-' + request.auth.uid
+             && d.get('uid', '') == request.auth.uid
+             && d.get('sellerId', '') == 'seller-' + request.auth.uid
+             && exists(canonicalSeller())
+             && get(canonicalSeller()).data.uid == request.auth.uid
+             && get(canonicalSeller()).data.email == request.auth.token.email
+             && get(canonicalSeller()).data.get('approvalStatus', '') == 'pending'
+             && get(canonicalSeller()).data.isVerified == false)
+           || (d.type == 'New Product Listing'
+             && requiredText(d, 'listingId', 200)
+             && alertId == 'listing-' + d.listingId
+             && exists(listingPath(d.listingId))
+             && get(listingPath(d.listingId)).data.ownerUid == request.auth.uid
+             && d.get('title', '') == get(listingPath(d.listingId)).data.title)
+          || (d.type == 'Ad Boost'
+            && requiredText(d, 'listingId', 200)
+            && exists(listingPath(d.listingId))
+            && get(listingPath(d.listingId)).data.ownerUid == request.auth.uid
+            && get(listingPath(d.listingId)).data.get('boostStatus', '') == 'pending')
+          || (d.type == 'Premium Upgrade'
+            && d.get('sellerId','') == 'seller-' + request.auth.uid
+            && exists(canonicalSeller())
+            && get(canonicalSeller()).data.get('proUpgradeStatus','') == 'pending')
+        );
+    }
+    function validProductReport() {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'listingId','listingTitle','ownerUid','reporterUid',
+          'reporterEmail','reason','details','status','createdAt'
+        ])
+        && requiredText(d,'listingId',200)
+        && textAtMost(d,'listingTitle',140)
+        && requiredText(d,'ownerUid',160)
+        && requiredText(d,'reason',120)
+        && textAtMost(d,'details',600)
+        && textAtMost(d,'createdAt',50)
+        && d.get('status','') == 'pending'
+        && exists(listingPath(d.listingId))
+        && get(listingPath(d.listingId)).data.ownerUid == d.ownerUid;
+    }
+    // Prevent Founder moderation from orphaning a Free Seller's slot record.
+    // Any exceptional orphan repair must use a carefully audited trusted admin script.
+    function slotReleasedForOwnerDelete(listingId) {
+      let slotId = resource.data.get('quotaSlot', '');
+      let uid = resource.data.get('ownerUid', '');
+      let p = slotPath(uid, slotId);
+      return freeSlot(slotId)
+        && exists(p)
+        && get(p).data.ownerUid == uid
+        && get(p).data.listingId == listingId
+        && !existsAfter(p);
+    }
+    function founderDeleteListingAllowed(listingId) {
+      return founder()
+        && (!resource.data.keys().hasAny(['quotaSlot'])
+          || slotReleasedForOwnerDelete(listingId));
+    }
+
+    // Stage 6: immutable versioned acceptance receipt for NEW pending registrations.
+    // IMPORTANT: Version below is a REVIEW DRAFT PLACEHOLDER, NOT publication approval.
+    // Existing approved and pending accounts remain unchanged; no retroactive false consent.
+    function currentPolicyVersion() {
+      return 'APM-TERMS-PRIVACY-REVIEW-2026-12-04-V1';
+    }
+
+    function acceptancePath(uid) {
+      return /databases/$(database)/documents/policy_acceptances/$(uid)/versions/$(currentPolicyVersion());
+    }
+
+    function registrationHasAtomicConsent(uid) {
+      let p = acceptancePath(uid);
+      return !exists(p)
+        && getAfter(p).data.uid == uid
+        && getAfter(p).data.policyVersion == currentPolicyVersion();
+    }
+
+    match /policy_acceptances/{uid}/versions/{versionId} {
+      allow get: if loggedIn() && (request.auth.uid == uid || founder());
+      allow list: if founder();
+      allow create: if loggedIn()
+        && request.auth.uid == uid
+        && versionId == currentPolicyVersion()
+        && request.resource.data.keys().hasOnly(['uid','policyVersion','acceptedAt'])
+        && request.resource.data.keys().hasAll(['uid','policyVersion','acceptedAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.policyVersion == versionId
+        && request.resource.data.acceptedAt == request.time
+        // A receipt must accompany an existing or same-batch pending profile.
+        && getAfter(canonicalSeller()).data.uid == uid;
+      // No client (even a Founder) can edit or erase receipt history.
+      allow update, delete: if false;
+    }
+
+    // Stage 7: account deletion REQUESTS ONLY. Actual deletion requires verified
+    // Founder review and a separate trusted administrative process.
+    match /account_deletion_requests/{uid} {
+      allow get: if loggedIn() && (request.auth.uid == uid || founder());
+      allow list: if founder();
+      allow create: if loggedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'status', 'requestedAt'])
+        && request.resource.data.keys().hasAll(['uid', 'status', 'requestedAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.requestedAt == request.time;
+      // No client can silently withdraw, forge a completion, or erase a request.
+      allow update, delete: if false;
+    }
+
+    // 1. Sellers: can register pending; ONLY Founders can approve, revoke, or grant paid access.
+    match /verified_sellers/{sellerId} {
+      allow get, list: if founder() || ownSeller(resource.data);
+
+      allow create: if founder() || (
+        loggedIn()
+        && sellerId == 'seller-' + request.auth.uid
+        && request.resource.data.id == sellerId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.isVerified == false
+        && request.resource.data.approvalStatus == 'pending'
+        && request.resource.data.tier == 'free'
+        && registrationHasAtomicConsent(request.auth.uid)
+        && request.resource.data.keys().hasOnly([
+          'id', 'uid', 'username', 'email', 'isVerified',
+          'approvalStatus', 'tier', 'createdAt'
+        ])
+        && requiredText(request.resource.data, 'username', 120)
+        && textAtMost(request.resource.data, 'createdAt', 50)
+      );
+
+      // Premium upgrades and trials are disabled for the free university pilot.
+      allow update: if founder();
+      allow delete: if founder();
+    }
+
+    // 2. Listings: public browsing; authenticated verified seller owns creation and edits.
+    match /listings/{listingId} {
+      allow get, list: if true;
+      allow create: if (founder()
+        && !request.resource.data.keys().hasAny(['quotaSlot'])) || (
+        verifiedSeller()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.sellerId == 'seller-' + request.auth.uid
+        && request.resource.data.isDisabled == false
+        && request.resource.data.isBoosted == false
+        && slotClaimedForCreate(listingId)
+        && request.resource.data.keys().hasOnly([
+          'title', 'category', 'courseId', 'courseName', 'courseNick',
+          'price', 'contact', 'image', 'desc', 'seller', 'ownerUid',
+          'sellerId', 'isDisabled', 'isBoosted', 'createdAt', 'quotaSlot'
+        ])
+        && validListingCore()
+      );
+      allow update: if (founder()
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.get('sellerId','') == resource.data.get('sellerId','')
+        && request.resource.data.get('quotaSlot','') == resource.data.get('quotaSlot','')) || (
+        verifiedSeller() && ownListing(resource.data)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.sellerId == resource.data.sellerId
+        && request.resource.data.get('quotaSlot', '') == resource.data.get('quotaSlot', '')
+        && validListingCore()
+        && changedOnly(['title', 'price', 'contact', 'desc'])
+        && request.resource.data.price is number
+        && request.resource.data.price >= 0
+      );
+      allow delete: if founderDeleteListingAllowed(listingId) || (
+        verifiedSeller() && ownListing(resource.data)
+        && slotReleasedForDelete(listingId)
+      );
+    }
+
+    // Slot claims are separate from listings; sellers CANNOT forge a counter.
+    // The only accepted create/delete is paired with its corresponding listing.
+    match /seller_listing_slots/{uid}/slots/{slotId} {
+      allow get, list: if founder() || (loggedIn() && request.auth.uid == uid);
+      allow create: if loggedIn()
+        && verifiedSeller()
+        && request.auth.uid == uid
+        && freeSlot(slotId)
+        && request.resource.data.keys().hasOnly(['ownerUid', 'listingId'])
+        && request.resource.data.ownerUid == uid
+        && request.resource.data.listingId is string
+        && !exists(listingPath(request.resource.data.listingId))
+        && getAfter(listingPath(request.resource.data.listingId)).data.ownerUid == uid
+        && getAfter(listingPath(request.resource.data.listingId)).data.sellerId == 'seller-' + uid
+        && getAfter(listingPath(request.resource.data.listingId)).data.quotaSlot == slotId;
+      allow update: if false;
+      allow delete: if loggedIn()
+        && (founder() || (verifiedSeller() && request.auth.uid == uid))
+        && freeSlot(slotId)
+        && resource.data.ownerUid == uid
+        && resource.data.listingId is string
+        && exists(listingPath(resource.data.listingId))
+        && get(listingPath(resource.data.listingId)).data.ownerUid == uid
+        && get(listingPath(resource.data.listingId)).data.quotaSlot == slotId
+        && !existsAfter(listingPath(resource.data.listingId));
+    }
+
+    // 3. Clubs: public queries require status == 'approved'.
+    // Owners can read their own pending submissions; Founders can review all.
+    // The browser must use filtered queries: Firestore rules are not filters.
+    match /clubs/{clubId} {
+      allow get, list: if founder()
+        || resource.data.status == 'approved'
+        || ownPublicSubmission(resource.data);
+      allow create: if verifiedOrFounder()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && validClubSubmission();
+      allow update, delete: if founder();
+    }
+
+    // 4. Events: published events are public; users may view only own unpublished events.
+    match /campus_events/{eventId} {
+      allow get, list: if founder()
+        || resource.data.status == 'approved'
+        || ownPublicSubmission(resource.data);
+      allow create: if (founder()
+        && !request.resource.data.keys().hasAny(['quotaSlot'])) || (
+        verifiedSeller()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && validEventSubmission()
+      );
+      allow update, delete: if founder();
+    }
+
+    // 5. Founder-only Wall of Fame editing.
+    match /contributors/{contributorId} {
+      allow read: if true;
+      allow create, update, delete: if founder();
+    }
+
+    // 6. User-generated payment/registration notifications are WRITE-ONLY for sellers.
+    match /payment_alerts/{alertId} {
+      allow get, list: if founder();
+      allow create: if loggedIn() && validPaymentAlert(alertId);
+      allow update, delete: if founder();
+    }
+
+    // 7. Reports go privately to Founders; a reporting user cannot resolve their own report.
+    match /product_reports/{reportId} {
+      allow get, list: if founder();
+      allow create: if verifiedSeller()
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.reporterEmail == request.auth.token.email
+        && validProductReport();
+      allow update, delete: if founder();
+    }
+
+    // 8. University links: everyone can read, only Founder can change.
+    match /university_resources/{resourceId} {
+      allow read: if true;
+      allow create, update, delete: if founder();
+    }
+
+    // 9. Visit metrics: server-writable only; browser writes can be forged or spammed.
+    match /apm_daily_visits/{dayId} {
+      allow get, list: if founder();
+      allow create, update, delete: if false;
+    }
+
+    // 10. Legacy members: DENY client access (contains old plaintext 'pass' field).
+    match /members/{memberId} {
+      allow read, write: if false;
+    }
+
+    // All unknown collections and nested subcollections denied by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
