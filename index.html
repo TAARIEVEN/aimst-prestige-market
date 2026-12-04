@@ -2299,23 +2299,54 @@
   </style>
 
 
-  <!-- APM Stage 8.1: silent autoplay, optional tap-enabled embedded MP4 audio; no Firebase change. -->
+  <!-- APM intro/UI alignment update: no changes to Firebase, authentication or marketplace data. -->
   <style id="apmLaunchSplashStyles">
-    body.apm-splash-active { overflow:hidden !important; }
-    #apmLaunchSplash { position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:#081324;color:#fff;opacity:1;visibility:visible;transition:opacity .3s ease,visibility .3s ease; }
-    #apmLaunchSplash.apm-launch-finish { opacity:0;visibility:hidden;pointer-events:none; }
-    #apmLaunchSplash .apm-video-intro {position:relative;width:100%;height:100%;height:100dvh;background:#081324;display:grid;place-items:center;}
-    #apmLaunchSplash .apm-video-intro video {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .2s ease;background:#081324;}
-    #apmLaunchSplash.apm-video-ready .apm-video-intro video {opacity:1;}
-    #apmLaunchSplash .apm-intro-poster {display:grid;place-items:center;gap:10px;text-align:center;max-width:100%;padding:24px;}
-    #apmLaunchSplash.apm-video-ready .apm-intro-poster {display:none;}
-    #apmLaunchSplash .apm-intro-poster strong {font:800 clamp(19px,5vw,34px)/1.25 system-ui,sans-serif;letter-spacing:.015em;}
-    #apmLaunchSplash .apm-intro-poster span {font:500 13px/1.4 system-ui,sans-serif;color:#c6dfd8;}
-    #apmLaunchSplash .apm-intro-skip {position:absolute;top:calc(15px + env(safe-area-inset-top,0px));right:calc(15px + env(safe-area-inset-right,0px));z-index:2;padding:10px 16px;border:1px solid #ffffff88;background:#0c203cc7;color:#fff;border-radius:999px;cursor:pointer;font:700 13px/1 system-ui,sans-serif;}
-    #apmLaunchSplash .apm-intro-sound { position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;padding:12px 18px;border:1px solid #ffffffa8;background:#0c203ce8;color:#fff;border-radius:999px;cursor:pointer;font:700 14px/1 system-ui,sans-serif;box-shadow:0 5px 16px #0007; }
-    #apmLaunchSplash .apm-intro-sound:focus-visible {outline:3px solid #6ee7b7;outline-offset:3px;}
-    #apmLaunchSplash .apm-intro-skip:focus-visible {outline:3px solid #6ee7b7;outline-offset:3px;}
-    @media (prefers-reduced-motion:reduce) {#apmLaunchSplash,#apmLaunchSplash .apm-video-intro video{transition:none;}}
+    body.apm-splash-active { overflow: hidden !important; }
+    #apmLaunchSplash {
+      position: fixed; inset: 0; z-index: 2147483000;
+      width: 100%; height: 100vh; height: 100dvh;
+      overflow: hidden; background: #081324; color: #fff;
+      opacity: 1; visibility: visible;
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+    #apmLaunchSplash.apm-launch-finish { opacity: 0; visibility: hidden; pointer-events: none; }
+    #apmLaunchSplash .apm-video-intro { position: relative; width: 100%; height: 100%; overflow: hidden; background: #081324; }
+    #apmLaunchSplash .apm-video-intro video {
+      position: absolute; inset: 0; display: block;
+      width: 100%; height: 100%; min-width: 100%; min-height: 100%;
+      max-width: none; max-height: none;
+      object-fit: cover; object-position: 50% 50%;
+      border: 0; padding: 0; margin: 0; background: #081324;
+    }
+    #apmLaunchSplash .apm-intro-sound {
+      position: absolute; z-index: 2;
+      bottom: max(16px, env(safe-area-inset-bottom, 0px));
+      left: 50%; transform: translateX(-50%);
+      min-height: 42px; max-width: calc(100% - 36px);
+      white-space: nowrap; padding: 10px 16px;
+      border: 1px solid #ffffffb0; border-radius: 999px;
+      background: rgba(8, 19, 36, .78); color: #fff !important;
+      font: 700 13px/1.2 system-ui, -apple-system, sans-serif;
+      box-shadow: 0 4px 18px #0008; cursor: pointer;
+    }
+    #apmLaunchSplash .apm-intro-sound:focus-visible { outline: 3px solid #6ee7b7; outline-offset: 3px; }
+    #apmLaunchSplash .apm-intro-sound[hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { #apmLaunchSplash { transition: none; } }
+  </style>
+  <style id="apmAboutIntroStyles">
+    #viewAbout .apm-about-intro { width: 100%; min-width: 0; padding: clamp(18px, 4vw, 32px); text-align: center; }
+    #viewAbout .apm-about-logo-circle {
+      width: clamp(100px, 27vw, 138px); height: clamp(100px, 27vw, 138px);
+      margin: 0 auto 18px; border-radius: 50%; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      padding: 13px; background: #fff; border: 3px solid #a7f3d0;
+      box-shadow: 0 8px 24px rgba(5,150,105,.12);
+    }
+    #viewAbout .apm-about-logo-circle img { width: 100%; height: 100%; object-fit: contain; }
+    #viewAbout .apm-about-description { max-width: 650px; margin: 0 auto; font-size: clamp(13px, 2.7vw, 15px); line-height: 1.75; color: #334155; text-wrap: pretty; }
+    #viewAbout .apm-about-milestone { display: inline-block; margin-top: 15px; padding: 7px 13px; border-radius: 999px; font: 700 11px/1.3 system-ui,sans-serif; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; }
+    #viewAbout .apm-about-founders { min-width: 0; }
+    @media(max-width: 480px) { #viewAbout .apm-about-milestone { line-height: 1.5; } }
   </style>
 
   <!-- APM founder contact dialogs: isolated styles to preserve the rest of the UI -->
@@ -2928,101 +2959,118 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
 
 <body id="appBodyTag" data-apm-tab="home" class="apm-splash-active apm-guest min-h-screen font-sans selection:bg-amber-400 selection:text-slate-950 pb-32">
 
-  <!-- Dec 2026 UI update: WhatsApp group links + four account themes + blue canvas. -->
-  <!-- Videos autoplay silently. Their OWN embedded audio becomes audible only after a user tap. -->
+  <!-- Opening video is the only in-page splash. Installed PWA native startup artwork is controlled by the operating system. -->
   <div id="apmLaunchSplash" role="region" aria-label="AIMST Prestige Market opening video">
     <div class="apm-video-intro">
-      <div class="apm-intro-poster" aria-live="polite"><strong>AIMST PRESTIGE MARKET</strong><span>Opening APM…</span></div>
-      <video id="apmSplashVideo" muted autoplay playsinline preload="auto" disablepictureinpicture aria-label="APM opening illustration"></video>
-      <button type="button" class="apm-intro-skip" onclick="window.finishAPMLaunchSplash()" aria-label="Skip opening video">Skip</button>
-      <button type="button" id="apmIntroSound" class="apm-intro-sound" aria-label="Enable soundtrack" aria-pressed="false">🔊 Enable sound</button>
+      <video id="apmSplashVideo" autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="APM opening video"></video>
+      <button type="button" id="apmIntroSound" class="apm-intro-sound" aria-label="Mute opening video" aria-pressed="true">🔇 Mute sound</button>
     </div>
   </div>
   <script id="apmResponsiveVideoSplash">
     (() => {
       'use strict';
-      const splash=document.getElementById('apmLaunchSplash');
-      const video=document.getElementById('apmSplashVideo');
-      const soundBtn=document.getElementById('apmIntroSound');
-      let finished=false, startTimer=null, playbackTimer=null;
-      window.finishAPMLaunchSplash=()=>{
-        if(finished)return;
-        finished=true;
-        clearTimeout(startTimer);
-        clearTimeout(playbackTimer);
-        if(video){video.pause();video.removeAttribute('src');video.load();}
-        splash?.classList.add('apm-launch-finish');
+      const splash = document.getElementById('apmLaunchSplash');
+      const video = document.getElementById('apmSplashVideo');
+      const soundBtn = document.getElementById('apmIntroSound');
+      let finished = false;
+      let started = false;
+      let startupWatchdog = null;
+      let bufferWatchdog = null;
+      window.finishAPMLaunchSplash = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(startupWatchdog);
+        clearTimeout(bufferWatchdog);
+        if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
+        if (splash) splash.classList.add('apm-launch-finish');
         document.body.classList.remove('apm-splash-active');
         window.dispatchEvent(new Event('apm:splash-finished'));
-        window.setTimeout(()=>splash?.remove(),340);
+        window.setTimeout(() => splash && splash.remove(), 300);
       };
-      if(!splash||!video){window.finishAPMLaunchSplash();return;}
-      const usePortrait=matchMedia('(max-width: 767px), (orientation: portrait)').matches;
-      const filename=usePortrait?'apm-mobile.mp4':'apm-desktop.mp4';
-      video.dataset.apmVariant=usePortrait?'portrait':'landscape';
-      video.muted=true;
-      video.defaultMuted=true;
-      video.volume=0;
-      video.playsInline=true;
-      video.addEventListener('playing',()=>{
-        splash.classList.add('apm-video-ready');
-        clearTimeout(startTimer);
-        if(!playbackTimer)playbackTimer=setTimeout(window.finishAPMLaunchSplash,7500);
-      },{once:true});
-      video.addEventListener('ended',window.finishAPMLaunchSplash,{once:true});
-      video.addEventListener('error',()=>{
-        clearTimeout(startTimer);
-        startTimer=setTimeout(window.finishAPMLaunchSplash,1200);
-      },{once:true});
-      if(soundBtn){
-        soundBtn.addEventListener('click',()=>{
-          if(finished)return;
-          const enable=video.muted;
-          if(enable){
-            // Click gesture allows embedded MP4 audio; do not load the OLD external MP3.
-            video.defaultMuted=false;
-            video.muted=false;
-            video.volume=1;
-            soundBtn.textContent='🔇 Mute sound';
-            soundBtn.setAttribute('aria-label','Mute soundtrack');
-            soundBtn.setAttribute('aria-pressed','true');
-            // Replay from start so a late tap still gives the full soundtrack.
-            clearTimeout(startTimer);
-            clearTimeout(playbackTimer);
-            startTimer=setTimeout(window.finishAPMLaunchSplash,10000);
-            playbackTimer=setTimeout(window.finishAPMLaunchSplash,7500);
-            try{video.currentTime=0;}catch(_){/* metadata may not be ready yet */}
-            const playing=video.play();
-            if(playing&&typeof playing.catch==='function')playing.catch(()=>{
-              if(finished)return;
-              video.muted=true;
-              video.defaultMuted=true;
-              video.volume=0;
-              soundBtn.textContent='🔊 Enable sound';
-              soundBtn.setAttribute('aria-label','Enable soundtrack');
-              soundBtn.setAttribute('aria-pressed','false');
-            });
-          }else{
-            video.muted=true;
-            video.defaultMuted=true;
-            video.volume=0;
-            soundBtn.textContent='🔊 Enable sound';
-            soundBtn.setAttribute('aria-label','Enable soundtrack');
-            soundBtn.setAttribute('aria-pressed','false');
+      if (!splash || !video) { window.finishAPMLaunchSplash(); return; }
+
+      // Use the portrait file on phones and portrait windows; landscape on wide screens.
+      const portrait = matchMedia('(max-width: 767px), (orientation: portrait)').matches;
+      video.dataset.apmVariant = portrait ? 'portrait' : 'landscape';
+      video.src = portrait ? 'apm-mobile.mp4' : 'apm-desktop.mp4';
+      video.playsInline = true;
+      video.loop = false;
+      video.volume = 1;
+      video.muted = false;
+      video.defaultMuted = false;
+
+      const updateSoundButton = (needsPlay = false) => {
+        if (!soundBtn) return;
+        if (needsPlay) {
+          soundBtn.textContent = '▶ Play opening video';
+          soundBtn.setAttribute('aria-label', 'Play opening video');
+          soundBtn.setAttribute('aria-pressed', 'false');
+        } else if (video.muted) {
+          soundBtn.textContent = '🔊 Turn on sound';
+          soundBtn.setAttribute('aria-label', 'Turn on opening video sound');
+          soundBtn.setAttribute('aria-pressed', 'false');
+        } else {
+          soundBtn.textContent = '🔇 Mute sound';
+          soundBtn.setAttribute('aria-label', 'Mute opening video sound');
+          soundBtn.setAttribute('aria-pressed', 'true');
+        }
+      };
+      const startBufferWatchdog = () => {
+        clearTimeout(bufferWatchdog);
+        // Never trap visitors on an unavailable/stalled intro video.
+        bufferWatchdog = setTimeout(window.finishAPMLaunchSplash, 12000);
+      };
+      video.addEventListener('playing', () => {
+        started = true;
+        clearTimeout(startupWatchdog);
+        clearTimeout(bufferWatchdog);
+        updateSoundButton();
+      });
+      video.addEventListener('waiting', () => { if (started) startBufferWatchdog(); });
+      video.addEventListener('stalled', () => { if (started) startBufferWatchdog(); });
+      video.addEventListener('ended', window.finishAPMLaunchSplash, { once: true });
+      video.addEventListener('error', () => {
+        clearTimeout(startupWatchdog);
+        startupWatchdog = setTimeout(window.finishAPMLaunchSplash, 700);
+      }, { once: true });
+
+      if (soundBtn) {
+        soundBtn.addEventListener('click', async () => {
+          if (finished) return;
+          if (video.paused) {
+            // A direct tap can start playback with audio if the browser blocked autoplay.
+            video.defaultMuted = false;
+            video.muted = false;
+            try { await video.play(); } catch (_) {
+              video.muted = true;
+              try { await video.play(); } catch (_) { window.finishAPMLaunchSplash(); return; }
+            }
+          } else {
+            video.muted = !video.muted;
           }
+          updateSoundButton();
         });
       }
-      // Keep silent autoplay; failed playback never blocks access to the marketplace.
-      startTimer=setTimeout(window.finishAPMLaunchSplash,10000);
-      video.src=filename;
-      video.load();
-      const attempt=video.play();
-      if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{
-        // Give users a moment to tap Enable sound or Skip if autoplay is blocked.
-        if(finished)return;
-        clearTimeout(startTimer);
-        startTimer=setTimeout(window.finishAPMLaunchSplash,4000);
-      });
+
+      // Try audio ON first. Browser policy may block unmuted autoplay; in that case
+      // the video continues muted and the visitor can tap to enable the soundtrack.
+      startupWatchdog = setTimeout(() => { if (!started) window.finishAPMLaunchSplash(); }, 14000);
+      const start = async () => {
+        try {
+          await video.play();
+        } catch (_) {
+          if (finished) return;
+          video.defaultMuted = true;
+          video.muted = true;
+          updateSoundButton();
+          try {
+            await video.play();
+          } catch (_) {
+            if (!finished) updateSoundButton(true);
+          }
+        }
+      };
+      start();
     })();
   </script>
 
@@ -3329,7 +3377,17 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
     <!-- ABOUT APM & FOUNDERS TAB VIEW PAGE -->
     <div id="viewAbout" class="tab-view-page hidden">
       <div class="max-w-4xl mx-auto space-y-6">
-        <div class="grab-card rounded-3xl p-6 sm:p-8 border border-slate-200 text-center relative overflow-hidden">
+        <!-- About APM: concise origin, centered brand mark, responsive on phones and PCs. -->
+        <section class="grab-card apm-about-intro rounded-3xl border border-slate-200" aria-labelledby="apmAboutHeading">
+          <div class="apm-about-logo-circle">
+            <img src="market-logo.png" alt="AIMST Prestige Market logo">
+          </div>
+          <p class="text-xs font-black uppercase tracking-widest text-emerald-600 mb-2">Made by students, for students</p>
+          <h2 id="apmAboutHeading" class="text-xl sm:text-2xl font-black text-slate-900 mb-4">About AIMST Prestige Market</h2>
+          <p class="apm-about-description">First envisioned in 2025 and developed from 28 August 2026 by two AIMST University Computer Science students, APM was created in response to students' challenges finding and exchanging items on campus. We listened, built a simpler solution, and brought our community closer together. We hope you enjoy using APM!</p>
+          <p class="apm-about-milestone">Envisioned in 2025 &bull; Development started 28 August 2026</p>
+        </section>
+        <div class="grab-card apm-about-founders rounded-3xl p-6 sm:p-8 border border-slate-200 text-center relative overflow-hidden">
           <div class="absolute -right-10 -top-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
           <h3 class="text-xs font-black uppercase tracking-widest text-emerald-600 mb-1">Architects of Innovation</h3>
           <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-6">Introducing the APM Founders</h2>
