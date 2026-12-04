@@ -259,10 +259,10 @@ service cloud.firestore {
     }
 
     // Stage 6: immutable versioned acceptance receipt for NEW pending registrations.
-    // IMPORTANT: Version below is a REVIEW DRAFT PLACEHOLDER, NOT publication approval.
+    // Paired to the same policy version shown in index.html; deploy atomically with release.
     // Existing approved and pending accounts remain unchanged; no retroactive false consent.
     function currentPolicyVersion() {
-      return 'APM-TERMS-PRIVACY-REVIEW-2026-12-04-V1';
+      return 'APM-TERMS-PRIVACY-2026-12-05-V1';
     }
 
     function acceptancePath(uid) {

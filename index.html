@@ -2299,7 +2299,7 @@
   </style>
 
 
-  <!-- APM Stage 8: silent portrait/landscape video splash; independent of Firebase. -->
+  <!-- APM Stage 8.1: silent autoplay, optional tap-enabled embedded MP4 audio; no Firebase change. -->
   <style id="apmLaunchSplashStyles">
     body.apm-splash-active { overflow:hidden !important; }
     #apmLaunchSplash { position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:#081324;color:#fff;opacity:1;visibility:visible;transition:opacity .3s ease,visibility .3s ease; }
@@ -2312,6 +2312,8 @@
     #apmLaunchSplash .apm-intro-poster strong {font:800 clamp(19px,5vw,34px)/1.25 system-ui,sans-serif;letter-spacing:.015em;}
     #apmLaunchSplash .apm-intro-poster span {font:500 13px/1.4 system-ui,sans-serif;color:#c6dfd8;}
     #apmLaunchSplash .apm-intro-skip {position:absolute;top:calc(15px + env(safe-area-inset-top,0px));right:calc(15px + env(safe-area-inset-right,0px));z-index:2;padding:10px 16px;border:1px solid #ffffff88;background:#0c203cc7;color:#fff;border-radius:999px;cursor:pointer;font:700 13px/1 system-ui,sans-serif;}
+    #apmLaunchSplash .apm-intro-sound { position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;padding:12px 18px;border:1px solid #ffffffa8;background:#0c203ce8;color:#fff;border-radius:999px;cursor:pointer;font:700 14px/1 system-ui,sans-serif;box-shadow:0 5px 16px #0007; }
+    #apmLaunchSplash .apm-intro-sound:focus-visible {outline:3px solid #6ee7b7;outline-offset:3px;}
     #apmLaunchSplash .apm-intro-skip:focus-visible {outline:3px solid #6ee7b7;outline-offset:3px;}
     @media (prefers-reduced-motion:reduce) {#apmLaunchSplash,#apmLaunchSplash .apm-video-intro video{transition:none;}}
   </style>
@@ -2466,7 +2468,7 @@ header>div>div:last-child button{max-width:100%;min-width:0;flex-shrink:0}
   .apm-terms-header{display:flex;gap:10px;align-items:center;padding:16px 17px;border-bottom:1px solid #e2e8f0;background:linear-gradient(120deg,#f0fdf4,#fff)}
   .apm-terms-header img{width:39px;height:39px;object-fit:contain}
   .apm-terms-scroll{overflow-y:auto;padding:16px 19px;font-size:12px;line-height:1.6}
-  .apm-terms-scroll p{margin:0 0 12px}.apm-terms-scroll h4{font-weight:800;color:#065f46;margin:12px 0 5px}
+  .apm-terms-scroll p{margin:0 0 12px}.apm-terms-scroll h1{font-size:16px;font-weight:900;line-height:1.3;margin:14px 0 8px}.apm-terms-scroll h2{font-size:14px;font-weight:850;margin:14px 0 8px;color:#065f46}.apm-terms-scroll h3,.apm-terms-scroll h4{font-size:12px;font-weight:800;color:#065f46;margin:12px 0 5px}.apm-terms-scroll ul{list-style:disc;padding-left:18px;margin-bottom:10px}.apm-terms-scroll table{font-size:10px;display:block;overflow-x:auto;border-collapse:collapse}.apm-terms-scroll th,.apm-terms-scroll td{border:1px solid #cbd5e1;padding:5px;vertical-align:top}.apm-terms-scroll a{color:#047857;text-decoration:underline;overflow-wrap:anywhere}.apm-terms-scroll blockquote{border-left:3px solid #10b981;padding-left:10px;margin-bottom:12px}
   .apm-terms-footer{padding:13px 16px;border-top:1px solid #e2e8f0;background:#fafafa;display:grid;gap:10px}
   .apm-terms-footer label{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.45;color:#334155}
   .apm-terms-footer input{margin-top:2px;width:17px;height:17px;accent-color:#059669;flex:0 0 auto}
@@ -2927,12 +2929,13 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
 <body id="appBodyTag" data-apm-tab="home" class="apm-splash-active apm-guest min-h-screen font-sans selection:bg-amber-400 selection:text-slate-950 pb-32">
 
   <!-- Dec 2026 UI update: WhatsApp group links + four account themes + blue canvas. -->
-  <!-- Video files must be placed beside index.html: apm-mobile.mp4 + apm-desktop.mp4. -->
-  <div id="apmLaunchSplash" role="region" aria-label="AIMST Prestige Market silent opening video">
+  <!-- Videos autoplay silently. Their OWN embedded audio becomes audible only after a user tap. -->
+  <div id="apmLaunchSplash" role="region" aria-label="AIMST Prestige Market opening video">
     <div class="apm-video-intro">
       <div class="apm-intro-poster" aria-live="polite"><strong>AIMST PRESTIGE MARKET</strong><span>Opening APM…</span></div>
-      <video id="apmSplashVideo" muted autoplay playsinline preload="auto" disablepictureinpicture aria-label="APM opening illustration (no sound)"></video>
+      <video id="apmSplashVideo" muted autoplay playsinline preload="auto" disablepictureinpicture aria-label="APM opening illustration"></video>
       <button type="button" class="apm-intro-skip" onclick="window.finishAPMLaunchSplash()" aria-label="Skip opening video">Skip</button>
+      <button type="button" id="apmIntroSound" class="apm-intro-sound" aria-label="Enable soundtrack" aria-pressed="false">🔊 Enable sound</button>
     </div>
   </div>
   <script id="apmResponsiveVideoSplash">
@@ -2940,6 +2943,7 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
       'use strict';
       const splash=document.getElementById('apmLaunchSplash');
       const video=document.getElementById('apmSplashVideo');
+      const soundBtn=document.getElementById('apmIntroSound');
       let finished=false, startTimer=null, playbackTimer=null;
       window.finishAPMLaunchSplash=()=>{
         if(finished)return;
@@ -2953,7 +2957,6 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
         window.setTimeout(()=>splash?.remove(),340);
       };
       if(!splash||!video){window.finishAPMLaunchSplash();return;}
-      // Match the visible screen; small/narrow/portrait screens use the portrait file.
       const usePortrait=matchMedia('(max-width: 767px), (orientation: portrait)').matches;
       const filename=usePortrait?'apm-mobile.mp4':'apm-desktop.mp4';
       video.dataset.apmVariant=usePortrait?'portrait':'landscape';
@@ -2964,24 +2967,61 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
       video.addEventListener('playing',()=>{
         splash.classList.add('apm-video-ready');
         clearTimeout(startTimer);
-        // End on the real video end, with a 7.5s cap if metadata/duration varies.
         if(!playbackTimer)playbackTimer=setTimeout(window.finishAPMLaunchSplash,7500);
       },{once:true});
       video.addEventListener('ended',window.finishAPMLaunchSplash,{once:true});
       video.addEventListener('error',()=>{
-        // Missing MP4, corrupt video or offline launch: never strand users on a splash.
         clearTimeout(startTimer);
         startTimer=setTimeout(window.finishAPMLaunchSplash,1200);
       },{once:true});
-      // Browser or connection stalls may prevent play/ended; the app must still open.
+      if(soundBtn){
+        soundBtn.addEventListener('click',()=>{
+          if(finished)return;
+          const enable=video.muted;
+          if(enable){
+            // Click gesture allows embedded MP4 audio; do not load the OLD external MP3.
+            video.defaultMuted=false;
+            video.muted=false;
+            video.volume=1;
+            soundBtn.textContent='🔇 Mute sound';
+            soundBtn.setAttribute('aria-label','Mute soundtrack');
+            soundBtn.setAttribute('aria-pressed','true');
+            // Replay from start so a late tap still gives the full soundtrack.
+            clearTimeout(startTimer);
+            clearTimeout(playbackTimer);
+            startTimer=setTimeout(window.finishAPMLaunchSplash,10000);
+            playbackTimer=setTimeout(window.finishAPMLaunchSplash,7500);
+            try{video.currentTime=0;}catch(_){/* metadata may not be ready yet */}
+            const playing=video.play();
+            if(playing&&typeof playing.catch==='function')playing.catch(()=>{
+              if(finished)return;
+              video.muted=true;
+              video.defaultMuted=true;
+              video.volume=0;
+              soundBtn.textContent='🔊 Enable sound';
+              soundBtn.setAttribute('aria-label','Enable soundtrack');
+              soundBtn.setAttribute('aria-pressed','false');
+            });
+          }else{
+            video.muted=true;
+            video.defaultMuted=true;
+            video.volume=0;
+            soundBtn.textContent='🔊 Enable sound';
+            soundBtn.setAttribute('aria-label','Enable soundtrack');
+            soundBtn.setAttribute('aria-pressed','false');
+          }
+        });
+      }
+      // Keep silent autoplay; failed playback never blocks access to the marketplace.
       startTimer=setTimeout(window.finishAPMLaunchSplash,10000);
       video.src=filename;
       video.load();
       const attempt=video.play();
       if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{
-        // Some browsers need a gesture; do not block access to the marketplace.
+        // Give users a moment to tap Enable sound or Skip if autoplay is blocked.
+        if(finished)return;
         clearTimeout(startTimer);
-        startTimer=setTimeout(window.finishAPMLaunchSplash,1500);
+        startTimer=setTimeout(window.finishAPMLaunchSplash,4000);
       });
     })();
   </script>
@@ -3455,40 +3495,133 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
         <button type="button" onclick="window.closeAPMTerms()" aria-label="Close privacy notice" style="font-size:22px;padding:0 5px;color:#64748b">×</button>
       </div>
       <div class="apm-terms-scroll" tabindex="0">
-        <p style="font-weight:800;color:#9a3412">REVIEW DRAFT • 4 December 2026 • Not approved for publication.</p>
-        <p class="apm-policy-version" data-policy-version="APM-TERMS-PRIVACY-REVIEW-2026-12-04-V1"><strong>Policy draft ID:</strong> APM-TERMS-PRIVACY-REVIEW-2026-12-04-V1</p>
-        <p>This is a draft for operator and legal review. Do not rely on it as a complete legal notice until missing contact, retention and institutional permissions are confirmed.</p>
-        <h4>About APM and our role</h4>
-        <p>AIMST Prestige Market (APM) is a student-managed campus marketplace project. It is not presented as an official AIMST University service or as university-endorsed unless separate written permission is obtained. The legal operator and formal contact details must be confirmed before this policy is published.</p>
-        <p>APM helps users discover listings and communicate. Unless we expressly announce a different service, APM does not sell users’ items, collect buyer-to-seller payments, guarantee sellers, provide delivery or act as an escrow service. A Founder’s verification of a seller account is not a guarantee of a transaction or a product.</p>
-        <h4>Who may use APM and how accounts work</h4>
-        <p>Users must provide accurate information, control their own accounts, keep their login credentials private and follow applicable law. The required APM identifier uses a name and matriculation ID (for example Firstname_MatrixID@apm.com); this identifier is not necessarily a working email inbox and does not by itself prove university enrolment.</p>
-        <p>New sellers remain pending until a Founder manually approves them. Approved Free Sellers may hold at most five active listings. Founder administrative accounts have a quota exception. Paid Premium, paid boosts and trials are disabled during the current free pilot. Approval may be declined or revoked on reasonable grounds; users may request a review using the Founder contact channel.</p>
-        <h4>Listings and safe transactions</h4>
-        <p>Sellers must have the right to offer each item or service and must give truthful descriptions, prices, ownership and condition details, disclose known defects and respect relevant consumer protection law. Buyers should check items and delivery or pickup arrangements themselves. Keep evidence of agreements and never disclose passwords or verification codes.</p>
-        <p>Users must not post unlawful, stolen, counterfeit, dangerous, prohibited or privacy-invasive goods; impersonate others; harass, threaten or discriminate; manipulate reviews; send scams, malicious files or links; or evade account restrictions. Users must obtain permission before posting someone else’s images or personal information.</p>
-        <h4>Reports, enforcement and fairness</h4>
-        <p>APM may review credible reports, hide or remove content, ask for proof, suspend accounts and preserve necessary evidence where proportionate and lawful. Moderation must not be arbitrary or retaliatory; users can contact the Founder to seek a review. We may contact relevant authorities if required by law or to address serious threats.</p>
-        <p>APM will provide a usable complaint route and respond reasonably to reported trading problems. Consumer protection duties that apply to an online marketplace operator remain applicable even when buyers and sellers deal directly.</p>
-        <h4>Responsibility and limits of liability</h4>
-        <p>Buyers and sellers are responsible for their own representations, payments and arrangements; APM is responsible for its own platform conduct and legal obligations. APM cannot guarantee that every seller, listing, link or transaction will be error-free or fraud-free. Users should use caution and report risks.</p>
-        <p>Nothing here limits statutory consumer rights, personal-data rights, or liability that law does not permit APM or its operators to exclude. The Founders do not receive blanket immunity from claims simply because a user accepts these Terms.</p>
-        <h4>Data APM handles</h4>
-        <p>For registration and approval: account identifier containing first name/matriculation ID, Firebase Authentication user ID, account approval status, timestamps and related request alerts. Password authentication for new accounts is provided through Firebase Authentication. Historical legacy records require separate confidential review and cleanup.</p>
-        <p>For marketplace and community features: listings, item images, prices, descriptions, category, seller display name and contact information; approved club logos, organizer details and WhatsApp group links; event posters, venue and date; product reports, reporter identifiers and moderation outcomes. Information posted publicly may be seen and copied by other visitors.</p>
-        <p>For operation: website theme, favourites or settings stored on the user’s device, and technical data processed by Firebase/Google, GitHub Pages, browsers or network providers (which can include device and access information under their policies). APM does not currently use your phone IP address or store a push-notification token for background messaging; those features would require a new notice and opt-in if introduced.</p>
-        <h4>Why we use data and who can access it</h4>
-        <p>We use necessary information to operate sign-in and approvals, publish chosen content, enforce listing limits, deliver in-app Founder alerts, respond to complaints, protect the system and meet applicable obligations. We do not claim to sell personal information.</p>
-        <p>Public marketplace fields are visible to visitors. Founder moderators may access applications and private reports as needed. Firebase/Google and GitHub Pages provide authentication, database and web-hosting services and may process data outside Malaysia in accordance with their terms and applicable safeguards. We will not share private user information with unrelated parties for their marketing without an appropriate legal basis.</p>
-        <h4>Retention, rights and account removal</h4>
-        <p>We keep personal data only as long as reasonably necessary for the stated purposes and valid legal, safety or dispute requirements. Before publishing this policy, APM must adopt a documented retention schedule and a working deletion process; we cannot promise immediate or complete erasure of all records.</p>
-        <p>Users may contact the Founder to ask what personal data is held, request correction, make a justified deletion or withdrawal request, or report unwanted exposure. Some requests may be limited by lawful retention obligations or other applicable exceptions. We will review requests and respond through the verified support channel.</p>
-        <h4>Security, incidents and external links</h4>
-        <p>APM uses account verification and access rules, but no online service guarantees perfect security. Do not give anyone your password or one-time code. Report suspicious behaviour promptly. APM will assess privacy/security incidents and notify affected people or authorities where required by applicable law.</p>
-        <p>External seller and WhatsApp links are operated by third parties. Review their privacy and security practices before opening links, communicating or sharing your details.</p>
-        <h4>Changes, governing law and contact</h4>
-        <p>Important changes to these Terms or this Notice will be dated and explained, and we will obtain new agreement when legally appropriate. Malaysian law governs, subject to mandatory statutory rights.</p>
-        <p>For safety, privacy, legal notices, seller disputes or account-deletion requests, use the APM Contact Founder / Account Help function. Before publication, confirm the legal operator identity, a dependable support contact and response process. English and Bahasa Malaysia versions should be prepared as required by applicable law.</p>
+        <div class="apm-policy-version" data-policy-version="APM-TERMS-PRIVACY-2026-12-05-V1" style="padding:10px;background:#ecfdf5;border-radius:10px;font-weight:700">Policy version: APM-TERMS-PRIVACY-2026-12-05-V1</div>
+        <p><a href="terms-privacy-en.html" target="_blank" rel="noopener noreferrer">Open the full English Terms &amp; Privacy in a new tab</a></p>
+        <p><a href="notis-privasi-bm.html" target="_blank" rel="noopener noreferrer">Baca Notis Privasi Bahasa Malaysia</a></p>
+        <div class="apm-policy-full">
+<h1>AIMST Prestige Market (APM) — Terms of Use and Privacy Notice</h1>
+<p><strong>Policy version:</strong> APM-TERMS-PRIVACY-2026-12-05-V1<br />
+<strong>Effective date:</strong> 5 December 2026, only upon coordinated publication<br />
+<strong>Operated by:</strong> Keventhiran A/L Devandren and Taarisini A/P Selvakumar, as individual co-founders<br />
+<strong>Status:</strong> Founder-reviewed release candidate; not yet live<br />
+<strong>Official contact:</strong> aimstprestigemarket@gmail.com<br />
+<strong>Website:</strong> https://taarieven.github.io/aimst-prestige-market/<br />
+<strong>Independent platform:</strong> APM is not owned or operated by AIMST University.</p>
+<blockquote>
+<p>Account-deletion requests are reviewed manually. Do not expect immediate account or record deletion. Proposed retention review periods below are not automatic timers.</p>
+</blockquote>
+<hr />
+<hr />
+<h1>PART A — TERMS OF USE</h1>
+<h3>1. About APM and the operators</h3>
+<p>AIMST Prestige Market (&quot;APM&quot;, &quot;we&quot;, &quot;us&quot;) is a student-founded marketplace operated by two individual co-founders. APM is <strong>not represented as a service owned, operated, sponsored or formally endorsed by AIMST University</strong> unless written permission expressly establishes such a relationship. The Founders report that permission to use the APM name has been granted. APM is not presented as a university-owned or university-operated service.</p>
+<p>APM connects users who want to browse, advertise, purchase, sell, rent or discuss goods and services. Unless clearly stated in a specific transaction, the individual Founders do not sell users' listed products, act as an escrow agent, process payments between buyers and sellers, arrange delivery or guarantee a successful transaction.</p>
+<h3>2. Accounts and seller approval</h3>
+<p>Users must provide truthful information and use only accounts they are authorized to control. APM's account identifier may use a first name and matriculation ID in the format <code>FirstName_MatrixID@apm.com</code>; this is a sign-in identifier and may <strong>not</strong> be a real, deliverable email inbox. Possession of an identifier is not evidence of university enrolment.</p>
+<p>A newly registered seller remains <strong>pending manual Founder verification</strong> until approved. The Founders may request reasonable verification, reject an application, revoke approval or suspend an account where justified by safety, abuse or platform rules. Users may request reconsideration using the support address above.</p>
+<p>For the current free pilot, a verified Free Seller can have <strong>a maximum of five listings</strong> under APM's enforced quota system. Founder administrative accounts have an exemption for running the platform. <strong>Premium subscriptions, trials and paid boosts are disabled</strong> during this pilot. These rules may change only after clear notice and relevant approval.</p>
+<h3>3. Seller obligations and truthful disclosures</h3>
+<p>Sellers must have the lawful right to list what they offer. They must describe items honestly, disclose material defects and conditions, state the full applicable price and charges, and give accurate information about payment, pickup, delivery and other sale terms. Seller disclosures, complaints and records must comply with applicable Malaysian consumer and electronic-trade rules. APM may need to obtain additional seller information to meet those rules, through a secure process rather than publishing sensitive identity numbers.</p>
+<p>A seller is responsible for their product or service, agreements, communications, safe handovers and any refunds or remedies required by law. Buyers should verify condition, price, identity and collection arrangements, and keep relevant evidence. APM's “verified seller” status confirms only that the account passed APM's approval process; <strong>it is not a guarantee of honesty, authenticity, quality or safety</strong>.</p>
+<h3>4. Prohibited actions and content</h3>
+<p>Users must not list illegal, stolen, counterfeit, unsafe or otherwise prohibited goods; advertise scams; impersonate another person; post deceptive prices or false certifications; harass or threaten users; disclose another person's private data without authority; upload malicious links or files; manipulate reviews; or bypass seller verification, quota restrictions or other security controls. Users must own or have permission to upload photographs, logos and other content.</p>
+<h3>5. Community features and third-party links</h3>
+<p>Clubs, events, university-resource links and seller-provided WhatsApp or external links may lead outside APM. Those sites and groups are operated by others; their rules, security and privacy practices may differ. Users should exercise caution before joining a group or sharing contact details. An approved club or event is not automatically approved or endorsed by the university.</p>
+<h3>6. Reports, moderation and appeals</h3>
+<p>APM may receive and investigate reports, request supporting evidence, limit visibility, remove content, restrict access or suspend accounts where reasonably necessary. The Founders should document significant moderation decisions, protect private reports and offer an appropriate route to request review. Urgent safety concerns may be referred to authorities where appropriate or legally required.</p>
+<p>For complaints about trading activity or platform operation, email <strong>aimstprestigemarket@gmail.com</strong> with the listing reference, a summary of the concern and any relevant evidence. Do not email passwords, one-time codes, full identity-document images or unnecessary sensitive information. The Founders will review complaints through a fair process; relevant statutory complaint and dispute rights remain available.</p>
+<h3>7. Payments and disputes</h3>
+<p>At present, APM does not provide a buyer–seller payment gateway or escrow service. If buyers and sellers agree to pay or meet outside APM, they are responsible for arranging the transaction safely and lawfully. APM does not promise recovery of funds or compensation for every private dispute, but will take reasonable action within its control and comply with duties imposed on marketplace operators by applicable law.</p>
+<h3>8. Platform availability and security</h3>
+<p>APM may be temporarily unavailable due to hosting outages, maintenance, connectivity issues or security incidents. The Founders will take reasonable steps to protect the platform and address credible reports, but no internet service can guarantee uninterrupted availability or absolute security. Users must keep passwords and recovery information private.</p>
+<h3>9. Responsibility and liability</h3>
+<p>Users remain responsible for their own statements, listings and dealings. APM and its individual Founders remain responsible for their own conduct and legal obligations. To the extent permitted by Malaysian law, APM does not guarantee that every user, listing, link or private transaction is accurate, safe or successful. <strong>Nothing in these Terms excludes rights or remedies that cannot lawfully be excluded, or excuses fraud, negligence or other liability that applicable law does not allow APM to disclaim.</strong></p>
+<h3>10. Changes, complaints and governing law</h3>
+<p>We may update these Terms for legitimate operational or legal reasons. Material updates should be dated, made accessible to users and, where required, presented for renewed agreement. Malaysian law applies, subject to mandatory legal rights. Questions, formal complaints and platform notices may be directed to <strong>aimstprestigemarket@gmail.com</strong>.</p>
+<hr />
+<h1>PART B — PRIVACY NOTICE</h1>
+<h3>1. Who is responsible</h3>
+<p>APM's two individual co-founders jointly operate the platform and are responsible for the personal data they decide to collect and use through APM, subject to applicable law. The operators are identified above. Privacy and data requests: <strong>aimstprestigemarket@gmail.com</strong>.</p>
+<h3>2. Personal information involved</h3>
+<p>Based on APM's present website and Firebase configuration, the following types of information may be processed when a person uses the relevant feature:</p>
+<ul>
+<li><strong>Registration and verification:</strong> the chosen sign-in identifier (which can contain a first name and matriculation ID), Firebase Authentication UID, seller display name, verification/approval status, dates and registration-related alerts.</li>
+<li><strong>Listings and contact:</strong> listing title, category, description, price, images, seller display name, publicly supplied contact or WhatsApp details, listing ownership identifiers, status and activity dates.</li>
+<li><strong>Community features:</strong> club name and logo, event name/poster, organizer identifiers, description, WhatsApp group link, venue and date where submitted.</li>
+<li><strong>Moderation:</strong> reports, listing references, reporter details, reasons, decisions and related communications.</li>
+<li><strong>Browser/device and technical information:</strong> local theme or favourites preferences and information processed by hosting, authentication, browser and network services, potentially including IP addresses, device data, access logs and diagnostics in providers' systems. APM does <strong>not</strong> need users to provide a phone IP address to enable push notifications.</li>
+</ul>
+<p>New-account authentication is handled by Firebase Authentication. Historical APM records may contain legacy password fields; these require restricted confidential remediation. We do not claim that all historic systems were designed to the same standard.</p>
+<p>APM does <strong>not currently provide background phone push notifications</strong>, and the reviewed website does not register push tokens for this purpose. If that changes, we will update this notice and provide appropriate permission and notification controls.</p>
+<h3>3. Why information is used</h3>
+<p>APM uses personal information to create accounts, assess seller approval, enforce listing limits, display user-submitted content, support in-app notifications, handle complaints and reports, prevent misuse, troubleshoot the service, maintain appropriate records and meet legal obligations. We do not intend to use personal information for unrelated marketing without the required choice or legal basis.</p>
+<h3>4. Public information and who may see it</h3>
+<p>Published listings, photographs, descriptions, seller contact details deliberately placed in a listing, approved clubs and events may be visible to visitors and may be copied or saved by others. <strong>Do not include personal identity numbers, full identity documents, home addresses or private student records in publicly visible fields.</strong></p>
+<p>Only authorized Founders should access private seller applications, non-public reports and moderation information. Technology providers, including Google/Firebase and GitHub Pages, may process information as needed to operate the platform under their terms. We may share information where required by law, necessary to investigate serious misuse, or otherwise permitted with appropriate safeguards. APM does not sell users' personal information to advertisers.</p>
+<h3>5. Overseas processing and external services</h3>
+<p>Firebase/Google, GitHub and third-party websites or WhatsApp services may process information outside Malaysia. Transfers and service-provider arrangements must meet applicable Malaysian privacy requirements. APM will not promise that all data is stored exclusively in Malaysia unless that has been technically verified.</p>
+<h3>6. Information needed and the choice to provide it</h3>
+<p>Some information, including the sign-in identifier and account-authentication details, is necessary to create an account. Without it, registration cannot be completed. Listings, images, descriptions, contact details and community submissions are provided when users choose those features; without those details, the related feature may not be available. Users can browse the public marketplace without applying for seller approval.</p>
+<h3>7. Retention, privacy requests and account closure</h3>
+<p>APM seeks to keep personal data only as long as reasonably necessary for the stated service purpose or applicable legal duties. The following is a <strong>proposed operating schedule</strong>, not a claim that automated deletion is currently active:</p>
+<table>
+<thead>
+<tr>
+  <th>Record category</th>
+  <th>Proposed handling and review period</th>
+  <th>Exceptions / protections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Active account, verification status and necessary authentication identifiers</td>
+  <td>Retain while the account remains active; review accounts inactive for 12 months and contact the user where feasible before closure.</td>
+  <td>Do not delete information needed for an unresolved complaint, legitimate security investigation or legal obligation.</td>
+</tr>
+<tr>
+  <td>Pending registration with no seller approval</td>
+  <td>Review for removal 90 days after last meaningful activity, with a reminder where feasible.</td>
+  <td>Retain only the minimum evidence necessary to resolve an identified security issue or legal claim.</td>
+</tr>
+<tr>
+  <td>Public listings, public seller contact details and community submissions</td>
+  <td>Remove or unpublish when the user deletes the item, closes the account or moderation reasonably requires removal.</td>
+  <td>Public copies held by third parties may persist. Preserve restricted minimal advertisement/supplier records where the 2024 electronic-trade regulations apply.</td>
+</tr>
+<tr>
+  <td>Supplier identity and related marketplace advertisement/transaction records</td>
+  <td><strong>Retain for at least three years where Regulation 8 of the Consumer Protection (Electronic Trade Transaction) Regulations 2024 applies.</strong></td>
+  <td>Store separately with Founder-only access, restricted disclosure and deletion review after the legal period, subject to any continuing legal duty. Do not collect identity-card images through public fields or WhatsApp.</td>
+</tr>
+<tr>
+  <td>Routine alerts and duplicate registration notifications</td>
+  <td>Proposed review/removal after 90 days, or sooner if no longer needed.</td>
+  <td>Preserve relevant alerts tied to a live complaint or legal obligation.</td>
+</tr>
+<tr>
+  <td>Complaint, moderation and incident records</td>
+  <td>Retain while the case is active and review approximately 12 months after resolution.</td>
+  <td>Extend only with a documented reason, such as an unresolved dispute, actual legal duty or legal hold.</td>
+</tr>
+<tr>
+  <td>Device preferences and optional push tokens</td>
+  <td>Local preferences can be cleared in a user's browser; if push tokens are introduced later, remove invalid tokens and unsubscribe on request.</td>
+  <td>Background push notifications and token registration are <strong>not currently enabled</strong>.</td>
+</tr>
+<tr>
+  <td>Private backup snapshots</td>
+  <td>Proposed short rolling retention (for example, 30 days) <strong>only after</strong> a secure rotation and tested restore process exists.</td>
+  <td>Required legal records should not rely on temporary backups for retention. Existing manual backups are not currently subject to an implemented 30-day auto-delete mechanism.</td>
+</tr>
+</tbody>
+</table>
+<p>To request access, correction, account closure or erasure where legally appropriate, contact <strong>aimstprestigemarket@gmail.com</strong>. APM will verify that the requester controls the account before acting, without asking for passwords or one-time codes. Once closure is reviewed and approved, the Founders will handle account access, associated content, listings and quota slots through an authorized administrative procedure, subject to applicable retention obligations. Any record retained for a valid legal reason should be kept privately, separately from public profiles, accessible only to authorized operators and reviewed for deletion when that reason ends.</p>
+<p>A deletion request is <strong>not an absolute promise of immediate erasure</strong>: legitimate statutory records, live disputes and securely managed backup cycles may require limited continued retention. APM should communicate the result and the categories retained to the requester. Requests may be submitted through APM Settings once that feature is released, but the deletion itself remains a manual Founder-reviewed process and is not automatic.</p>
+<h3>8. Security, incidents and complaints</h3>
+<p>APM uses Firebase Authentication and Firestore access controls, manual verification and other security measures, but no system is immune to errors or attacks. Never send passwords or one-time verification codes to a Founder. Report suspected breaches or exposed personal data promptly at <strong>aimstprestigemarket@gmail.com</strong>. We will assess incidents, preserve needed evidence and provide notices to users or authorities when legally required.</p>
+<h3>9. Privacy notice changes</h3>
+<p>We will identify the published version and date when this notice becomes effective. Significant changes to information use should be explained clearly, with renewed permission or notice where required. A Bahasa Malaysia privacy notice is available alongside this English notice.</p>
+        </div>
       </div>
       <div class="apm-terms-footer">
         <label><input type="checkbox" id="apmTermsCheckbox" onchange="window.updateAPMTermsAccept()"><span>I have reviewed the APM Terms and Privacy Notice and agree to the account and marketplace rules.</span></label>
@@ -3951,7 +4084,7 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
     import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
     // TECHNICAL DEMO ONLY. Replace version and publish an approved matching policy before deploying.
-    const APM_POLICY_VERSION = 'APM-TERMS-PRIVACY-REVIEW-2026-12-04-V1';
+    const APM_POLICY_VERSION = 'APM-TERMS-PRIVACY-2026-12-05-V1';
 
     const firebaseConfig = {
       apiKey: "AIzaSyCJ_YKk_Js671vhIhR1dRYfEaQ1tWWbU3w",

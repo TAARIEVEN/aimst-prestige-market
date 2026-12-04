@@ -3,7 +3,7 @@
  * Full offline login / listing data is NOT supported.
  */
 'use strict';
-const APM_CACHE = 'apm-public-shell-v5-video-20261205';
+const APM_CACHE = 'apm-public-shell-v7-policy-20261205';
 const APM_SCOPE = new URL(self.registration.scope);
 const APM_INDEX = new URL('index.html', APM_SCOPE).href;
 const APM_PUBLIC_ASSETS = [
