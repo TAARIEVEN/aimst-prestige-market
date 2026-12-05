@@ -2953,6 +2953,81 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
 @media(max-width:370px){.apm-theme-choices{gap:7px}.apm-theme-tile{padding:7px;min-height:99px;font-size:11px;}}
 </style>
 
+
+<style id="apm-dec05-ui-refresh">
+:root{
+  --apm-theme-accent:#059669;
+  --apm-theme-accent-strong:#047857;
+  --apm-theme-soft:#ecfdf5;
+  --apm-theme-border:#86efac;
+  --apm-logo-border:#10b981;
+}
+body.apm-guest{
+  --apm-theme-accent:#059669;
+  --apm-theme-accent-strong:#047857;
+  --apm-theme-soft:#ecfdf5;
+  --apm-theme-border:#86efac;
+  --apm-logo-border:#10b981;
+}
+body.apm-verified:not(.apm-theme-pink):not(.apm-theme-emerald):not(.apm-theme-orange){
+  --apm-theme-accent:#d2ac50;
+  --apm-theme-accent-strong:#9a7a1e;
+  --apm-theme-soft:#fff6da;
+  --apm-theme-border:#e7ca75;
+  --apm-logo-border:#d2ac50;
+}
+body.apm-verified.apm-theme-pink{
+  --apm-theme-accent:#ec4899;
+  --apm-theme-accent-strong:#be185d;
+  --apm-theme-soft:#ffe4f1;
+  --apm-theme-border:#f3b6d2;
+  --apm-logo-border:#e989b7;
+}
+body.apm-verified.apm-theme-emerald{
+  --apm-theme-accent:#0f8c69;
+  --apm-theme-accent-strong:#0d6b51;
+  --apm-theme-soft:#def6ee;
+  --apm-theme-border:#8cccb6;
+  --apm-logo-border:#41987d;
+}
+body.apm-verified.apm-theme-orange{
+  --apm-theme-accent:#ea8a33;
+  --apm-theme-accent-strong:#b45309;
+  --apm-theme-soft:#fff0de;
+  --apm-theme-border:#efbc8b;
+  --apm-logo-border:#dc914d;
+}
+.apm-logo-badge{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;overflow:hidden;background:#fff;border:3px solid var(--apm-logo-border);box-shadow:0 8px 18px rgba(15,23,42,.12);flex:none}
+.apm-logo-badge img{width:100%;height:100%;object-fit:contain;display:block}
+.apm-logo-badge--xs{width:30px;height:30px;padding:4px}
+.apm-logo-badge--sm{width:42px;height:42px;padding:6px}
+.apm-logo-badge--md{width:54px;height:54px;padding:7px}
+.apm-logo-badge--lg{width:72px;height:72px;padding:10px}
+@media(max-width:420px){.apm-logo-badge--lg{width:64px;height:64px;padding:8px}}
+.category-btn{border-width:2px!important}
+.category-btn i,.category-btn span{transition:color .2s ease,transform .2s ease}
+.category-btn[data-active="true"]{background:var(--apm-theme-soft)!important;border-color:var(--apm-theme-border)!important;box-shadow:0 10px 18px rgba(15,23,42,.08),inset 0 0 0 1px var(--apm-theme-border)!important;transform:translateY(-1px)}
+.category-btn[data-active="true"] i,.category-btn[data-active="true"] span{color:var(--apm-theme-accent-strong)!important}
+.category-btn[data-active="true"] i{transform:scale(1.05)}
+.apm-hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.apm-hero-post-btn{padding:10px 16px!important;border-radius:20px!important;display:inline-flex;align-items:center;gap:11px;background:var(--apm-theme-soft)!important;border:2px solid var(--apm-theme-border)!important;color:#111!important;box-shadow:0 16px 30px rgba(15,23,42,.16)!important}
+.apm-hero-post-btn:hover{transform:translateY(-1px)}
+.apm-hero-post-btn .apm-post-copy{display:flex;flex-direction:column;align-items:flex-start;line-height:1.08;text-align:left}
+.apm-hero-post-btn .apm-post-copy small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#475569}
+.apm-hero-post-btn .apm-post-copy span{font-size:13px;font-weight:900;color:#111}
+.apm-hero-secondary-btn{padding:11px 15px!important;border-radius:18px!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.apm-hero-secondary-btn:hover{background:rgba(255,255,255,.18)!important}
+#apmLaunchSplash .apm-intro-sound{top:max(14px, env(safe-area-inset-top, 0px));right:max(14px, env(safe-area-inset-right, 0px));left:auto;bottom:auto;transform:none;min-height:36px;width:36px;height:36px;max-width:none;padding:0;border-radius:999px;display:grid;place-items:center;font-size:16px;line-height:1;background:rgba(8,19,36,.82)}
+#apmLaunchSplash .apm-intro-sound .apm-sound-label{display:none}
+.apm-profile-icon{height:62px!important;width:62px!important;flex:0 0 62px!important;border-radius:50%!important;padding:7px;background:#fff!important;border:3px solid var(--apm-logo-border)!important;box-shadow:0 8px 18px rgba(15,23,42,.12)!important;overflow:hidden}
+.apm-profile-icon img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.apm-settings-actions>button#apmSettingsLogout{border-color:#fecaca!important;background:#fff1f2!important;color:#b91c1c!important}
+.apm-settings-actions>button#apmSettingsLogout i{color:inherit!important}
+#apmDeletionRequestButton{border-color:#fecaca!important;background:#fff1f2!important;color:#b91c1c!important}
+#apmDeletionRequestButton i{color:inherit!important}
+.apm-inline-market-logo{border-radius:50%!important;border:2px solid var(--apm-logo-border)!important;background:#fff;padding:4px;object-fit:contain!important}
+</style>
+
 </head>
 
 
@@ -2963,7 +3038,7 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
   <div id="apmLaunchSplash" role="region" aria-label="AIMST Prestige Market opening video">
     <div class="apm-video-intro">
       <video id="apmSplashVideo" autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="APM opening video"></video>
-      <button type="button" id="apmIntroSound" class="apm-intro-sound" aria-label="Mute opening video" aria-pressed="true">🔇 Mute sound</button>
+      <button type="button" id="apmIntroSound" class="apm-intro-sound" aria-label="Mute opening video" aria-pressed="true"><span aria-hidden="true">🔊</span><span class="apm-sound-label">Sound</span></button>
     </div>
   </div>
   <script id="apmResponsiveVideoSplash">
@@ -3001,16 +3076,17 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
 
       const updateSoundButton = (needsPlay = false) => {
         if (!soundBtn) return;
+        const icon = soundBtn.querySelector('span[aria-hidden="true"]');
         if (needsPlay) {
-          soundBtn.textContent = '▶ Play opening video';
+          if (icon) icon.textContent = '▶';
           soundBtn.setAttribute('aria-label', 'Play opening video');
           soundBtn.setAttribute('aria-pressed', 'false');
         } else if (video.muted) {
-          soundBtn.textContent = '🔊 Turn on sound';
+          if (icon) icon.textContent = '🔇';
           soundBtn.setAttribute('aria-label', 'Turn on opening video sound');
           soundBtn.setAttribute('aria-pressed', 'false');
         } else {
-          soundBtn.textContent = '🔇 Mute sound';
+          if (icon) icon.textContent = '🔊';
           soundBtn.setAttribute('aria-label', 'Mute opening video sound');
           soundBtn.setAttribute('aria-pressed', 'true');
         }
@@ -3081,7 +3157,7 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div class="relative z-10 flex flex-col items-center mb-4 pt-2">
-        <img src="market-logo.png" alt="APM Logo" class="w-16 h-16 object-contain mb-2 drop-shadow-md" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400'">
+        <span class="apm-logo-badge apm-logo-badge--md mb-2"><img src="market-logo.png" alt="APM Logo" class="w-full h-full object-contain" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400'"></span>
         <h2 class="text-lg font-black tracking-wider text-slate-900 uppercase">AIMST PRESTIGE MARKET</h2>
       </div>
       <div class="relative z-10 mb-4">
@@ -3120,15 +3196,15 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
   <!-- LIVE SYNC STATUS BANNER -->
   <div id="liveSyncBanner" class="bg-emerald-50 border-b border-emerald-200 py-1.5 px-3 text-center text-[10px] sm:text-[11px] font-medium text-emerald-900 flex flex-wrap items-center justify-center gap-2 sm:gap-6 transition-all">
     <div class="flex items-center space-x-1.5"><span id="liveDotSpan" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span id="apmRealtimeStatus" class="font-bold" aria-live="polite">APM Connecting...</span></div>
-    <div id="syncBorder1" class="flex items-center space-x-1 border-l border-emerald-300 pl-2"><i id="syncStoreIcon" class="fa-solid fa-store text-emerald-600 text-[9px]"></i><span id="statActiveCount" class="font-black">0</span> Active Listings</div>
-    <div id="syncBorder2" class="flex items-center space-x-1 border-l border-emerald-300 pl-2"><i id="syncCheckIcon" class="fa-solid fa-circle-check text-emerald-600 text-[9px]"></i><span id="statSoldsCount" class="font-black">0</span> Items Sold</div>
+    <div id="syncBorder1" class="flex items-center space-x-1 border-l border-emerald-300 pl-2"><i id="syncStoreIcon" class="fa-solid fa-store text-emerald-600 text-[9px]"></i><span id="statActiveCount" class="font-black">0</span> Total Products</div>
+    <div id="syncBorder2" class="flex items-center space-x-1 border-l border-emerald-300 pl-2"><i id="syncCheckIcon" class="fa-solid fa-user-check text-emerald-600 text-[9px]"></i><span id="statSoldsCount" class="font-black">0</span> Verified Sellers</div>
   </div>
 
   <!-- MAIN HEADER / NAVBAR -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center space-x-3 cursor-pointer" onclick="switchMainTab('home')">
-        <img src="market-logo.png" alt="Logo" class="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400'">
+        <span class="apm-logo-badge apm-logo-badge--sm"><img src="market-logo.png" alt="Logo" class="w-full h-full object-contain" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400'"></span>
         <div>
           <h1 class="font-black text-xs sm:text-base text-slate-900 tracking-tight leading-none">AIMST PRESTIGE MARKET</h1>
           <p id="navSubTitle" class="text-[7px] sm:text-[8px] uppercase tracking-widest text-emerald-600 font-bold leading-none mt-0.5 truncate">Student Marketplace & Study Hub</p>
@@ -3172,9 +3248,12 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
         <div class="relative z-10 max-w-xl">
           <h2 class="text-xl sm:text-3xl font-black tracking-tight mb-2">We Listen, We Create, You Enjoy!</h2>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">A marketplace for AIMST students and staff to buy, sell, and rent items easily and safely.</p>
-          <div class="flex flex-wrap items-center gap-3">
-            <button onclick="openAddListingModal()" class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs shadow-lg shadow-emerald-500/30 transition-all flex items-center space-x-2"><i class="fa-solid fa-plus"></i><span>Post Listing Now</span></button>
-            <button onclick="scrollToClubs()" class="px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs backdrop-blur-md transition-all border border-white/20 flex items-center space-x-1.5"><i class="fa-solid fa-users"></i><span>Browse Clubs</span></button>
+          <div class="apm-hero-actions">
+            <button onclick="openAddListingModal()" class="apm-hero-post-btn transition-all">
+              <span class="apm-logo-badge apm-logo-badge--md"><img src="market-logo.png" alt="APM logo" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400'"></span>
+              <span class="apm-post-copy"><small>Verified Seller</small><span>Post Listing Now</span></span>
+            </button>
+            <button onclick="switchMainTab('university')" class="apm-hero-secondary-btn transition-all"><i class="fa-solid fa-building-columns"></i><span>About University</span></button>
           </div>
         </div>
       </div>
@@ -3186,12 +3265,12 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
         </div>
 
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
-          <button onclick="setCategory('all', this)" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group bg-emerald-50 border-emerald-300 shadow-sm"><i class="fa-solid fa-store text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">All Items</span></button>
-          <button onclick="setCategory('academic', this)" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-book-open text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Academic</span></button>
-          <button onclick="setCategory('rentals', this)" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-hand-holding-hand text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Rentals</span></button>
-          <button onclick="setCategory('tech', this)" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-laptop text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Tech & Gadgets</span></button>
-          <button onclick="setCategory('hostel', this)" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-house-chimney text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Hostel Gear</span></button>
-          <button onclick="setCategory('services', this)" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-print text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Services</span></button>
+          <button onclick="setCategory('all', this)" data-active="true" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-store text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">All Items</span></button>
+          <button onclick="setCategory('academic', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-book-open text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Academic</span></button>
+          <button onclick="setCategory('rentals', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-hand-holding-hand text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Rentals</span></button>
+          <button onclick="setCategory('tech', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-laptop text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Tech & Gadgets</span></button>
+          <button onclick="setCategory('hostel', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-house-chimney text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Hostel Gear</span></button>
+          <button onclick="setCategory('services', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-print text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Services</span></button>
         </div>
 
         <div id="courseFilterSection" class="bg-white p-3.5 rounded-2xl border-2 border-emerald-500/40 mb-4 shadow-lg hidden transition-all">
@@ -3328,7 +3407,7 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
     <section id="viewSettings" class="tab-view-page hidden apm-settings-page" aria-labelledby="apmSettingsTitle">
       <div class="apm-page-head"><h2 id="apmSettingsTitle"><i class="fa-solid fa-gear"></i> Settings</h2><p>Your APM account and appearance.</p></div>
       <div class="apm-settings-card">
-        <div class="apm-setting-profile"><div class="apm-profile-icon"><i class="fa-solid fa-user-check"></i></div><div class="apm-profile-meta"><h3 id="apmSettingsName">Guest</h3><p id="apmSettingsStatus">Browse APM for free</p></div></div>
+        <div class="apm-setting-profile"><div class="apm-profile-icon"><img src="market-logo.png" alt="APM verified seller badge" onerror="this.style.display='none'"></div><div class="apm-profile-meta"><h3 id="apmSettingsName">Guest</h3><p id="apmSettingsStatus">Browse APM for free</p></div></div>
         <div class="apm-account-facts"><div><span>Joined</span><strong id="apmSettingsJoined">—</strong></div><div><span>Seller status</span><strong id="apmSettingsSellerStatus">Guest</strong></div><div><span>My listings</span><strong id="apmSettingsListingCount">—</strong></div></div>
         <div id="apmSettingsGuestMessage" class="apm-settings-message">Sign in for seller settings.</div>
       </div>
@@ -3383,30 +3462,32 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
             <img src="market-logo.png" alt="AIMST Prestige Market logo">
           </div>
           <p class="text-xs font-black uppercase tracking-widest text-emerald-600 mb-2">Made by students, for students</p>
-          <h2 id="apmAboutHeading" class="text-xl sm:text-2xl font-black text-slate-900 mb-4">About AIMST Prestige Market</h2>
-          <p class="apm-about-description">First envisioned in 2025 and developed from 28 August 2026 by two AIMST University Computer Science students, APM was created in response to students' challenges finding and exchanging items on campus. We listened, built a simpler solution, and brought our community closer together. We hope you enjoy using APM!</p>
-          <p class="apm-about-milestone">Envisioned in 2025 &bull; Development started 28 August 2026</p>
+          <h2 id="apmAboutHeading" class="text-xl sm:text-2xl font-black text-slate-900 mb-4">AIMST PRESTIGE MARKET</h2>
+          <p class="apm-about-description">Finding and exchanging items on campus shouldn't be a hassle. Started in 2025 and brought to life on 28 August 2026 by two AIMST University Computer Science students, APM turns everyday campus needs into meaningful connections.
+
+Simple, fast, and built to bring our community closer together. Welcome to APM.</p>
+          <p class="apm-about-milestone">We Listen &bull; We Create &bull; You Enjoy</p>
         </section>
         <div class="grab-card apm-about-founders rounded-3xl p-6 sm:p-8 border border-slate-200 text-center relative overflow-hidden">
           <div class="absolute -right-10 -top-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
           <h3 class="text-xs font-black uppercase tracking-widest text-emerald-600 mb-1">Architects of Innovation</h3>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-6">Introducing the APM Founders</h2>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-6">APM FOUNDERS</h2>
           
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
             <!-- Founder 1: Keventhiran -->
             <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col items-center">
               <img src="founder1.jpg" alt="Keventhiran" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shadow-md mb-3 border-2 border-emerald-500/30" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400'">
               <h4 class="font-black text-sm text-slate-900">Keventhiran Devandren</h4>
-              <p class="text-[11px] font-bold text-emerald-700 mb-2">Founder & CEO • Computer Science</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed text-center">Lead Backend Architect & Database Security Specialist managing APM server infrastructure and core system operations.</p>
+              <p class="text-[11px] font-bold text-emerald-700 mb-2">Founder • Computer Science</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed text-center">System Architect & Security Lead safeguarding APM’s cloud database, backend logic, user privacy, and platform rules.</p>
             </div>
 
             <!-- Founder 2: Taarisini -->
             <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col items-center">
               <img src="founder2.jpg" alt="Taarisini" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shadow-md mb-3 border-2 border-emerald-500/30" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400'">
               <h4 class="font-black text-sm text-slate-900">Taarisini Selvakumar</h4>
-              <p class="text-[11px] font-bold text-emerald-700 mb-2">Co-Founder & Co-Architect • Computer Science</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed text-center">Co-Founder & Core Strategy Lead driving student engagement, platform architecture, and campus adoption.</p>
+              <p class="text-[11px] font-bold text-emerald-700 mb-2">Co-Founder • Computer Science</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed text-center">Frontend Creator & Campus Presenter shaping intuitive designs, user-friendly features, and student engagement.</p>
             </div>
           </div>
         </div>
@@ -3415,7 +3496,7 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
         <div class="grab-card rounded-3xl p-6 sm:p-8 border border-slate-200">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h3 class="text-base font-black text-slate-900 flex items-center space-x-2"><i class="fa-solid fa-award text-amber-500"></i><span>SUPPORTERS & CONTRIBUTORS GALLERY</span></h3>
+              <h3 class="text-base font-black text-slate-900 flex items-center space-x-2"><i class="fa-solid fa-award text-amber-500"></i><span>CONTRIBUTORS GALLERY</span></h3>
               <p class="text-xs text-slate-500">Celebrating everyone who contributed ideas and suggestions to improve APM.</p>
             </div>
             <button id="addAboutContribBtn" onclick="openAddContributorModal()" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all flex items-center space-x-1"><i class="fa-solid fa-plus"></i><span>Add Contributor</span></button>
@@ -3481,7 +3562,7 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
       <div id="registerFormContainer" class="space-y-3 hidden">
         <div class="apm-terms-gate" id="apmTermsGate" data-accepted="false">
           <button type="button" class="apm-terms-mini" onclick="window.openAPMTerms()" aria-haspopup="dialog" aria-controls="apmTermsModal">
-            <img src="market-logo.png" alt="APM" onerror="this.style.display='none'">
+            <img src="market-logo.png" alt="APM" class="apm-inline-market-logo" onerror="this.style.display='none'">
             <span>📜 Terms &amp; Privacy</span><span aria-hidden="true">›</span>
           </button>
           <p class="apm-terms-state" id="apmTermsState" aria-live="polite">Review and accept to unlock registration.</p>
@@ -3548,7 +3629,7 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
   <div id="apmTermsModal" role="dialog" aria-modal="true" aria-labelledby="apmTermsTitle" aria-hidden="true">
     <div class="apm-terms-panel">
       <div class="apm-terms-header">
-        <img src="market-logo.png" alt="APM logo" onerror="this.style.display='none'">
+        <img src="market-logo.png" alt="APM logo" class="apm-inline-market-logo" onerror="this.style.display='none'">
         <div style="flex:1;min-width:0"><div id="apmTermsTitle" style="font-size:15px;font-weight:900">APM Terms &amp; Privacy</div><div style="font-size:11px;color:#64748b">Review platform rules and how your data is used</div></div>
         <button type="button" onclick="window.closeAPMTerms()" aria-label="Close privacy notice" style="font-size:22px;padding:0 5px;color:#64748b">×</button>
       </div>
@@ -4892,8 +4973,9 @@ body.apm-verified.apm-theme-orange .apm-more-scroll>button[aria-current="page"] 
 
     function updateMetrics() {
       const activeBuyerListings = allListings.filter(item => !item.isDisabled);
+      const approvedSellerCount = allSellers.filter(s => s && s.isVerified === true).length;
       document.getElementById('statActiveCount').innerText = activeBuyerListings.length;
-      document.getElementById('statSoldsCount').innerText = soldCount;
+      document.getElementById('statSoldsCount').innerText = approvedSellerCount;
       document.getElementById('wishlistCountBadge').innerText = getWishlist().length;
       // Results count belongs to renderListings() so filters and pagination stay accurate.
     }
@@ -5544,9 +5626,9 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
       currentCategory = cat;
       visibleListingCount = window.matchMedia('(max-width: 699px)').matches ? 12 : 20;
       document.querySelectorAll('.category-btn').forEach(b => {
-        b.className = "category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group";
+        b.setAttribute('data-active', 'false');
       });
-      if (btn) btn.className = "category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group bg-emerald-50 border-emerald-300 shadow-sm";
+      if (btn) btn.setAttribute('data-active', 'true');
       const courseFilterSection = document.getElementById('courseFilterSection');
       if (cat === 'academic') { courseFilterSection.classList.remove('hidden'); renderCourseFilterPills(); } else { courseFilterSection.classList.add('hidden'); }
       renderListings();
