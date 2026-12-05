@@ -3028,6 +3028,41 @@ body.apm-verified.apm-theme-orange{
 .apm-inline-market-logo{border-radius:50%!important;border:2px solid var(--apm-logo-border)!important;background:#fff;padding:4px;object-fit:contain!important}
 </style>
 
+<style id="apm-founder-eight-panel-design">
+  #sellerManagerNavBtn{display:none!important}
+  #apmFounderOverviewMenu{display:none!important}
+  #apmFounderHubMoreMenu.hidden{display:none!important}
+  #apmFounderHubMoreMenu:not(.hidden){display:flex!important;align-items:center;justify-content:space-between;gap:9px;background:#fff7e6;color:#7c5705;border:1px solid #ecd48d}
+  #apmFounderHubMoreMenu .apm-menu-founder-pending{border-radius:999px;background:#fff;color:#7c5705;font-size:11px;min-width:24px;text-align:center;padding:3px 7px;font-weight:900}
+  .apm-founder-private-label{font-size:10px;font-weight:800;color:#866523;background:#fff6d9;border:1px solid #f2dda1;border-radius:999px;padding:5px 9px;white-space:nowrap}
+  #apmFounderNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 8px;flex:none}
+  #apmFounderNav .apm-founder-nav-btn{display:flex;align-items:center;min-width:0;gap:7px;text-align:left;border:1px solid #dce4eb;background:#f8fafc;color:#243244;border-radius:13px;padding:10px 8px;font-size:11px;font-weight:800;line-height:1.2;min-height:52px;transition:border-color .15s,background .15s,transform .15s}
+  #apmFounderNav .apm-founder-nav-btn>i{flex:none;font-size:14px;color:#987326;width:15px;text-align:center}
+  #apmFounderNav .apm-founder-nav-btn>span{min-width:0;flex:1;overflow-wrap:anywhere}
+  #apmFounderNav .apm-founder-nav-btn[data-active="true"]{background:#fff4d6;border-color:#d0ac48;box-shadow:inset 0 0 0 1px #d0ac48}
+  #apmFounderNav .apm-founder-notif{flex:none;min-width:23px;padding:4px 5px;background:#e9eef3;color:#334155;border-radius:999px;text-align:center;font-size:11px;font-weight:900}
+  #apmFounderNav .apm-founder-notif[data-count-positive="true"]{background:#dc2626;color:white}
+  #apmFounderNav .apm-founder-nav-btn[data-unseen="true"]{border-color:#dc2626}
+  #apmFounderNav .apm-founder-nav-btn[data-unseen="true"]:after{content:"";background:#ef4444;width:6px;height:6px;border-radius:50%;position:absolute;right:5px;top:4px}
+  #apmFounderNav .apm-founder-nav-btn{position:relative}
+  .apm-founder-count-help{font-size:10px;color:#69788a;line-height:1.4;margin:0 0 10px;flex:none}
+  #sellerManagerModal .apm-founder-panel{display:none!important}
+  #sellerManagerModal .apm-founder-panel[data-active="true"]{display:block!important}
+  #sellerManagerModal .apm-founder-panel-title{font-size:13px;font-weight:900;color:#0f172a;margin-bottom:10px}
+  #sellerManagerModal .apm-founder-search-label{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d5dee8;border-radius:12px;padding:0 10px;margin:9px 0 11px;min-height:41px;color:#64748b}
+  #sellerManagerModal .apm-founder-search-label input{width:100%;min-width:0;padding:10px 0;font-size:12px;outline:0;background:transparent}
+  #sellerManagerModal .apm-founder-review-block{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px}
+  #sellerManagerModal .apm-founder-panel[data-apm-founder-panel="pending"] > .bg-amber-50,#sellerManagerModal .apm-founder-panel[data-apm-founder-panel="pending"] > .bg-purple-50{margin-bottom:12px}
+  #sellerManagerModal .apm-founder-panel[data-apm-founder-panel="pending"] > .bg-slate-50{border-color:#d6c078}
+  #sellerManagerModal .apm-founder-review-item,#sellerManagerModal .apm-founder-manage-item{overflow-wrap:anywhere}
+  #sellerManagerModal .apm-founder-quota-note{font-size:12px;color:#475569;line-height:1.55;margin:12px 0}
+  #sellerManagerModal .apm-founder-quota-row{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid #e2e8f0;background:#f8fafc;border-radius:11px;padding:12px 10px;margin:8px 0;font-size:12px}
+  #sellerManagerModal .apm-founder-quota-row strong{text-align:right;font-size:11px}
+  #sellerManagerModal .apm-founder-console-link{display:flex;gap:8px;align-items:center;justify-content:center;background:#0f172a;color:white;font-size:12px;font-weight:800;padding:12px 8px;text-decoration:none;border-radius:12px;line-height:1.3;text-align:center}
+  @media(min-width:700px){#apmFounderNav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:640px){#sellerManagerModal > div{padding:15px!important}#apmFounderNav{gap:6px}#apmFounderNav .apm-founder-nav-btn{padding:7px 6px;min-height:48px;font-size:10px}#apmFounderNav .apm-founder-nav-btn>i{font-size:12px}#apmFounderNav .apm-founder-notif{font-size:10px;padding:3px 4px;min-width:20px}#sellerManagerModal .apm-founder-review-block{padding:12px}}
+</style>
+
 </head>
 
 
@@ -3232,7 +3267,8 @@ body.apm-verified.apm-theme-orange{
       <button type="button" data-apm-route="myproducts" onclick="switchMainTab('myproducts')"><i class="fa-solid fa-box"></i> My Listings <i class="fa-solid fa-lock apm-lock-badge"></i></button>
       <button type="button" data-apm-route="wishlist" onclick="switchMainTab('wishlist')"><i class="fa-solid fa-heart"></i> Favourite</button>
       <button type="button" data-apm-route="settings" onclick="switchMainTab('settings')"><i class="fa-solid fa-gear"></i> Settings</button>
-      <button type="button" id="apmFounderOverviewMenu" data-apm-route="overview" onclick="switchMainTab('overview')" class="hidden"><i class="fa-solid fa-chart-simple"></i> Founder Overview</button>
+      <button type="button" id="apmFounderHubMoreMenu" onclick="openSellerManagerModal()" class="hidden apm-menu-founder-only" aria-label="Open Founder Admin Hub"><i class="fa-solid fa-shield-halved"></i> Founder Admin Hub <span class="apm-menu-founder-pending" id="apmFounderMenuCount" aria-label="Pending actions">0</span></button>
+      <button type="button" id="apmFounderOverviewMenu" data-apm-route="overview" onclick="switchMainTab('overview')" class="hidden apm-founder-old-overview"><i class="fa-solid fa-chart-simple"></i> Founder Overview</button>
     </div>
   </aside>
 
@@ -3353,7 +3389,7 @@ body.apm-verified.apm-theme-orange{
         <div class="apm-overview-stat"><span>Unique Devices Today</span><strong id="apmOverviewUnique">—</strong></div>
       </div>
       <p class="apm-resource-note">Refreshes add visits. One browser/device counts once per day for unique devices. Counts reset at 12:00 AM Malaysia time. These are estimates, not exact people.</p>
-      <button class="apm-pilot-btn" type="button" onclick="openSellerManagerModal()"><i class="fa-solid fa-shield-halved"></i> Open Founder Admin Hub</button>
+      <p class="apm-resource-note">Founder tools are available under the three-line menu → Founder Admin Hub.</p>
     </section>
 
     <!-- MY PRODUCTS TAB VIEW PAGE -->
@@ -3433,12 +3469,12 @@ body.apm-verified.apm-theme-orange{
       </div>
       <div class="apm-settings-card" id="apmAccountDeletionSection">
         <h3 class="apm-settings-title"><i class="fa-solid fa-user-shield"></i> Account &amp; Privacy Requests</h3>
-        <p class="apm-setting-hint">You can ask the two APM Founders to review a request to delete your account and eligible personal data. This is a request, not immediate deletion. Certain records may need to be kept where required by law.</p>
+        <p class="apm-setting-hint">Send an account-deletion review request directly to the APM Founder through WhatsApp. The message will be prepared for you, but you must press Send. Your account will not be deleted automatically; required records may need to be retained.</p>
         <button id="apmDeletionRequestButton" type="button" onclick="apmRequestAccountDeletion()" style="min-height:46px;padding:11px 16px;border:1px solid #b45309;border-radius:12px;background:#fff7ed;color:#92400e;font-weight:800">
           <i class="fa-solid fa-user-xmark" aria-hidden="true"></i> Request Account Deletion
         </button>
-        <p id="apmDeletionRequestStatus" class="apm-setting-hint" role="status" aria-live="polite">Sign in to submit or check your request.</p>
-        <p class="apm-setting-hint">Questions or follow-up: <a href="mailto:aimstprestigemarket@gmail.com?subject=APM%20Privacy%20Request" style="color:#047857;text-decoration:underline">aimstprestigemarket@gmail.com</a>. Do not send passwords or identity documents through this form.</p>
+        <p id="apmDeletionRequestStatus" class="apm-setting-hint" role="status" aria-live="polite">Sign in to open a prepared WhatsApp deletion request.</p>
+        <p class="apm-setting-hint">Questions or follow-up: <a href="mailto:aimstprestigemarket@gmail.com?subject=APM%20Privacy%20Request" style="color:#047857;text-decoration:underline">aimstprestigemarket@gmail.com</a>. Do not share passwords or identity documents over WhatsApp.</p>
       </div>
     </section>
 
@@ -3886,12 +3922,33 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
       <!-- HEADER WITH FOUNDER RED QUOTA BUTTON -->
       <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
         <h3 class="text-base font-black text-slate-900"><i class="fa-solid fa-shield-halved text-amber-500"></i> Founder Admin Hub</h3>
-        <button onclick="openFounderQuotaModal()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-md flex items-center space-x-1.5 transition-all animate-pulse"><i class="fa-solid fa-database"></i><span>Live Quota (GitHub)</span></button>
+        <span class="apm-founder-private-label"><i class="fa-solid fa-lock" aria-hidden="true"></i> Founder access only</span>
       </div>
       <p class="text-xs text-slate-500 mb-2">Manage student verification, product reports, campus clubs and events.</p>
       <p id="apmFounderSyncWarning" class="hidden text-[11px] text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 mb-3" role="alert"></p>
 
+<!-- Founder-only section launcher: live data access remains protected by Firebase rules/claims. -->
+<nav id="apmFounderNav" class="apm-founder-nav" aria-label="Founder Admin Hub sections">
+  <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="pending" onclick="apmOpenFounderPanel('pending')"><i class="fa-solid fa-user-clock"></i><span>Pending Student Verifications</span><b class="apm-founder-notif" id="apmFounderBadgePending" aria-label="Pending student verifications">0</b></button>
+  <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="overview" onclick="apmOpenFounderPanel('overview')"><i class="fa-solid fa-chart-line"></i><span>Live Overview</span><b class="apm-founder-notif" id="apmFounderBadgeOverview" aria-label="Overview alerts not separately tracked">0</b></button>
+  <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="manage" onclick="apmOpenFounderPanel('manage')"><i class="fa-solid fa-sitemap"></i><span>Manage Clubs &amp; Events</span><b class="apm-founder-notif" id="apmFounderBadgeManage" aria-label="Club and event items">0</b></button>
+  <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="reports" onclick="apmOpenFounderPanel('reports')"><i class="fa-solid fa-flag"></i><span>Product Reports</span><b class="apm-founder-notif" id="apmFounderBadgeReports" aria-label="Pending product reports">0</b></button>
+  <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="clubs" onclick="apmOpenFounderPanel('clubs')"><i class="fa-solid fa-users"></i><span>Clubs Awaiting Review</span><b class="apm-founder-notif" id="apmFounderBadgeClubs" aria-label="Pending clubs">0</b></button>
+  <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="events" onclick="apmOpenFounderPanel('events')"><i class="fa-solid fa-calendar-check"></i><span>Events Awaiting Review</span><b class="apm-founder-notif" id="apmFounderBadgeEvents" aria-label="Pending events">0</b></button>
+  <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="verified" onclick="apmOpenFounderPanel('verified')"><i class="fa-solid fa-user-check"></i><span>All Verified Users &amp; Sellers</span><b class="apm-founder-notif" id="apmFounderBadgeVerified" aria-label="Verified seller total">0</b></button>
+  <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="quota" onclick="apmOpenFounderPanel('quota')"><i class="fa-solid fa-database"></i><span>Firestore Usage &amp; Limits</span><b class="apm-founder-notif apm-quota-indicator" id="apmFounderBadgeQuota" aria-label="Usage not available on website">—</b></button>
+</nav>
+<p id="apmFounderCountHelp" class="apm-founder-count-help">Red counts indicate pending reviews; grey counts are record totals. A dash means unavailable here. New requests add a red indicator.</p>
+
       <div class="space-y-6 max-h-[70vh] overflow-y-auto pr-2">
+        <section class="apm-founder-panel" data-apm-founder-panel="pending">
+          <h4 class="apm-founder-panel-title">Pending Student Verifications</h4>
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div class="flex items-center justify-between mb-2"><h4 class="font-bold text-xs text-slate-900 uppercase">Pending Student Verifications</h4><span id="pendingCountBadge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-black">0 Pending</span></div>
+          <div class="mb-2"><input type="text" id="searchPendingStudentsInput" oninput="renderSellerManagerTable()" placeholder="Search pending students..." class="w-full bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs"></div>
+          <div id="pendingSellersContainer" class="space-y-2"></div>
+        </div>
+        <details class="apm-founder-other-requests"><summary><i class="fa-solid fa-folder"></i> Other existing pending requests (Boost / Premium)</summary>
         <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
           <div class="flex items-center justify-between mb-2"><h4 class="font-bold text-xs text-amber-900 uppercase">Pending Ad Boost Requests</h4><span id="pendingBoostsCountBadge" class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[10px] font-black">0 Pending</span></div>
           <div class="mb-2"><input type="text" id="searchPendingBoostsInput" oninput="renderSellerManagerTable()" placeholder="Search pending boosts..." class="w-full bg-white border border-amber-300 rounded-xl px-3 py-1.5 text-xs"></div>
@@ -3902,20 +3959,18 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
           <div class="mb-2"><input type="text" id="searchPendingProInput" oninput="renderSellerManagerTable()" placeholder="Search pending premium upgrades..." class="w-full bg-white border border-purple-300 rounded-xl px-3 py-1.5 text-xs"></div>
           <div id="pendingProContainer" class="space-y-2"></div>
         </div>
-        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-          <div class="flex items-center justify-between mb-2"><h4 class="font-bold text-xs text-slate-900 uppercase">Pending Student Verifications</h4><span id="pendingCountBadge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-black">0 Pending</span></div>
-          <div class="mb-2"><input type="text" id="searchPendingStudentsInput" oninput="renderSellerManagerTable()" placeholder="Search pending students..." class="w-full bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs"></div>
-          <div id="pendingSellersContainer" class="space-y-2"></div>
-        </div>
-        <section class="apm-founder-review-block">
+        </details>
+        </section>
+        <section class="apm-founder-review-block apm-founder-panel" data-apm-founder-panel="overview">
+          <label class="apm-founder-search-label"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search overview metrics..." aria-label="Search overview metrics" oninput="apmFilterFounderPanel('overview',this.value)"></label>
           <div class="apm-founder-inline-title"><h4><i class="fa-solid fa-chart-simple"></i> Live Overview</h4><button type="button" onclick="closeSellerManagerModal();switchMainTab('overview')" class="apm-pilot-secondary">Full View</button></div>
           <div class="apm-overview-mini"><span>Verified <b id="apmHubVerified">—</b></span><span>Products <b id="apmHubProducts">—</b></span><span>Visits Today <b id="apmHubVisits">—</b></span><span>Unique Devices <b id="apmHubUnique">—</b></span></div>
         </section>
-        <section class="apm-founder-review-block"><h4><i class="fa-solid fa-ban"></i> Manage Clubs & Events</h4><div id="apmFounderManageCampus" class="apm-founder-manage-list">Loading clubs and events...</div></section>
-        <section class="apm-founder-review-block"><h4><i class="fa-solid fa-flag"></i> Product Reports <span id="apmReportsCount">0</span></h4><div id="apmFounderReports">No product reports yet.</div></section>
-        <section class="apm-founder-review-block"><h4><i class="fa-solid fa-users"></i> Clubs Awaiting Review <span id="apmClubsPendingCount">0</span></h4><div id="apmFounderClubReviews">No pending clubs.</div></section>
-        <section class="apm-founder-review-block"><h4><i class="fa-solid fa-calendar-check"></i> Events Awaiting Review <span id="apmEventsPendingCount">0</span></h4><div id="apmFounderEventReviews">No pending events.</div></section>
-        <div>
+        <section class="apm-founder-review-block apm-founder-panel" data-apm-founder-panel="manage"><h4><i class="fa-solid fa-ban"></i> Manage Clubs & Events</h4><label class="apm-founder-search-label"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search clubs and events..." aria-label="Search managed clubs and events" oninput="apmFilterFounderPanel('manage',this.value)"></label><div id="apmFounderManageCampus" class="apm-founder-manage-list">Loading clubs and events...</div></section>
+        <section class="apm-founder-review-block apm-founder-panel" data-apm-founder-panel="reports"><h4><i class="fa-solid fa-flag"></i> Product Reports <span id="apmReportsCount">0</span></h4><label class="apm-founder-search-label"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search product reports..." aria-label="Search product reports" oninput="apmFilterFounderPanel('reports',this.value)"></label><div id="apmFounderReports">No product reports yet.</div></section>
+        <section class="apm-founder-review-block apm-founder-panel" data-apm-founder-panel="clubs"><h4><i class="fa-solid fa-users"></i> Clubs Awaiting Review <span id="apmClubsPendingCount">0</span></h4><label class="apm-founder-search-label"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search club requests..." aria-label="Search club requests" oninput="apmFilterFounderPanel('clubs',this.value)"></label><div id="apmFounderClubReviews">No pending clubs.</div></section>
+        <section class="apm-founder-review-block apm-founder-panel" data-apm-founder-panel="events"><h4><i class="fa-solid fa-calendar-check"></i> Events Awaiting Review <span id="apmEventsPendingCount">0</span></h4><label class="apm-founder-search-label"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search event requests..." aria-label="Search event requests" oninput="apmFilterFounderPanel('events',this.value)"></label><div id="apmFounderEventReviews">No pending events.</div></section>
+        <section class="apm-founder-panel" data-apm-founder-panel="verified">
           <h4 class="font-bold text-xs text-slate-900 uppercase mb-2">All Verified Users & Sellers</h4>
           <div class="mb-2"><input type="text" id="sellerSearchInput" oninput="renderSellerManagerTable()" placeholder="Search verified users..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs"></div>
           <div class="overflow-x-auto border border-slate-200 rounded-2xl">
@@ -3924,8 +3979,20 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
               <tbody id="sellersTableBody"></tbody>
             </table>
           </div>
-        </div>
-      </div>
+
+  </section>
+  <section class="apm-founder-panel apm-founder-review-block" data-apm-founder-panel="quota">
+    <h4><i class="fa-solid fa-database"></i> Firestore Usage &amp; Limits</h4>
+    <label class="apm-founder-search-label"><i class="fa-solid fa-magnifying-glass"></i><input type="search" aria-label="Search Firestore quota metrics" placeholder="Search reads, writes or deletes..." oninput="apmFilterFounderPanel('quota',this.value)"></label>
+    <p class="apm-founder-quota-note">Actual project-wide Firestore usage cannot be read reliably from a public GitHub Pages site. Previous browser counters were only local estimates, not Firebase billing metrics.</p>
+    <div class="apm-founder-quota-row"><span><i class="fa-solid fa-book-open"></i> Document reads</span><strong>50,000 / day free limit</strong></div>
+    <div class="apm-founder-quota-row"><span><i class="fa-solid fa-pen"></i> Document writes</span><strong>20,000 / day free limit</strong></div>
+    <div class="apm-founder-quota-row"><span><i class="fa-solid fa-trash"></i> Document deletes</span><strong>20,000 / day free limit</strong></div>
+    <p class="apm-founder-quota-note">These values are free-tier allowances, <strong>not current usage</strong>. For the real readings, open the Firebase Console → Firestore Database → Usage. Console metrics can differ from final billed totals.</p>
+    <a class="apm-founder-console-link" href="https://console.firebase.google.com/project/aimst-prestige-market/firestore" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open APM Firestore in Firebase Console</a>
+    <p class="apm-founder-quota-note">GitHub Pages hosting does not provide Firestore read/write/delete statistics. A secured server-side reporting service would be required to show those values directly here.</p>
+  </section>
+</div>
     </div>
   </div>
 
@@ -3949,8 +4016,8 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 relative shadow-2xl border-2 border-rose-500 text-center">
       <button onclick="closeFounderQuotaModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 font-bold"><i class="fa-solid fa-xmark text-lg"></i></button>
       <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-3 shadow-inner"><i class="fa-solid fa-chart-pie"></i></div>
-      <h3 class="text-base font-black text-slate-900 mb-1">GitHub & Firestore Live Quota</h3>
-      <p class="text-[11px] text-slate-500 mb-4">Daily operation counts & resets based on GitHub repository & Firebase limits.</p>
+      <h3 class="text-base font-black text-slate-900 mb-1">Firestore Usage & Limits</h3>
+      <p class="text-[11px] text-slate-500 mb-4">Actual usage is available in Firebase Console → Firestore → Usage. Browser counters are not project-wide.</p>
       
       <div class="space-y-2 mb-5 text-left">
         <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between">
@@ -3968,8 +4035,8 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
       </div>
 
       <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-left mb-4">
-        <p class="text-[10px] text-amber-900 font-bold">ℹ️ Automatic Daily Reset Active:</p>
-        <p id="quotaResetInfo" class="text-[9px] text-amber-800 mt-0.5">Resets automatically at midnight UTC / local daily cycle.</p>
+        <p class="text-[10px] text-amber-900 font-bold">ℹ️ Project usage is not available on this page:</p>
+        <p id="quotaResetInfo" class="text-[9px] text-amber-800 mt-0.5">Use the Firebase Console for real usage; this website does not measure billable Firestore operations.</p>
       </div>
 
       <button onclick="closeFounderQuotaModal()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">Close</button>
@@ -4214,6 +4281,80 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
     let unsubscribeCurrentSeller = null;
     let founderHubRenderTimer = null;
 
+// Founder-only 8-section hub; custom claims and published Firestore rules are the security boundary.
+let apmFounderSelectedPanel='pending';
+const apmFounderPriorCounts=new Map();
+const apmFounderNewPanels=new Set();
+const apmFounderPanelKeys=['pending','overview','manage','reports','clubs','events','verified','quota'];
+window.apmOpenFounderPanel=function(key){
+  if(!isFounderUser || !auth.currentUser)return;
+  if(!apmFounderPanelKeys.includes(key))return;
+  apmFounderSelectedPanel=key;
+  document.querySelectorAll('#sellerManagerModal [data-apm-founder-panel]').forEach(p=>p.setAttribute('data-active',String(p.dataset.apmFounderPanel===key)));
+  document.querySelectorAll('#apmFounderNav [data-apm-founder-open]').forEach(b=>{
+    const active=b.dataset.apmFounderOpen===key;
+    b.setAttribute('data-active',String(active));
+    b.setAttribute('aria-pressed',String(active));
+    if(active)b.setAttribute('data-unseen','false');
+  });
+  apmFounderNewPanels.delete(key);
+  const content=document.querySelector('#sellerManagerModal > div > .space-y-6');
+  if(content)content.scrollTop=0;
+  window.apmUpdateFounderBadges();
+};
+window.apmUpdateFounderBadges=function(){
+  const panel=document.getElementById('sellerManagerModal');
+  if(!isFounderUser || !auth.currentUser){
+    document.getElementById('apmFounderHubMoreMenu')?.classList.add('hidden');
+    if(panel && !panel.classList.contains('hidden'))panel.classList.add('hidden');
+    return;
+  }
+  const confirmed=new Set(allSellers.filter(s=>s.isVerified===true).map(s=>String(s.email||'').trim().toLowerCase()));
+  const pending=new Set();
+  allSellers.forEach(s=>{
+    const email=String(s.email||'').trim().toLowerCase();
+    if(s.isVerified===false && s.approvalStatus!=='rejected' && !(email && confirmed.has(email)))pending.add(email || s.id);
+  });
+  const manage=[...allClubs,...allAPMEvents].filter(x=>x.status==='approved'||x.status==='pending').length;
+  const counts={
+    pending:founderProfilesReady?pending.size:null,
+    overview:null,
+    manage,
+    reports:allAPMProductReports.filter(x=>x.status==='pending').length,
+    clubs:allClubs.filter(x=>x.status==='pending').length,
+    events:allAPMEvents.filter(x=>x.status==='pending').length,
+    verified:founderProfilesReady?confirmed.size:null,
+    quota:null
+  };
+  let urgent=0;
+  for(const key of apmFounderPanelKeys){
+    const value=counts[key];
+    const badge=document.getElementById('apmFounderBadge'+key[0].toUpperCase()+key.slice(1));
+    const button=document.querySelector('#apmFounderNav [data-apm-founder-open="'+key+'"]');
+    if(badge){badge.textContent=value===null?'—':String(value);badge.setAttribute('data-count-positive',String(['pending','reports','clubs','events'].includes(key) && value!==null && value>0));}
+    const previous=apmFounderPriorCounts.get(key);
+    const actionable=['pending','reports','clubs','events'].includes(key);
+    if(actionable && value!==null && value>0 && (previous===undefined || value>previous) && (panel?.classList.contains('hidden') || apmFounderSelectedPanel!==key))apmFounderNewPanels.add(key);
+    apmFounderPriorCounts.set(key,value);
+    if(button)button.setAttribute('data-unseen',String(apmFounderNewPanels.has(key)));
+    if(actionable)urgent+=Number(value||0);
+  }
+  const menuCounter=document.getElementById('apmFounderMenuCount');
+  if(menuCounter)menuCounter.textContent=String(urgent);
+  document.getElementById('apmFounderHubMoreMenu')?.classList.remove('hidden');
+};
+window.apmFilterFounderPanel=function(key,needle){
+  if(!isFounderUser || !auth.currentUser)return;
+  const panel=document.querySelector('#sellerManagerModal [data-apm-founder-panel="'+key+'"]');
+  if(!panel)return;
+  const selector=({overview:'.apm-overview-mini > span',manage:'.apm-founder-manage-item',reports:'.apm-founder-review-item',clubs:'.apm-founder-review-item',events:'.apm-founder-review-item',quota:'.apm-founder-quota-row'})[key];
+  if(!selector)return;
+  if(needle===undefined)needle=panel.querySelector('.apm-founder-search-label input')?.value || '';
+  const queryText=String(needle).trim().toLocaleLowerCase();
+  panel.querySelectorAll(selector).forEach(el=>{el.hidden=!!queryText && !el.textContent.toLocaleLowerCase().includes(queryText);});
+};
+
+
     function findSellerByEmail(email) {
       const matches = allSellers.filter(s => (s.email || '').trim().toLowerCase() === (email || '').trim().toLowerCase());
       // Multiple legacy documents may exist for the same account. A verified record wins.
@@ -4303,6 +4444,7 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
       return false;
     }
     function queueFounderHubRender() {
+      window.apmUpdateFounderBadges?.();
       if (document.getElementById('sellerManagerModal')?.classList.contains('hidden')) return;
       clearTimeout(founderHubRenderTimer);
       founderHubRenderTimer = setTimeout(() => window.renderSellerManagerTable(), 160);
@@ -4424,14 +4566,11 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
 
     window.openFounderQuotaModal = function() {
       checkAndResetDailyQuota();
-      const reads = parseInt(localStorage.getItem('apm_op_reads')) || 0;
-      const writes = parseInt(localStorage.getItem('apm_op_writes')) || 0;
-      const deletes = parseInt(localStorage.getItem('apm_op_deletes')) || 0;
-
-      document.getElementById('quotaReadCount').innerText = `${reads} / 50,000 (Free Daily Limit)`;
-      document.getElementById('quotaWriteCount').innerText = `${writes} / 20,000 (Free Daily Limit)`;
-      document.getElementById('quotaDeleteCount').innerText = `${deletes} / 20,000 (Free Daily Limit)`;
-      document.getElementById('quotaResetInfo').innerText = `Current Date: ${getTodayDateString()} (Auto resets at midnight)`;
+      if(!founderOnlyAction())return;
+      document.getElementById('quotaReadCount').innerText = 'Actual usage: open Firebase Console · Free 50,000/day';
+      document.getElementById('quotaWriteCount').innerText = 'Actual usage: open Firebase Console · Free 20,000/day';
+      document.getElementById('quotaDeleteCount').innerText = 'Actual usage: open Firebase Console · Free 20,000/day';
+      document.getElementById('quotaResetInfo').innerText = 'Real usage cannot be verified from localStorage. Open Firestore → Usage in Firebase Console.';
       
       document.getElementById('founderQuotaModal').classList.remove('hidden');
     };
@@ -4531,7 +4670,9 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
     window.apmUpdateMoreMenuRoles=function(){
       const verified=!!auth.currentUser && !!currentUser && (isFounderUser || findSellerByEmail(currentUserEmail)?.isVerified===true);
       document.querySelectorAll('#apmMoreMenu .apm-lock-badge').forEach(i=>i.classList.toggle('hidden',verified));
-      document.getElementById('apmFounderOverviewMenu')?.classList.toggle('hidden',!isFounderUser);
+      document.getElementById('apmFounderOverviewMenu')?.classList.add('hidden');
+      document.getElementById('apmFounderHubMoreMenu')?.classList.toggle('hidden',!isFounderUser);
+      window.apmUpdateFounderBadges?.();
     };
     window.apmToggleMoreMenu=function(){const m=document.getElementById('apmMoreMenu'),b=document.getElementById('apmMoreBackdrop'),open=m.classList.contains('hidden');m.classList.toggle('hidden',!open);b.classList.toggle('hidden',!open);document.getElementById('apmMoreButton')?.setAttribute('aria-expanded',String(open));};
     window.apmCloseMoreMenu=function(){document.getElementById('apmMoreMenu')?.classList.add('hidden');document.getElementById('apmMoreBackdrop')?.classList.add('hidden');document.getElementById('apmMoreButton')?.setAttribute('aria-expanded','false');};
@@ -4551,7 +4692,8 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
       document.getElementById('apmSettingsGuestMessage').textContent=apmPendingAccount?'Your seller approval is pending.':'Guests use the green theme. Sign in for seller features.';
       document.getElementById('apmSettingsLogin').classList.toggle('hidden',!!auth.currentUser);
       document.getElementById('apmSettingsLogout').classList.toggle('hidden',!auth.currentUser);
-      document.getElementById('apmDeletionRequestButton').disabled=!auth.currentUser;
+      document.getElementById('apmAccountDeletionSection')?.classList.toggle('hidden',!!isFounderUser && !!auth.currentUser);
+      document.getElementById('apmDeletionRequestButton').disabled=!auth.currentUser || isFounderUser;
       document.querySelectorAll('.apm-theme-tile').forEach(btn=>{btn.disabled=!approved;});
       const selected=approved?window.apmGetCurrentTheme():'green';
       document.getElementById('apmThemeGold').setAttribute('aria-pressed',String(selected==='gold'));
@@ -4560,59 +4702,28 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
       document.getElementById('apmThemeOrange').setAttribute('aria-pressed',String(selected==='orange'));
       document.getElementById('apmThemeNote').textContent=approved?'Choose your preferred colours.':'Only verified sellers can choose themes.';
     };
-    // Stage 7: users submit a private immutable deletion REQUEST, never direct deletion.
-    // Founders verify account ownership and handle any legally required retention offline.
-    window.apmRefreshDeletionRequest=async function(){
-      const el=document.getElementById('apmDeletionRequestStatus');
-      const button=document.getElementById('apmDeletionRequestButton');
-      if(!el||!button)return;
-      const user=auth.currentUser;
-      if(!user){el.textContent='Sign in to request deletion or check status.';button.disabled=true;return;}
-      button.disabled=true;
-      el.textContent='Checking your request status…';
-      try{
-        const snap=await getDocFromServer(doc(db,'account_deletion_requests',user.uid));
-        if(auth.currentUser?.uid!==user.uid)return;
-        if(snap.exists()){
-          el.textContent='Your deletion request is recorded for Founder review. No data has been automatically deleted. Email APM for updates.';
-          button.disabled=true;
-        }else{
-          el.textContent='No deletion request recorded. A request will not delete your data automatically.';
-          button.disabled=false;
-        }
-      }catch(err){
-        if(auth.currentUser?.uid!==user.uid)return;
-        el.textContent='Could not check request status. Check your connection or contact APM support.';
-        button.disabled=false;
-        console.warn('Deletion request status unavailable:',err?.code||err?.message);
-      }
-    };
-    window.apmRequestAccountDeletion=async function(){
-      const user=auth.currentUser;
-      if(!user){openAuthModal();return;}
-      if(!confirm('Send APM a request to delete your account? This will NOT immediately delete it. The Founders will verify your request and review applicable retention obligations.'))return;
-      if((prompt('Type REQUEST to submit your account deletion request:')||'').trim()!=='REQUEST')return;
-      const button=document.getElementById('apmDeletionRequestButton');
-      const el=document.getElementById('apmDeletionRequestStatus');
-      if(button)button.disabled=true;
-      if(el)el.textContent='Submitting your private request…';
-      try{
-        const ref=doc(db,'account_deletion_requests',user.uid);
-        const existing=await getDocFromServer(ref);
-        if(existing.exists()){
-          if(el)el.textContent='Request already received. Email APM for updates.';
-          return;
-        }
-        await setDoc(ref,{uid:user.uid,status:'pending',requestedAt:serverTimestamp()});
-        if(el)el.textContent='Request received. A Founder must review it. Your account and listings are still active.';
-        apmPilotToast('Privacy request received. Contact APM support for updates.');
-      }catch(err){
-        if(el)el.textContent='Request could not be confirmed. Try again online or email aimstprestigemarket@gmail.com.';
-        console.warn('Account deletion request failed:',err?.code||err?.message);
-      }finally{
-        await window.apmRefreshDeletionRequest();
-      }
-    };
+
+// Account deletion requests are now user-initiated WhatsApp conversations.
+// No automatic deletion and no Firestore write; user must tap Send in WhatsApp.
+window.apmRefreshDeletionRequest = async function(){
+  const status=document.getElementById('apmDeletionRequestStatus');
+  const button=document.getElementById('apmDeletionRequestButton');
+  if(!status || !button)return;
+  const user=auth.currentUser;
+  if(isFounderUser){button.disabled=true;status.textContent='Founder account support is handled separately.';return;}
+  button.disabled=!user;
+  status.textContent=user?'Tap to open WhatsApp with a prepared request. You must press Send; your account is not deleted automatically.':'Sign in to request account deletion via WhatsApp.';
+};
+window.apmRequestAccountDeletion=function(){
+  const user=auth.currentUser;
+  if(!user){openAuthModal();return;}
+  if(isFounderUser){apmPilotToast('Founder account deletion is managed separately.');return;}
+  const email=(user.email||currentUserEmail||'').trim();
+  const message='Hello APM Founder, I would like to request a review for deletion of my AIMST Prestige Market (APM) account.\n\nRegistered APM email: '+email+'\n\nPlease verify that this account belongs to me and guide me through the deletion process, including any data that must be retained. I understand that sending this message does not immediately delete my account. Thank you.';
+  openAPMWhatsAppMessage(message);
+  const status=document.getElementById('apmDeletionRequestStatus');
+  if(status)status.textContent='WhatsApp was opened with your request. Please press Send to contact the Founder. No deletion has been performed.';
+};
 
     window.apmGetCurrentTheme=function(){
       if(!currentUserEmail)return 'green';
@@ -5825,6 +5936,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
           const tier=isPro?'PREMIUM':'FREE';
           return `<tr class="border-b border-slate-100"><td class="p-3"><div class="font-bold break-words">${safe(s.username||'Member')}</div><div class="text-[10px] text-slate-500 break-all">${safe(s.email||'')}</div></td><td class="p-3 text-center font-bold">${tier}</td><td class="p-3 text-right"><button ${apmActionAttrs('rejectSeller',s.id)} class="rounded-lg bg-rose-600 px-2.5 py-1.5 text-white text-[10px] font-bold">Revoke</button></td></tr>`;
         }).join('');
+      window.apmUpdateFounderBadges?.();
     };
 
     window.approveSeller = async function(id) {
@@ -5998,7 +6110,7 @@ Check Firestore Rules and your Founder account permissions.`);
     window.closeAuthModal = function() { document.getElementById('authModal').classList.add('hidden'); };
     window.performLogout = function() { signOut(auth).then(() => { applyUserTheme(false); switchMainTab('home'); }); };
 
-    window.openSellerManagerModal = function() { if(!founderOnlyAction())return; document.getElementById('sellerManagerModal').classList.remove('hidden'); renderSellerManagerTable(); apmStartReportsListener(); apmRenderFounderReviews(); apmRenderFounderOverview(); };
+    window.openSellerManagerModal = function() { if(!founderOnlyAction())return; window.apmCloseMoreMenu?.(); document.getElementById('sellerManagerModal').classList.remove('hidden'); renderSellerManagerTable(); apmStartReportsListener(); apmRenderFounderReviews(); apmRenderFounderOverview(); window.apmOpenFounderPanel(apmFounderSelectedPanel); };
     window.closeSellerManagerModal = function() { document.getElementById('sellerManagerModal').classList.add('hidden'); };
     window.openUpgradeModal = function() { apmPilotToast('All APM listings are free during the university pilot.'); };
     window.openAPMPremiumPayment = function() { apmPilotToast('Payments are paused during the free university pilot.'); };
@@ -6460,6 +6572,8 @@ Check Firestore Rules and your Founder account permissions.`);
       document.getElementById('apmFounderClubReviews').innerHTML=apmClubsPrivateError?'<p class="apm-empty-note">Club reviews unavailable. Check Founder permissions.</p>':clubs.length?clubs.map(x=>mkItem(x.name,`${x.category||'Club'} · By ${x.createdBy||'member'}`,`<button ${apmActionAttrs('apmModerateCampus','clubs',x.id,'approved')}>Approve</button><button ${apmActionAttrs('apmModerateCampus','clubs',x.id,'rejected')}>Reject</button>`)).join(''):'<p class="apm-empty-note">No pending clubs.</p>';
       apmRenderFounderManageCampus();
       document.getElementById('apmFounderEventReviews').innerHTML=events.length?events.map(x=>mkItem(x.title,`${apmFormatDate(x.eventAt)} · ${x.venue||'AIMST'}`,`<button ${apmActionAttrs('apmModerateCampus','campus_events',x.id,'approved')}>Approve</button><button ${apmActionAttrs('apmModerateCampus','campus_events',x.id,'rejected')}>Reject</button>`)).join(''):'<p class="apm-empty-note">No pending events.</p>';
+      ['manage','reports','clubs','events'].forEach(x=>window.apmFilterFounderPanel?.(x));
+      window.apmUpdateFounderBadges?.();
     }
     window.apmResolveReport=async function(id){if(!founderOnlyAction())return;try{await updateDoc(doc(db,'product_reports',id),{status:'resolved',reviewedAt:new Date().toISOString()});apmPilotToast('Report reviewed.');}catch(err){alert('Review failed: '+(err.code||err.message));}};
     window.apmRemoveReportedListing=async function(id){
