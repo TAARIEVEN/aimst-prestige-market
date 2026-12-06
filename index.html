@@ -3240,6 +3240,134 @@ body.apm-verified.apm-theme-orange{
   @media(max-width:520px){#apmCopyrightFooter{width:calc(100% - 24px);padding:14px 12px;margin:14px auto 18px;font-size:11px}#apmCopyrightFooter .apm-copyright-subtitle{font-size:10px}}
 </style>
 
+
+<style id="apm-dec07-verify-logo-intro-ui">
+/* Logo artwork stays unchanged; round clipping removes the square image background. */
+#authModal .apm-auth-brand-logo-wrap{overflow:hidden!important;border-radius:50%!important}
+#authModal .apm-auth-brand-logo-wrap img{
+  border-radius:50%!important;
+  clip-path:circle(49.5% at 50% 50%);
+  object-fit:contain!important;
+  aspect-ratio:1/1;
+}
+/* Two small intro controls, side by side at top-right, including mobile safe areas. */
+#apmLaunchSplash .apm-intro-controls{
+  position:absolute;z-index:4;
+  top:max(14px,env(safe-area-inset-top,0px));
+  right:max(14px,env(safe-area-inset-right,0px));
+  display:flex;align-items:center;gap:8px;
+}
+#apmLaunchSplash .apm-intro-controls .apm-intro-sound,
+#apmLaunchSplash .apm-intro-controls .apm-intro-skip{
+  position:relative!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;
+  transform:none!important;display:grid!important;place-items:center!important;
+  width:36px!important;height:36px!important;min-height:36px!important;max-width:36px!important;padding:0!important;
+  border-radius:999px!important;border:1px solid rgba(255,255,255,.72)!important;
+  background:rgba(8,19,36,.78)!important;color:#fff!important;
+  font:800 20px/1 system-ui,-apple-system,sans-serif!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.28);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+#apmLaunchSplash .apm-intro-controls .apm-intro-skip{font-size:24px!important}
+#apmLaunchSplash .apm-intro-controls button:focus-visible{outline:3px solid #6ee7b7;outline-offset:3px}
+#apmLaunchSplash .apm-intro-controls button:hover{background:rgba(5,150,105,.85)!important}
+#apmLaunchSplash .apm-intro-controls .apm-sound-label{display:none!important}
+
+/* Registration success: the same stone-grey, emerald and golden-yellow identity as the login screen. */
+#apmVerificationSuccess{background:rgba(5,15,23,.7);backdrop-filter:blur(8px)}
+#apmVerificationSuccess .apm-verify-success-card{
+  width:min(100%,430px);
+  max-height:calc(100dvh - 26px);overflow-y:auto;
+  padding:25px 22px 21px;
+  border:1px solid rgba(255,255,255,.6);
+  border-radius:29px;
+  background-image:
+    radial-gradient(circle at 15% 22%,rgba(255,255,255,.33) 0 1px,transparent 2px),
+    radial-gradient(circle at 84% 72%,rgba(32,50,60,.09) 0 1px,transparent 2px),
+    repeating-linear-gradient(129deg,rgba(255,255,255,.05) 0 2px,rgba(21,32,39,.018) 2px 4px),
+    linear-gradient(145deg,#d8dcdf 0%,#c4ccd0 53%,#d5dadc 100%);
+  color:#10242a;
+  box-shadow:0 28px 75px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.58);
+}
+#apmVerificationSuccess .apm-contact-close{
+  top:14px;right:16px;width:37px;height:37px;display:grid;place-items:center;
+  border-radius:50%;background:rgba(255,255,255,.65);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 4px 12px rgba(15,23,42,.09);color:#263641;
+  font-size:25px;z-index:3;
+}
+#apmVerificationSuccess .apm-contact-close:hover{background:white;color:#047857}
+#apmVerificationSuccess .apm-verify-brand{
+  display:flex;flex-direction:column;align-items:center;gap:11px;
+  padding:1px 35px 15px;
+}
+#apmVerificationSuccess .apm-verify-logo{
+  width:90px;height:90px;display:grid;place-items:center;overflow:hidden;
+  background:#fff;border:4px solid #facc15;border-radius:50%;
+  box-shadow:0 0 0 4px rgba(5,150,105,.24),0 0 22px rgba(250,204,21,.57),0 0 36px rgba(5,150,105,.3);
+  animation:apmVerifyLogoGlow 3s ease-in-out infinite;
+}
+#apmVerificationSuccess .apm-verify-logo img{
+  width:72px;height:72px;object-fit:contain;border-radius:50%;
+  clip-path:circle(49.5% at 50% 50%);
+}
+#apmVerificationSuccess .apm-verify-kicker{
+  border-radius:999px;border:1px solid rgba(255,255,255,.8);
+  background:rgba(255,255,255,.72);padding:7px 14px;
+  font-size:9px;font-weight:900;letter-spacing:.13em;color:#065f46;
+}
+#apmVerificationSuccess .apm-contact-mark{
+  width:44px;height:44px;border-radius:50%;margin:0 auto 10px;
+  background:linear-gradient(135deg,#059669,#047857);color:#fff;
+  box-shadow:0 9px 18px rgba(5,150,105,.22);font-size:23px;
+}
+#apmVerificationSuccess .apm-contact-card h3{
+  color:#0f172a;font-size:24px;font-weight:950;letter-spacing:-.03em;line-height:1.15;
+}
+#apmVerificationSuccess .apm-contact-lead{color:#334155;font-size:12px;margin:7px 0 20px}
+#apmVerificationSuccess .apm-contact-steps{
+  background:rgba(248,250,252,.68);border:1px solid rgba(255,255,255,.88);
+  border-radius:20px;padding:15px 13px;gap:14px;margin-bottom:19px;
+  box-shadow:0 8px 18px rgba(15,23,42,.05)
+}
+#apmVerificationSuccess .apm-contact-steps>div{align-items:center;gap:13px}
+#apmVerificationSuccess .apm-step-number{
+  width:33px;height:33px;min-width:33px;display:grid;place-items:center;
+  border-radius:50%;background:#facc15;color:#10221b;
+  font-weight:900;box-shadow:0 4px 10px rgba(202,138,4,.16)
+}
+#apmVerificationSuccess .apm-step-number.done{
+  background:#047857;color:#fff;box-shadow:0 4px 12px rgba(5,150,105,.22)
+}
+#apmVerificationSuccess .apm-contact-steps strong{color:#0f172a;font-size:13px}
+#apmVerificationSuccess .apm-contact-steps small{color:#475569;font-size:11px;line-height:1.5}
+#apmVerificationSuccess .apm-contact-primary{
+  border-radius:16px;min-height:48px;background:linear-gradient(110deg,#059669,#047857);
+  color:#fff!important;border:1px solid rgba(250,204,21,.75);
+  box-shadow:0 9px 22px rgba(5,150,105,.22),0 0 0 2px rgba(250,204,21,.13);
+  font-size:12px;font-weight:900;
+}
+#apmVerificationSuccess .apm-contact-primary:hover{background:#065f46}
+#apmVerificationSuccess .apm-contact-later{color:#14532d;font-size:12px;font-weight:850}
+#apmVerificationSuccess .apm-contact-note{color:#475569;font-size:10.5px;line-height:1.6}
+@keyframes apmVerifyLogoGlow{
+  0%,100%{box-shadow:0 0 0 4px rgba(5,150,105,.24),0 0 22px rgba(250,204,21,.45),0 0 36px rgba(5,150,105,.23)}
+  50%{box-shadow:0 0 0 4px rgba(5,150,105,.30),0 0 32px rgba(250,204,21,.75),0 0 50px rgba(5,150,105,.4)}
+}
+@media(max-width:420px){
+  #apmVerificationSuccess{padding:9px}
+  #apmVerificationSuccess .apm-verify-success-card{padding:20px 15px 17px;border-radius:23px;max-height:calc(100dvh - 18px)}
+  #apmVerificationSuccess .apm-verify-brand{padding-bottom:11px;gap:9px}
+  #apmVerificationSuccess .apm-verify-logo{width:76px;height:76px}
+  #apmVerificationSuccess .apm-verify-logo img{width:60px;height:60px}
+  #apmVerificationSuccess .apm-contact-card h3{font-size:22px}
+  #apmVerificationSuccess .apm-contact-steps{padding:12px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  #apmVerificationSuccess .apm-verify-logo{animation:none}
+}
+</style>
+
 </head>
 
 
@@ -3250,7 +3378,10 @@ body.apm-verified.apm-theme-orange{
   <div id="apmLaunchSplash" role="region" aria-label="AIMST Prestige Market opening video">
     <div class="apm-video-intro">
       <video id="apmSplashVideo" autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="APM opening video"></video>
-      <button type="button" id="apmIntroSound" class="apm-intro-sound" aria-label="Mute opening video" aria-pressed="true"><span aria-hidden="true">🔊</span><span class="apm-sound-label">Sound</span></button>
+      <div class="apm-intro-controls" role="group" aria-label="Opening video controls">
+        <button type="button" id="apmIntroSound" class="apm-intro-sound" aria-label="Mute opening video" aria-pressed="true"><span aria-hidden="true">🔊</span><span class="apm-sound-label">Sound</span></button>
+        <button type="button" id="apmIntroSkip" class="apm-intro-skip" aria-label="Skip opening video" title="Skip intro"><span aria-hidden="true">×</span></button>
+      </div>
     </div>
   </div>
   <script id="apmResponsiveVideoSplash">
@@ -3259,6 +3390,7 @@ body.apm-verified.apm-theme-orange{
       const splash = document.getElementById('apmLaunchSplash');
       const video = document.getElementById('apmSplashVideo');
       const soundBtn = document.getElementById('apmIntroSound');
+      const skipBtn = document.getElementById('apmIntroSkip');
       let finished = false;
       let started = false;
       let startupWatchdog = null;
@@ -3275,6 +3407,7 @@ body.apm-verified.apm-theme-orange{
         window.setTimeout(() => splash && splash.remove(), 300);
       };
       if (!splash || !video) { window.finishAPMLaunchSplash(); return; }
+      if (skipBtn) skipBtn.addEventListener('click', () => window.finishAPMLaunchSplash());
 
       // Use the portrait file on phones and portrait windows; landscape on wide screens.
       const portrait = matchMedia('(max-width: 767px), (orientation: portrait)').matches;
@@ -3854,9 +3987,13 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
 
   <!-- REGISTRATION: TWO-STEP FOUNDER VERIFICATION -->
   <div id="apmVerificationSuccess" class="apm-contact-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="apmVerifyHeading">
-    <div class="apm-contact-card">
+    <div class="apm-contact-card apm-verify-success-card">
       <button type="button" class="apm-contact-close" onclick="closeAPMVerificationSuccess()" aria-label="Close">&times;</button>
-      <div class="apm-contact-mark">✓</div>
+      <div class="apm-verify-brand" aria-hidden="true">
+        <span class="apm-verify-logo"><img src="market-logo.png" alt="" onerror="this.style.display='none'"></span>
+        <span class="apm-verify-kicker">VERIFIED APM ACCESS</span>
+      </div>
+      <div class="apm-contact-mark" aria-hidden="true">✓</div>
       <h3 id="apmVerifyHeading">Registration complete!</h3>
       <p class="apm-contact-lead">Just one more step before you can sell.</p>
       <div class="apm-contact-steps">
