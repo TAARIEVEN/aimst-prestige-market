@@ -3412,7 +3412,7 @@ body.apm-verified.apm-theme-orange{
       // Use the portrait file on phones and portrait windows; landscape on wide screens.
       const portrait = matchMedia('(max-width: 767px), (orientation: portrait)').matches;
       video.dataset.apmVariant = portrait ? 'portrait' : 'landscape';
-      video.src = portrait ? 'apm-mobile.mp4' : 'apm-desktop.mp4';
+      video.src = portrait ? 'apm-mobile.mp4?v=20261207-2' : 'apm-desktop.mp4';
       video.playsInline = true;
       video.loop = false;
       video.volume = 1;
