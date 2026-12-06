@@ -2867,6 +2867,153 @@ button[onclick*="openAPMPremium"],button[onclick*="openUpgradeModal"],
 button[onclick*="openBoostBenefitsModal"] { display:none !important; }
 </style>
 
+<style id="apm-ui-refresh-grey-auth-university">
+/* --- December UI refresh: About University + Auth modal --- */
+.apm-university-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 16px}
+.apm-university-search{position:relative;flex:1 1 260px;max-width:100%}
+.apm-university-search i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#0f766e;font-size:13px;pointer-events:none}
+.apm-university-search input{width:100%;padding:13px 16px 13px 40px;border-radius:16px;border:1px solid #cdd5df;background:linear-gradient(180deg,#ffffff,#f4f7fa);font-size:12px;font-weight:700;color:#0f172a;box-shadow:0 8px 20px rgba(15,23,42,.06)}
+.apm-university-search input:focus{outline:none;border-color:#059669;box-shadow:0 0 0 3px rgba(5,150,105,.12),0 8px 20px rgba(15,23,42,.08)}
+#apmUniversityGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch}
+#apmUniversityGrid .apm-resource-card{display:flex;flex-direction:column;height:100%;padding:12px;border-radius:20px;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1px solid #d7dee8;box-shadow:0 8px 22px rgba(15,23,42,.06)}
+#apmUniversityGrid .apm-resource-card h3{font-size:12px;line-height:1.25;min-height:31px;margin-top:2px}
+#apmUniversityGrid .apm-resource-card p{font-size:10.5px;line-height:1.45;margin:6px 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#apmUniversityGrid .apm-resource-link{width:100%;justify-content:center;margin-top:auto;padding:10px 10px;font-size:11px;border-radius:12px}
+#apmUniversityGrid .apm-card-mod-tools{margin-top:8px}
+#apmUniversityGrid .apm-terminate-btn{width:100%}
+@media(min-width:768px){#apmUniversityGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}}
+@media(min-width:1100px){#apmUniversityGrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:16px!important}}
+@media(max-width:420px){
+  #apmUniversityGrid{gap:10px!important}
+  #apmUniversityGrid .apm-resource-card{padding:10px;border-radius:18px}
+  #apmUniversityGrid .apm-resource-card h3{font-size:11.5px}
+  #apmUniversityGrid .apm-resource-card p{font-size:10px}
+  .apm-university-search input{padding-top:12px;padding-bottom:12px}
+}
+
+#authModal{padding:18px}
+#authModal .apm-auth-shell{position:relative;width:min(980px,100%);display:grid;grid-template-columns:1fr;overflow:hidden;border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(242,246,248,.98));border:1px solid rgba(255,255,255,.7);box-shadow:0 24px 60px rgba(2,6,23,.35)}
+#authModal .apm-auth-shell::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0% 0%,rgba(250,204,21,.18),transparent 32%),radial-gradient(circle at 100% 0%,rgba(5,150,105,.16),transparent 34%),radial-gradient(circle at 50% 100%,rgba(148,163,184,.10),transparent 38%);pointer-events:none}
+#authModal .apm-auth-brand{position:relative;padding:26px 22px;background:linear-gradient(135deg,rgba(202,208,212,.94) 0%,rgba(223,227,230,.96) 34%,rgba(190,199,203,.98) 100%);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+#authModal .apm-auth-brand::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 14% 18%,rgba(250,204,21,.26),transparent 24%),radial-gradient(circle at 86% 16%,rgba(5,150,105,.18),transparent 22%),linear-gradient(115deg,rgba(255,255,255,.12),rgba(255,255,255,0) 28%),repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,rgba(0,0,0,.015) 2px 4px);mix-blend-mode:soft-light;pointer-events:none}
+#authModal .apm-auth-brand::after{content:'';position:absolute;right:-58px;bottom:-58px;width:180px;height:180px;border-radius:999px;background:radial-gradient(circle,rgba(250,204,21,.42) 0%,rgba(250,204,21,.14) 46%,transparent 70%);filter:blur(3px);pointer-events:none}
+#authModal .apm-auth-brand-top,#authModal .apm-auth-brand-copy{position:relative;z-index:1}
+#authModal .apm-auth-brand-top{display:flex;align-items:center;gap:18px}
+#authModal .apm-auth-brand-logo-wrap{width:108px;height:108px;min-width:108px;border-radius:9999px;display:grid;place-items:center;background:rgba(255,255,255,.96);border:5px solid rgba(250,204,21,.55);box-shadow:0 0 0 4px rgba(5,150,105,.18),0 0 24px rgba(250,204,21,.38),0 0 40px rgba(5,150,105,.20);animation:apmLogoGlow 2.8s ease-in-out infinite}
+#authModal .apm-auth-brand-logo-wrap img{width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(15,23,42,.15))}
+#authModal .apm-auth-kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#14532d;box-shadow:0 10px 25px rgba(15,23,42,.08)}
+#authModal .apm-auth-brand h3{font-size:31px;line-height:1.02;font-weight:900;color:#0f172a;letter-spacing:-.03em;margin:8px 0 8px}
+#authModal .apm-auth-brand p{font-size:13px;line-height:1.65;color:#1f2937;max-width:440px}
+#authModal .apm-auth-brand-points{display:grid;gap:10px;margin-top:6px}
+#authModal .apm-auth-brand-points li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.84);font-size:12px;font-weight:800;color:#1f2937;box-shadow:0 8px 18px rgba(15,23,42,.06)}
+#authModal .apm-auth-brand-points i{width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(135deg,#059669,#34d399);color:#fff;font-size:12px;box-shadow:0 6px 12px rgba(5,150,105,.22)}
+#authModal .apm-auth-form-pane{position:relative;z-index:1;padding:22px 20px 18px;background:linear-gradient(180deg,rgba(252,252,252,.98),rgba(244,246,247,.98))}
+#authModal .apm-auth-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:9999px;display:grid;place-items:center;background:rgba(255,255,255,.82);color:#334155;border:1px solid rgba(148,163,184,.22);box-shadow:0 10px 20px rgba(15,23,42,.08)}
+#authModal .apm-auth-close:hover{background:#fff;color:#111827}
+#authModal .apm-auth-form-head{margin-bottom:16px;padding-right:46px}
+#authModal .apm-auth-form-head h3{font-size:30px;font-weight:900;line-height:1.05;color:#0f172a;letter-spacing:-.03em}
+#authModal .apm-auth-form-head p{font-size:12px;line-height:1.6;color:#475569;margin-top:8px;max-width:420px}
+#authModal .apm-auth-tab-switch{display:flex;gap:6px;padding:6px;border-radius:18px;background:linear-gradient(180deg,#edf1f4,#f8fafc);border:1px solid #dbe2e8;box-shadow:inset 0 2px 5px rgba(15,23,42,.04);margin-bottom:18px}
+#authModal .apm-auth-tab-btn{flex:1;padding:12px 14px;border-radius:14px;font-size:13px;font-weight:900;color:#475569;transition:.2s;background:transparent}
+#authModal .apm-auth-tab-btn.active{background:linear-gradient(135deg,#facc15,#eab308);color:#111827;box-shadow:0 10px 20px rgba(234,179,8,.22)}
+#authModal .apm-auth-label{display:block;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#334155;margin-bottom:6px}
+#authModal input[type="text"],#authModal input[type="password"]{width:100%;padding:13px 14px;border-radius:16px;border:1px solid #d8e0e8;background:linear-gradient(180deg,#ffffff,#f6f8f9);font-size:13px;font-weight:800;color:#0f172a;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 15px rgba(15,23,42,.04)}
+#authModal input[type="text"]:focus,#authModal input[type="password"]:focus{outline:none;border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.14),0 8px 18px rgba(15,23,42,.07)}
+#authModal .apm-auth-main-btn{width:100%;padding:14px 16px;border-radius:18px;font-size:13px;font-weight:900;box-shadow:0 14px 28px rgba(15,23,42,.12);transition:transform .15s ease,box-shadow .15s ease}
+#authModal .apm-auth-main-btn:hover{transform:translateY(-1px);box-shadow:0 18px 30px rgba(15,23,42,.16)}
+#authModal .apm-login-btn{background:linear-gradient(135deg,#059669,#047857);color:#fff}
+#authModal .apm-register-btn{background:linear-gradient(135deg,#facc15,#eab308);color:#111827}
+#authModal .apm-terms-gate{padding:12px;border-radius:18px;background:linear-gradient(180deg,#f8fcfa,#eef8f3);border:1px solid #bfe2cf;box-shadow:0 10px 20px rgba(5,150,105,.05)}
+#authModal .apm-terms-mini{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid rgba(187,224,204,.9);font-size:13px;font-weight:900;color:#0f172a}
+#authModal .apm-inline-market-logo{width:28px;height:28px;border-radius:999px;border:2px solid rgba(250,204,21,.45);box-shadow:0 0 12px rgba(5,150,105,.18)}
+#authModal .apm-terms-state{font-size:11px;font-weight:700;color:#166534;margin-top:8px}
+#authModal #apmRegistrationFields{display:grid;gap:12px}
+#authModal #apmRegistrationFields:disabled{opacity:.62;filter:grayscale(.06)}
+#authModal .apm-register-criteria{padding:14px 14px 12px;border-radius:18px;background:linear-gradient(180deg,#f0fdf4,#ecfdf5);border:1px solid #b7e4c7}
+#authModal .apm-register-criteria p:first-child{font-size:12px;font-weight:900;color:#14532d;margin-bottom:4px}
+#authModal .apm-register-criteria p:last-child{font-size:11px;line-height:1.65;color:#166534}
+#authModal code.apm-auth-inline-code{display:inline-block;background:rgba(250,204,21,.22);padding:2px 6px;border-radius:8px;color:#1f2937;font-weight:900}
+#authModal #loginError,#authModal #registerError{font-size:11px;font-weight:900;padding-left:2px}
+#authModal .apm-founder-help-footer{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:18px;padding-top:15px;border-top:1px solid #e5e7eb;font-size:12px;color:#475569}
+#authModal .apm-founder-help-footer button{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:900;color:#0f172a;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+@keyframes apmLogoGlow{0%,100%{transform:translateY(0) scale(1);box-shadow:0 0 0 4px rgba(5,150,105,.18),0 0 24px rgba(250,204,21,.36),0 0 40px rgba(5,150,105,.18)}50%{transform:translateY(-2px) scale(1.025);box-shadow:0 0 0 4px rgba(5,150,105,.18),0 0 30px rgba(250,204,21,.48),0 0 54px rgba(5,150,105,.24)}}
+@media(min-width:900px){
+  #authModal .apm-auth-shell{grid-template-columns:minmax(280px, .92fr) minmax(420px, 1.08fr);max-height:min(88vh,760px)}
+  #authModal .apm-auth-brand{padding:32px 28px}
+  #authModal .apm-auth-form-pane{padding:28px 28px 22px;overflow:auto}
+}
+@media(max-width:899px){
+  #authModal .apm-auth-brand{padding:20px 18px 18px}
+  #authModal .apm-auth-brand-top{align-items:flex-start}
+  #authModal .apm-auth-brand-logo-wrap{width:84px;height:84px;min-width:84px}
+  #authModal .apm-auth-brand-logo-wrap img{width:54px;height:54px}
+  #authModal .apm-auth-brand h3{font-size:24px}
+  #authModal .apm-auth-form-head h3{font-size:24px}
+}
+
+/* Final compatibility adjustments: tall registration form remains reachable on short phones. */
+#authModal{overflow-y:auto;overscroll-behavior:contain;align-items:center}
+#authModal .apm-auth-shell{max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+#authModal .apm-auth-brand{background-image:
+  radial-gradient(circle at 20% 40%,rgba(255,255,255,.28) 0 1px,transparent 1.5px),
+  radial-gradient(circle at 71% 64%,rgba(72,84,92,.07) 0 1px,transparent 1.5px),
+  linear-gradient(135deg,#bdc4c9,#d6dadd 36%,#b8c0c5)}
+/* Keep the entire surface stone-grey, not white; inputs remain light for legibility. */
+#authModal .apm-auth-shell{background:#cbd1d4}
+#authModal .apm-auth-form-pane{background-image:
+  radial-gradient(circle at 15% 23%,rgba(255,255,255,.34) 0 1px,transparent 2px),
+  radial-gradient(circle at 75% 60%,rgba(55,65,81,.05) 0 1px,transparent 1.7px),
+  repeating-linear-gradient(132deg,rgba(255,255,255,.025) 0 2px,rgba(31,41,55,.017) 2px 4px),
+  linear-gradient(155deg,#d8dcdf 0%,#c9d0d4 48%,#d6dade 100%)!important}
+#authModal .apm-auth-brand-points{padding:0;list-style:none}
+#authModal .apm-auth-brand-points li{list-style:none}
+#authModal .apm-auth-brand-logo-wrap{position:relative;isolation:isolate}
+#authModal .apm-auth-brand-logo-wrap::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(250,204,21,.44);box-shadow:0 0 16px rgba(250,204,21,.18);animation:apmLogoRing 5s ease-in-out infinite;pointer-events:none}
+@keyframes apmLogoRing{0%,100%{transform:scale(.98);opacity:.72}50%{transform:scale(1.08);opacity:1}}
+/* Older contrast overrides intentionally remain for other buttons; this new design must win for its own buttons. */
+body #authModal #loginFormContainer button.apm-login-btn[onclick="handleLogin()"]{background:linear-gradient(135deg,#059669,#047857)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+body #authModal #registerFormContainer button.apm-register-btn[onclick="handleRegister()"]{background:linear-gradient(135deg,#facc15,#eab308)!important;border:1px solid #eab308!important;color:#102019!important;-webkit-text-fill-color:#102019!important}
+body #authModal #registerFormContainer button.apm-register-btn[onclick="handleRegister()"]:disabled{opacity:.55!important;cursor:not-allowed}
+#authModal .apm-auth-shell{scrollbar-width:thin;scrollbar-color:#9ca3af transparent}
+#authModal .apm-auth-tab-switch button{min-height:46px}
+#authModal .apm-auth-form-pane{min-width:0}
+#authModal .apm-auth-brand-copy{min-width:0}
+@media(max-width:899px){
+ #authModal .apm-auth-brand{padding:17px 18px 12px;gap:7px}
+ #authModal .apm-auth-brand-top{align-items:center;gap:14px}
+ #authModal .apm-auth-brand-logo-wrap{width:78px;height:78px;min-width:78px}
+ #authModal .apm-auth-brand-logo-wrap img{width:50px;height:50px}
+ #authModal .apm-auth-brand h3{font-size:20px;line-height:1.05;margin:5px 0}
+ #authModal .apm-auth-brand p{font-size:11px;line-height:1.4}
+ #authModal .apm-auth-kicker{font-size:9px;padding:6px 10px}
+ #authModal .apm-auth-brand-points{display:none}
+ #authModal .apm-auth-form-pane{padding:17px 17px 18px}
+ #authModal .apm-auth-form-head{margin-bottom:12px}
+ #authModal .apm-auth-form-head h3{font-size:21px}
+ #authModal .apm-auth-form-head p{font-size:11px;margin-top:5px}
+ #authModal .apm-auth-close{top:12px;right:12px;width:38px;height:38px}
+}
+@media(max-width:390px){
+ #authModal{padding:8px}
+ #authModal .apm-auth-shell{max-height:calc(100dvh - 16px);border-radius:22px}
+ #authModal .apm-auth-brand{padding:14px 13px 10px}
+ #authModal .apm-auth-brand-logo-wrap{width:67px;height:67px;min-width:67px}
+ #authModal .apm-auth-brand-logo-wrap img{width:44px;height:44px}
+ #authModal .apm-auth-brand h3{font-size:18px}
+ #authModal .apm-auth-brand p{display:none}
+ #authModal .apm-auth-form-pane{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){#authModal .apm-auth-brand-logo-wrap,#authModal .apm-auth-brand-logo-wrap::after{animation:none!important}#authModal .apm-auth-main-btn{transition:none!important}}
+
+
+#authModal .apm-auth-password-field{position:relative}
+#authModal .apm-auth-password-field input{padding-right:50px!important}
+#authModal .apm-auth-password-toggle{position:absolute;top:50%;right:7px;transform:translateY(-50%);width:39px;height:39px;display:grid;place-items:center;border-radius:12px;color:#047857!important;background:transparent;z-index:1}
+#authModal .apm-auth-password-toggle:hover{background:rgba(5,150,105,.08)}
+#authModal .apm-auth-password-toggle:focus-visible{outline:2px solid #059669;outline-offset:1px}
+
+</style>
+
 <style id="apm-presentation-portrait-and-nav-fixes">
 /* About University: portrait-sized image; never crop the full uploaded screenshot. */
 #apmUniversityGrid .apm-resource-image {
@@ -3404,7 +3551,13 @@ body.apm-verified.apm-theme-orange{
     <!-- UNIVERSITY RESOURCE BOARD: public to browse, primary Founder only to publish -->
     <section id="viewUniversity" class="tab-view-page hidden" aria-labelledby="apmUniTitle">
       <div class="apm-page-head"><h2 id="apmUniTitle"><i class="fa-solid fa-building-columns"></i> About University</h2><p>Useful AIMST links in one place.</p></div>
-      <button id="apmAddUniversityBtn" type="button" class="apm-pilot-btn hidden apm-section-button" onclick="apmOpenUniversityModal()"><i class="fa-solid fa-plus"></i> Add Official Link</button>
+      <div class="apm-university-toolbar">
+        <label class="apm-university-search" for="apmUniversitySearch">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="apmUniversitySearch" type="search" inputmode="search" autocomplete="off" placeholder="Search official AIMST links..." aria-label="Search official university links">
+        </label>
+        <button id="apmAddUniversityBtn" type="button" class="apm-pilot-btn hidden apm-section-button" onclick="apmOpenUniversityModal()"><i class="fa-solid fa-plus"></i> Add Official Link</button>
+      </div>
       <div id="apmUniversityGrid" class="apm-resource-grid" aria-live="polite"><p class="apm-empty-note">Loading university links...</p></div>
       <p class="apm-resource-note">Always check information on the official university website.</p>
     </section>
@@ -3625,48 +3778,79 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
 
   <!-- AUTH MODAL -->
   <div id="authModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 relative shadow-2xl">
-      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 font-bold"><i class="fa-solid fa-xmark text-lg"></i></button>
-      <div class="text-center mb-5">
-        <h3 class="text-lg font-black text-slate-900">APM Verified Access</h3>
-        <p class="text-xs text-slate-500">Login or register to list items & manage products.</p>
-      </div>
-      <div class="flex space-x-1 bg-slate-100 p-1 rounded-2xl mb-4">
-        <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition-all">Login</button>
-        <button id="tabRegisterBtn" onclick="switchAuthTab('register')" class="flex-1 py-1.5 rounded-xl text-xs font-extrabold text-slate-500 hover:text-slate-900 transition-all">Register</button>
-      </div>
-      <div id="loginFormContainer" class="space-y-3">
-        <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Student Username / Email</label><input type="text" id="loginUser" placeholder="e.g. keventhiran_e25101420" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500"></div>
-        <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Password</label><input type="password" id="loginPass" placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500"></div>
-        <div id="loginError" class="text-[11px] text-rose-500 font-bold hidden"></div>
-        <button onclick="handleLogin()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md">Login to APM</button>
-      </div>
-      <div id="registerFormContainer" class="space-y-3 hidden">
-        <div class="apm-terms-gate" id="apmTermsGate" data-accepted="false">
-          <button type="button" class="apm-terms-mini" onclick="window.openAPMTerms()" aria-haspopup="dialog" aria-controls="apmTermsModal">
-            <img src="market-logo.png" alt="APM" class="apm-inline-market-logo" onerror="this.style.display='none'">
-            <span>📜 Terms &amp; Privacy</span><span aria-hidden="true">›</span>
-          </button>
-          <p class="apm-terms-state" id="apmTermsState" aria-live="polite">Review and accept to unlock registration.</p>
+    <div class="apm-auth-shell">
+      <div class="apm-auth-brand">
+        <div class="apm-auth-brand-top">
+          <div class="apm-auth-brand-logo-wrap">
+            <img src="market-logo.png" alt="APM logo" onerror="this.style.display='none'">
+          </div>
+          <div class="apm-auth-brand-copy">
+            <span class="apm-auth-kicker">Verified APM Access</span>
+            <h3>Buy, Sell &amp; Share with confidence.</h3>
+            <p>Your campus marketplace for useful finds, shared knowledge, and trusted student-to-student connections.</p>
+          </div>
         </div>
-        <fieldset id="apmRegistrationFields" disabled>
-        <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 text-left">
-          <p class="text-[11px] font-bold text-emerald-900 mb-1"><i class="fa-solid fa-circle-info text-emerald-600"></i> Registration Criteria:</p>
-          <p class="text-[10px] text-emerald-800 leading-relaxed">Do <strong>NOT</strong> use personal Gmail. Your email <strong>MUST</strong> follow the format: <code class="bg-emerald-100 px-1 py-0.5 rounded font-bold">Firstname_matrixID@apm.com</code> (e.g., <span class="font-semibold">keventhiran_e25101420@apm.com</span>). If criteria are not met, registration will fail!</p>
-        </div>
-        <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Student Email (Firstname_matrixID@apm.com)</label><input type="text" id="regUser" placeholder="e.g. keventhiran_e25101420" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500"></div>
-        <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Create Password</label><input type="password" id="regPass" placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500"></div>
-        <button type="button" onclick="handleRegister()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-md">Register Account</button>
-        </fieldset>
-        <div id="registerError" class="text-[11px] text-rose-500 font-bold hidden" role="alert"></div>
+        <ul class="apm-auth-brand-points">
+          <li><i class="fa-solid fa-book"></i><span>Exchange study notes, books, lab coats and daily essentials.</span></li>
+          <li><i class="fa-solid fa-shield-halved"></i><span>Verified seller flow with Founder review and secure account guidance.</span></li>
+          <li><i class="fa-solid fa-mobile-screen-button"></i><span>Fast mobile-first access with a clean desktop experience too.</span></li>
+        </ul>
       </div>
-      <!-- Small, permanent support link for new and existing account holders. -->
-      <div class="apm-founder-help-footer">
-        <span>Need verification or account help?</span>
-        <button type="button" onclick="openAPMFounderHelp()"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Contact Founder</button>
+      <div class="apm-auth-form-pane">
+        <button onclick="closeAuthModal()" class="apm-auth-close" aria-label="Close login or registration modal"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <div class="apm-auth-form-head">
+          <h3>APM Verified Access</h3>
+          <p>Login or register to list products, manage your seller account and use the verified APM experience.</p>
+        </div>
+        <div class="apm-auth-tab-switch">
+          <button id="tabLoginBtn" type="button" onclick="switchAuthTab('login')" class="apm-auth-tab-btn active">Login</button>
+          <button id="tabRegisterBtn" type="button" onclick="switchAuthTab('register')" class="apm-auth-tab-btn">Register</button>
+        </div>
+        <div id="loginFormContainer" class="space-y-3">
+          <div><label class="apm-auth-label">Student Username / Email</label><input type="text" id="loginUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. keventhiran_e25101420"></div>
+          <div><label class="apm-auth-label">Password</label><div class="apm-auth-password-field"><input type="password" id="loginPass" autocomplete="current-password" placeholder="••••••••"><button type="button" class="apm-auth-password-toggle" onclick="apmToggleAuthPassword('loginPass',this)" aria-label="Show password" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button></div></div>
+          <div id="loginError" class="text-[11px] text-rose-500 font-bold hidden"></div>
+          <button onclick="handleLogin()" class="apm-auth-main-btn apm-login-btn">Login to APM</button>
+        </div>
+        <div id="registerFormContainer" class="space-y-3 hidden">
+          <div class="apm-terms-gate" id="apmTermsGate" data-accepted="false">
+            <button type="button" class="apm-terms-mini" onclick="window.openAPMTerms()" aria-haspopup="dialog" aria-controls="apmTermsModal">
+              <img src="market-logo.png" alt="APM" class="apm-inline-market-logo" onerror="this.style.display='none'">
+              <span>📜 Terms &amp; Privacy</span><span aria-hidden="true">›</span>
+            </button>
+            <p class="apm-terms-state" id="apmTermsState" aria-live="polite">Review and accept to unlock registration.</p>
+          </div>
+          <fieldset id="apmRegistrationFields" disabled>
+            <div class="apm-register-criteria">
+              <p><i class="fa-solid fa-circle-info"></i> Registration Criteria</p>
+              <p>Do <strong>NOT</strong> use personal Gmail. Your email <strong>MUST</strong> follow the format <code class="apm-auth-inline-code">Firstname_matrixID@apm.com</code> such as <strong>keventhiran_e25101420@apm.com</strong>. If criteria are not met, registration will fail.</p>
+            </div>
+            <div><label class="apm-auth-label">Student Email (Firstname_matrixID@apm.com)</label><input type="text" id="regUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. keventhiran_e25101420"></div>
+            <div><label class="apm-auth-label">Create Password</label><div class="apm-auth-password-field"><input type="password" id="regPass" autocomplete="new-password" placeholder="••••••••"><button type="button" class="apm-auth-password-toggle" onclick="apmToggleAuthPassword('regPass',this)" aria-label="Show password" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button></div></div>
+            <button type="button" onclick="handleRegister()" class="apm-auth-main-btn apm-register-btn">Register Account</button>
+          </fieldset>
+          <div id="registerError" class="text-[11px] text-rose-500 font-bold hidden" role="alert"></div>
+        </div>
+        <div class="apm-founder-help-footer">
+          <span>Need verification or account help?</span>
+          <button type="button" onclick="openAPMFounderHelp()"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Contact Founder</button>
+        </div>
       </div>
     </div>
   </div>
+
+<script id="apmAuthPasswordToggle">
+  window.apmToggleAuthPassword = function(id, button) {
+    const input = document.getElementById(id);
+    if (!input || !button) return;
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    button.setAttribute('aria-pressed', String(show));
+    const icon = button.querySelector('i');
+    if (icon) icon.className = show ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+  };
+</script>
 
   <!-- REGISTRATION: TWO-STEP FOUNDER VERIFICATION -->
   <div id="apmVerificationSuccess" class="apm-contact-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="apmVerifyHeading">
@@ -5322,17 +5506,16 @@ window.apmRequestAccountDeletion=function(){
     };
 
     window.switchAuthTab = function(tab) {
-      if (tab === 'login') {
-        document.getElementById('loginFormContainer').classList.remove('hidden');
-        document.getElementById('registerFormContainer').classList.add('hidden');
-        document.getElementById('tabLoginBtn').className = "flex-1 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition-all";
-        document.getElementById('tabRegisterBtn').className = "flex-1 py-1.5 rounded-xl text-xs font-extrabold text-slate-500 hover:text-slate-900 transition-all";
-      } else {
-        document.getElementById('loginFormContainer').classList.add('hidden');
-        document.getElementById('registerFormContainer').classList.remove('hidden');
-        document.getElementById('tabRegisterBtn').className = "flex-1 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition-all";
-        document.getElementById('tabLoginBtn').className = "flex-1 py-1.5 rounded-xl text-xs font-extrabold text-slate-500 hover:text-slate-900 transition-all";
-      }
+      const loginWrap = document.getElementById('loginFormContainer');
+      const registerWrap = document.getElementById('registerFormContainer');
+      const loginBtn = document.getElementById('tabLoginBtn');
+      const registerBtn = document.getElementById('tabRegisterBtn');
+      if (!loginWrap || !registerWrap || !loginBtn || !registerBtn) return;
+      const isLogin = tab === 'login';
+      loginWrap.classList.toggle('hidden', !isLogin);
+      registerWrap.classList.toggle('hidden', isLogin);
+      loginBtn.className = 'apm-auth-tab-btn' + (isLogin ? ' active' : '');
+      registerBtn.className = 'apm-auth-tab-btn' + (!isLogin ? ' active' : '');
     };
 
     window.handleRegister = async function() {
@@ -6695,12 +6878,18 @@ Check Firestore Rules and your Founder account permissions.`);
     function apmRenderUniversityLinks(){
       const grid=document.getElementById('apmUniversityGrid');if(!grid)return;
       document.getElementById('apmAddUniversityBtn')?.classList.toggle('hidden',!primaryFounder());
-      const list=apmUniversityEntries.filter(x=>x.status!=='removed').sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+      const keyword=(document.getElementById('apmUniversitySearch')?.value||'').trim().toLowerCase();
+      let list=apmUniversityEntries.filter(x=>x.status!=='removed').sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+      if(keyword){
+        list=list.filter(x=>[x.title,x.description,x.url].filter(Boolean).join(' ').toLowerCase().includes(keyword));
+      }
       grid.innerHTML=list.length?list.map(x=>{
         let href='';try{const url=new URL(x.url);if(url.protocol==='https:' && !url.username && !url.password)href=url.href;}catch{}
         return `<article class="apm-resource-card">${x.image?`<img src="${apmEsc(apmSafeImageSrc(x.image))}" class="apm-resource-image" alt="${apmEsc(x.title||'University link')}" loading="lazy">`:''}<h3>${apmEsc(x.title||'Useful link')}</h3><p>${apmEsc(x.description||'Official university resource')}</p>${href?`<a class="apm-resource-link" href="${apmEsc(href)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Website</a>`:''}${primaryFounder()?`<div class="apm-card-mod-tools"><button type="button" class="apm-terminate-btn" ${apmActionAttrs('apmRemoveUniversityLink',x.id)}>Remove</button></div>`:''}</article>`;
-      }).join(''):'<p class="apm-empty-note">No links added yet.</p>';
+      }).join(''):(keyword?'<p class="apm-empty-note">No official links match your search.</p>':'<p class="apm-empty-note">No links added yet.</p>');
     }
+    // Search the entries already in memory; no extra Firestore reads per keystroke.
+    document.getElementById('apmUniversitySearch')?.addEventListener('input',()=>apmRenderUniversityLinks());
     function apmListenUniversity(){
       if(apmUniversityUnsubscribe)return;
       apmUniversityUnsubscribe=onSnapshot(collection(db,'university_resources'),snap=>{
