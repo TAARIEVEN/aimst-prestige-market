@@ -5219,7 +5219,7 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
     const db = initializeFirestore(app, { localCache: memoryLocalCache() });
     const auth = getAuth(app);
 
-    window.db = db; window.auth = auth; window.storage = storage;
+    window.db = db; window.auth = auth;
 
     const AIMST_COURSES = [
       { id: 'general', name: 'General / Storybooks / Novels / Open Source', nick: 'General' },
