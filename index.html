@@ -2527,8 +2527,8 @@ body.apm-verified :is(.active-tab,.active-pro-tab){background:#f4dd9b!important;
 body.apm-verified :is(.text-emerald-700,.text-emerald-800,.text-emerald-600,.text-purple-700){color:#1b1b1b!important}
 body.apm-guest :is(.active-tab,.active-pro-tab){background:#d1fae5!important}
 /* Text must be black on every visible app surface; the audio splash animation retains its own colors. */
-body.apm-guest :is(header,main,nav,#liveSyncBanner,#installBanner,.apm-pilot-overlay,.apm-approval-strip) :is(h1,h2,h3,h4,h5,h6,p,span,label,small,button,a,option,td,th,strong),
-body.apm-verified :is(header,main,nav,#liveSyncBanner,#installBanner,.apm-pilot-overlay,.apm-approval-strip) :is(h1,h2,h3,h4,h5,h6,p,span,label,small,button,a,option,td,th,strong){color:#121212!important}
+body.apm-guest :is(header,main,nav,#liveSyncBanner,#installBanner,.apm-pilot-overlay,.apm-approval-strip) :is(h1,h2,h3,h4,h5,h6,p,span,label,small,button,a,option,td,th,strong):not(#viewAbout *),
+body.apm-verified :is(header,main,nav,#liveSyncBanner,#installBanner,.apm-pilot-overlay,.apm-approval-strip) :is(h1,h2,h3,h4,h5,h6,p,span,label,small,button,a,option,td,th,strong):not(#viewAbout *){color:#121212!important}
 body :is(input,textarea,select){color:#121212!important}
 body.apm-guest :is(#authModal,#addListingModal,#editListingModal,#addClubModal,#sellerManagerModal) :is(h1,h2,h3,h4,h5,h6,p,span,label,small,button,a,option,strong),
 body.apm-verified :is(#authModal,#addListingModal,#editListingModal,#addClubModal,#sellerManagerModal) :is(h1,h2,h3,h4,h5,h6,p,span,label,small,button,a,option,strong){color:#111!important}
@@ -3506,6 +3506,289 @@ body.apm-product-detail-open{overflow:hidden!important}
   #apmBottomNav .nav-bottom-btn .apm-cute-3d-icon,#viewHome .category-btn .apm-cute-3d-icon{transition:none!important}
 }
 </style>
+
+<style id="apm-about-people-accessible-2026">
+/* About APM presentation / readable contrast. These selectors do not affect other tabs. */
+#viewAbout .apm-editorial-team,#viewAbout .apm-editorial-team h2,#viewAbout .apm-editorial-team h3{color:#fff!important}
+#viewAbout .apm-team-header>p,#viewAbout .apm-team-person-caption .apm-team-bio,#viewAbout .apm-team-statement p{color:#f7f2f7!important}
+#viewAbout .apm-people-showcase{background:#090910;color:#fff;border:1px solid #34243b;border-radius:26px;overflow:hidden;box-shadow:0 22px 64px #24142735}
+#viewAbout .apm-people-header{padding:clamp(24px,4vw,48px);background:radial-gradient(ellipse at 96% 5%,#d5297b55,transparent 45%),linear-gradient(135deg,#160a1e,#090910)}
+#viewAbout .apm-people-eyebrow,#viewAbout .apm-people-index{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:#ffc288!important}
+#viewAbout .apm-people-header h2{margin:14px 0 12px;font-size:clamp(27px,4.6vw,52px)!important;line-height:1.11;font-weight:850!important;letter-spacing:-.04em;color:#fff!important}
+#viewAbout .apm-people-header h2 em{font-style:normal;background:linear-gradient(105deg,#ffbb78,#ff569a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#viewAbout .apm-people-header>p{color:#ece2ef!important;font-size:14px;line-height:1.6}
+#viewAbout .apm-people-section{padding:clamp(20px,3.5vw,40px);border-top:1px solid #ffffff25}
+#viewAbout .apm-supporters-panel{background:linear-gradient(140deg,#190d1f,#300f34 65%,#3d1735)}
+#viewAbout .apm-contributors-panel{background:linear-gradient(145deg,#130c1e,#200f23 65%,#331421)}
+#viewAbout .apm-people-sectionhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:18px}
+#viewAbout .apm-people-sectionhead h3{font-size:clamp(22px,3vw,32px)!important;line-height:1.2!important;font-weight:820!important;color:#fff!important;margin:8px 0!important}
+#viewAbout .apm-people-sectionhead p{color:#ece4eb!important;font-size:13px}
+#viewAbout .apm-people-search{display:flex;align-items:center;gap:12px;background:#fff;color:#1c1420!important;border:2px solid #e3cbdc;border-radius:16px;padding:12px 15px;box-shadow:0 8px 22px #0002;margin-bottom:19px}
+#viewAbout .apm-people-search i{color:#672c54}
+#viewAbout .apm-people-search input{display:block;flex:1;min-width:0;color:#151515!important;background:#fff!important;border:0!important;outline:none!important;font-size:14px}
+#viewAbout .apm-people-search input::placeholder{color:#68606b!important;opacity:1}
+#viewAbout .apm-people-search:focus-within{border-color:#f6a7d1;box-shadow:0 0 0 3px #e987c333}
+#viewAbout .apm-supporters-grid,#viewAbout .apm-contributors-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#viewAbout .apm-person-tile{min-width:0;background:linear-gradient(155deg,#ffffff15,#ffffff08);border:1px solid #ffffff45;border-radius:19px;padding:21px;box-shadow:0 8px 22px #0003;transition:transform .18s,border-color .18s}
+#viewAbout .apm-person-tile:hover{transform:translateY(-3px);border-color:#ffb6cc}
+#viewAbout .apm-person-tile[hidden]{display:none!important}
+#viewAbout .apm-person-kind{display:block;color:#ffbc96!important;font-size:10px;letter-spacing:.12em;font-weight:850;margin-bottom:15px;text-transform:uppercase}
+#viewAbout .apm-person-tile h4{font-size:clamp(17px,2.2vw,23px)!important;line-height:1.15!important;font-weight:830!important;color:#fff!important;margin:0 0 11px!important;overflow-wrap:anywhere}
+#viewAbout .apm-person-tile p{font-size:12.5px;line-height:1.65;color:#f2e7ee!important;overflow-wrap:anywhere}
+#viewAbout .apm-person-tile .apm-contrib-program{color:#ffd4c0!important;font-size:12px;font-weight:650;margin:0 0 11px}
+#viewAbout .apm-contrib-head{display:flex;gap:13px;align-items:center;margin-bottom:10px}
+#viewAbout .apm-contrib-head img,#viewAbout .apm-contrib-initials{width:54px;height:54px;border-radius:15px;object-fit:cover;flex-shrink:0;background:#fff2ed;color:#4c1c39;font-size:20px;font-weight:850;display:flex;align-items:center;justify-content:center}
+#viewAbout .apm-contrib-head img{display:block}
+#viewAbout .apm-contrib-note{font-style:normal}
+#viewAbout .apm-people-add{background:linear-gradient(95deg,#ffb076,#ff76a8);color:#210d1b!important;border-radius:13px;padding:12px 16px;font-weight:850;font-size:12px;box-shadow:0 6px 18px #0003}
+#viewAbout .apm-contrib-remove{display:block;margin-left:auto;margin-top:14px;color:#ffd3db!important;font-weight:700;font-size:12px}
+#viewAbout .apm-people-empty{padding:22px;border:1px solid #ffffff45;border-radius:14px;background:#ffffff12;color:#fff!important;font-size:13px;text-align:center}
+#viewAbout .apm-people-disclaimer{font-size:11px;line-height:1.5;margin-top:17px;color:#e9d4df!important}
+@media(max-width:680px){#viewAbout .apm-people-showcase{border-radius:19px}#viewAbout .apm-supporters-grid,#viewAbout .apm-contributors-grid{grid-template-columns:1fr}#viewAbout .apm-person-tile{padding:19px}}
+@media(prefers-reduced-motion:reduce){#viewAbout .apm-person-tile{transition:none}}
+</style>
+
+<style id="apm-vision-and-gallery-2026">
+/* Self-contained design: does not change authentication, data, or navigation behaviour. */
+#viewAbout .apm-vision-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:440px;border-radius:30px;padding:clamp(26px,4.5vw,62px);background:radial-gradient(ellipse at 78% 45%,#b01885 0%,transparent 51%),linear-gradient(125deg,#260522 0%,#46043c 30%,#8c0a65 52%,#16041a 79%,#6a0c35 100%);box-shadow:0 22px 60px #3313263a;color:#fff!important;border:1px solid #ab397a}
+#viewAbout .apm-vision-hero:before{content:"";position:absolute;inset:-30% -10% auto -25%;height:85%;z-index:-1;transform:rotate(-19deg);border-radius:40%;background:linear-gradient(105deg,#4b083c00 12%,#ef21a5aa 64%,#fb395000 100%);pointer-events:none}
+#viewAbout .apm-vision-hero:after{content:"";position:absolute;bottom:-57%;left:15%;width:105%;height:75%;border-radius:50%;transform:rotate(-18deg);background:linear-gradient(100deg,#ff1b5a,#ef347f 35%,#ed5c26 73%,#ffb13a);filter:blur(2px);opacity:.83;z-index:-1;pointer-events:none}
+#viewAbout .apm-vision-copy{position:relative;z-index:3;min-width:0;text-align:left}
+#viewAbout .apm-vision-eyebrow{font-size:12px!important;letter-spacing:.33em!important;font-weight:850!important;color:#fff!important;margin:0 0 15px}
+#viewAbout .apm-vision-copy h2{font-size:clamp(42px,5.5vw,78px)!important;line-height:.96!important;letter-spacing:-.065em!important;color:#fff!important;font-weight:950!important;margin:0 0 18px!important}
+#viewAbout .apm-vision-copy h2 span{background:linear-gradient(95deg,#ffb13a,#ff4076 75%,#fb78d8);color:transparent!important;-webkit-background-clip:text;background-clip:text}
+#viewAbout .apm-vision-tagline{letter-spacing:.21em!important;font-size:clamp(10px,1.05vw,14px)!important;color:#fff!important;font-weight:850!important;margin:0 0 17px!important}
+#viewAbout .apm-vision-line{display:block;width:75px;height:4px;background:linear-gradient(90deg,#ffc33c,#fb4289);border-radius:8px;margin-bottom:19px}
+#viewAbout .apm-vision-description{font-size:clamp(12px,1.2vw,16px)!important;line-height:1.53!important;color:#fff!important;max-width:480px;text-wrap:pretty;text-shadow:0 1px 2px #21001b2e}
+#viewAbout .apm-vision-pill{display:inline-flex;gap:9px;align-items:center;border-radius:999px;border:2px solid #ffbf2c;padding:8px 19px;margin-top:20px;font-size:12px!important;font-weight:800!important;color:#fff!important;background:#1c041d66;box-shadow:0 3px 20px #3d062299}
+#viewAbout .apm-vision-pill b{color:#ffcb46!important}
+#viewAbout .apm-vision-art{position:relative;min-height:350px;height:100%;display:grid;place-items:center;perspective:1000px;z-index:1}
+#viewAbout .apm-vision-orbit{position:absolute;width:96%;height:50%;border:20px solid #ff34a055;border-left-color:#ff7934aa;border-bottom-color:#ff7f47b5;border-radius:50%;transform:rotate(-19deg) translateY(38px);filter:drop-shadow(0 14px 14px #ff2c6c5c)}
+#viewAbout .apm-vision-device{position:relative;height:300px;width:166px;border:7px solid #d665dc;border-radius:31px;transform:rotate(10deg) skewY(-2deg);box-shadow:12px 14px 0 #5b063e,18px 28px 42px #13000d9c,inset 0 0 16px #fff8;background:#200b27;padding:8px}
+#viewAbout .apm-vision-device-top{position:absolute;top:6px;left:42px;right:42px;height:11px;border-radius:20px;background:#13041a;z-index:2}
+#viewAbout .apm-vision-device-screen{height:100%;width:100%;border-radius:20px;background:linear-gradient(150deg,#650548,#b11576 50%,#f82c95);display:flex;justify-content:center;align-items:center;gap:8px;flex-direction:column;overflow:hidden}
+#viewAbout .apm-vision-awning{display:flex;position:absolute;top:39px;left:8px;right:8px;height:49px;border-radius:9px 9px 0 0;overflow:hidden;filter:drop-shadow(0 9px 5px #16001666)}
+#viewAbout .apm-vision-awning i{flex:1;background:linear-gradient(#ffad72,#f5673d);border-radius:0 0 12px 12px}
+#viewAbout .apm-vision-awning i:nth-child(even){background:linear-gradient(#fff5e9,#ffe0d5)}
+#viewAbout .apm-vision-cart{font-size:52px;filter:drop-shadow(0 6px 5px #3f083d)}
+#viewAbout .apm-vision-device-screen strong{font-size:40px!important;line-height:1;color:#fff!important;font-style:italic;letter-spacing:-.08em;text-shadow:0 4px 4px #2a0226}
+#viewAbout .apm-vision-float{position:absolute;z-index:2;display:grid;place-items:center;font-size:clamp(31px,3.6vw,52px);filter:drop-shadow(0 12px 8px #1204128a);pointer-events:none}
+#viewAbout .apm-float-book{top:3%;left:16%}#viewAbout .apm-float-laptop{top:26%;left:0}#viewAbout .apm-float-package{bottom:11%;left:14%}#viewAbout .apm-float-gear{top:9%;right:3%}#viewAbout .apm-float-hostel{bottom:5%;right:0}
+/* Contributors gallery: actual Firestore-sourced cards, no fictitious names/photos. */
+#viewAbout .apm-contributors-panel{background:radial-gradient(ellipse at 100% 0,#fd2c6a66,transparent 45%),radial-gradient(ellipse at 2% 92%,#fb612e88,transparent 43%),linear-gradient(117deg,#240625,#3a083d 49%,#5c0b43 78%,#e63248 120%)!important;padding:clamp(20px,3vw,38px)!important}
+#viewAbout .apm-contributors-panel .apm-people-sectionhead{align-items:center;gap:12px 20px}
+#viewAbout .apm-contributors-panel .apm-people-index{color:#ffbd73!important;letter-spacing:.14em}
+#viewAbout .apm-contributors-panel .apm-people-sectionhead h3{font-size:clamp(24px,2.9vw,35px)!important;line-height:1.1!important;color:#fff!important;margin:7px 0!important;letter-spacing:-.04em}
+#viewAbout .apm-contributors-panel .apm-people-sectionhead h3 em{color:#ff7e6d!important;font-style:normal}
+#viewAbout .apm-contributors-panel .apm-people-sectionhead h3 i{color:#ffb337!important;margin-right:9px}
+#viewAbout .apm-contributors-panel .apm-people-sectionhead p{color:#fff!important}
+#viewAbout .apm-contributors-panel .apm-people-search{max-width:640px;background:#fff!important;border:1px solid #fff!important;border-radius:99px;min-height:48px;margin:0 0 20px;box-shadow:0 7px 12px #13000a55}
+#viewAbout .apm-contributors-panel .apm-people-add{background:linear-gradient(120deg,#ffcf3d,#ff8b30)!important;color:#160d1a!important;border-radius:99px;padding:14px 22px}
+#viewAbout .apm-contributors-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px}
+#viewAbout .apm-contributor-card{padding:17px!important;border:1.5px solid #fd63c1!important;border-radius:22px!important;background:linear-gradient(155deg,#d3249b75,#430b43 51%,#210b29 100%)!important;box-shadow:0 15px 23px #10020c65;min-width:0}
+#viewAbout .apm-contributor-card:nth-child(4n + 2),#viewAbout .apm-contributor-card:nth-child(4n + 4){background:linear-gradient(155deg,#ff8130,#c22243 45%,#470b35 100%)!important;border-color:#ff9a64!important}
+#viewAbout .apm-contributor-card .apm-contrib-head{align-items:flex-start;flex-direction:column;gap:10px}
+#viewAbout .apm-contributor-card .apm-contrib-head img,#viewAbout .apm-contributor-card .apm-contrib-initials{width:77px!important;height:84px!important;border-radius:15px!important;object-fit:cover!important;box-shadow:0 6px 15px #19000c66}
+#viewAbout .apm-contributor-card .apm-contrib-head h4{color:#fff!important;font-size:clamp(15px,1.5vw,20px)!important;line-height:1.1!important;margin:0 0 7px!important}
+#viewAbout .apm-contributor-card .apm-contrib-program{color:#fff!important;font-size:11px!important;line-height:1.5!important;font-weight:600!important}
+#viewAbout .apm-contributor-card .apm-contrib-note{color:#fff!important;font-size:12px!important;line-height:1.57!important;margin-top:12px;padding:13px 0 0;border-top:1px solid #ffffff60;overflow-wrap:anywhere}
+#viewAbout .apm-contributor-card .apm-contrib-note:before{content:"❝";font-size:23px;color:#ff94bd;line-height:0;margin-right:5px}
+#viewAbout .apm-contributor-card .apm-contrib-remove{color:#fff!important}
+@media(min-width:900px){#viewAbout .apm-vision-hero{min-height:470px}#viewAbout .apm-vision-copy{padding-right:15px}}
+@media(max-width:950px){#viewAbout .apm-contributors-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){#viewAbout .apm-vision-hero{grid-template-columns:1fr;padding:28px 22px;border-radius:23px}#viewAbout .apm-vision-copy h2{font-size:clamp(42px,12vw,64px)!important}#viewAbout .apm-vision-description{font-size:13px!important}#viewAbout .apm-vision-art{height:245px;min-height:245px;margin-top:22px}#viewAbout .apm-vision-device{transform:rotate(8deg) scale(.76)}#viewAbout .apm-vision-orbit{width:80%;height:43%}#viewAbout .apm-vision-pill{font-size:11px!important}#viewAbout .apm-contributors-grid{grid-template-columns:1fr!important}#viewAbout .apm-contributor-card .apm-contrib-head{flex-direction:row}#viewAbout .apm-contributors-panel .apm-people-sectionhead h3{font-size:25px!important}}
+@media(prefers-reduced-motion:reduce){#viewAbout .apm-vision-hero *,#viewAbout .apm-contributor-card{transition:none!important}}
+</style>
+<style id="apm-product-tap-and-contrast-fix-2026">
+/* All product cards open on tap, while nested action buttons work independently. */
+#viewHome .apm-openable-product-card,#viewWishlist .apm-openable-product-card,#viewMyProducts .apm-openable-product-card{cursor:pointer}
+.apm-openable-product-card{cursor:pointer}
+.apm-openable-product-card:focus-visible{outline:3px solid #c39100;outline-offset:3px}
+/* Consistent light-on-dark contrast on About APM panels. */
+#viewAbout .apm-editorial-team .apm-team-header h2,
+#viewAbout .apm-editorial-team .apm-team-header>p,
+#viewAbout .apm-editorial-team .apm-team-statement p,
+#viewAbout .apm-people-showcase .apm-people-sectionhead h3,
+#viewAbout .apm-people-showcase .apm-people-sectionhead p,
+#viewAbout .apm-people-showcase .apm-contributor-card h4,
+#viewAbout .apm-people-showcase .apm-contributor-card .apm-contrib-program,
+#viewAbout .apm-people-showcase .apm-contributor-card .apm-contrib-note{color:#fff!important;opacity:1!important}
+#viewAbout .apm-editorial-team .apm-team-small-label,
+#viewAbout .apm-editorial-team .apm-team-person-caption .apm-team-role,
+#viewAbout .apm-editorial-team .apm-team-person-caption .apm-team-bio{color:#f8eaf5!important;opacity:1!important}
+#viewAbout .apm-contributors-panel .apm-people-search input{color:#141414!important}
+#viewAbout .apm-contributors-panel .apm-people-search input::placeholder{color:#606060!important}
+#viewAbout .apm-people-showcase{background:#100818!important}
+#viewAbout .apm-people-showcase .apm-contributors-panel{border-top:0!important}
+
+/* Stronger About APM contrast fix + logo inside phone */
+#viewAbout .apm-vision-eyebrow,
+#viewAbout .apm-vision-tagline,
+#viewAbout .apm-vision-description,
+#viewAbout .apm-vision-pill,
+#viewAbout .apm-vision-pill b,
+#viewAbout .apm-vision-copy h2,
+#viewAbout .apm-team-header .apm-team-kicker,
+#viewAbout .apm-team-header h2,
+#viewAbout .apm-team-header h2 em,
+#viewAbout .apm-team-header > p,
+#viewAbout .apm-team-person-caption h3,
+#viewAbout .apm-team-person-caption .apm-team-title,
+#viewAbout .apm-team-person-caption .apm-team-degree,
+#viewAbout .apm-team-person-caption .apm-team-bio,
+#viewAbout .apm-team-statement .apm-team-small-label,
+#viewAbout .apm-team-statement p,
+#viewAbout .apm-team-statement strong,
+#viewAbout .apm-team-statement-tag,
+#viewAbout .apm-people-showcase .apm-people-index,
+#viewAbout .apm-people-showcase .apm-people-sectionhead h3,
+#viewAbout .apm-people-showcase .apm-people-sectionhead p{color:#ffffff!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.25)!important}
+#viewAbout .apm-vision-line{background:linear-gradient(90deg,#ffb13a,#ff6a7a)!important}
+#viewAbout .apm-vision-pill{border-color:#ffb13a!important;color:#fff!important;background:rgba(11,8,14,.18)!important}
+#viewAbout .apm-vision-device-screen{position:relative}
+#viewAbout .apm-vision-device-logo{display:block;max-width:92px;width:62%;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.28));object-fit:contain}
+#viewAbout .apm-vision-device-fallback{display:none;font-size:34px!important;line-height:1;color:#fff!important;font-style:italic;letter-spacing:-.08em;text-shadow:0 4px 4px #2a0226}
+
+/* APM About text contrast after excluding this section from the legacy black-text blanket. */
+#viewAbout .apm-vision-copy :is(.apm-vision-eyebrow,.apm-vision-tagline,.apm-vision-description,.apm-vision-pill),
+#viewAbout .apm-team-statement :is(.apm-team-small-label,.apm-team-statement-tag,p,strong),
+#viewAbout .apm-team-header :is(.apm-team-kicker,h2,p),
+#viewAbout .apm-team-person-caption :is(.apm-team-person-role,h3,.apm-team-title,.apm-team-degree,.apm-team-bio){color:#fff!important;opacity:1!important}
+#viewAbout .apm-vision-copy h2{color:#fff!important}
+#viewAbout .apm-vision-copy h2 span{color:transparent!important}
+#viewAbout .apm-team-header h2 em{color:transparent!important}
+#viewAbout .apm-team-statement strong{color:#ffc5e6!important}
+#viewAbout .apm-vision-pill b{color:#ffcd48!important}
+#viewAbout .apm-people-search input{color:#181818!important}
+
+/* Final verified contrast and logo-display refinements. */
+#viewAbout .apm-vision-copy h2 span{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;-webkit-text-fill-color:#fff!important;color:#fff!important;filter:none!important}
+#viewAbout .apm-vision-device-screen{background:#fff!important}
+#viewAbout .apm-vision-device-screen .apm-vision-awning{display:none!important}
+#viewAbout .apm-vision-device-logo{display:block;width:96%;max-width:145px;max-height:200px;object-fit:contain;filter:none}
+#viewAbout .apm-vision-device-fallback{color:#171717!important}
+</style>
+
+<style id="apm-dec11-four-pure-colour-themes">
+/* Theme palette is deliberately made from solid colours, NOT pastel or washed-out tints.
+   White panels use black lettering, and deep accent panels use white lettering.
+   Styling applies only to verified account theme states. Guest Maybank-yellow theme stays intact. */
+.apm-theme-preview{height:48px;display:flex;gap:0;border:1px solid #4b5563;box-shadow:none}
+.apm-theme-preview span{flex:1 1 25%!important;min-width:0}
+.apm-preview-emerald span:nth-child(1){background:#047857!important}
+.apm-preview-emerald span:nth-child(2){background:#808080!important}
+.apm-preview-emerald span:nth-child(3){background:#000!important}
+.apm-preview-emerald span:nth-child(4){background:#fff!important}
+.apm-preview-brown span:nth-child(1){background:#6B3F26!important}
+.apm-preview-brown span:nth-child(2){background:#000!important}
+.apm-preview-brown span:nth-child(3){background:#fff!important}
+.apm-preview-brown span:nth-child(4){background:#808080!important}
+.apm-preview-pink span:nth-child(1){background:#9D174D!important}
+.apm-preview-pink span:nth-child(2){background:#000!important}
+.apm-preview-pink span:nth-child(3){background:#fff!important}
+.apm-preview-pink span:nth-child(4){background:#808080!important}
+.apm-preview-orange span:nth-child(1){background:#EA580C!important}
+.apm-preview-orange span:nth-child(2){background:#fff!important}
+.apm-preview-orange span:nth-child(3){background:#808080!important}
+.apm-preview-orange span:nth-child(4){background:#000!important}
+.apm-theme-tile{background:#fff!important;color:#000!important;border-color:#808080!important}
+.apm-theme-tile[aria-pressed="true"]{border-color:#000!important;outline:2px solid #000!important;outline-offset:1px;box-shadow:0 4px 12px #0002!important}
+/* Four reusable solid palettes. Bright orange uses black foreground; other bold accents use white. */
+body.apm-verified.apm-theme-emerald{--apm-solid-accent:#047857;--apm-solid-foreground:#fff;--apm-theme-accent:#047857;--apm-theme-accent-strong:#047857;--apm-theme-soft:#fff;--apm-theme-border:#047857;--apm-logo-border:#047857}
+body.apm-verified.apm-theme-brown{--apm-solid-accent:#6B3F26;--apm-solid-foreground:#fff;--apm-theme-accent:#6B3F26;--apm-theme-accent-strong:#6B3F26;--apm-theme-soft:#fff;--apm-theme-border:#6B3F26;--apm-logo-border:#6B3F26}
+body.apm-verified.apm-theme-pink{--apm-solid-accent:#9D174D;--apm-solid-foreground:#fff;--apm-theme-accent:#9D174D;--apm-theme-accent-strong:#9D174D;--apm-theme-soft:#fff;--apm-theme-border:#9D174D;--apm-logo-border:#9D174D}
+body.apm-verified.apm-theme-orange{--apm-solid-accent:#EA580C;--apm-solid-foreground:#000;--apm-theme-accent:#EA580C;--apm-theme-accent-strong:#9A3412;--apm-theme-soft:#fff;--apm-theme-border:#EA580C;--apm-logo-border:#EA580C}
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange){
+  background:#808080!important;color:#000!important;
+}
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) :is(header,nav,#installBanner,#liveSyncBanner){
+  background:#fff!important;border-color:#808080!important;color:#000!important;
+}
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) #viewHome>div:first-child{
+  background:var(--apm-solid-accent)!important;border:1px solid #000!important;
+  box-shadow:0 12px 25px #0003!important;
+  color:var(--apm-solid-foreground)!important;
+}
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) #viewHome>div:first-child :is(h2,p){color:var(--apm-solid-foreground)!important;opacity:1!important}
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) :is(.apm-settings-card,.grab-card,.apm-event-card,#clubsGrid .apm-club-card,#apmEventsGrid .apm-event-card){background:#fff!important;border-color:#808080!important;color:#000!important}
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) :is(.active-tab,.active-pro-tab),
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) .apm-clean-bottom-nav .nav-bottom-btn.active-tab,
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) :is(#headerAuthBtn,#floatingPostBtn,#apmAddEventBtn,#addClubBtn){
+  background:var(--apm-solid-accent)!important;border-color:#000!important;color:var(--apm-solid-foreground)!important;
+}
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) .apm-clean-bottom-nav .nav-bottom-btn.active-tab :is(span,i),
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) :is(#headerAuthBtn,#floatingPostBtn,#apmAddEventBtn,#addClubBtn) :is(i,span,strong){color:var(--apm-solid-foreground)!important}
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) .apm-hero-post-btn{background:#000!important;border-color:#fff!important;color:#fff!important}
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) .apm-hero-post-btn .apm-post-copy :is(small,span){color:#fff!important}
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) .apm-hero-secondary-btn{background:#fff!important;color:#000!important;border-color:#000!important}
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) .apm-hero-secondary-btn :is(i,span){color:#000!important}
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) :is(#apmMoreButton.apm-more-current,.apm-more-scroll>button[aria-current="page"]){background:var(--apm-solid-accent)!important;border-color:#000!important;color:var(--apm-solid-foreground)!important}
+/* Protect critical red destructive buttons, neutral cards and About APM editorial contrast. */
+body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-theme-orange) :is(.apm-settings-card,.grab-card) :is(h2,h3,p,small,strong){color:#000}
+@media (prefers-reduced-motion:reduce){.apm-theme-tile{transition:none!important}}
+</style>
+
+<style id="apm-founder-idea-banner-premium-2026">
+/* Scoped Founder-inspired CTA. Explicit text colours defeat previous global text overrides. */
+#viewAbout .apm-founder-idea-banner {
+  position:relative; isolation:isolate; overflow:hidden; text-align:center;
+  padding:clamp(32px,5vw,58px) 22px; border-radius:30px;
+  border:1px solid rgba(255,129,196,.48);
+  background:radial-gradient(ellipse at 84% 15%,rgba(230,20,137,.40),transparent 42%),
+    linear-gradient(118deg,#090610 0%,#210b29 35%,#4b0b45 70%,#7f1651 100%)!important;
+  box-shadow:0 20px 52px rgba(41,9,40,.27);
+}
+#viewAbout .apm-founder-idea-banner::after {
+  content:"";position:absolute;left:-10%;right:-10%;bottom:-58%;height:76%;z-index:0;
+  transform:rotate(-9deg);border-radius:50%;pointer-events:none;
+  background:linear-gradient(95deg,#eb2169,#fa2d87 47%,#ff7937 85%);
+  opacity:.70;
+}
+#viewAbout .apm-founder-idea-glow {
+  position:absolute; width:320px;height:320px;right:-100px;top:-210px;
+  border-radius:50%;background:rgba(255,104,66,.18);filter:blur(42px);pointer-events:none;
+}
+#viewAbout .apm-founder-idea-content {position:relative;z-index:2;max-width:670px;margin:0 auto}
+#viewAbout .apm-founder-idea-kicker {
+  display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,190,144,.65);
+  border-radius:999px;background:rgba(24,8,33,.62);padding:8px 16px;
+  color:#fff!important;font-size:11px!important;font-weight:850;letter-spacing:.075em;
+}
+#viewAbout .apm-founder-idea-kicker i{color:#ffad50!important}
+#viewAbout .apm-founder-idea-content h3 {
+  color:#fff!important;opacity:1!important;font-size:clamp(24px,3.5vw,40px)!important;
+  line-height:1.14!important;letter-spacing:-.03em;font-weight:900!important;
+  margin:20px 0 14px!important;text-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+#viewAbout .apm-founder-idea-content h3 em {
+  font-style:normal;color:#fff!important;opacity:1!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.3);
+}
+#viewAbout .apm-founder-idea-content p {
+  color:#fff!important;opacity:1!important;font-size:clamp(13px,1.3vw,16px)!important;
+  line-height:1.75!important;max-width:580px;margin:0 auto 25px!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.40);
+}
+#viewAbout .apm-founder-idea-action {
+  display:inline-flex;align-items:center;justify-content:center;gap:11px;
+  text-decoration:none;border-radius:16px;padding:14px 25px;
+  background:linear-gradient(100deg,#e02170,#ba125c)!important;
+  color:#fff!important;font-weight:850!important;font-size:14px!important;
+  border:1px solid rgba(255,192,222,.68);
+  box-shadow:0 8px 0 #640d37,0 17px 30px rgba(0,0,0,.32);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+#viewAbout .apm-founder-idea-action *,
+#viewAbout .apm-founder-idea-action:visited{color:#fff!important}
+#viewAbout .apm-founder-idea-action:hover{transform:translateY(-2px);box-shadow:0 10px 0 #640d37,0 19px 35px rgba(0,0,0,.34)}
+#viewAbout .apm-founder-idea-action:focus-visible{outline:3px solid #ffd37b;outline-offset:4px}
+@media(max-width:600px){
+  #viewAbout .apm-founder-idea-banner{border-radius:22px;padding:36px 17px 44px}
+  #viewAbout .apm-founder-idea-kicker{font-size:9px!important;padding:8px 11px}
+}
+@media(prefers-reduced-motion:reduce){#viewAbout .apm-founder-idea-action{transition:none}}
+</style>
+
 </head>
 
 
@@ -3903,12 +4186,12 @@ body.apm-product-detail-open{overflow:hidden!important}
       </div>
       <div class="apm-settings-card">
         <h3 class="apm-settings-title"><i class="fa-solid fa-palette"></i> App Theme</h3>
-        <p class="apm-setting-hint">Approved sellers can choose a theme.</p>
+        <p class="apm-setting-hint">Verified sellers can choose one of four bold, pure-colour themes.</p>
         <div class="apm-theme-choices" role="group" aria-label="Theme choices">
-          <button id="apmThemeGold" type="button" onclick="apmSetTheme('gold')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-gold"><span></span><span></span></span><strong>Gold &amp; Silver</strong></button>
-          <button id="apmThemePink" type="button" onclick="apmSetTheme('pink')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-pink"><span></span><span></span></span><strong>Pink &amp; White</strong></button>
-          <button id="apmThemeEmerald" type="button" onclick="apmSetTheme('emerald')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-emerald"><span></span><span></span></span><strong>Emerald Green &amp; Grey</strong></button>
-          <button id="apmThemeOrange" type="button" onclick="apmSetTheme('orange')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-orange"><span></span><span></span></span><strong>Orange &amp; Grey</strong></button>
+          <button id="apmThemeEmerald" type="button" onclick="apmSetTheme('emerald')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-emerald"><span></span><span></span><span></span><span></span></span><strong>1. Emerald Green · Grey · Black · White</strong></button>
+          <button id="apmThemeBrown" type="button" onclick="apmSetTheme('brown')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-brown"><span></span><span></span><span></span><span></span></span><strong>2. Brown · Black · White · Grey</strong></button>
+          <button id="apmThemePink" type="button" onclick="apmSetTheme('pink')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-pink"><span></span><span></span><span></span><span></span></span><strong>3. Dark Pink · Black · White · Grey</strong></button>
+          <button id="apmThemeOrange" type="button" onclick="apmSetTheme('orange')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-orange"><span></span><span></span><span></span><span></span></span><strong>4. Orange · White · Grey · Black</strong></button>
         </div>
         <p id="apmThemeNote" class="apm-setting-hint">Guests use the green and light-blue theme.</p>
       </div>
@@ -3945,18 +4228,26 @@ body.apm-product-detail-open{overflow:hidden!important}
 
     <!-- ABOUT APM & FOUNDERS TAB VIEW PAGE -->
     <div id="viewAbout" class="tab-view-page hidden">
-      <div class="max-w-4xl mx-auto space-y-6">
-        <!-- About APM: concise origin, centered brand mark, responsive on phones and PCs. -->
-        <section class="grab-card apm-about-intro rounded-3xl border border-slate-200" aria-labelledby="apmAboutHeading">
-          <div class="apm-about-logo-circle">
-            <img src="market-logo.png" alt="AIMST Prestige Market logo">
+      <div class="max-w-6xl mx-auto space-y-6">
+        <!-- APM 2026 EDITORIAL ABOUT HERO — styling only; existing platform behaviour unchanged -->
+        <section class="apm-vision-hero" aria-labelledby="apmAboutHeading">
+          <div class="apm-vision-copy">
+            <p class="apm-vision-eyebrow">ABOUT APM</p>
+            <h2 id="apmAboutHeading">AIMST<br>PRESTIGE<br><span>MARKET</span></h2>
+            <p class="apm-vision-tagline">MADE BY STUDENTS, FOR STUDENTS</p>
+            <span class="apm-vision-line" aria-hidden="true"></span>
+            <p class="apm-vision-description">Finding and exchanging items on campus shouldn't be a hassle. Started in 2025 and brought to life on 28 August 2026 by two AIMST University Computer Science students, APM turns everyday campus needs into meaningful connections. Simple, fast, and built to bring our community closer together. Welcome to APM.</p>
+            <p class="apm-vision-pill">We Listen <b>·</b> We Create <b>·</b> You Enjoy</p>
           </div>
-          <p class="text-xs font-black uppercase tracking-widest text-emerald-600 mb-2">Made by students, for students</p>
-          <h2 id="apmAboutHeading" class="text-xl sm:text-2xl font-black text-slate-900 mb-4">AIMST PRESTIGE MARKET</h2>
-          <p class="apm-about-description">Finding and exchanging items on campus shouldn't be a hassle. Started in 2025 and brought to life on 28 August 2026 by two AIMST University Computer Science students, APM turns everyday campus needs into meaningful connections.
-
-Simple, fast, and built to bring our community closer together. Welcome to APM.</p>
-          <p class="apm-about-milestone">We Listen &bull; We Create &bull; You Enjoy</p>
+          <div class="apm-vision-art" aria-hidden="true">
+            <span class="apm-vision-orbit"></span>
+            <span class="apm-vision-float apm-float-book">📚</span>
+            <span class="apm-vision-float apm-float-laptop">💻</span>
+            <span class="apm-vision-float apm-float-package">📦</span>
+            <span class="apm-vision-float apm-float-gear">🎧</span>
+            <span class="apm-vision-float apm-float-hostel">🪴</span>
+            <div class="apm-vision-device"><div class="apm-vision-device-top"></div><div class="apm-vision-device-screen"><div class="apm-vision-awning"><i></i><i></i><i></i><i></i><i></i></div><img class="apm-vision-device-logo" src="market-logo.png" alt="APM logo inside phone" onload="this.nextElementSibling.style.display='none'" onerror="this.onerror=null;this.src='data:image/webp;base64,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'" loading="lazy"><strong class="apm-vision-device-fallback">APM</strong></div></div>
+          </div>
         </section>
         <!-- APM EDITORIAL FOUNDERS SHOWCASE — independent of marketplace theme -->
         <section class="apm-editorial-team" aria-labelledby="apmTeamHeading">
@@ -4003,33 +4294,28 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
           </div>
         </section>
 
-        <!-- SUPPORTERS & CONTRIBUTORS GALLERY -->
-        <div class="grab-card rounded-3xl p-6 sm:p-8 border border-slate-200">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h3 class="text-base font-black text-slate-900 flex items-center space-x-2"><i class="fa-solid fa-award text-amber-500"></i><span>CONTRIBUTORS GALLERY</span></h3>
-              <p class="text-xs text-slate-500">Celebrating everyone who contributed ideas and suggestions to improve APM.</p>
+        <!-- Contributors Gallery — approved editorial layout (no supporter profiles) -->
+        <section class="apm-people-showcase" aria-label="APM Contributors Gallery">
+          <div class="apm-people-section apm-contributors-panel">
+            <div class="apm-people-sectionhead">
+              <div><span class="apm-people-index">THE PEOPLE BEHIND THE PROGRESS</span><h3><i class="fa-solid fa-people-group" aria-hidden="true"></i> CONTRIBUTORS <em>GALLERY</em></h3><p>Celebrating everyone who contributed ideas and suggestions to improve APM.</p></div>
+              <button id="addAboutContribBtn" onclick="openAddContributorModal()" class="hidden apm-people-add" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add Contributor</button>
             </div>
-            <button id="addAboutContribBtn" onclick="openAddContributorModal()" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all flex items-center space-x-1"><i class="fa-solid fa-plus"></i><span>Add Contributor</span></button>
+            <label class="apm-people-search" for="apmContributorSearch"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="apmContributorSearch" type="search" placeholder="Search contributor, programme or suggestion..." autocomplete="off" aria-label="Search APM contributors"></label>
+            <div id="aboutContributorsList" class="apm-contributors-grid" aria-live="polite"></div>
           </div>
-          <div class="apm-contrib-search"><i class="fa-solid fa-magnifying-glass"></i><input id="apmContributorSearch" type="search" placeholder="Search contributors by name or programme..." aria-label="Search contributor names" oninput="window.renderAboutContributors()"></div>
-          <div id="aboutContributorsList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
-        </div>
+        </section>
 
         <!-- WANNA SHARE AN IDEA? CONTACT OUR FOUNDER BANNER CARD -->
-        <div class="rounded-3xl bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white p-6 sm:p-8 shadow-xl border border-emerald-500/30 text-center relative overflow-hidden">
-          <div class="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
-          <div class="relative z-10 max-w-lg mx-auto">
-            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-black uppercase tracking-wider mb-2 border border-emerald-400/30">💡 Got a Feature Idea or Suggestion?</span>
-            <h3 class="text-lg sm:text-xl font-black mb-2">Wanna Share an Idea? Contact Our Founders!</h3>
-            <p class="text-xs text-slate-300 leading-relaxed mb-5">Have a brilliant concept to enhance AIMST Prestige Market or want to collaborate? Reach out directly to Founder Keven and Co-Founder Taarisini via WhatsApp!</p>
-            <div class="flex items-center justify-center">
-              <a href="https://wa.me/60126384757?text=Hi%20Founders%20Keven%20and%20Taarisini,%20I%20have%20an%20idea%20for%20AIMST%20Prestige%20Market:" target="_blank" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs shadow-lg shadow-emerald-500/30 transition-all flex items-center space-x-2">
-                <i class="fa-brands fa-whatsapp text-sm"></i><span>Chat with Founders</span>
-              </a>
-            </div>
+        <section class="apm-founder-idea-banner" aria-labelledby="apmFounderIdeaHeading">
+          <span class="apm-founder-idea-glow" aria-hidden="true"></span>
+          <div class="apm-founder-idea-content">
+            <span class="apm-founder-idea-kicker"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> GOT A FEATURE IDEA OR SUGGESTION?</span>
+            <h3 id="apmFounderIdeaHeading">Wanna Share an Idea?<br><em>Contact Our Founders!</em></h3>
+            <p>Have a brilliant concept to enhance AIMST Prestige Market or want to collaborate? Reach out directly to Founder Keven and Co-Founder Taarisini via WhatsApp!</p>
+            <a href="https://wa.me/60126384757?text=Hi%20Founders%20Keven%20and%20Taarisini,%20I%20have%20an%20idea%20for%20AIMST%20Prestige%20Market:" target="_blank" rel="noopener noreferrer" class="apm-founder-idea-action"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Chat with Founders</span></a>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   </main>
@@ -5215,14 +5501,14 @@ window.apmFilterFounderPanel=function(key,needle){
       document.getElementById('apmSettingsSellerStatus').textContent=approved?'Verified':(apmPendingAccount?'Pending':'Guest');
       document.getElementById('apmSettingsListingCount').textContent=approved?apmMyListingCount()+' / 5':'—';
       document.getElementById('apmSettingsGuestMessage').classList.toggle('hidden',approved);
-      document.getElementById('apmSettingsGuestMessage').textContent=apmPendingAccount?'Your seller approval is pending.':'Guests use the green theme. Sign in for seller features.';
+      document.getElementById('apmSettingsGuestMessage').textContent=apmPendingAccount?'Your seller approval is pending.':'Guests use the yellow, white and grey theme. Sign in for seller features.';
       document.getElementById('apmSettingsLogin').classList.toggle('hidden',!!auth.currentUser);
       document.getElementById('apmSettingsLogout').classList.toggle('hidden',!auth.currentUser);
       document.getElementById('apmAccountDeletionSection')?.classList.toggle('hidden',!!isFounderUser && !!auth.currentUser);
       document.getElementById('apmDeletionRequestButton').disabled=!auth.currentUser || isFounderUser;
       document.querySelectorAll('.apm-theme-tile').forEach(btn=>{btn.disabled=!approved;});
       const selected=approved?window.apmGetCurrentTheme():'green';
-      document.getElementById('apmThemeGold').setAttribute('aria-pressed',String(selected==='gold'));
+      document.getElementById('apmThemeBrown').setAttribute('aria-pressed',String(selected==='brown'));
       document.getElementById('apmThemePink').setAttribute('aria-pressed',String(selected==='pink'));
       document.getElementById('apmThemeEmerald').setAttribute('aria-pressed',String(selected==='emerald'));
       document.getElementById('apmThemeOrange').setAttribute('aria-pressed',String(selected==='orange'));
@@ -5254,9 +5540,9 @@ window.apmRequestAccountDeletion=function(){
     window.apmGetCurrentTheme=function(){
       if(!currentUserEmail)return 'green';
       const saved=localStorage.getItem('apm_seller_theme_'+currentUserEmail);
-      return ['pink','gold','emerald','orange'].includes(saved)?saved:'gold';
+      return ['pink','brown','emerald','orange'].includes(saved)?saved:'emerald';
     };
-    window.apmSetTheme=function(theme){if(!auth.currentUser||!currentUser)return apmPilotToast('Themes are for verified sellers.');if(!['pink','gold','emerald','orange'].includes(theme))return;localStorage.setItem('apm_seller_theme_'+currentUserEmail,theme);applyUserTheme(false);window.apmRenderSettings();};
+    window.apmSetTheme=function(theme){const seller=allSellers.find(x=>(x.email||'').toLowerCase()===(currentUserEmail||'').toLowerCase());if(!auth.currentUser||!currentUser||!(isFounderUser||seller?.isVerified===true))return apmPilotToast('Themes are for verified sellers.');if(!['pink','brown','emerald','orange'].includes(theme))return;localStorage.setItem('apm_seller_theme_'+currentUserEmail,theme);applyUserTheme(false);window.apmRenderSettings();};
 
     function updateNavTabVisuals() {
       const isLogged=!!currentUser;
@@ -5443,14 +5729,23 @@ window.apmRequestAccountDeletion=function(){
       const addBtn = document.getElementById('addAboutContribBtn');
       if (isFounderUser) addBtn.classList.remove('hidden'); else addBtn.classList.add('hidden');
       const nameSearch = (document.getElementById('apmContributorSearch')?.value || '').toLocaleLowerCase().trim();
-      const displayedContributors = allContributors.filter(c => [c.name,c.program].some(v => String(v||'').toLocaleLowerCase().includes(nameSearch)));
-      if (displayedContributors.length === 0) { container.innerHTML = `<div class="col-span-full py-8 text-center text-slate-400"><p class="text-xs font-bold text-slate-600">No matching contributors found.</p></div>`; return; }
+      const displayedContributors = allContributors.filter(c => [c.name,c.program,c.desc].some(v => String(v||'').toLocaleLowerCase().includes(nameSearch)));
+      if (displayedContributors.length === 0) { container.innerHTML = `<div class="apm-people-empty" style="grid-column:1/-1"><p>No matching contributors found. Try a name, programme or suggestion.</p></div>`; return; }
       container.innerHTML = displayedContributors.map(c => {
         const initials = apmEsc((c.name || 'C').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase());
-        return `<div class="grab-card rounded-2xl p-3.5 border border-slate-200 flex flex-col justify-between"><div class="flex items-start space-x-3 mb-2">${c.photo ? `<img src="${apmEsc(apmSafeImageSrc(c.photo))}" alt="${apmEsc(c.name)}" loading="lazy" decoding="async" class="w-10 h-10 rounded-xl object-cover shrink-0 border border-slate-200 shadow-sm">` : `<div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 font-black flex items-center justify-center text-xs shrink-0 shadow-sm">${initials}</div>`}<div class="min-w-0"><h4 class="font-black text-xs text-slate-900 truncate">${apmEsc(c.name)}</h4><p class="text-[10px] font-bold text-emerald-700">${apmEsc(c.program)}</p></div></div><p class="text-[10px] text-slate-600 leading-relaxed bg-slate-50 p-2 rounded-xl border border-slate-100">💡 "${apmEsc(c.desc)}"</p>${isFounderUser ? `<button onclick="${apmSafeInlineCall('deleteContributor', c.id)}" title="Remove" class="text-rose-500 hover:text-rose-700 text-right text-[10px] font-bold mt-2"><i class="fa-solid fa-trash-can"></i> Remove</button>` : ''}</div>`;
+        const picture = c.photo ? `<img src="${apmEsc(apmSafeImageSrc(c.photo))}" alt="${apmEsc(c.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : '';
+        const fallback = `<div class="apm-contrib-initials" style="${c.photo?'display:none':''}">${initials}</div>`;
+        return `<article class="apm-person-tile apm-contributor-card"><div class="apm-contrib-head">${picture}${fallback}<div><h4>${apmEsc(c.name)}</h4><p class="apm-contrib-program">${apmEsc(c.program)}</p></div></div><p class="apm-contrib-note">${apmEsc(c.desc)}</p>${isFounderUser ? `<button type="button" onclick="${apmSafeInlineCall('deleteContributor', c.id)}" title="Remove contributor" class="apm-contrib-remove"><i class="fa-solid fa-trash-can"></i> Remove</button>` : ''}</article>`;
       }).join('');
     }
 
+    // Search belongs inside the Firebase module; the old inline window.renderAboutContributors()
+    // failed because renderAboutContributors is not a global function.
+    const apmContributorSearchInput = document.getElementById('apmContributorSearch');
+    if (apmContributorSearchInput) {
+      apmContributorSearchInput.addEventListener('input', renderAboutContributors);
+      apmContributorSearchInput.addEventListener('search', renderAboutContributors);
+    }
     window.openAddContributorModal = function() { document.getElementById('addContributorModal').classList.remove('hidden'); };
     window.closeAddContributorModal = function() { document.getElementById('addContributorModal').classList.add('hidden'); };
 
@@ -5514,10 +5809,10 @@ window.apmRequestAccountDeletion=function(){
       document.body.classList.toggle('apm-verified', !!currentUser && !!auth.currentUser);
       document.body.classList.toggle('apm-guest', !currentUser || !auth.currentUser);
       const selectedTheme=(currentUser && auth.currentUser)?window.apmGetCurrentTheme?.():'green';
-      for (const theme of ['pink','emerald','orange']) {
+      for (const theme of ['pink','brown','emerald','orange']) {
         document.body.classList.toggle('apm-theme-'+theme, selectedTheme===theme);
       }
-      const apmThemeMeta={pink:'#f472b6',gold:'#d2ac50',emerald:'#047857',orange:'#ea580c',green:'#059669'};
+      const apmThemeMeta={pink:'#9D174D',brown:'#6B3F26',emerald:'#047857',orange:'#EA580C',green:'#FFCF00'};
       const meta=document.getElementById('metaThemeColor');if(meta)meta.content=apmThemeMeta[selectedTheme]||apmThemeMeta.green;
       window.apmUpdatePremiumEntry?.();
       const banner = document.getElementById('installBanner');
@@ -6373,7 +6668,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
 
       const courseBadge = item.courseNick ? `<span class="absolute top-8 left-2.5 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 text-[8px] font-black uppercase tracking-wider shadow-sm border border-emerald-200">${apmEsc(item.courseNick)}</span>` : '';
 
-      return `<div class="grab-card rounded-2xl overflow-hidden transition-all group flex flex-col justify-between relative text-left"><div><div class="relative w-full aspect-square overflow-hidden bg-slate-100"><button type="button" data-apm-view-product="${apmEsc(item.id)}" class="apm-product-photo-open" aria-label="View larger product photo and details: ${apmEsc(item.title||'Product')}"><img src="${apmEsc(apmSafeImageSrc(item.image))}" alt="${apmEsc(item.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover"><span class="apm-product-zoom-cue"><i class="fa-solid fa-expand"></i> View Item</span></button><span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-white/95 backdrop-blur-md text-[9px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm border border-slate-200">${item.category === 'rentals' ? 'Belongings Rental' : apmEsc(item.category || 'general')}</span>${courseBadge}${apmSale ? `<span class="apm-sale-tag">${apmSale.percent}% DISCOUNT</span>` : ''}<button onclick="${apmSafeInlineCall('toggleWishlist', item.id)}" title="Save to Favourite" class="absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-full bg-white/95 backdrop-blur-md shadow-md flex items-center justify-center transition-all hover:scale-110"><i class="fa-solid fa-heart ${isWishlisted ? 'text-rose-500' : 'text-slate-300'} text-xs"></i></button>${(isFounderUser || isOwner) ? `<button onclick="${apmSafeInlineCall('terminateListing', item.id)}" class="absolute top-11 right-2.5 px-2 py-0.5 rounded-lg bg-rose-600 text-white font-bold text-[9px] shadow-md hover:bg-rose-700 z-10 transition-all">${isFounderUser ? 'TERMINATE' : 'Delete'}</button>` : ''}</div><div class="p-2.5 sm:p-3"><h4 class="font-bold text-xs sm:text-sm text-slate-900 mb-1 line-clamp-2 leading-snug">${apmEsc(item.title || 'Item Title')}</h4><div class="text-[10px] text-slate-500 mb-2 leading-relaxed">${apmEsc(isExpanded || !shouldTruncate ? fullDesc : fullDesc.substring(0, 55) + '...')}${shouldTruncate ? `<button onclick="${apmSafeInlineCall('toggleDescription', item.id)}" class="text-emerald-700 font-bold hover:underline ml-1 focus:outline-none">${isExpanded ? 'Show Less' : 'Show More'}</button>` : ''}</div><div class="flex items-baseline justify-between mb-1"><div class="flex items-baseline space-x-1"><span class="apm-offer-price-tag">${apmSale ? `<span class="apm-sale-price text-base sm:text-lg">RM ${apmSale.price.toFixed(2)}</span><span class="apm-old-price">RM ${safePrice.toFixed(2)}</span>` : `<span class="text-base sm:text-lg font-black text-emerald-700">RM ${safePrice.toFixed(2)}</span>`}</span>${priceUnit ? `<span class="text-[9px] text-slate-500 font-bold">${priceUnit}</span>` : ''}</div><span class="text-[9px] text-slate-400 flex items-center space-x-1"><i class="fa-solid fa-location-dot text-emerald-500 text-[8px]"></i><span>AIMST</span></span></div></div></div><div class="p-2.5 sm:p-3 pt-0 mt-auto"><div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-[10px]"><span class="text-slate-600 truncate max-w-[50%] font-semibold">${apmEsc(itemSeller)}</span><div class="flex items-center space-x-1 shrink-0">${(isOwner || isFounderUser) ? `<button onclick="${apmSafeInlineCall('markItemSold', item.id)}" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-600 hover:text-white font-bold text-[9px] transition-all border border-slate-200">Sold</button>` : ''}<button type="button" data-apm-view-product="${apmEsc(item.id)}" class="px-2 py-1 rounded-xl bg-slate-100 text-slate-900 font-bold border border-slate-200 text-[10px]" aria-label="View details for ${apmEsc(item.title||'Product')}"><i class="fa-solid fa-expand"></i> View</button><button onclick="${apmSafeInlineCall('handleChatClick', item.id, contactHref)}" class="px-2 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 font-bold transition-all border border-slate-200 flex items-center space-x-1 text-[10px] shadow-sm"><i class="fa-brands fa-whatsapp text-xs"></i><span>Chat</span></button><button type="button" onclick="${apmSafeInlineCall('openAPMReportModal', item.id)}" title="Report unsafe or incorrect listing" aria-label="Report ${apmEsc(item.title||'product')}" class="apm-listing-action"><i class="fa-solid fa-flag"></i></button></div></div></div></div>`;
+      return `<div class="grab-card apm-openable-product-card rounded-2xl overflow-hidden transition-all group flex flex-col justify-between relative text-left" data-apm-product-card="${apmEsc(item.id)}" role="button" tabindex="0" aria-label="Open product details: ${apmEsc(item.title||'Product')}"><div><div class="relative w-full aspect-square overflow-hidden bg-slate-100"><button type="button" data-apm-view-product="${apmEsc(item.id)}" class="apm-product-photo-open" aria-label="View larger product photo and details: ${apmEsc(item.title||'Product')}"><img src="${apmEsc(apmSafeImageSrc(item.image))}" alt="${apmEsc(item.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover"></button><span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-white/95 backdrop-blur-md text-[9px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm border border-slate-200">${item.category === 'rentals' ? 'Belongings Rental' : apmEsc(item.category || 'general')}</span>${courseBadge}${apmSale ? `<span class="apm-sale-tag">${apmSale.percent}% DISCOUNT</span>` : ''}<button onclick="${apmSafeInlineCall('toggleWishlist', item.id)}" title="Save to Favourite" class="absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-full bg-white/95 backdrop-blur-md shadow-md flex items-center justify-center transition-all hover:scale-110"><i class="fa-solid fa-heart ${isWishlisted ? 'text-rose-500' : 'text-slate-300'} text-xs"></i></button>${(isFounderUser || isOwner) ? `<button onclick="${apmSafeInlineCall('terminateListing', item.id)}" class="absolute top-11 right-2.5 px-2 py-0.5 rounded-lg bg-rose-600 text-white font-bold text-[9px] shadow-md hover:bg-rose-700 z-10 transition-all">${isFounderUser ? 'TERMINATE' : 'Delete'}</button>` : ''}</div><div class="p-2.5 sm:p-3"><h4 class="font-bold text-xs sm:text-sm text-slate-900 mb-1 line-clamp-2 leading-snug">${apmEsc(item.title || 'Item Title')}</h4><div class="text-[10px] text-slate-500 mb-2 leading-relaxed">${apmEsc(isExpanded || !shouldTruncate ? fullDesc : fullDesc.substring(0, 55) + '...')}${shouldTruncate ? `<button onclick="${apmSafeInlineCall('toggleDescription', item.id)}" class="text-emerald-700 font-bold hover:underline ml-1 focus:outline-none">${isExpanded ? 'Show Less' : 'Show More'}</button>` : ''}</div><div class="flex items-baseline justify-between mb-1"><div class="flex items-baseline space-x-1"><span class="apm-offer-price-tag">${apmSale ? `<span class="apm-sale-price text-base sm:text-lg">RM ${apmSale.price.toFixed(2)}</span><span class="apm-old-price">RM ${safePrice.toFixed(2)}</span>` : `<span class="text-base sm:text-lg font-black text-emerald-700">RM ${safePrice.toFixed(2)}</span>`}</span>${priceUnit ? `<span class="text-[9px] text-slate-500 font-bold">${priceUnit}</span>` : ''}</div><span class="text-[9px] text-slate-400 flex items-center space-x-1"><i class="fa-solid fa-location-dot text-emerald-500 text-[8px]"></i><span>AIMST</span></span></div></div></div><div class="p-2.5 sm:p-3 pt-0 mt-auto"><div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-[10px]"><span class="text-slate-600 truncate max-w-[50%] font-semibold">${apmEsc(itemSeller)}</span><div class="flex items-center space-x-1 shrink-0">${(isOwner || isFounderUser) ? `<button onclick="${apmSafeInlineCall('markItemSold', item.id)}" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-600 hover:text-white font-bold text-[9px] transition-all border border-slate-200">Sold</button>` : ''}<button onclick="${apmSafeInlineCall('handleChatClick', item.id, contactHref)}" class="px-2 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 font-bold transition-all border border-slate-200 flex items-center space-x-1 text-[10px] shadow-sm"><i class="fa-brands fa-whatsapp text-xs"></i><span>Chat</span></button><button type="button" onclick="${apmSafeInlineCall('openAPMReportModal', item.id)}" title="Report unsafe or incorrect listing" aria-label="Report ${apmEsc(item.title||'product')}" class="apm-listing-action"><i class="fa-solid fa-flag"></i></button></div></div></div></div>`;
     }
 
     window.renderClubs = function() {
@@ -7449,9 +7744,19 @@ Check Firestore Rules and your Founder account permissions.`);
     document.addEventListener('click', e => {
       const trigger = e.target.closest?.('[data-apm-view-product]');
       if (trigger) { e.preventDefault(); window.apmOpenProductDetail(trigger.getAttribute('data-apm-view-product')); return; }
+      // Only bare card surfaces open details. Other buttons/links retain their existing actions.
+      const productCard = e.target.closest?.('[data-apm-product-card]');
+      if (productCard && !e.target.closest('button, a, input, select, textarea, label, [role="button"]:not([data-apm-product-card])')) {
+        window.apmOpenProductDetail(productCard.getAttribute('data-apm-product-card'));
+        return;
+      }
       if (e.target === apmDetailDialog || e.target.closest?.('#apmProductDetailClose')) apmCloseProductDetail();
     });
     document.addEventListener('keydown', e => {
+      const keyboardCard = e.target.closest?.('[data-apm-product-card]');
+      if (keyboardCard && e.target === keyboardCard && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault(); window.apmOpenProductDetail(keyboardCard.getAttribute('data-apm-product-card')); return;
+      }
       if (apmDetailDialog?.hidden) return;
       if (e.key === 'Escape') {e.preventDefault();apmCloseProductDetail();}
       if (e.key === 'Tab') {
