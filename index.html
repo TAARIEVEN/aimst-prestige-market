@@ -3368,6 +3368,144 @@ body.apm-verified.apm-theme-orange{
 }
 </style>
 
+
+<style id="apm-dec11-maybank-yellow-product-detail">
+/* APM free / guest visual refresh. Keep approved seller themes independent. */
+body:not(.apm-verified){--apm-theme-accent:#efc100;--apm-theme-accent-strong:#171717;--apm-theme-soft:#fff5bf;--apm-theme-border:#e3b900;--apm-logo-border:#e6be11;background:linear-gradient(150deg,#f5f5f5 0%,#fff 50%,#ededed 100%)!important;color:#141414!important}
+body:not(.apm-verified) :is(header,#apmBottomNav){background:rgba(255,255,255,.97)!important;border-color:#d8d8d8!important}
+body:not(.apm-verified) :is(.grab-card,.category-btn,.apm-settings-card){background:#fff!important;border-color:#dedede!important;box-shadow:0 7px 23px rgba(0,0,0,.075)!important;color:#161616!important}
+body:not(.apm-verified) #viewHome>div:first-child{background:linear-gradient(118deg,#f1ca21 0%,#ffdc36 44%,#fff6b2 100%)!important;border:1px solid #d3a700!important;color:#111!important;box-shadow:0 15px 32px rgba(92,76,0,.17)!important}
+body:not(.apm-verified) #viewHome>div:first-child h2,body:not(.apm-verified) #viewHome>div:first-child p{color:#111!important}
+body:not(.apm-verified) .apm-hero-post-btn{background:#171717!important;border-color:#171717!important;color:#fff!important}
+/* Keep the CTA lettering visible above the global black-text override. */
+body.apm-guest #viewHome .apm-hero-post-btn,
+body.apm-guest #viewHome .apm-hero-post-btn .apm-post-copy,
+body.apm-guest #viewHome .apm-hero-post-btn .apm-post-copy small,
+body.apm-guest #viewHome .apm-hero-post-btn .apm-post-copy span,
+body:not(.apm-verified) #viewHome .apm-hero-post-btn .apm-post-copy small,
+body:not(.apm-verified) #viewHome .apm-hero-post-btn .apm-post-copy span {color:#fff!important;opacity:1!important;text-shadow:none!important}
+body:not(.apm-verified) .apm-hero-secondary-btn{background:#fff!important;color:#131313!important;border-color:#b89c24!important}
+body:not(.apm-verified) :is(#headerAuthBtn,#floatingPostBtn,.apm-clean-bottom-nav .nav-bottom-btn.active-tab){background:#ffcf00!important;border-color:#d4a600!important;color:#121212!important}
+body:not(.apm-verified) :is(#headerAuthBtn,#floatingPostBtn) :is(i,span,strong){color:#121212!important}
+body:not(.apm-verified) :is(#liveSyncBanner,#installBanner){background:#e5e7eb!important;border-color:#d1d5db!important;color:#111111!important}
+body:not(.apm-verified) :is(.category-btn[data-active="true"],.active-tab,.active-pro-tab){background:#ffdb39!important;border-color:#b99a0a!important;color:#111!important}
+body:not(.apm-verified) .category-btn[data-active="true"] :is(span,i){color:#111!important}
+body:not(.apm-verified) :is(.text-emerald-700,.text-emerald-800,.text-emerald-900,.text-teal-700){color:#171717!important}
+body:not(.apm-verified) .apm-offer-price-tag,body:not(.apm-verified) .apm-product-detail-price{color:#131313!important}
+body:not(.apm-verified) .apm-clean-bottom-nav .nav-bottom-btn :is(span,i){color:#111!important}
+/* Product-image enlargement: accessible controls, mobile viewport and natural aspect ratio. */
+.apm-product-photo-open{display:block;width:100%;height:100%;cursor:zoom-in;text-align:left;position:relative;z-index:1;overflow:hidden}
+.apm-product-photo-open img{height:100%;width:100%;object-fit:cover;transition:transform .25s ease}
+.apm-product-photo-open:hover img{transform:scale(1.035)}
+.apm-product-photo-open:focus-visible{outline:3px solid #d5ac00;outline-offset:-4px}
+.apm-product-zoom-cue{position:absolute;left:10px;bottom:10px;z-index:3;background:rgba(255,255,255,.96);color:#111;border:1px solid #dedede;border-radius:999px;font-size:10px;font-weight:800;padding:5px 9px;pointer-events:none;box-shadow:0 3px 9px #0002}
+#apmProductDetail[hidden]{display:none!important}
+#apmProductDetail{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:12px;background:rgba(10,10,10,.79);backdrop-filter:blur(6px)}
+.apm-product-detail-shell{position:relative;width:min(100%,1000px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;border-radius:22px;background:#fff;color:#141414;box-shadow:0 32px 90px #0006}
+.apm-product-detail-layout{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr)}
+.apm-product-detail-visual{display:grid;place-items:center;min-height:340px;background:#f2f2f2;padding:20px}
+.apm-product-detail-visual img{width:100%;height:auto;max-height:min(70dvh,670px);object-fit:contain;border-radius:14px}
+.apm-product-detail-info{padding:35px 28px 28px;display:flex;flex-direction:column;gap:14px}
+.apm-product-detail-category{font-size:11px;text-transform:uppercase;letter-spacing:.11em;font-weight:850;color:#525252}
+.apm-product-detail-title{font-size:clamp(22px,3.5vw,32px);line-height:1.15;font-weight:900;overflow-wrap:anywhere;color:#111}
+.apm-product-detail-price{font-size:28px;font-weight:900;color:#171717}
+.apm-product-detail-description{font-size:14px;line-height:1.65;color:#333;white-space:pre-wrap;overflow-wrap:anywhere}
+.apm-product-detail-meta{background:#f5f5f5;border:1px solid #e2e2e2;border-radius:14px;padding:13px;font-size:13px;color:#292929;overflow-wrap:anywhere}
+.apm-product-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.apm-product-detail-actions button{border:1px solid #d3d3d3;background:#fff;color:#161616;padding:12px 14px;border-radius:13px;font-weight:800;cursor:pointer;min-height:45px}
+.apm-product-detail-actions .apm-product-detail-chat{background:#ffcf00;border-color:#edbb00;color:#111;flex:1}
+.apm-product-detail-close{position:sticky;top:12px;float:right;margin:12px 12px -52px 0;z-index:3;min-width:40px;min-height:40px;border:1px solid #dedede;background:#fff;color:#111;border-radius:50%;font-size:23px;font-weight:800;cursor:pointer;box-shadow:0 3px 14px #0002}
+body.apm-product-detail-open{overflow:hidden!important}
+@media(max-width:700px){#apmProductDetail{padding:0;align-items:end}.apm-product-detail-shell{max-height:96dvh;border-radius:22px 22px 0 0}.apm-product-detail-layout{grid-template-columns:1fr}.apm-product-detail-visual{min-height:0;padding:14px}.apm-product-detail-visual img{max-height:46dvh}.apm-product-detail-info{padding:18px 20px 25px;gap:10px}.apm-product-detail-title{font-size:23px}.apm-product-detail-price{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.apm-product-photo-open img{transition:none}}
+</style>
+<style id="apm-editorial-founder-style">
+/* APM FOUNDER EDITORIAL — scoped to About APM only; no effect on Firebase, seller dashboard or homepage */
+#viewAbout .apm-editorial-team{background:#09090d;border-radius:28px;overflow:hidden;color:#fff;border:1px solid #1e1b29;box-shadow:0 26px 65px #190e2040;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+#viewAbout .apm-team-header{padding:clamp(25px,5vw,56px) clamp(20px,5vw,55px) 30px;background:radial-gradient(ellipse at 96% -10%,#b0349a35,transparent 53%),#09090d;text-align:left}
+#viewAbout .apm-team-kicker,#viewAbout .apm-team-small-label{font-size:10px;font-weight:850;letter-spacing:.19em;color:#ffa760}
+#viewAbout .apm-team-sparkle{font-size:17px;margin-right:7px;color:#fff}
+#viewAbout .apm-team-header h2{font-size:clamp(31px,5vw,62px)!important;line-height:1.04;font-weight:780!important;letter-spacing:-.06em;margin:15px 0 13px;color:white!important;max-width:710px}
+#viewAbout .apm-team-header h2 em{font-style:normal;background:linear-gradient(100deg,#ffab60,#fd458f);background-clip:text;-webkit-background-clip:text;color:transparent}
+#viewAbout .apm-team-header>p{font-size:clamp(12px,1.5vw,15px);line-height:1.55;color:#e8dfe8;max-width:570px}
+#viewAbout .apm-team-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:580px}
+#viewAbout .apm-team-person{position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:560px;background:#450e54}
+#viewAbout .apm-team-founder{background:linear-gradient(150deg,#bc257e 0%,#86216a 42%,#210e36 100%)}
+#viewAbout .apm-team-cofounder{background:linear-gradient(146deg,#fa6317 0%,#e2243a 44%,#510d2f 100%)}
+#viewAbout .apm-team-person:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 65% 24%,#fff4 0%,transparent 42%)}
+#viewAbout .apm-team-person:after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(0deg,#080710 0%,#080710e8 21%,#08071024 67%,transparent 100%);pointer-events:none}
+#viewAbout .apm-team-giant{position:absolute;top:15%;right:-3%;font-size:clamp(160px,25vw,320px);font-weight:950;letter-spacing:-.12em;line-height:1;color:#ffffff16;z-index:0;pointer-events:none}
+#viewAbout .apm-team-photo{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:contrast(1.08) saturate(.92);mix-blend-mode:luminosity;opacity:.78;z-index:0;transition:transform .8s ease,opacity .8s ease}
+#viewAbout .apm-team-person:hover .apm-team-photo{transform:scale(1.04);opacity:.88}
+#viewAbout .apm-team-portrait-fallback{display:none;position:absolute;inset:0;place-items:center;font-size:clamp(120px,20vw,220px);font-weight:850;color:#ffffff50;z-index:0}
+#viewAbout .apm-team-no-photo .apm-team-portrait-fallback{display:grid}
+#viewAbout .apm-team-top-label{position:absolute;top:24px;left:26px;border:1px solid #ffffff80;background:#05020b3b;backdrop-filter:blur(5px);color:#fff;border-radius:100px;padding:8px 13px;font-size:10px;letter-spacing:.12em;font-weight:800;z-index:3}
+#viewAbout .apm-team-person-caption{position:absolute;left:clamp(18px,3vw,35px);right:clamp(18px,3vw,35px);bottom:clamp(19px,3vw,35px);z-index:3;text-align:left}
+#viewAbout .apm-team-person-role{color:#ffcc97!important;font-weight:850!important;letter-spacing:.14em;font-size:10px;margin-bottom:12px}
+#viewAbout .apm-team-person-caption h3{color:#fff!important;font-size:clamp(33px,5vw,62px)!important;font-weight:850!important;line-height:1.0!important;letter-spacing:-.055em!important;margin:0 0 14px!important;text-shadow:0 2px 18px #0004}
+#viewAbout .apm-team-title{font-size:clamp(12px,1.4vw,15px);font-weight:750;color:white!important;line-height:1.4;margin-bottom:7px}
+#viewAbout .apm-team-degree{font-size:11px;color:#f3dff0!important;line-height:1.4;margin-bottom:9px}
+#viewAbout .apm-team-bio{font-size:12px;line-height:1.55;color:#ffffffd9!important;max-width:440px}
+#viewAbout .apm-team-statement{display:flex;align-items:center;gap:22px;justify-content:space-between;padding:31px clamp(20px,5vw,55px);background:linear-gradient(125deg,#08070a 0%,#251021 58%,#4f1738 100%);border-top:1px solid #ffffff28}
+#viewAbout .apm-team-statement-icon{color:#fff;font-size:29px;flex-shrink:0}
+#viewAbout .apm-team-statement>div{flex:1}
+#viewAbout .apm-team-statement p{font-size:clamp(17px,2.4vw,29px);letter-spacing:-.035em;line-height:1.2;color:white!important;margin-top:8px}
+#viewAbout .apm-team-statement strong{font-weight:800;color:#ffbf9f}
+#viewAbout .apm-team-statement-tag{font-size:10px;color:#ffbd92;font-weight:900;letter-spacing:.08em;line-height:1.7;text-align:right;flex-shrink:0}
+@media(max-width:640px){#viewAbout .apm-editorial-team{border-radius:20px}#viewAbout .apm-team-panels{grid-template-columns:1fr}#viewAbout .apm-team-person{min-height:460px}#viewAbout .apm-team-photo{object-position:center 17%}#viewAbout .apm-team-header{padding:29px 22px 22px}#viewAbout .apm-team-statement{padding:26px 20px;gap:12px}#viewAbout .apm-team-statement-icon{display:none}#viewAbout .apm-team-statement-tag{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#viewAbout .apm-team-photo{transition:none}}
+</style>
+
+<style id="apm-cute-3d-icons-2026">
+/* Decorative 3D-inspired icons only. Buttons and original event handlers remain unchanged. */
+#apmBottomNav .apm-clean-bottom-nav .nav-bottom-btn .apm-cute-3d-icon,
+#viewHome .category-btn .apm-cute-3d-icon {
+  display:inline-flex!important;align-items:center;justify-content:center;flex:none;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif!important;
+  font-style:normal!important;font-weight:400!important;line-height:1!important;
+  text-shadow:0 2px 2px rgba(56,43,19,.18),0 5px 8px rgba(28,25,20,.11);
+  filter:drop-shadow(0 3px 2px rgba(15,23,42,.20));
+  transform:translateZ(0);transition:transform .18s ease,filter .18s ease;
+  user-select:none;-webkit-user-select:none;pointer-events:none;
+}
+#apmBottomNav .apm-clean-bottom-nav .nav-bottom-btn .apm-cute-3d-icon{
+  width:32px;height:29px;font-size:25px!important;margin:0 auto 1px;
+}
+#viewHome .category-btn .apm-cute-3d-icon{
+  width:43px;height:36px;font-size:28px!important;margin:0 auto 5px;
+  border-radius:14px;background:linear-gradient(155deg,rgba(255,255,255,.97),rgba(237,239,242,.74));
+  border:1px solid rgba(255,255,255,.82);
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.98),inset 0 -2px 3px rgba(128,128,128,.10),0 4px 8px rgba(0,0,0,.09);
+}
+#viewHome .category-btn{
+  min-height:72px!important;transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#apmBottomNav .apm-clean-bottom-nav .nav-bottom-btn{
+  min-height:60px!important;transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#apmBottomNav .apm-clean-bottom-nav .nav-bottom-btn.active-tab{
+  border-radius:16px!important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.7),inset 0 -3px 1px rgba(30,30,30,.08),0 5px 10px rgba(0,0,0,.14)!important;
+}
+#viewHome .category-btn[data-active="true"]{
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 2px rgba(0,0,0,.08),0 6px 13px rgba(0,0,0,.13)!important;
+}
+@media(hover:hover){
+  #apmBottomNav .nav-bottom-btn:hover .apm-cute-3d-icon,
+  #viewHome .category-btn:hover .apm-cute-3d-icon{transform:translateY(-2px) scale(1.07);filter:drop-shadow(0 5px 3px rgba(15,23,42,.23));}
+}
+#apmBottomNav .nav-bottom-btn:active .apm-cute-3d-icon,
+#viewHome .category-btn:active .apm-cute-3d-icon{transform:scale(.92)}
+#apmBottomNav .nav-bottom-btn:focus-visible,#viewHome .category-btn:focus-visible{outline:3px solid #171717!important;outline-offset:2px!important}
+@media(max-width:420px){
+  #apmBottomNav .apm-clean-bottom-nav .nav-bottom-btn .apm-cute-3d-icon{font-size:23px!important;height:27px;width:30px}
+  #viewHome .category-btn .apm-cute-3d-icon{font-size:25px!important;width:38px;height:34px}
+  #viewHome .category-btn{min-height:68px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #apmBottomNav .nav-bottom-btn .apm-cute-3d-icon,#viewHome .category-btn .apm-cute-3d-icon{transition:none!important}
+}
+</style>
 </head>
 
 
@@ -3611,12 +3749,12 @@ body.apm-verified.apm-theme-orange{
         </div>
 
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
-          <button onclick="setCategory('all', this)" data-active="true" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-store text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">All Items</span></button>
-          <button onclick="setCategory('academic', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-book-open text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Academic</span></button>
-          <button onclick="setCategory('rentals', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-hand-holding-hand text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Rentals</span></button>
-          <button onclick="setCategory('tech', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-laptop text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Tech & Gadgets</span></button>
-          <button onclick="setCategory('hostel', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-house-chimney text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Hostel Gear</span></button>
-          <button onclick="setCategory('services', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><i class="fa-solid fa-print text-emerald-600 text-base mb-1"></i><span class="text-[10px] font-bold text-slate-800">Services</span></button>
+          <button onclick="setCategory('all', this)" data-active="true" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">🛍️</span><span class="text-[10px] font-bold text-slate-800">All Items</span></button>
+          <button onclick="setCategory('academic', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">📚</span><span class="text-[10px] font-bold text-slate-800">Academic</span></button>
+          <button onclick="setCategory('rentals', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">🏡</span><span class="text-[10px] font-bold text-slate-800">Rentals</span></button>
+          <button onclick="setCategory('tech', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">💻</span><span class="text-[10px] font-bold text-slate-800">Tech & Gadgets</span></button>
+          <button onclick="setCategory('hostel', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">🛏️</span><span class="text-[10px] font-bold text-slate-800">Hostel Gear</span></button>
+          <button onclick="setCategory('services', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">🛠️</span><span class="text-[10px] font-bold text-slate-800">Services</span></button>
         </div>
 
         <div id="courseFilterSection" class="bg-white p-3.5 rounded-2xl border-2 border-emerald-500/40 mb-4 shadow-lg hidden transition-all">
@@ -3820,29 +3958,50 @@ body.apm-verified.apm-theme-orange{
 Simple, fast, and built to bring our community closer together. Welcome to APM.</p>
           <p class="apm-about-milestone">We Listen &bull; We Create &bull; You Enjoy</p>
         </section>
-        <div class="grab-card apm-about-founders rounded-3xl p-6 sm:p-8 border border-slate-200 text-center relative overflow-hidden">
-          <div class="absolute -right-10 -top-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
-          <h3 class="text-xs font-black uppercase tracking-widest text-emerald-600 mb-1">Architects of Innovation</h3>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-6">APM FOUNDERS</h2>
-          
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
-            <!-- Founder 1: Keventhiran -->
-            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col items-center">
-              <img src="founder1.jpg" alt="Keventhiran" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shadow-md mb-3 border-2 border-emerald-500/30" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400'">
-              <h4 class="font-black text-sm text-slate-900">Keventhiran Devandren</h4>
-              <p class="text-[11px] font-bold text-emerald-700 mb-2">Founder • Computer Science</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed text-center">System Architect & Security Lead safeguarding APM’s cloud database, backend logic, user privacy, and platform rules.</p>
-            </div>
-
-            <!-- Founder 2: Taarisini -->
-            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col items-center">
-              <img src="founder2.jpg" alt="Taarisini" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shadow-md mb-3 border-2 border-emerald-500/30" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400'">
-              <h4 class="font-black text-sm text-slate-900">Taarisini Selvakumar</h4>
-              <p class="text-[11px] font-bold text-emerald-700 mb-2">Co-Founder • Computer Science</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed text-center">Frontend Creator & Campus Presenter shaping intuitive designs, user-friendly features, and student engagement.</p>
-            </div>
+        <!-- APM EDITORIAL FOUNDERS SHOWCASE — independent of marketplace theme -->
+        <section class="apm-editorial-team" aria-labelledby="apmTeamHeading">
+          <div class="apm-team-header">
+            <span class="apm-team-kicker"><span class="apm-team-sparkle" aria-hidden="true">✦</span> PEOPLE BEHIND THE PLATFORM</span>
+            <h2 id="apmTeamHeading">The minds behind <em>APM.</em></h2>
+            <p>Two Computer Science students. One shared vision for a better-connected AIMST campus.</p>
           </div>
-        </div>
+          <div class="apm-team-panels">
+            <article class="apm-team-person apm-team-founder" aria-label="APM Founder Keventhiran Devandren">
+              <div class="apm-team-giant" aria-hidden="true">01</div>
+              <img class="apm-team-photo" src="founder1.jpg" alt="Portrait of Keventhiran Devandren, APM Founder" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('apm-team-no-photo')">
+              <div class="apm-team-portrait-fallback" aria-hidden="true">K</div>
+              <span class="apm-team-top-label">01 / THE FOUNDER</span>
+              <div class="apm-team-person-caption">
+                <p class="apm-team-person-role">THE VISION &amp; TECHNOLOGY</p>
+                <h3>Keventhiran<br>Devandren</h3>
+                <p class="apm-team-title">Founder · Lead Developer &amp; System Architect</p>
+                <p class="apm-team-degree">Bachelor of Computer Science (Hons.) · AIMST University</p>
+                <p class="apm-team-bio">Turning a student idea into a working platform through product development, database design and security.</p>
+              </div>
+            </article>
+            <article class="apm-team-person apm-team-cofounder" aria-label="APM Co-Founder Taarisini Selvakumar">
+              <div class="apm-team-giant" aria-hidden="true">02</div>
+              <img class="apm-team-photo" src="founder2.jpg" alt="Portrait of Taarisini Selvakumar, APM Co-Founder" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('apm-team-no-photo')">
+              <div class="apm-team-portrait-fallback" aria-hidden="true">T</div>
+              <span class="apm-team-top-label">02 / THE CO-FOUNDER</span>
+              <div class="apm-team-person-caption">
+                <p class="apm-team-person-role">THE EXPERIENCE &amp; COMMUNITY</p>
+                <h3>Taarisini<br>Selvakumar</h3>
+                <p class="apm-team-title">Co-Founder · Project Partner</p>
+                <p class="apm-team-degree">Bachelor of Computer Science (Hons.) · AIMST University</p>
+                <p class="apm-team-bio">Supporting the student experience, interface ideas and the growth of an accessible campus community.</p>
+              </div>
+            </article>
+          </div>
+          <div class="apm-team-statement">
+            <span class="apm-team-statement-icon" aria-hidden="true">✦</span>
+            <div>
+              <span class="apm-team-small-label">OUR SHARED PURPOSE</span>
+              <p>Not just another marketplace.<br><strong>A second life for student belongings.</strong></p>
+            </div>
+            <span class="apm-team-statement-tag">WE LISTEN.<br>WE CREATE.<br>YOU ENJOY.</span>
+          </div>
+        </section>
 
         <!-- SUPPORTERS & CONTRIBUTORS GALLERY -->
         <div class="grab-card rounded-3xl p-6 sm:p-8 border border-slate-200">
@@ -3894,11 +4053,11 @@ Simple, fast, and built to bring our community closer together. Welcome to APM.<
   <!-- CAMPUS NAVIGATION: FIVE CLEAN TABS -->
   <nav id="apmBottomNav" aria-label="Main navigation" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-2xl py-2 px-2">
     <div class="apm-clean-bottom-nav max-w-md mx-auto">
-      <button id="navBottomHome" onclick="switchMainTab('home')" class="nav-bottom-btn active-tab" type="button"><i class="fa-solid fa-house"></i><span>Home</span></button>
-      <button id="navBottomWishlist" onclick="switchMainTab('wishlist')" class="nav-bottom-btn relative" type="button"><i class="fa-solid fa-heart"></i><span>Favourite</span><small id="wishlistCountBadge" class="apm-heart-count">0</small></button>
-      <button id="navBottomMyProducts" onclick="switchMainTab('myproducts')" class="nav-bottom-btn" type="button"><i class="fa-solid fa-box-open"></i><span>My Listings</span></button>
-      <button id="navBottomAbout" onclick="switchMainTab('about')" class="nav-bottom-btn" type="button"><i class="fa-solid fa-circle-info"></i><span>About APM</span></button>
-      <button id="navBottomSettings" onclick="switchMainTab('settings')" class="nav-bottom-btn" type="button"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+      <button id="navBottomHome" onclick="switchMainTab('home')" class="nav-bottom-btn active-tab" type="button"><span class="apm-cute-3d-icon" aria-hidden="true">🏠</span><span>Home</span></button>
+      <button id="navBottomWishlist" onclick="switchMainTab('wishlist')" class="nav-bottom-btn relative" type="button"><span class="apm-cute-3d-icon" aria-hidden="true">💗</span><span>Favourite</span><small id="wishlistCountBadge" class="apm-heart-count">0</small></button>
+      <button id="navBottomMyProducts" onclick="switchMainTab('myproducts')" class="nav-bottom-btn" type="button"><span class="apm-cute-3d-icon" aria-hidden="true">📦</span><span>My Listings</span></button>
+      <button id="navBottomAbout" onclick="switchMainTab('about')" class="nav-bottom-btn" type="button"><span class="apm-cute-3d-icon" aria-hidden="true">ℹ️</span><span>About APM</span></button>
+      <button id="navBottomSettings" onclick="switchMainTab('settings')" class="nav-bottom-btn" type="button"><span class="apm-cute-3d-icon" aria-hidden="true">⚙️</span><span>Settings</span></button>
     </div>
   </nav>
 
@@ -6214,7 +6373,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
 
       const courseBadge = item.courseNick ? `<span class="absolute top-8 left-2.5 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 text-[8px] font-black uppercase tracking-wider shadow-sm border border-emerald-200">${apmEsc(item.courseNick)}</span>` : '';
 
-      return `<div class="grab-card rounded-2xl overflow-hidden transition-all group flex flex-col justify-between relative text-left"><div><div class="relative w-full aspect-square overflow-hidden bg-slate-100"><img src="${apmEsc(apmSafeImageSrc(item.image))}" alt="${apmEsc(item.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300"><span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-white/95 backdrop-blur-md text-[9px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm border border-slate-200">${item.category === 'rentals' ? 'Belongings Rental' : apmEsc(item.category || 'general')}</span>${courseBadge}${apmSale ? `<span class="apm-sale-tag">${apmSale.percent}% DISCOUNT</span>` : ''}<button onclick="${apmSafeInlineCall('toggleWishlist', item.id)}" title="Save to Favourite" class="absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-full bg-white/95 backdrop-blur-md shadow-md flex items-center justify-center transition-all hover:scale-110"><i class="fa-solid fa-heart ${isWishlisted ? 'text-rose-500' : 'text-slate-300'} text-xs"></i></button>${(isFounderUser || isOwner) ? `<button onclick="${apmSafeInlineCall('terminateListing', item.id)}" class="absolute top-11 right-2.5 px-2 py-0.5 rounded-lg bg-rose-600 text-white font-bold text-[9px] shadow-md hover:bg-rose-700 z-10 transition-all">${isFounderUser ? 'TERMINATE' : 'Delete'}</button>` : ''}</div><div class="p-2.5 sm:p-3"><h4 class="font-bold text-xs sm:text-sm text-slate-900 mb-1 line-clamp-2 leading-snug">${apmEsc(item.title || 'Item Title')}</h4><div class="text-[10px] text-slate-500 mb-2 leading-relaxed">${apmEsc(isExpanded || !shouldTruncate ? fullDesc : fullDesc.substring(0, 55) + '...')}${shouldTruncate ? `<button onclick="${apmSafeInlineCall('toggleDescription', item.id)}" class="text-emerald-700 font-bold hover:underline ml-1 focus:outline-none">${isExpanded ? 'Show Less' : 'Show More'}</button>` : ''}</div><div class="flex items-baseline justify-between mb-1"><div class="flex items-baseline space-x-1"><span class="apm-offer-price-tag">${apmSale ? `<span class="apm-sale-price text-base sm:text-lg">RM ${apmSale.price.toFixed(2)}</span><span class="apm-old-price">RM ${safePrice.toFixed(2)}</span>` : `<span class="text-base sm:text-lg font-black text-emerald-700">RM ${safePrice.toFixed(2)}</span>`}</span>${priceUnit ? `<span class="text-[9px] text-slate-500 font-bold">${priceUnit}</span>` : ''}</div><span class="text-[9px] text-slate-400 flex items-center space-x-1"><i class="fa-solid fa-location-dot text-emerald-500 text-[8px]"></i><span>AIMST</span></span></div></div></div><div class="p-2.5 sm:p-3 pt-0 mt-auto"><div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-[10px]"><span class="text-slate-600 truncate max-w-[50%] font-semibold">${apmEsc(itemSeller)}</span><div class="flex items-center space-x-1 shrink-0">${(isOwner || isFounderUser) ? `<button onclick="${apmSafeInlineCall('markItemSold', item.id)}" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-600 hover:text-white font-bold text-[9px] transition-all border border-slate-200">Sold</button>` : ''}<button onclick="${apmSafeInlineCall('handleChatClick', item.id, contactHref)}" class="px-2 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 font-bold transition-all border border-slate-200 flex items-center space-x-1 text-[10px] shadow-sm"><i class="fa-brands fa-whatsapp text-xs"></i><span>Chat</span></button><button type="button" onclick="${apmSafeInlineCall('openAPMReportModal', item.id)}" title="Report unsafe or incorrect listing" aria-label="Report ${apmEsc(item.title||'product')}" class="apm-listing-action"><i class="fa-solid fa-flag"></i></button></div></div></div></div>`;
+      return `<div class="grab-card rounded-2xl overflow-hidden transition-all group flex flex-col justify-between relative text-left"><div><div class="relative w-full aspect-square overflow-hidden bg-slate-100"><button type="button" data-apm-view-product="${apmEsc(item.id)}" class="apm-product-photo-open" aria-label="View larger product photo and details: ${apmEsc(item.title||'Product')}"><img src="${apmEsc(apmSafeImageSrc(item.image))}" alt="${apmEsc(item.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover"><span class="apm-product-zoom-cue"><i class="fa-solid fa-expand"></i> View Item</span></button><span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-white/95 backdrop-blur-md text-[9px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm border border-slate-200">${item.category === 'rentals' ? 'Belongings Rental' : apmEsc(item.category || 'general')}</span>${courseBadge}${apmSale ? `<span class="apm-sale-tag">${apmSale.percent}% DISCOUNT</span>` : ''}<button onclick="${apmSafeInlineCall('toggleWishlist', item.id)}" title="Save to Favourite" class="absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-full bg-white/95 backdrop-blur-md shadow-md flex items-center justify-center transition-all hover:scale-110"><i class="fa-solid fa-heart ${isWishlisted ? 'text-rose-500' : 'text-slate-300'} text-xs"></i></button>${(isFounderUser || isOwner) ? `<button onclick="${apmSafeInlineCall('terminateListing', item.id)}" class="absolute top-11 right-2.5 px-2 py-0.5 rounded-lg bg-rose-600 text-white font-bold text-[9px] shadow-md hover:bg-rose-700 z-10 transition-all">${isFounderUser ? 'TERMINATE' : 'Delete'}</button>` : ''}</div><div class="p-2.5 sm:p-3"><h4 class="font-bold text-xs sm:text-sm text-slate-900 mb-1 line-clamp-2 leading-snug">${apmEsc(item.title || 'Item Title')}</h4><div class="text-[10px] text-slate-500 mb-2 leading-relaxed">${apmEsc(isExpanded || !shouldTruncate ? fullDesc : fullDesc.substring(0, 55) + '...')}${shouldTruncate ? `<button onclick="${apmSafeInlineCall('toggleDescription', item.id)}" class="text-emerald-700 font-bold hover:underline ml-1 focus:outline-none">${isExpanded ? 'Show Less' : 'Show More'}</button>` : ''}</div><div class="flex items-baseline justify-between mb-1"><div class="flex items-baseline space-x-1"><span class="apm-offer-price-tag">${apmSale ? `<span class="apm-sale-price text-base sm:text-lg">RM ${apmSale.price.toFixed(2)}</span><span class="apm-old-price">RM ${safePrice.toFixed(2)}</span>` : `<span class="text-base sm:text-lg font-black text-emerald-700">RM ${safePrice.toFixed(2)}</span>`}</span>${priceUnit ? `<span class="text-[9px] text-slate-500 font-bold">${priceUnit}</span>` : ''}</div><span class="text-[9px] text-slate-400 flex items-center space-x-1"><i class="fa-solid fa-location-dot text-emerald-500 text-[8px]"></i><span>AIMST</span></span></div></div></div><div class="p-2.5 sm:p-3 pt-0 mt-auto"><div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-[10px]"><span class="text-slate-600 truncate max-w-[50%] font-semibold">${apmEsc(itemSeller)}</span><div class="flex items-center space-x-1 shrink-0">${(isOwner || isFounderUser) ? `<button onclick="${apmSafeInlineCall('markItemSold', item.id)}" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-600 hover:text-white font-bold text-[9px] transition-all border border-slate-200">Sold</button>` : ''}<button type="button" data-apm-view-product="${apmEsc(item.id)}" class="px-2 py-1 rounded-xl bg-slate-100 text-slate-900 font-bold border border-slate-200 text-[10px]" aria-label="View details for ${apmEsc(item.title||'Product')}"><i class="fa-solid fa-expand"></i> View</button><button onclick="${apmSafeInlineCall('handleChatClick', item.id, contactHref)}" class="px-2 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 font-bold transition-all border border-slate-200 flex items-center space-x-1 text-[10px] shadow-sm"><i class="fa-brands fa-whatsapp text-xs"></i><span>Chat</span></button><button type="button" onclick="${apmSafeInlineCall('openAPMReportModal', item.id)}" title="Report unsafe or incorrect listing" aria-label="Report ${apmEsc(item.title||'product')}" class="apm-listing-action"><i class="fa-solid fa-flag"></i></button></div></div></div></div>`;
     }
 
     window.renderClubs = function() {
@@ -7256,6 +7415,64 @@ Check Firestore Rules and your Founder account permissions.`);
       'apmStartTrial'
     ]) window[name] = apmPremiumPaused;
 
+
+    // Premium product detail panel: no new Firestore access or security-rule changes.
+    let apmDetailPreviousFocus = null;
+    let apmDetailCurrentId = null;
+    const apmDetailDialog = document.getElementById('apmProductDetail');
+    const apmDetailById = id => document.getElementById(id);
+    function apmCloseProductDetail() {
+      if (!apmDetailDialog || apmDetailDialog.hidden) return;
+      apmDetailDialog.hidden = true;
+      document.body.classList.remove('apm-product-detail-open');
+      apmDetailCurrentId = null;
+      if (apmDetailPreviousFocus?.isConnected) apmDetailPreviousFocus.focus();
+    }
+    window.apmOpenProductDetail = function(id) {
+      const item = allListings.find(x => String(x.id) === String(id));
+      if (!item || (item.isDisabled && !isFounderUser && !isAPMOwner(item))) return;
+      apmDetailPreviousFocus = document.activeElement;
+      apmDetailCurrentId = item.id;
+      const img = apmDetailById('apmProductDetailImage');
+      img.src = apmSafeImageSrc(item.image);
+      img.alt = 'Full-size photograph of ' + (item.title || 'product');
+      apmDetailById('apmProductDetailCategory').textContent = (item.category || 'Marketplace') + (item.courseNick ? ' · ' + item.courseNick : '') + (item.category === 'rentals' ? ' · Rental' : '');
+      apmDetailById('apmProductDetailTitle').textContent = item.title || 'Product';
+      const d = apmDiscountDetails(item);
+      apmDetailById('apmProductDetailPrice').textContent = 'RM ' + (d ? d.price : (Number(item.price)||0)).toFixed(2) + (item.category === 'rentals' ? ' / day' : '') + (d ? '  (was RM ' + d.original.toFixed(2) + ')' : '');
+      apmDetailById('apmProductDetailDescription').textContent = item.desc || 'No description provided.';
+      apmDetailById('apmProductDetailSeller').textContent = 'Seller: ' + (item.seller || 'AIMST Member') + '  ·  Location: AIMST University';
+      apmDetailDialog.hidden = false;
+      document.body.classList.add('apm-product-detail-open');
+      apmDetailById('apmProductDetailClose').focus();
+    };
+    document.addEventListener('click', e => {
+      const trigger = e.target.closest?.('[data-apm-view-product]');
+      if (trigger) { e.preventDefault(); window.apmOpenProductDetail(trigger.getAttribute('data-apm-view-product')); return; }
+      if (e.target === apmDetailDialog || e.target.closest?.('#apmProductDetailClose')) apmCloseProductDetail();
+    });
+    document.addEventListener('keydown', e => {
+      if (apmDetailDialog?.hidden) return;
+      if (e.key === 'Escape') {e.preventDefault();apmCloseProductDetail();}
+      if (e.key === 'Tab') {
+        const focusable = [...apmDetailDialog.querySelectorAll('button:not([disabled])')];
+        const first=focusable[0], last=focusable[focusable.length-1];
+        if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+      }
+    });
+    apmDetailById('apmProductDetailFavourite').addEventListener('click', () => {
+      if (apmDetailCurrentId != null) window.toggleWishlist?.(apmDetailCurrentId);
+    });
+    apmDetailById('apmProductDetailReport').addEventListener('click', () => {
+      const id=apmDetailCurrentId;apmCloseProductDetail();if(id != null)window.openAPMReportModal?.(id);
+    });
+    apmDetailById('apmProductDetailChat').addEventListener('click', () => {
+      const item=allListings.find(x=>String(x.id)===String(apmDetailCurrentId));
+      if (!item) return;
+      const href=apmSafeContactUrl(item.contact || '',`Hi ${item.seller || 'Seller'}, I am interested in your listing: ${item.title || 'Item'}`);
+      window.handleChatClick?.(item.id,href);
+    });
 </script>
 <!-- APM Stage 4: public-shell PWA update management (local test only). -->
 <script id="apmStage4PwaRegistration">
@@ -7324,5 +7541,23 @@ Check Firestore Rules and your Founder account permissions.`);
 })();
 
 </script>
+
+<!-- APM product detail: display only; existing chat/report/favourite handlers remain unchanged. -->
+<div id="apmProductDetail" role="dialog" aria-modal="true" aria-labelledby="apmProductDetailTitle" hidden>
+  <div class="apm-product-detail-shell" role="document">
+    <button id="apmProductDetailClose" class="apm-product-detail-close" type="button" aria-label="Close product details">&times;</button>
+    <div class="apm-product-detail-layout">
+      <div class="apm-product-detail-visual"><img id="apmProductDetailImage" src="market-logo.png" alt="Product photo"></div>
+      <div class="apm-product-detail-info">
+        <p id="apmProductDetailCategory" class="apm-product-detail-category"></p>
+        <h2 id="apmProductDetailTitle" class="apm-product-detail-title"></h2>
+        <p id="apmProductDetailPrice" class="apm-product-detail-price"></p>
+        <p id="apmProductDetailDescription" class="apm-product-detail-description"></p>
+        <div id="apmProductDetailSeller" class="apm-product-detail-meta"></div>
+        <div class="apm-product-detail-actions"><button type="button" id="apmProductDetailFavourite"><i class="fa-regular fa-heart"></i> Favourite</button><button type="button" id="apmProductDetailReport"><i class="fa-solid fa-flag"></i> Report</button><button type="button" id="apmProductDetailChat" class="apm-product-detail-chat"><i class="fa-brands fa-whatsapp"></i> Contact Seller</button></div>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
