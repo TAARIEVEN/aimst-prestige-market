@@ -6154,7 +6154,12 @@ window.apmRequestAccountDeletion=function(){
         status.textContent='Saved successfully.';
         window.apmCloseTeamProfileEditor();
         if(!apmTeamElement('apmTeamDetailOverlay').hidden){window.apmOpenTeamProfile(id);}
-      }catch(err){status.textContent='Save failed: '+(err.code||err.message)+'. Check Firebase rules and Storage permissions.';}
+      }catch(err){
+        console.error('APM team profile save failed', {code:err?.code,message:err?.message,serverResponse:err?.serverResponse}, err);
+        const code=err?.code||'unknown';
+        const detail=err?.message||'No additional error details available';
+        status.textContent='Save failed ('+code+'): '+detail+'. If uploading a photo, check Firebase Storage bucket, billing plan and Storage rules.';
+      }
       finally{btn.disabled=false;}
     });
 
