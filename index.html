@@ -5201,7 +5201,6 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { initializeFirestore, memoryLocalCache, collection, runTransaction, Timestamp, serverTimestamp, getDocs, getDocsFromServer, getDocFromServer, addDoc, deleteDoc, doc, updateDoc, setDoc, query, where, increment, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
     // TECHNICAL DEMO ONLY. Replace version and publish an approved matching policy before deploying.
     const APM_POLICY_VERSION = 'APM-TERMS-PRIVACY-REVIEW-2026-12-04-V1';
@@ -5219,7 +5218,6 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
     const app = initializeApp(firebaseConfig);
     const db = initializeFirestore(app, { localCache: memoryLocalCache() });
     const auth = getAuth(app);
-    const storage = getStorage(app);
 
     window.db = db; window.auth = auth; window.storage = storage;
 
@@ -5950,12 +5948,24 @@ window.apmRequestAccountDeletion=function(){
     async function apmTeamUploadImage(file,personId){
       if(!file)return '';
       if(!apmTeamCanEdit())throw new Error('Founder login required for image upload.');
-      const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type];
-      const safeId=String(personId).replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,80);
-      const storagePath='apm_team_photos/'+safeId+'/'+Date.now()+'_'+Math.random().toString(36).slice(2,9)+'.'+ext;
-      const imageRef=ref(storage,storagePath);
-      await uploadBytes(imageRef,file,{contentType:file.type});
-      return await getDownloadURL(imageRef);
+      // Same Spark-compatible approach used by product listings: compress image
+      // into a small Base64 JPEG stored inside the Firestore profile document.
+      // No Cloud Storage bucket or Blaze billing is required.
+      let edge = 420;
+      let quality = 0.72;
+      for (let attempt = 0; attempt < 7; attempt++) {
+        const portrait = await optimizeAPMImage(file, edge, quality);
+        if (portrait.length <= 140000) return portrait;
+        edge = Math.max(180, Math.round(edge * 0.8));
+        quality = Math.max(0.45, quality - 0.06);
+      }
+      throw new Error('Profile photo remains too large after compression. Try a simpler or smaller image.');
+    }
+    function apmTeamSafePhoto(value){
+      if(typeof value !== 'string') return '';
+      if(/^https:\/\//i.test(value)) return value;
+      if(value.length <= 140000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(value)) return value;
+      return '';
     }
     function apmTeamGetPerson(id){return [...apmFoundingTeam,...apmTeamFuture].find(x=>x.id===id);}
     function apmTeamUpdateFounderCards(){
@@ -5971,7 +5981,7 @@ window.apmRequestAccountDeletion=function(){
         if(role)role.textContent=p.role||'';
         if(degree)degree.textContent=p.degree||'';
         if(bio)bio.textContent=p.bio||'';
-        const validPhoto=typeof p.photo==='string' && /^https:\/\//i.test(p.photo);
+        const validPhoto=!!apmTeamSafePhoto(p.photo);
         if(photo){
           if(validPhoto){
             if(photo.getAttribute('src')!==p.photo) photo.src=p.photo;
@@ -6004,7 +6014,7 @@ window.apmRequestAccountDeletion=function(){
           const data=record.data();
           for(const key of ['name','role','degree','photo','bio','linkedin','whatsapp','instagram']){
             if(typeof data[key]==='string'){
-              if(key==='photo') p.photo = /^https:\/\//i.test(data.photo) ? data.photo : '';
+              if(key==='photo') p.photo = apmTeamSafePhoto(data.photo);
               else p[key]=data[key];
             }
           }
@@ -6033,7 +6043,7 @@ window.apmRequestAccountDeletion=function(){
       const root=apmTeamElement('apmFutureTeamList'); if(!root)return;
       root.innerHTML=apmTeamFuture.map(p=>{
         const rawPhoto=String(p.photo||'');
-        const photo=/^https:\/\//i.test(rawPhoto) ? rawPhoto : '';
+        const photo=apmTeamSafePhoto(rawPhoto);
         const safePhoto=photo ? '<img alt="'+apmEsc(p.name||'Team member')+'" src="'+apmEsc(photo)+'" loading="lazy" onerror="this.style.display=\'none\'">' : '<span class="apm-team-initials">'+apmEsc((p.name||'T').slice(0,1).toUpperCase())+'</span>';
         return '<article class="apm-team-card"><div class="apm-team-card-cover">'+safePhoto+'</div><div class="apm-team-card-body"><h3>'+apmEsc(p.name||'Team Member')+'</h3><p class="apm-team-card-role">'+apmEsc(p.role||'Team Member')+'</p><p>'+apmEsc(p.degree||'APM Team')+'</p><div class="apm-team-card-actions"><button type="button" data-apm-team-open="'+apmEsc(p.id)+'">View Profile</button>'+(apmTeamCanEdit()?'<button type="button" data-apm-team-edit="'+apmEsc(p.id)+'">Edit Profile</button><button type="button" data-apm-team-remove="'+apmEsc(p.id)+'" aria-label="Remove '+apmEsc(p.name||'team member')+'">Remove</button>':'')+'</div></div></article>';
       }).join('');
@@ -6060,7 +6070,7 @@ window.apmRequestAccountDeletion=function(){
       const overlay=apmTeamElement('apmTeamDetailOverlay');
       apmTeamElement('apmTeamDetailName').textContent=p.name||'APM Team';
       apmTeamElement('apmTeamDetailRole').textContent=p.role||'';
-      const safePortrait=(p.photo && (/^https:\/\//i.test(p.photo)))
+      const safePortrait=(apmTeamSafePhoto(p.photo))
         ?'<img src="'+apmEsc(p.photo)+'" alt="'+apmEsc(p.name||'Team member')+'" onerror="this.style.display=\'none\'">' : '';
       const skills=Array.isArray(p.skills)?p.skills:[];
       const responsibilities=Array.isArray(p.responsibilities)?p.responsibilities:[];
@@ -6154,12 +6164,7 @@ window.apmRequestAccountDeletion=function(){
         status.textContent='Saved successfully.';
         window.apmCloseTeamProfileEditor();
         if(!apmTeamElement('apmTeamDetailOverlay').hidden){window.apmOpenTeamProfile(id);}
-      }catch(err){
-        console.error('APM team profile save failed', {code:err?.code,message:err?.message,serverResponse:err?.serverResponse}, err);
-        const code=err?.code||'unknown';
-        const detail=err?.message||'No additional error details available';
-        status.textContent='Save failed ('+code+'): '+detail+'. If uploading a photo, check Firebase Storage bucket, billing plan and Storage rules.';
-      }
+      }catch(err){status.textContent='Save failed: '+(err.code||err.message)+'. Check Firebase rules and Storage permissions.';}
       finally{btn.disabled=false;}
     });
 
