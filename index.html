@@ -3789,6 +3789,101 @@ body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-th
 @media(prefers-reduced-motion:reduce){#viewAbout .apm-founder-idea-action{transition:none}}
 </style>
 
+
+<style id="apm-dec11-seller-yellow-and-post-white-fix">
+/* Reintroduce the actual original guest-yellow palette for a verified seller choice. */
+#viewSettings .apm-preview-yellow span:nth-child(1){background:#FFCF00!important}
+#viewSettings .apm-preview-yellow span:nth-child(2){background:#fff!important}
+#viewSettings .apm-preview-yellow span:nth-child(3){background:#000!important}
+#viewSettings .apm-preview-yellow span:nth-child(4){background:#808080!important}
+body.apm-verified.apm-theme-yellow {
+ --apm-theme-accent:#FFCF00;--apm-theme-accent-strong:#111;
+ --apm-theme-soft:#fff5bf;--apm-theme-border:#d4a600;
+ --apm-logo-border:#e6be11;
+ background:linear-gradient(150deg,#f5f5f5 0%,#fff 50%,#ededed 100%)!important;color:#141414!important;
+}
+body.apm-verified.apm-theme-yellow :is(header,#apmBottomNav,#installBanner,#liveSyncBanner){background:#fff!important;border-color:#d1d5db!important;color:#111!important}
+body.apm-verified.apm-theme-yellow :is(.grab-card,.category-btn,.apm-settings-card){background:#fff!important;border-color:#dedede!important;box-shadow:0 7px 23px #0001!important;color:#111!important}
+body.apm-verified.apm-theme-yellow #viewHome>div:first-child{background:linear-gradient(118deg,#f1ca21 0%,#ffdc36 44%,#fff6b2 100%)!important;border:1px solid #d3a700!important;color:#111!important;box-shadow:0 15px 32px #5c4c002b!important}
+body.apm-verified.apm-theme-yellow #viewHome>div:first-child :is(h2,p):not(.apm-post-copy){color:#111!important}
+body.apm-verified.apm-theme-yellow :is(#headerAuthBtn,#floatingPostBtn,.apm-clean-bottom-nav .nav-bottom-btn.active-tab,.category-btn[data-active="true"]){background:#FFCF00!important;border-color:#d4a600!important;color:#111!important}
+body.apm-verified.apm-theme-yellow :is(#headerAuthBtn,#floatingPostBtn,.apm-clean-bottom-nav .nav-bottom-btn.active-tab,.category-btn[data-active="true"]) :is(i,span,strong){color:#111!important}
+body.apm-verified.apm-theme-yellow .apm-hero-secondary-btn{background:#fff!important;border-color:#b89c24!important;color:#111!important}
+body.apm-verified.apm-theme-yellow .apm-hero-secondary-btn :is(i,span){color:#111!important}
+/* Deliberately high-specificity: overrides the older blanket dark-text rule. */
+body #viewHome .apm-hero-post-btn,
+body #viewHome .apm-hero-post-btn .apm-post-copy,
+body #viewHome .apm-hero-post-btn .apm-post-copy small,
+body #viewHome .apm-hero-post-btn .apm-post-copy span,
+body.apm-verified.apm-theme-yellow #viewHome .apm-hero-post-btn,
+body.apm-verified.apm-theme-yellow #viewHome .apm-hero-post-btn .apm-post-copy small,
+body.apm-verified.apm-theme-yellow #viewHome .apm-hero-post-btn .apm-post-copy span {color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;text-shadow:none!important}
+body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome .apm-hero-post-btn{background:#111!important;border-color:#fff!important}
+</style>
+
+
+<style id="apm-team-profiles-v2">
+/* Self-contained APM team directory; isolated from theme overrides. */
+#viewAbout .apm-team-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;padding:22px clamp(20px,4vw,50px);background:#100917;border-top:1px solid #ffffff25}
+#viewAbout .apm-team-tools-text{color:#fff!important;font-size:13px;line-height:1.5}
+#viewAbout .apm-team-tools-text strong{color:#fff!important;display:block;font-size:16px}
+#viewAbout .apm-team-tools-text span{color:#e8dbe6!important}
+#viewAbout .apm-team-add{border:1px solid #ffb970!important;background:linear-gradient(110deg,#ff8a34,#fa3c80)!important;color:#fff!important;font-weight:850;padding:12px 18px;border-radius:13px;cursor:pointer;box-shadow:0 6px 18px #c019793c;min-height:44px}
+#viewAbout .apm-team-add[hidden]{display:none!important}
+#viewAbout .apm-team-open{display:inline-flex;align-items:center;gap:7px;min-height:39px;padding:9px 13px;margin-top:14px;border:1px solid #ffffff9a;background:#fff;color:#231124!important;border-radius:999px;cursor:pointer;font-size:12px;font-weight:850}
+#viewAbout .apm-team-extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:15px;padding:20px clamp(20px,4vw,50px) 28px;background:#100917}
+#viewAbout .apm-team-extra:empty{display:none}
+#viewAbout .apm-team-card{border:1px solid #e95cad;border-radius:20px;background:linear-gradient(150deg,#742061 0%,#34152e 53%,#180b22 100%);overflow:hidden;color:#fff!important;display:flex;min-width:0;flex-direction:column;box-shadow:0 12px 30px #0004}
+#viewAbout .apm-team-card:nth-child(2n){background:linear-gradient(150deg,#a93c2d,#522044 60%,#160a21)}
+#viewAbout .apm-team-card-cover{height:170px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#421237}
+#viewAbout .apm-team-card-cover img{width:100%;height:100%;object-fit:cover;object-position:center 23%}
+#viewAbout .apm-team-card-cover .apm-team-initials{font-size:70px;font-weight:900;color:#fff!important}
+#viewAbout .apm-team-card-body{padding:17px}
+#viewAbout .apm-team-card h3{font-size:20px!important;color:#fff!important;font-weight:900;line-height:1.2!important}
+#viewAbout .apm-team-card p{font-size:12px!important;color:#f6ecf4!important;line-height:1.5!important;margin:7px 0!important}
+#viewAbout .apm-team-card .apm-team-card-role{color:#ffd29b!important;font-weight:800}
+#viewAbout .apm-team-card button{border:1px solid #fff9;border-radius:12px;color:#fff!important;background:#ffffff18;padding:8px 11px;font-weight:800;cursor:pointer;min-height:40px}
+#viewAbout .apm-team-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* Fixed detail and edit overlays: high contrast independent of seller theme. */
+#apmTeamDetailOverlay[hidden],#apmTeamEditorOverlay[hidden]{display:none!important}
+#apmTeamDetailOverlay,#apmTeamEditorOverlay{position:fixed;inset:0;z-index:11000;background:#090610cc;backdrop-filter:blur(7px);padding:18px;display:grid;place-items:center;overflow-y:auto}
+.apm-team-dialog{width:min(100%,790px);max-height:calc(100dvh - 36px);overflow-y:auto;border:1px solid #d963a2;border-radius:23px;background:#120c1d;color:#fff!important;box-shadow:0 30px 100px #0009}
+.apm-team-dialog-head{padding:25px clamp(18px,4vw,36px);background:linear-gradient(115deg,#381235,#a91869 57%,#ec5b28);position:relative}
+.apm-team-dialog-head h2{font-size:clamp(25px,4vw,38px)!important;color:#fff!important;font-weight:900;line-height:1.2!important;margin:8px 0!important}
+.apm-team-dialog-head p,.apm-team-dialog-head span{color:#fff!important}
+.apm-team-dialog-body{padding:22px clamp(18px,4vw,36px);color:#eee!important}
+.apm-team-dialog-body h3{color:#ffb675!important;font-weight:900;font-size:14px!important;margin:20px 0 8px!important}
+.apm-team-dialog-body p,.apm-team-dialog-body li{color:#f6eff6!important;font-size:14px!important;line-height:1.65}
+.apm-team-dialog-body ul{padding-left:21px;list-style:disc}
+.apm-team-detail-intro{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.apm-team-detail-intro img{width:98px;height:98px;border-radius:19px;object-fit:cover;border:2px solid #fff9}
+.apm-team-dialog-close{position:absolute;right:18px;top:18px;border:1px solid #ffffff7d;background:#fff;color:#211323!important;border-radius:50%;min-width:38px;min-height:38px;cursor:pointer;font-size:18px;font-weight:900}
+.apm-team-dialog .apm-team-other{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.apm-team-dialog .apm-team-other button{color:#fff!important;background:#ffffff24;border:1px solid #ffffff65;padding:9px 12px;border-radius:10px;font-size:12px;cursor:pointer}
+.apm-team-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.apm-team-editor-grid label{display:block;font-size:12px;font-weight:800;color:#fff!important}
+.apm-team-editor-grid input,.apm-team-editor-grid textarea{display:block;width:100%;margin-top:6px;background:#fff!important;color:#19121a!important;border:1px solid #b6a9b8;border-radius:10px;padding:12px;font-size:14px}
+.apm-team-editor-grid input::placeholder,.apm-team-editor-grid textarea::placeholder{color:#555!important}
+.apm-team-editor-wide{grid-column:1/-1}
+.apm-team-editor-save{margin-top:16px;background:#fa5385;color:#fff!important;border-radius:12px;padding:12px 20px;font-weight:900;cursor:pointer;min-height:45px}
+.apm-team-editor-save:disabled{opacity:.6;cursor:wait}
+#apmTeamFormStatus{color:#fff!important;font-size:12px;margin-top:10px;min-height:18px}
+@media(max-width:650px){.apm-team-editor-grid{grid-template-columns:1fr}.apm-team-dialog{max-height:95dvh}.apm-team-detail-intro img{width:77px;height:77px}}
+</style>
+
+
+<style id="apm-team-editor-social-photo-v3">
+#viewAbout .apm-team-edit-button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;padding:10px 18px;margin:10px 0 0 10px;background:#ffca86;color:#221221!important;font-weight:850;font-size:12px;border:1px solid #ffd8ac;cursor:pointer}
+#viewAbout .apm-team-edit-button[hidden]{display:none!important}
+.apm-team-dialog .apm-team-social-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:18px 0 5px}
+.apm-team-dialog .apm-team-social-links a{display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;min-height:40px;border:1px solid #f6a4cf;border-radius:12px;color:#fff!important;background:#ffffff1a;font-weight:800;text-decoration:none;font-size:13px}
+.apm-team-dialog .apm-team-social-links a:hover{background:#ffffff34}
+.apm-team-editor-grid input[type="file"]{background:#fff!important;color:#19121a!important;cursor:pointer}
+.apm-team-upload-preview{display:block;object-fit:cover;width:110px;height:110px;border-radius:16px;border:2px solid #ffe0e9;margin-top:12px}
+.apm-team-editor-grid .apm-team-photo-note{font-size:12px;color:#fff!important;margin:7px 0}
+.apm-team-dialog #apmTeamFormStatus,.apm-team-dialog #apmTeamEditStatus{color:#fff!important}
+@media(max-width:600px){#viewAbout .apm-team-edit-button{margin-left:0;margin-top:9px}}
+</style>
 </head>
 
 
@@ -4018,7 +4113,7 @@ body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-th
           <div class="apm-hero-actions">
             <button onclick="openAddListingModal()" class="apm-hero-post-btn transition-all">
               <span class="apm-logo-badge apm-logo-badge--md"><img src="market-logo.png" alt="APM logo" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400'"></span>
-              <span class="apm-post-copy"><small>Verified Seller</small><span>Post Listing Now</span></span>
+              <span class="apm-post-copy" style="color:#fff!important;-webkit-text-fill-color:#fff!important"><small style="color:#fff!important;-webkit-text-fill-color:#fff!important">Verified Seller</small><span style="color:#fff!important;-webkit-text-fill-color:#fff!important">Post Listing Now</span></span>
             </button>
             <button onclick="switchMainTab('university')" class="apm-hero-secondary-btn transition-all"><i class="fa-solid fa-building-columns"></i><span>About University</span></button>
           </div>
@@ -4186,8 +4281,9 @@ body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-th
       </div>
       <div class="apm-settings-card">
         <h3 class="apm-settings-title"><i class="fa-solid fa-palette"></i> App Theme</h3>
-        <p class="apm-setting-hint">Verified sellers can choose one of four bold, pure-colour themes.</p>
+        <p class="apm-setting-hint">Verified sellers can choose Original Yellow or one of four bold, pure-colour themes.</p>
         <div class="apm-theme-choices" role="group" aria-label="Theme choices">
+          <button id="apmThemeYellow" type="button" onclick="apmSetTheme('yellow')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-yellow"><span></span><span></span><span></span><span></span></span><strong>Original Yellow · White · Black · Grey</strong></button>
           <button id="apmThemeEmerald" type="button" onclick="apmSetTheme('emerald')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-emerald"><span></span><span></span><span></span><span></span></span><strong>1. Emerald Green · Grey · Black · White</strong></button>
           <button id="apmThemeBrown" type="button" onclick="apmSetTheme('brown')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-brown"><span></span><span></span><span></span><span></span></span><strong>2. Brown · Black · White · Grey</strong></button>
           <button id="apmThemePink" type="button" onclick="apmSetTheme('pink')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-pink"><span></span><span></span><span></span><span></span></span><strong>3. Dark Pink · Black · White · Grey</strong></button>
@@ -4268,6 +4364,8 @@ body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-th
                 <p class="apm-team-title">Founder · Lead Developer &amp; System Architect</p>
                 <p class="apm-team-degree">Bachelor of Computer Science (Hons.) · AIMST University</p>
                 <p class="apm-team-bio">Turning a student idea into a working platform through product development, database design and security.</p>
+                <button class="apm-team-open" type="button" onclick="apmOpenTeamProfile('founder')"><i class="fa-solid fa-user"></i> View Full Profile</button>
+                <button class="apm-team-edit-button" data-apm-team-edit="founder" type="button" hidden>Edit Profile</button>
               </div>
             </article>
             <article class="apm-team-person apm-team-cofounder" aria-label="APM Co-Founder Taarisini Selvakumar">
@@ -4281,9 +4379,16 @@ body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-th
                 <p class="apm-team-title">Co-Founder · Project Partner</p>
                 <p class="apm-team-degree">Bachelor of Computer Science (Hons.) · AIMST University</p>
                 <p class="apm-team-bio">Supporting the student experience, interface ideas and the growth of an accessible campus community.</p>
+                <button class="apm-team-open" type="button" onclick="apmOpenTeamProfile('cofounder')"><i class="fa-solid fa-user"></i> View Full Profile</button>
+                <button class="apm-team-edit-button" data-apm-team-edit="cofounder" type="button" hidden>Edit Profile</button>
               </div>
             </article>
           </div>
+          <div class="apm-team-tools">
+            <div class="apm-team-tools-text"><strong>Meet the APM team</strong><span>Tap a profile to explore their story and responsibilities.</span></div>
+            <button id="apmTeamAddButton" class="apm-team-add" type="button" hidden onclick="apmOpenTeamEditor()"><i class="fa-solid fa-user-plus"></i> Add Team Member</button>
+          </div>
+          <div id="apmFutureTeamList" class="apm-team-extra" aria-live="polite"></div>
           <div class="apm-team-statement">
             <span class="apm-team-statement-icon" aria-hidden="true">✦</span>
             <div>
@@ -4319,6 +4424,75 @@ body.apm-verified:is(.apm-theme-emerald,.apm-theme-brown,.apm-theme-pink,.apm-th
       </div>
     </div>
   </main>
+
+  <!-- Team profiles and Founder-only future team management -->
+  <div id="apmTeamDetailOverlay" hidden role="dialog" aria-modal="true" aria-label="APM team member profile" onclick="if(event.target===this)apmCloseTeamProfile()">
+    <div class="apm-team-dialog">
+      <div class="apm-team-dialog-head">
+        <button type="button" class="apm-team-dialog-close" aria-label="Close profile" onclick="apmCloseTeamProfile()">✕</button>
+        <span>THE PEOPLE BEHIND APM</span><h2 id="apmTeamDetailName"></h2>
+        <p id="apmTeamDetailRole"></p>
+        <button id="apmTeamEditCurrent" type="button" class="apm-team-edit-button" hidden>Edit Profile</button>
+      </div>
+      <div class="apm-team-dialog-body" id="apmTeamDetailContent"></div>
+    </div>
+  </div>
+  <div id="apmTeamEditorOverlay" hidden role="dialog" aria-modal="true" aria-label="Add APM team member" onclick="if(event.target===this)apmCloseTeamEditor()">
+    <div class="apm-team-dialog">
+      <div class="apm-team-dialog-head">
+        <button class="apm-team-dialog-close" type="button" aria-label="Close editor" onclick="apmCloseTeamEditor()">✕</button>
+        <span>FOUNDER MANAGEMENT</span><h2>Add a Team Member</h2>
+        <p>Create a public team profile for a new APM collaborator.</p>
+      </div>
+      <div class="apm-team-dialog-body">
+        <form id="apmTeamMemberForm">
+          <div class="apm-team-editor-grid">
+            <label>Name *<input id="apmTeamNewName" required maxlength="90" placeholder="Full name"></label>
+            <label>Role *<input id="apmTeamNewRole" required maxlength="90" placeholder="e.g. UI/UX Designer"></label>
+            <label>Degree / Programme<input id="apmTeamNewDegree" maxlength="150" placeholder="e.g. Bachelor of Computer Science (Hons.)"></label>
+            <label>Team Photo (optional)<input id="apmTeamNewPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"><span class="apm-team-photo-note">Choose a JPG, PNG or WebP, up to 3 MB.</span><img id="apmTeamNewPhotoPreview" class="apm-team-upload-preview" hidden alt="New team member photo preview"></label>
+            <label class="apm-team-editor-wide">About *<textarea id="apmTeamNewBio" rows="3" required maxlength="750" placeholder="Introduce this team member and their contribution."></textarea></label>
+            <label class="apm-team-editor-wide">Skills / Focus (comma-separated)<input id="apmTeamNewSkills" maxlength="220" placeholder="UI/UX Design, Testing, Community"></label>
+            <label class="apm-team-editor-wide">Responsibilities (one per line)<textarea id="apmTeamNewResponsibilities" rows="3" maxlength="650" placeholder="Interface design&#10;User feedback"></textarea></label>
+            <label>LinkedIn profile URL<input id="apmTeamNewLinkedIn" type="url" maxlength="400" placeholder="https://www.linkedin.com/in/..."></label>
+            <label>WhatsApp link<input id="apmTeamNewWhatsApp" type="url" maxlength="400" placeholder="https://wa.me/60..."></label>
+            <label class="apm-team-editor-wide">Instagram profile URL<input id="apmTeamNewInstagram" type="url" maxlength="400" placeholder="https://www.instagram.com/..."></label>
+          </div>
+          <button id="apmTeamSaveButton" type="submit" class="apm-team-editor-save"><i class="fa-solid fa-check"></i> Publish Team Member</button>
+          <p id="apmTeamFormStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="apmTeamEditOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="apmTeamEditHeading" onclick="if(event.target===this)apmCloseTeamProfileEditor()">
+    <div class="apm-team-dialog">
+      <div class="apm-team-dialog-head">
+        <button type="button" class="apm-team-dialog-close" aria-label="Close editor" onclick="apmCloseTeamProfileEditor()">✕</button>
+        <span>FOUNDER ACCESS ONLY</span><h2 id="apmTeamEditHeading">Edit Team Profile</h2>
+        <p>Update biography, social links and profile photograph.</p>
+      </div>
+      <div class="apm-team-dialog-body">
+        <form id="apmTeamEditForm">
+          <input type="hidden" id="apmTeamEditId">
+          <div class="apm-team-editor-grid">
+            <label>Name<input id="apmTeamEditName" required maxlength="90"></label>
+            <label>Designation<input id="apmTeamEditRole" required maxlength="90"></label>
+            <label class="apm-team-editor-wide">Degree / Programme<input id="apmTeamEditDegree" maxlength="150"></label>
+            <label class="apm-team-editor-wide">About<textarea id="apmTeamEditBio" required maxlength="750" rows="4"></textarea></label>
+            <label class="apm-team-editor-wide">Skills (comma-separated)<input id="apmTeamEditSkills" maxlength="220"></label>
+            <label class="apm-team-editor-wide">Responsibilities (one per line)<textarea id="apmTeamEditResponsibilities" maxlength="650" rows="4"></textarea></label>
+            <label>LinkedIn link<input id="apmTeamEditLinkedIn" type="url" maxlength="400" placeholder="https://www.linkedin.com/in/..."></label>
+            <label>WhatsApp link<input id="apmTeamEditWhatsApp" type="url" maxlength="400" placeholder="https://wa.me/60..."></label>
+            <label class="apm-team-editor-wide">Instagram link<input id="apmTeamEditInstagram" type="url" maxlength="400" placeholder="https://www.instagram.com/..."></label>
+            <label class="apm-team-editor-wide">Profile photo (optional)<input id="apmTeamEditPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"><span class="apm-team-photo-note">Select an image from your device (JPG, PNG or WebP, maximum 3 MB). Leave empty to keep the current photo.</span><img id="apmTeamEditPhotoPreview" class="apm-team-upload-preview" hidden alt="Selected profile image preview"></label>
+          </div>
+          <button type="submit" class="apm-team-editor-save" id="apmTeamEditSubmit">Save Profile</button>
+          <p id="apmTeamEditStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- Copyright notice for eligible original APM material; not a MyIPO registration claim. -->
   <footer id="apmCopyrightFooter" role="contentinfo" aria-label="APM copyright and intellectual property notice">
@@ -5507,7 +5681,8 @@ window.apmFilterFounderPanel=function(key,needle){
       document.getElementById('apmAccountDeletionSection')?.classList.toggle('hidden',!!isFounderUser && !!auth.currentUser);
       document.getElementById('apmDeletionRequestButton').disabled=!auth.currentUser || isFounderUser;
       document.querySelectorAll('.apm-theme-tile').forEach(btn=>{btn.disabled=!approved;});
-      const selected=approved?window.apmGetCurrentTheme():'green';
+      const selected=approved?window.apmGetCurrentTheme():'yellow';
+      document.getElementById('apmThemeYellow').setAttribute('aria-pressed',String(selected==='yellow'));
       document.getElementById('apmThemeBrown').setAttribute('aria-pressed',String(selected==='brown'));
       document.getElementById('apmThemePink').setAttribute('aria-pressed',String(selected==='pink'));
       document.getElementById('apmThemeEmerald').setAttribute('aria-pressed',String(selected==='emerald'));
@@ -5538,11 +5713,11 @@ window.apmRequestAccountDeletion=function(){
 };
 
     window.apmGetCurrentTheme=function(){
-      if(!currentUserEmail)return 'green';
+      if(!currentUserEmail)return 'yellow';
       const saved=localStorage.getItem('apm_seller_theme_'+currentUserEmail);
-      return ['pink','brown','emerald','orange'].includes(saved)?saved:'emerald';
+      return ['yellow','pink','brown','emerald','orange'].includes(saved)?saved:'yellow';
     };
-    window.apmSetTheme=function(theme){const seller=allSellers.find(x=>(x.email||'').toLowerCase()===(currentUserEmail||'').toLowerCase());if(!auth.currentUser||!currentUser||!(isFounderUser||seller?.isVerified===true))return apmPilotToast('Themes are for verified sellers.');if(!['pink','brown','emerald','orange'].includes(theme))return;localStorage.setItem('apm_seller_theme_'+currentUserEmail,theme);applyUserTheme(false);window.apmRenderSettings();};
+    window.apmSetTheme=function(theme){const seller=allSellers.find(x=>(x.email||'').toLowerCase()===(currentUserEmail||'').toLowerCase());if(!auth.currentUser||!currentUser||!(isFounderUser||seller?.isVerified===true))return apmPilotToast('Themes are for verified sellers.');if(!['yellow','pink','brown','emerald','orange'].includes(theme))return;localStorage.setItem('apm_seller_theme_'+currentUserEmail,theme);applyUserTheme(false);window.apmRenderSettings();};
 
     function updateNavTabVisuals() {
       const isLogged=!!currentUser;
@@ -5704,6 +5879,288 @@ window.apmRequestAccountDeletion=function(){
       }
     }
 
+
+    // APM Team profiles: founders are built-in; future members saved in public team_members.
+    // IMPORTANT: editing security MUST be enforced by Firestore custom-claim rules too.
+    const apmFoundingTeam = [
+      { id:'founder',name:'Keventhiran Devandren',role:'Founder · Lead Developer & System Architect',
+        degree:'Bachelor of Computer Science (Hons.), AIMST University',
+        photo:'founder1.jpg',
+        bio:'Turning a student idea into an operational AIMST-focused marketplace through full-stack development, database design, seller verification, interface planning and security review.',
+        skills:['Full-Stack Development','System Architecture','Firebase','Database Design'],
+        responsibilities:['APM product direction and development','Marketplace architecture, database and application maintenance','Seller-verification workflow and security testing','Planning future platform improvements'] },
+      { id:'cofounder',name:'Taarisini Selvakumar',role:'Co-Founder · Project Partner',
+        degree:'Bachelor of Computer Science (Hons.), AIMST University',
+        photo:'founder2.jpg',
+        bio:'Supporting APM through interface ideas, student perspective, project collaboration and efforts to build an accessible community-focused campus platform.',
+        skills:['Project Collaboration','User Experience','Student Community'],
+        responsibilities:['Contribute to APM planning and interface ideas','Represent student needs and user feedback','Support project presentation and outreach'] }
+    ];
+    let apmTeamCurrentProfileId = null;
+    let apmTeamFounderSubscription = null;
+    let apmTeamTempImageUrl = '';
+    function apmValidSocialLink(value,kind){
+      if(!value)return '';
+      let url;
+      try{url=new URL(value)}catch{return null;}
+      if(url.protocol!=='https:'||url.username||url.password)return null;
+      const host=url.hostname.toLowerCase();
+      const allowed={
+        linkedin:['linkedin.com','www.linkedin.com'],
+        whatsapp:['wa.me','api.whatsapp.com','www.whatsapp.com','whatsapp.com'],
+        instagram:['instagram.com','www.instagram.com']
+      };
+      return allowed[kind].includes(host) ? url.href : null;
+    }
+    function apmTeamSocialFields(prefix){
+      const linkedin=apmValidSocialLink((document.getElementById(prefix+'LinkedIn')?.value||'').trim(),'linkedin');
+      const whatsapp=apmValidSocialLink((document.getElementById(prefix+'WhatsApp')?.value||'').trim(),'whatsapp');
+      const instagram=apmValidSocialLink((document.getElementById(prefix+'Instagram')?.value||'').trim(),'instagram');
+      if([linkedin,whatsapp,instagram].some(x=>x===null))throw new Error('Use valid HTTPS links for LinkedIn, WhatsApp and Instagram.');
+      return {linkedin,whatsapp,instagram};
+    }
+    function apmTeamGetImageFile(inputId){
+      const file=document.getElementById(inputId)?.files?.[0];
+      if(!file)return null;
+      const allowed=['image/jpeg','image/png','image/webp'];
+      if(!allowed.includes(file.type)||file.size>3*1024*1024||file.size===0)throw new Error('Choose a JPG, PNG or WebP photo of up to 3 MB.');
+      return file;
+    }
+    async function apmTeamUploadImage(file,personId){
+      if(!file)return '';
+      if(!apmTeamCanEdit())throw new Error('Founder login required for image upload.');
+      const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type];
+      const safeId=String(personId).replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,80);
+      const storagePath='apm_team_photos/'+safeId+'/'+Date.now()+'_'+Math.random().toString(36).slice(2,9)+'.'+ext;
+      const imageRef=ref(storage,storagePath);
+      await uploadBytes(imageRef,file,{contentType:file.type});
+      return await getDownloadURL(imageRef);
+    }
+    function apmTeamGetPerson(id){return [...apmFoundingTeam,...apmTeamFuture].find(x=>x.id===id);}
+    function apmTeamUpdateFounderCards(){
+      for(const p of apmFoundingTeam){
+        const panel=document.querySelector('#viewAbout .'+(p.id==='founder'?'apm-team-founder':'apm-team-cofounder'));
+        if(!panel)continue;
+        const name=panel.querySelector('.apm-team-person-caption h3');
+        const role=panel.querySelector('.apm-team-title');
+        const degree=panel.querySelector('.apm-team-degree');
+        const bio=panel.querySelector('.apm-team-bio');
+        const photo=panel.querySelector('.apm-team-photo');
+        if(name)name.textContent=p.name||'';
+        if(role)role.textContent=p.role||'';
+        if(degree)degree.textContent=p.degree||'';
+        if(bio)bio.textContent=p.bio||'';
+        if(photo && p.photo && (/^https:\/\//i.test(p.photo)||/^(founder1|founder2)\.jpg$/i.test(p.photo)))photo.src=p.photo;
+      }
+    }
+    function apmTeamWatchFounders(){
+      if(apmTeamFounderSubscription)return;
+      apmTeamFounderSubscription=onSnapshot(collection(db,'founder_profiles'),snap=>{
+        snap.forEach(record=>{
+          const p=apmFoundingTeam.find(x=>x.id===record.id);
+          if(!p)return;
+          const data=record.data();
+          for(const key of ['name','role','degree','photo','bio','linkedin','whatsapp','instagram']){
+            if(typeof data[key]==='string')p[key]=data[key];
+          }
+          for(const key of ['skills','responsibilities']){
+            if(Array.isArray(data[key]))p[key]=data[key];
+          }
+        });
+        apmTeamUpdateFounderCards();
+        if(apmTeamCurrentProfileId && ['founder','cofounder'].includes(apmTeamCurrentProfileId)
+          && !document.getElementById('apmTeamDetailOverlay').hidden){window.apmOpenTeamProfile(apmTeamCurrentProfileId);}
+      },err=>console.warn('APM founder profile read unavailable:',err.code||err.message));
+    }
+    apmTeamWatchFounders();
+    let apmTeamFuture = [];
+    let apmTeamSubscription = null;
+    const apmTeamElement = (id) => document.getElementById(id);
+    function apmTeamCanEdit(){return !!auth.currentUser && isFounderUser === true && currentUserEmail === 'keventhiran_e25101420@apm.com';}
+    function apmSyncTeamAddButton(){
+      const btn=apmTeamElement('apmTeamAddButton');
+      if(btn) btn.hidden=!apmTeamCanEdit();
+      document.querySelectorAll('[data-apm-team-edit]').forEach(el=>{el.hidden=!apmTeamCanEdit();});
+    }
+    function apmRenderFutureTeam(){
+      apmSyncTeamAddButton();
+      const root=apmTeamElement('apmFutureTeamList'); if(!root)return;
+      root.innerHTML=apmTeamFuture.map(p=>{
+        const rawPhoto=String(p.photo||'');
+        const photo=/^https:\/\//i.test(rawPhoto) ? rawPhoto : '';
+        const safePhoto=photo ? '<img alt="'+apmEsc(p.name||'Team member')+'" src="'+apmEsc(photo)+'" loading="lazy" onerror="this.style.display=\'none\'">' : '<span class="apm-team-initials">'+apmEsc((p.name||'T').slice(0,1).toUpperCase())+'</span>';
+        return '<article class="apm-team-card"><div class="apm-team-card-cover">'+safePhoto+'</div><div class="apm-team-card-body"><h3>'+apmEsc(p.name||'Team Member')+'</h3><p class="apm-team-card-role">'+apmEsc(p.role||'Team Member')+'</p><p>'+apmEsc(p.degree||'APM Team')+'</p><div class="apm-team-card-actions"><button type="button" data-apm-team-open="'+apmEsc(p.id)+'">View Profile</button>'+(apmTeamCanEdit()?'<button type="button" data-apm-team-edit="'+apmEsc(p.id)+'">Edit Profile</button><button type="button" data-apm-team-remove="'+apmEsc(p.id)+'" aria-label="Remove '+apmEsc(p.name||'team member')+'">Remove</button>':'')+'</div></div></article>';
+      }).join('');
+    }
+    function apmWatchTeam(){
+      if(apmTeamSubscription)return;
+      apmTeamSubscription=onSnapshot(collection(db,'team_members'),snap=>{
+        apmTeamFuture=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.published===true).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
+        apmRenderFutureTeam();
+      },err=>{
+        console.warn('APM team directory unavailable:',err.code||err.message);
+        if(apmTeamCanEdit()){
+          const el=apmTeamElement('apmTeamFormStatus');
+          if(el)el.textContent='Team directory unavailable. Review the team_members Firestore rules.';
+        }
+      });
+    }
+    window.apmOpenTeamProfile=function(id){
+      const p=apmTeamGetPerson(id);
+      if(!p)return;
+      apmTeamCurrentProfileId=id;
+      const editBtn=apmTeamElement('apmTeamEditCurrent');
+      if(editBtn){editBtn.hidden=!apmTeamCanEdit();editBtn.dataset.apmTeamEdit=id;}
+      const overlay=apmTeamElement('apmTeamDetailOverlay');
+      apmTeamElement('apmTeamDetailName').textContent=p.name||'APM Team';
+      apmTeamElement('apmTeamDetailRole').textContent=p.role||'';
+      const safePortrait=(p.photo && (/^https:\/\//i.test(p.photo)||/^(founder1|founder2)\.jpg$/i.test(p.photo)))
+        ?'<img src="'+apmEsc(p.photo)+'" alt="'+apmEsc(p.name||'Team member')+'" onerror="this.style.display=\'none\'">' : '';
+      const skills=Array.isArray(p.skills)?p.skills:[];
+      const responsibilities=Array.isArray(p.responsibilities)?p.responsibilities:[];
+      const others=[...apmFoundingTeam,...apmTeamFuture].filter(x=>x.id!==p.id);
+      const links=['linkedin','whatsapp','instagram'].map(kind=>{
+        const url=apmValidSocialLink(p[kind]||'',kind);
+        if(!url)return '';
+        const label={linkedin:'LinkedIn',whatsapp:'WhatsApp',instagram:'Instagram'}[kind];
+        return '<a href="'+apmEsc(url)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
+      }).filter(Boolean).join('');
+      apmTeamElement('apmTeamDetailContent').innerHTML=
+        '<div class="apm-team-detail-intro">'+safePortrait+'<div><h3 style="margin-top:0!important">About</h3><p>'+apmEsc(p.bio||'Part of the APM team.')+'</p><p style="margin-top:8px">'+apmEsc(p.degree||'')+'</p></div></div>'+
+        (skills.length?'<h3>Skills & Focus</h3><p>'+skills.map(apmEsc).join(' · ')+'</p>':'')+
+        (responsibilities.length?'<h3>Key Responsibilities</h3><ul>'+responsibilities.map(x=>'<li>'+apmEsc(x)+'</li>').join('')+'</ul>':'')+
+        (links?'<h3>Profile Links</h3><div class="apm-team-social-links">'+links+'</div>':'')+
+        (others.length?'<h3>Explore the Team</h3><div class="apm-team-other">'+others.map(x=>'<button type="button" data-apm-team-open="'+apmEsc(x.id)+'">'+apmEsc(x.name)+'</button>').join('')+'</div>':'');
+      overlay.hidden=false;
+      overlay.querySelector('.apm-team-dialog-close')?.focus();
+    };
+    window.apmCloseTeamProfile=function(){apmTeamElement('apmTeamDetailOverlay').hidden=true;};
+    window.apmOpenTeamEditor=function(){
+      if(!apmTeamCanEdit())return;
+      const form=apmTeamElement('apmTeamMemberForm');form?.reset();
+      apmTeamElement('apmTeamFormStatus').textContent='';
+      apmTeamElement('apmTeamEditorOverlay').hidden=false;
+      apmTeamElement('apmTeamNewName')?.focus();
+    };
+    window.apmCloseTeamEditor=function(){apmTeamElement('apmTeamEditorOverlay').hidden=true;};
+    window.apmOpenTeamProfileEditor=function(id){
+      if(!apmTeamCanEdit())return;
+      const p=apmTeamGetPerson(id);if(!p)return;
+      const fields={Id:p.id,Name:p.name,Role:p.role,Degree:p.degree,Bio:p.bio,
+        Skills:(p.skills||[]).join(', '),Responsibilities:(p.responsibilities||[]).join('\n'),
+        LinkedIn:p.linkedin||'',WhatsApp:p.whatsapp||'',Instagram:p.instagram||''};
+      Object.entries(fields).forEach(([key,value])=>{const el=apmTeamElement('apmTeamEdit'+key);if(el)el.value=value||'';});
+      const img=apmTeamElement('apmTeamEditPhotoPreview');
+      if(img){img.hidden=true;img.removeAttribute('src');}
+      apmTeamElement('apmTeamEditPhotoFile').value='';
+      apmTeamElement('apmTeamEditStatus').textContent='';
+      apmTeamElement('apmTeamEditOverlay').hidden=false;
+      apmTeamElement('apmTeamEditName')?.focus();
+    };
+    window.apmCloseTeamProfileEditor=function(){
+      apmTeamElement('apmTeamEditOverlay').hidden=true;
+    };
+    apmTeamElement('apmTeamEditPhotoFile')?.addEventListener('change',e=>{
+      const img=apmTeamElement('apmTeamEditPhotoPreview');
+      if(apmTeamTempImageUrl){URL.revokeObjectURL(apmTeamTempImageUrl);apmTeamTempImageUrl='';}
+      img.hidden=true;
+      try{
+        const file=apmTeamGetImageFile('apmTeamEditPhotoFile');
+        if(file){apmTeamTempImageUrl=URL.createObjectURL(file);img.src=apmTeamTempImageUrl;img.hidden=false;}
+        apmTeamElement('apmTeamEditStatus').textContent='';
+      }catch(err){e.target.value='';apmTeamElement('apmTeamEditStatus').textContent=err.message;}
+    });
+    apmTeamElement('apmTeamNewPhotoFile')?.addEventListener('change',e=>{
+      const img=apmTeamElement('apmTeamNewPhotoPreview');if(!img)return;
+      img.hidden=true;
+      try{
+        const file=apmTeamGetImageFile('apmTeamNewPhotoFile');
+        if(file){const u=URL.createObjectURL(file);img.src=u;img.onload=()=>URL.revokeObjectURL(u);img.hidden=false;}
+      }catch(err){e.target.value='';const status=apmTeamElement('apmTeamFormStatus');if(status)status.textContent=err.message;}
+    });
+    apmTeamElement('apmTeamEditForm')?.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const status=apmTeamElement('apmTeamEditStatus'),btn=apmTeamElement('apmTeamEditSubmit');
+      if(!apmTeamCanEdit()){status.textContent='Only the authorised Founder can edit team profiles.';return;}
+      const read=key=>(apmTeamElement('apmTeamEdit'+key)?.value||'').trim();
+      const id=read('Id'),p=apmTeamGetPerson(id);if(!p)return;
+      const name=read('Name'),role=read('Role'),degree=read('Degree'),bio=read('Bio');
+      const skills=read('Skills').split(',').map(x=>x.trim()).filter(Boolean).slice(0,12);
+      const responsibilities=read('Responsibilities').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,12);
+      if(!name||!role||!bio){status.textContent='Name, designation and biography are required.';return;}
+      if(name.length>90||role.length>90||degree.length>150||bio.length>750){status.textContent='One or more fields exceed the length limit.';return;}
+      let file,links;
+      try{file=apmTeamGetImageFile('apmTeamEditPhotoFile');links=apmTeamSocialFields('apmTeamEdit');}
+      catch(err){status.textContent=err.message;return;}
+      btn.disabled=true;status.textContent='Saving profile…';
+      try{
+        const photo=file?await apmTeamUploadImage(file,id):p.photo||'';
+        const data={name,role,degree,bio,photo,skills,responsibilities,...links,updatedAt:serverTimestamp()};
+        if(id==='founder'||id==='cofounder'){
+          await setDoc(doc(db,'founder_profiles',id),data,{merge:true});
+          Object.assign(p,{name,role,degree,bio,photo,skills,responsibilities,...links});
+          apmTeamUpdateFounderCards();
+        }else{
+          await updateDoc(doc(db,'team_members',id),data);
+          Object.assign(p,{name,role,degree,bio,photo,skills,responsibilities,...links});
+          apmRenderFutureTeam();
+        }
+        status.textContent='Saved successfully.';
+        window.apmCloseTeamProfileEditor();
+        if(!apmTeamElement('apmTeamDetailOverlay').hidden){window.apmOpenTeamProfile(id);}
+      }catch(err){status.textContent='Save failed: '+(err.code||err.message)+'. Check Firebase rules and Storage permissions.';}
+      finally{btn.disabled=false;}
+    });
+
+    apmTeamElement('apmTeamMemberForm')?.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const status=apmTeamElement('apmTeamFormStatus');
+      const save=apmTeamElement('apmTeamSaveButton');
+      if(!apmTeamCanEdit()){status.textContent='Only authorised Founders can add team members.';return;}
+      const read=id=>(apmTeamElement(id)?.value||'').trim();
+      const name=read('apmTeamNewName'),role=read('apmTeamNewRole'),degree=read('apmTeamNewDegree');
+      const bio=read('apmTeamNewBio');
+      const skills=read('apmTeamNewSkills').split(',').map(s=>s.trim()).filter(Boolean).slice(0,12);
+      const responsibilities=read('apmTeamNewResponsibilities').split(/\r?\n/).map(s=>s.trim()).filter(Boolean).slice(0,12);
+      if(!name||!role||!bio){status.textContent='Name, role and biography are required.';return;}
+      if(name.length>90||role.length>90||degree.length>150||bio.length>750){status.textContent='Some fields are too long.';return;}
+      let file=null, links=null;try{file=apmTeamGetImageFile('apmTeamNewPhotoFile');links=apmTeamSocialFields('apmTeamNew');}catch(err){status.textContent=err.message;return;}
+      save.disabled=true;status.textContent='Publishing team member…';
+      try{
+        const photo=file?await apmTeamUploadImage(file,'member_'+auth.currentUser.uid):'';
+        await addDoc(collection(db,'team_members'),{
+          name,role,degree,photo,bio,skills,responsibilities,...links,published:true,
+          createdBy:auth.currentUser.uid,createdAt:serverTimestamp()
+        });
+        status.textContent='Team member published.';
+        apmTeamElement('apmTeamMemberForm').reset();
+        window.apmCloseTeamEditor();
+      }catch(err){status.textContent='Unable to save: '+(err.code||err.message)+'. Check team_members rules.';}
+      finally{save.disabled=false;}
+    });
+    document.addEventListener('click',async e=>{
+      const edit=e.target.closest('[data-apm-team-edit]');
+      if(edit){window.apmOpenTeamProfileEditor(edit.dataset.apmTeamEdit);return;}
+      const open=e.target.closest('[data-apm-team-open]');
+      if(open){window.apmOpenTeamProfile(open.dataset.apmTeamOpen);return;}
+      const remove=e.target.closest('[data-apm-team-remove]');
+      if(remove){
+        if(!apmTeamCanEdit())return;
+        const member=apmTeamFuture.find(x=>x.id===remove.dataset.apmTeamRemove);if(!member)return;
+        if(!window.confirm('Remove '+member.name+' from the public APM team?'))return;
+        try{await deleteDoc(doc(db,'team_members',member.id));}
+        catch(err){window.alert('Could not remove member: '+(err.code||err.message));}
+      }
+    });
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){
+        if(!apmTeamElement('apmTeamEditOverlay').hidden)window.apmCloseTeamProfileEditor();
+        else if(!apmTeamElement('apmTeamEditorOverlay').hidden)window.apmCloseTeamEditor();
+        else if(!apmTeamElement('apmTeamDetailOverlay').hidden)window.apmCloseTeamProfile();
+      }
+    });
+    apmWatchTeam();
+
     let lastContributorRefresh = 0;
     async function loadContributors() {
       if (Date.now() - lastContributorRefresh < 45000) { renderAboutContributors(); return; }
@@ -5808,11 +6265,11 @@ window.apmRequestAccountDeletion=function(){
       document.body.classList.remove('apm-premium-active');
       document.body.classList.toggle('apm-verified', !!currentUser && !!auth.currentUser);
       document.body.classList.toggle('apm-guest', !currentUser || !auth.currentUser);
-      const selectedTheme=(currentUser && auth.currentUser)?window.apmGetCurrentTheme?.():'green';
-      for (const theme of ['pink','brown','emerald','orange']) {
+      const selectedTheme=(currentUser && auth.currentUser)?window.apmGetCurrentTheme?.():'yellow';
+      for (const theme of ['yellow','pink','brown','emerald','orange']) {
         document.body.classList.toggle('apm-theme-'+theme, selectedTheme===theme);
       }
-      const apmThemeMeta={pink:'#9D174D',brown:'#6B3F26',emerald:'#047857',orange:'#EA580C',green:'#FFCF00'};
+      const apmThemeMeta={pink:'#9D174D',brown:'#6B3F26',emerald:'#047857',orange:'#EA580C',yellow:'#FFCF00',green:'#FFCF00'};
       const meta=document.getElementById('metaThemeColor');if(meta)meta.content=apmThemeMeta[selectedTheme]||apmThemeMeta.green;
       window.apmUpdatePremiumEntry?.();
       const banner = document.getElementById('installBanner');
@@ -6208,6 +6665,7 @@ window.apmRequestAccountDeletion=function(){
         catch (err) { console.warn('Could not refresh Firebase roles; Founder access denied.', err.code || err.message); }
         if (auth.currentUser?.uid !== user.uid) return;
         isFounderUser = apmClaims.founder === true && apmClaims.admin === true;
+        apmRenderFutureTeam();
         currentUser=currentUserEmail.split('@')[0];
         const profilesReady=await loadSellers();
         if(auth.currentUser?.uid!==user.uid)return;
@@ -6242,6 +6700,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
       }else{
         stopFounderRealtimeListeners();apmStopReportsListener();if(apmOverviewUnsub){apmOverviewUnsub();apmOverviewUnsub=null;}apmOverviewDay='';
         currentUser=null;currentUserEmail=null;isFounderUser=false;allSellers=[];apmPendingAccount=false;apmPendingLastStatus='';
+        apmRenderFutureTeam();
         applyUserTheme(false);
         document.getElementById('floatingPostBtn').style.display='none';
         document.getElementById('addClubBtn').style.display='none';
