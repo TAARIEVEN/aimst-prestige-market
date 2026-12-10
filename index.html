@@ -6638,8 +6638,23 @@ window.apmRequestAccountDeletion=function(){
           errEl.textContent = 'Please use a stronger password (at least 6 characters).';
           errEl.classList.remove('hidden');errEl.classList.remove('apm-info-notice');
         } else {
-          errEl.textContent = 'Could not register. Check your APM email, password and connection.';
+          // Keep the precise Firebase Auth failure visible for troubleshooting;
+          // never display passwords, credentials or user tokens.
+          const code = String(err?.code || 'unknown-error');
+          const guidance = {
+            'auth/invalid-email': 'The email address format was rejected by Firebase Authentication.',
+            'auth/operation-not-allowed': 'Email/password registration is disabled in Firebase Authentication settings.',
+            'auth/network-request-failed': 'Firebase could not connect. Check internet access and retry.',
+            'auth/too-many-requests': 'Too many attempts. Stop retrying and check Firebase Authentication.',
+            'auth/invalid-api-key': 'The Firebase app configuration has an invalid API key.',
+            'auth/app-not-authorized': 'This app is not authorised to use Firebase Authentication.',
+            'auth/unauthorized-domain': 'Your current site domain is not authorised for Firebase Authentication.',
+            'auth/email-already-exists': 'An account already exists with that email.',
+            'auth/admin-restricted-operation': 'Firebase Authentication rejected this account operation.'
+          };
+          errEl.textContent = (guidance[code] || 'Firebase Authentication could not complete registration.') + ' (Error: ' + code + ')';
           errEl.classList.remove('hidden');errEl.classList.remove('apm-info-notice');
+          console.warn('APM registration: Authentication failed', code);
         }
       } finally {
         try { await signOut(auth); } catch(err) { console.warn('Signout after registration:',err); }
