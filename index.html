@@ -3368,78 +3368,6 @@ body.apm-verified.apm-theme-orange{
 }
 </style>
 
-
-<style id="apm-five-premium-ui-themes">
-/* Five responsive premium themes: original (public default), four verified-only options. */
-body { --apm-ui-bg:#f3f6ff; --apm-ui-ink:#112b78; --apm-ui-text:#15234b; --apm-ui-card:#ffffff; --apm-ui-card2:#f5f8ff; --apm-ui-edge:#cbd9fb; --apm-ui-accent:#ff841c; --apm-ui-accent2:#1453d1; --apm-ui-glow:rgba(255,132,28,.22); --apm-ui-nav:#ffffff; --apm-theme-accent:#ff841c; --apm-theme-accent-strong:#d95e00; --apm-theme-soft:#fff1df; --apm-theme-border:#ffbd74; }
-body.apm-verified.apm-theme-emeraldgold { --apm-ui-bg:#e8f5ef; --apm-ui-ink:#064c37; --apm-ui-text:#133d2e; --apm-ui-card:#fcfffb; --apm-ui-card2:#f0f9f1; --apm-ui-edge:#9cbfaf; --apm-ui-accent:#f4c15c; --apm-ui-accent2:#047453; --apm-ui-glow:rgba(235,190,77,.23); --apm-ui-nav:#073e2e; --apm-theme-accent:#d6ad4e; --apm-theme-accent-strong:#a97c19; --apm-theme-soft:#fff4d9; --apm-theme-border:#c6a04c; }
-body.apm-verified.apm-theme-charcoal { --apm-ui-bg:#242025; --apm-ui-ink:#ffcf89; --apm-ui-text:#f9eada; --apm-ui-card:#342c30; --apm-ui-card2:#49353a; --apm-ui-edge:#775550; --apm-ui-accent:#ff6869; --apm-ui-accent2:#c39448; --apm-ui-glow:rgba(255,105,95,.24); --apm-ui-nav:#251e21; --apm-theme-accent:#ff7770; --apm-theme-accent-strong:#ffb0a0; --apm-theme-soft:#493037; --apm-theme-border:#b87973; }
-body.apm-verified.apm-theme-midnight { --apm-ui-bg:#06182b; --apm-ui-ink:#9decff; --apm-ui-text:#eefbff; --apm-ui-card:#0a2945; --apm-ui-card2:#123954; --apm-ui-edge:#206a8a; --apm-ui-accent:#ffce4f; --apm-ui-accent2:#29d8fb; --apm-ui-glow:rgba(33,209,251,.19); --apm-ui-nav:#082238; --apm-theme-accent:#24ccf4; --apm-theme-accent-strong:#a3eefd; --apm-theme-soft:#163f56; --apm-theme-border:#2a97b4; }
-body.apm-verified.apm-theme-eco { --apm-ui-bg:#dff3dc; --apm-ui-ink:#06462d; --apm-ui-text:#0c412c; --apm-ui-card:#f6fff1; --apm-ui-card2:#e6f8db; --apm-ui-edge:#a3ce8b; --apm-ui-accent:#c6ed58; --apm-ui-accent2:#117c49; --apm-ui-glow:rgba(190,235,67,.28); --apm-ui-nav:#06402f; --apm-theme-accent:#b6e445; --apm-theme-accent-strong:#356c11; --apm-theme-soft:#ebffcb; --apm-theme-border:#9ccd56; }
-/* Override the older guest/seller gradients and give all five themes consistent depth. */
-body.apm-guest, body.apm-verified.apm-theme-original, body.apm-verified.apm-theme-emeraldgold, body.apm-verified.apm-theme-charcoal, body.apm-verified.apm-theme-midnight, body.apm-verified.apm-theme-eco {
- background: radial-gradient(circle at 92% 8%,var(--apm-ui-glow),transparent 36%),linear-gradient(155deg,var(--apm-ui-bg),var(--apm-ui-bg))!important; color:var(--apm-ui-text);
-}
-body :is(header,#apmBottomNav) { background:var(--apm-ui-nav)!important; border-color:var(--apm-ui-edge)!important; box-shadow:0 8px 28px rgba(14,31,62,.11)!important; }
-body.apm-theme-original header,body.apm-guest header {background:rgba(255,255,255,.97)!important;}
-body :is(header #navSubTitle,header h1){color:var(--apm-ui-ink)!important;}
-body #viewHome>div:first-child {background:linear-gradient(115deg,var(--apm-ui-card) 0%,var(--apm-ui-card2) 56%,var(--apm-ui-bg) 100%)!important; border:1px solid var(--apm-ui-edge)!important; box-shadow:0 16px 42px rgba(16,42,83,.13),inset 0 1px rgba(255,255,255,.65)!important; border-radius:29px!important;}
-body #viewHome>div:first-child h2 {color:var(--apm-ui-ink)!important;letter-spacing:-.035em;text-shadow:none!important;}
-body #viewHome>div:first-child p {color:var(--apm-ui-text)!important;opacity:.94;}
-body #viewHome>div:first-child::after {content:"";position:absolute;pointer-events:none;width:220px;height:220px;right:-85px;bottom:-100px;border-radius:50%;background:radial-gradient(circle,var(--apm-ui-glow),transparent 70%);}
-body #viewHome .apm-hero-post-btn {background:linear-gradient(130deg,var(--apm-ui-accent),var(--apm-ui-accent2))!important;border:1px solid rgba(255,255,255,.65)!important;color:white!important;box-shadow:0 9px 23px var(--apm-ui-glow)!important;}
-body #viewHome .apm-hero-post-btn :is(small,span) {color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.16);}
-body #viewHome .apm-hero-secondary-btn {background:var(--apm-ui-card2)!important;border:1px solid var(--apm-ui-edge)!important;color:var(--apm-ui-text)!important;}
-body #searchInput {background:var(--apm-ui-card)!important;border:1px solid var(--apm-ui-edge)!important;border-radius:23px!important;box-shadow:0 9px 22px rgba(16,42,83,.10)!important;color:var(--apm-ui-text)!important;}
-body #searchInput::placeholder {color:var(--apm-ui-text)!important;opacity:.63;}
-body #viewHome .category-btn {background:var(--apm-ui-card)!important;border:1px solid var(--apm-ui-edge)!important;border-radius:22px!important;box-shadow:0 8px 20px rgba(13,34,58,.10),inset 0 1px 0 rgba(255,255,255,.4)!important;transition:transform .18s ease,box-shadow .18s ease!important;}
-body #viewHome .category-btn:hover {transform:translateY(-3px);box-shadow:0 12px 23px var(--apm-ui-glow)!important;}
-body #viewHome .category-btn i {color:var(--apm-ui-accent2)!important;}
-body #viewHome .category-btn span {color:var(--apm-ui-text)!important;}
-body #viewHome .category-btn[data-active="true"] {background:linear-gradient(145deg,var(--apm-ui-accent2),var(--apm-ui-ink))!important;border-color:var(--apm-ui-accent)!important;box-shadow:0 8px 18px var(--apm-ui-glow)!important;}
-body #viewHome .category-btn[data-active="true"] :is(i,span) {color:#fff!important;}
-body :is(.grab-card,.apm-settings-card,.apm-event-card) {border-radius:22px!important;box-shadow:0 9px 25px rgba(12,31,64,.09)!important;}
-body.apm-verified.apm-theme-charcoal :is(.grab-card,.apm-settings-card),body.apm-verified.apm-theme-midnight :is(.grab-card,.apm-settings-card) {background:var(--apm-ui-card)!important;border-color:var(--apm-ui-edge)!important;}
-body.apm-verified:is(.apm-theme-charcoal,.apm-theme-midnight) .apm-settings-card :is(h2,h3,p,span,strong,button):not(.apm-theme-tile) {color:var(--apm-ui-text)!important;}
-body #apmBottomNav {border-top:1px solid var(--apm-ui-edge)!important;backdrop-filter:blur(18px);border-radius:22px 22px 0 0;}
-body #apmBottomNav .nav-bottom-btn {color:var(--apm-ui-text)!important;}
-body #apmBottomNav .nav-bottom-btn :is(i,span) {color:inherit!important;}
-body #apmBottomNav .nav-bottom-btn.active-tab {background:linear-gradient(135deg,var(--apm-ui-accent2),var(--apm-ui-ink))!important;color:#fff!important;border:1px solid var(--apm-ui-accent)!important;box-shadow:0 6px 18px var(--apm-ui-glow)!important;}
-body :is(#headerAuthBtn,#floatingPostBtn) {border-color:var(--apm-ui-edge)!important;}
-.apm-premium-theme-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}
-.apm-premium-theme-grid .apm-theme-tile {min-height:105px!important;border-radius:17px!important;align-items:stretch!important;padding:10px!important;gap:5px!important;background:#fff!important;color:#102340!important;border:1px solid #d0d9e6!important;}
-.apm-premium-theme-grid .apm-theme-tile small {font-size:10px;color:#637087!important;}
-.apm-premium-theme-grid .apm-theme-tile strong {font-size:11px;line-height:1.25;color:#13253c!important;}
-.apm-premium-theme-grid .apm-theme-tile[aria-pressed="true"] {border:2px solid #ff971e!important;box-shadow:0 0 0 3px rgba(255,155,35,.15)!important;outline:none!important;}
-.apm-premium-theme-grid .apm-theme-tile:disabled {opacity:.63;cursor:not-allowed;}
-.apm-premium-theme-grid .apm-theme-preview {height:39px!important;min-height:39px!important;display:flex!important;border-radius:12px!important;overflow:hidden!important;border:1px solid #e4e9f1;}
-.apm-premium-theme-grid .apm-theme-preview span {flex:1!important;}
-.apm-preview-original span:first-child{background:#f8faff}.apm-preview-original span:last-child{background:linear-gradient(145deg,#153dc2 50%,#ff8015 50%)}
-.apm-preview-emeraldgold span:first-child{background:#063f30}.apm-preview-emeraldgold span:last-child{background:#e6bb5e}
-.apm-preview-charcoal span:first-child{background:#262125}.apm-preview-charcoal span:last-child{background:linear-gradient(140deg,#f6c378 50%,#f86e65 50%)}
-.apm-preview-midnight span:first-child{background:#051a36}.apm-preview-midnight span:last-child{background:linear-gradient(140deg,#19cdea 50%,#ffcd51 50%)}
-.apm-preview-eco span:first-child{background:#06432e}.apm-preview-eco span:last-child{background:#c8ee59}
-@media(min-width:650px){.apm-premium-theme-grid {grid-template-columns:repeat(5,minmax(0,1fr))!important;}}
-@media(prefers-reduced-motion:reduce){body #viewHome .category-btn {transition:none!important;}}
-
-/* Stronger specificity than legacy theme styles; new palette wins consistently. */
-body.apm-verified.apm-theme-original #viewHome>div:first-child,
-body.apm-verified.apm-theme-emeraldgold #viewHome>div:first-child,
-body.apm-verified.apm-theme-charcoal #viewHome>div:first-child,
-body.apm-verified.apm-theme-midnight #viewHome>div:first-child,
-body.apm-verified.apm-theme-eco #viewHome>div:first-child,
-body.apm-guest #viewHome>div:first-child {background:linear-gradient(115deg,var(--apm-ui-card),var(--apm-ui-card2) 58%,var(--apm-ui-bg))!important;border:1px solid var(--apm-ui-edge)!important;}
-body.apm-verified.apm-theme-original :is(header,#apmBottomNav),
-body.apm-verified.apm-theme-emeraldgold :is(header,#apmBottomNav),
-body.apm-verified.apm-theme-charcoal :is(header,#apmBottomNav),
-body.apm-verified.apm-theme-midnight :is(header,#apmBottomNav),
-body.apm-verified.apm-theme-eco :is(header,#apmBottomNav),
-body.apm-guest :is(header,#apmBottomNav) {background:var(--apm-ui-nav)!important;border-color:var(--apm-ui-edge)!important;}
-body.apm-verified:is(.apm-theme-charcoal,.apm-theme-midnight) :is(#viewMyProducts,#viewWishlist,#viewSettings)>.apm-page-head :is(h2,p),
-body.apm-verified:is(.apm-theme-charcoal,.apm-theme-midnight) .apm-settings-card .apm-settings-title {color:var(--apm-ui-text)!important;}
-body.apm-verified:is(.apm-theme-charcoal,.apm-theme-midnight) #apmBottomNav .nav-bottom-btn:not(.active-tab) {color:#f4f9ff!important;}
-</style>
-
 </head>
 
 
@@ -3838,14 +3766,13 @@ body.apm-verified:is(.apm-theme-charcoal,.apm-theme-midnight) #apmBottomNav .nav
       <div class="apm-settings-card">
         <h3 class="apm-settings-title"><i class="fa-solid fa-palette"></i> App Theme</h3>
         <p class="apm-setting-hint">Approved sellers can choose a theme.</p>
-        <div class="apm-theme-choices apm-premium-theme-grid" role="group" aria-label="Premium marketplace themes">
-          <button id="apmThemeOriginal" type="button" onclick="apmSetTheme('original')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-original"><span></span><span></span></span><strong>Original · Blue & Orange</strong><small>Default for everyone</small></button>
-          <button id="apmThemeEmeraldGold" type="button" onclick="apmSetTheme('emeraldgold')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-emeraldgold"><span></span><span></span></span><strong>Emerald & Gold</strong><small>Luxury campus</small></button>
-          <button id="apmThemeCharcoal" type="button" onclick="apmSetTheme('charcoal')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-charcoal"><span></span><span></span></span><strong>Charcoal & Coral</strong><small>Elegant dark</small></button>
-          <button id="apmThemeMidnight" type="button" onclick="apmSetTheme('midnight')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-midnight"><span></span><span></span></span><strong>Midnight Cyan</strong><small>Futuristic dark</small></button>
-          <button id="apmThemeEco" type="button" onclick="apmSetTheme('eco')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-eco"><span></span><span></span></span><strong>Emerald & Lime</strong><small>Nature inspired</small></button>
+        <div class="apm-theme-choices" role="group" aria-label="Theme choices">
+          <button id="apmThemeGold" type="button" onclick="apmSetTheme('gold')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-gold"><span></span><span></span></span><strong>Gold &amp; Silver</strong></button>
+          <button id="apmThemePink" type="button" onclick="apmSetTheme('pink')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-pink"><span></span><span></span></span><strong>Pink &amp; White</strong></button>
+          <button id="apmThemeEmerald" type="button" onclick="apmSetTheme('emerald')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-emerald"><span></span><span></span></span><strong>Emerald Green &amp; Grey</strong></button>
+          <button id="apmThemeOrange" type="button" onclick="apmSetTheme('orange')" class="apm-theme-tile" aria-pressed="false"><span class="apm-theme-preview apm-preview-orange"><span></span><span></span></span><strong>Orange &amp; Grey</strong></button>
         </div>
-        <p id="apmThemeNote" class="apm-setting-hint">Original Blue & Orange is the default. Only verified sellers can switch themes.</p>
+        <p id="apmThemeNote" class="apm-setting-hint">Guests use the green and light-blue theme.</p>
       </div>
       <div class="apm-settings-card apm-settings-actions">
         <button type="button" onclick="switchMainTab('myproducts')"><i class="fa-solid fa-box"></i> My Listings</button>
@@ -5129,15 +5056,18 @@ window.apmFilterFounderPanel=function(key,needle){
       document.getElementById('apmSettingsSellerStatus').textContent=approved?'Verified':(apmPendingAccount?'Pending':'Guest');
       document.getElementById('apmSettingsListingCount').textContent=approved?apmMyListingCount()+' / 5':'—';
       document.getElementById('apmSettingsGuestMessage').classList.toggle('hidden',approved);
-      document.getElementById('apmSettingsGuestMessage').textContent=apmPendingAccount?'Your seller approval is pending.':'Original Blue & Orange is the default. Sign in for seller features.';
+      document.getElementById('apmSettingsGuestMessage').textContent=apmPendingAccount?'Your seller approval is pending.':'Guests use the green theme. Sign in for seller features.';
       document.getElementById('apmSettingsLogin').classList.toggle('hidden',!!auth.currentUser);
       document.getElementById('apmSettingsLogout').classList.toggle('hidden',!auth.currentUser);
       document.getElementById('apmAccountDeletionSection')?.classList.toggle('hidden',!!isFounderUser && !!auth.currentUser);
       document.getElementById('apmDeletionRequestButton').disabled=!auth.currentUser || isFounderUser;
       document.querySelectorAll('.apm-theme-tile').forEach(btn=>{btn.disabled=!approved;});
-      const selected=approved?window.apmGetCurrentTheme():'original';
-      for(const [id,name] of [['apmThemeOriginal','original'],['apmThemeEmeraldGold','emeraldgold'],['apmThemeCharcoal','charcoal'],['apmThemeMidnight','midnight'],['apmThemeEco','eco']]){document.getElementById(id)?.setAttribute('aria-pressed',String(selected===name));}
-      document.getElementById('apmThemeNote').textContent=approved?'Select a look for this device. Your choice is saved to this browser.':'Original Blue & Orange is the default. Only verified sellers can switch themes.';
+      const selected=approved?window.apmGetCurrentTheme():'green';
+      document.getElementById('apmThemeGold').setAttribute('aria-pressed',String(selected==='gold'));
+      document.getElementById('apmThemePink').setAttribute('aria-pressed',String(selected==='pink'));
+      document.getElementById('apmThemeEmerald').setAttribute('aria-pressed',String(selected==='emerald'));
+      document.getElementById('apmThemeOrange').setAttribute('aria-pressed',String(selected==='orange'));
+      document.getElementById('apmThemeNote').textContent=approved?'Choose your preferred colours.':'Only verified sellers can choose themes.';
     };
 
 // Account deletion requests are now user-initiated WhatsApp conversations.
@@ -5163,20 +5093,11 @@ window.apmRequestAccountDeletion=function(){
 };
 
     window.apmGetCurrentTheme=function(){
-      if(!currentUserEmail)return 'original';
-      let saved=null;try{saved=localStorage.getItem('apm_seller_theme_'+currentUserEmail);}catch(_){}
-      // Preserve choice for returning sellers with old colour preferences.
-      const legacy={gold:'emeraldgold',pink:'original',emerald:'eco',orange:'original'};
-      return ['original','emeraldgold','charcoal','midnight','eco'].includes(saved)?saved:(legacy[saved]||'original');
+      if(!currentUserEmail)return 'green';
+      const saved=localStorage.getItem('apm_seller_theme_'+currentUserEmail);
+      return ['pink','gold','emerald','orange'].includes(saved)?saved:'gold';
     };
-    window.apmSetTheme=function(theme){
-      const seller=allSellers.find(x=>(x.email||'').toLowerCase()===(currentUserEmail||'').toLowerCase());
-      const verified=!!auth.currentUser && !!currentUser && (isFounderUser || seller?.isVerified===true);
-      if(!verified)return apmPilotToast('Only verified sellers can switch themes.');
-      if(!['original','emeraldgold','charcoal','midnight','eco'].includes(theme))return;
-      try{localStorage.setItem('apm_seller_theme_'+currentUserEmail,theme);}catch(_){}
-      applyUserTheme(false);window.apmRenderSettings?.();
-    };
+    window.apmSetTheme=function(theme){if(!auth.currentUser||!currentUser)return apmPilotToast('Themes are for verified sellers.');if(!['pink','gold','emerald','orange'].includes(theme))return;localStorage.setItem('apm_seller_theme_'+currentUserEmail,theme);applyUserTheme(false);window.apmRenderSettings();};
 
     function updateNavTabVisuals() {
       const isLogged=!!currentUser;
@@ -5433,14 +5354,12 @@ window.apmRequestAccountDeletion=function(){
       document.body.classList.remove('apm-premium-active');
       document.body.classList.toggle('apm-verified', !!currentUser && !!auth.currentUser);
       document.body.classList.toggle('apm-guest', !currentUser || !auth.currentUser);
-      const themeSeller=allSellers.find(x=>(x.email||'').toLowerCase()===(currentUserEmail||'').toLowerCase());
-      const mayChoose=!!auth.currentUser && !!currentUser && (isFounderUser || themeSeller?.isVerified===true);
-      const selectedTheme=mayChoose?(window.apmGetCurrentTheme?.()||'original'):'original';
-      for(const theme of ['original','emeraldgold','charcoal','midnight','eco','pink','emerald','orange']){
+      const selectedTheme=(currentUser && auth.currentUser)?window.apmGetCurrentTheme?.():'green';
+      for (const theme of ['pink','emerald','orange']) {
         document.body.classList.toggle('apm-theme-'+theme, selectedTheme===theme);
       }
-      const apmThemeMeta={original:'#12348b',emeraldgold:'#064d3d',charcoal:'#272125',midnight:'#061b35',eco:'#064d34'};
-      const meta=document.getElementById('metaThemeColor');if(meta)meta.content=apmThemeMeta[selectedTheme]||apmThemeMeta.original;
+      const apmThemeMeta={pink:'#f472b6',gold:'#d2ac50',emerald:'#047857',orange:'#ea580c',green:'#059669'};
+      const meta=document.getElementById('metaThemeColor');if(meta)meta.content=apmThemeMeta[selectedTheme]||apmThemeMeta.green;
       window.apmUpdatePremiumEntry?.();
       const banner = document.getElementById('installBanner');
       const subTitle = document.getElementById('navSubTitle');
@@ -5497,7 +5416,7 @@ window.apmRequestAccountDeletion=function(){
         if (welcomeBadgeDiv) welcomeBadgeDiv.className = "inline-block px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs sm:text-sm border border-emerald-200";
         if (welcomeStartBtn) welcomeStartBtn.className = "relative z-10 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-xl shadow-emerald-600/20 flex items-center justify-center space-x-3 transition-all hover:scale-[1.02]";
       }
-      if (metaThemeColor) metaThemeColor.content = apmThemeMeta[selectedTheme] || apmThemeMeta.original;
+      if (metaThemeColor) metaThemeColor.content = apmThemeMeta[selectedTheme] || apmThemeMeta.green;
     }
 
     function sanitizeInput(str) {
