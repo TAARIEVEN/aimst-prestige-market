@@ -5904,13 +5904,13 @@ window.apmRequestAccountDeletion=function(){
     const apmFoundingTeam = [
       { id:'founder',name:'Keventhiran Devandren',role:'Founder · Lead Developer & System Architect',
         degree:'Bachelor of Computer Science (Hons.), AIMST University',
-        photo:'',
+        photo:'founder1.jpg',
         bio:'Turning a student idea into an operational AIMST-focused marketplace through full-stack development, database design, seller verification, interface planning and security review.',
         skills:['Full-Stack Development','System Architecture','Firebase','Database Design'],
         responsibilities:['APM product direction and development','Marketplace architecture, database and application maintenance','Seller-verification workflow and security testing','Planning future platform improvements'] },
       { id:'cofounder',name:'Taarisini Selvakumar',role:'Co-Founder · Project Partner',
         degree:'Bachelor of Computer Science (Hons.), AIMST University',
-        photo:'',
+        photo:'founder2.jpg',
         bio:'Supporting APM through interface ideas, student perspective, project collaboration and efforts to build an accessible community-focused campus platform.',
         skills:['Project Collaboration','User Experience','Student Community'],
         responsibilities:['Contribute to APM planning and interface ideas','Represent student needs and user feedback','Support project presentation and outreach'] }
@@ -5961,8 +5961,11 @@ window.apmRequestAccountDeletion=function(){
       }
       throw new Error('Profile photo remains too large after compression. Try a simpler or smaller image.');
     }
+    // Founder portraits are shipped as GitHub Pages static assets at the site root.
+    const apmFounderStaticPhoto = id => ({founder:'founder1.jpg',cofounder:'founder2.jpg'})[id] || '';
     function apmTeamSafePhoto(value){
       if(typeof value !== 'string') return '';
+      if(value === 'founder1.jpg' || value === 'founder2.jpg') return value;
       if(/^https:\/\//i.test(value)) return value;
       if(value.length <= 140000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(value)) return value;
       return '';
@@ -6014,7 +6017,8 @@ window.apmRequestAccountDeletion=function(){
           const data=record.data();
           for(const key of ['name','role','degree','photo','bio','linkedin','whatsapp','instagram']){
             if(typeof data[key]==='string'){
-              if(key==='photo') p.photo = apmTeamSafePhoto(data.photo);
+              // Never replace the full-resolution GitHub portrait with a compressed Firestore copy.
+              if(key==='photo') p.photo = apmFounderStaticPhoto(p.id);
               else p[key]=data[key];
             }
           }
@@ -6109,6 +6113,11 @@ window.apmRequestAccountDeletion=function(){
       const img=apmTeamElement('apmTeamEditPhotoPreview');
       if(img){img.hidden=true;img.removeAttribute('src');}
       apmTeamElement('apmTeamEditPhotoFile').value='';
+      const photoLabel=apmTeamElement('apmTeamEditPhotoFile')?.closest('label');
+      if(photoLabel){
+        const builtin=!!apmFounderStaticPhoto(id);
+        photoLabel.style.display=builtin?'none':'';
+      }
       apmTeamElement('apmTeamEditStatus').textContent='';
       apmTeamElement('apmTeamEditOverlay').hidden=false;
       apmTeamElement('apmTeamEditName')?.focus();
@@ -6146,11 +6155,12 @@ window.apmRequestAccountDeletion=function(){
       if(!name||!role||!bio){status.textContent='Name, designation and biography are required.';return;}
       if(name.length>90||role.length>90||degree.length>150||bio.length>750){status.textContent='One or more fields exceed the length limit.';return;}
       let file,links;
-      try{file=apmTeamGetImageFile('apmTeamEditPhotoFile');links=apmTeamSocialFields('apmTeamEdit');}
+      try{file=apmFounderStaticPhoto(id)?null:apmTeamGetImageFile('apmTeamEditPhotoFile');links=apmTeamSocialFields('apmTeamEdit');}
       catch(err){status.textContent=err.message;return;}
       btn.disabled=true;status.textContent='Saving profile…';
       try{
-        const photo=file?await apmTeamUploadImage(file,id):p.photo||'';
+        // Founders use full-quality static JPGs; other team members retain existing upload behavior.
+        const photo=apmFounderStaticPhoto(id) || (file?await apmTeamUploadImage(file,id):p.photo||'');
         const data={name,role,degree,bio,photo,skills,responsibilities,...links,updatedAt:serverTimestamp()};
         if(id==='founder'||id==='cofounder'){
           await setDoc(doc(db,'founder_profiles',id),data,{merge:true});
