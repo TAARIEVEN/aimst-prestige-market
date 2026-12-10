@@ -3884,6 +3884,27 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
 .apm-team-dialog #apmTeamFormStatus,.apm-team-dialog #apmTeamEditStatus{color:#fff!important}
 @media(max-width:600px){#viewAbout .apm-team-edit-button{margin-left:0;margin-top:9px}}
 </style>
+
+<style id="apm-portrait-first-founder-design-dec2026">
+/* Portrait-first Founder / Co-Founder cards. Profile information stays in View Full Profile. */
+#viewAbout .apm-team-person .apm-team-photo[hidden]{display:none!important}
+#viewAbout .apm-team-panels{min-height:0!important}
+#viewAbout .apm-team-person{min-height:555px!important;background-color:#261126!important}
+#viewAbout .apm-team-person .apm-team-photo{position:absolute!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:74%!important;object-fit:cover!important;object-position:center 22%!important;opacity:1!important;filter:none!important;mix-blend-mode:normal!important;z-index:0!important}
+#viewAbout .apm-team-person:after{z-index:1!important;background:linear-gradient(to bottom,transparent 0%,transparent 50%,rgba(7,4,15,.46) 72%,#100914 83%,#100914 100%)!important}
+#viewAbout .apm-team-person .apm-team-portrait-fallback{height:150px!important;width:150px!important;inset:90px auto auto 50%!important;transform:translateX(-50%);background:#ffffff19!important;border:2px solid #ffffff99!important;border-radius:50%!important;color:#fff9!important;font-size:75px!important;box-shadow:0 12px 35px #0003!important}
+#viewAbout .apm-team-person.apm-team-no-photo .apm-team-giant{opacity:.18!important}
+#viewAbout .apm-team-person .apm-team-person-caption{position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:3!important;padding:17px clamp(18px,3vw,30px) 20px!important;background:linear-gradient(to bottom,rgba(16,9,20,.65),#100914 33%,#100914 100%)!important}
+#viewAbout .apm-team-person .apm-team-person-role{font-size:10px!important;margin:0 0 5px!important;color:#ffcaac!important}
+#viewAbout .apm-team-person .apm-team-person-caption h3{font-size:clamp(25px,2.7vw,36px)!important;line-height:1.06!important;letter-spacing:-.025em!important;margin:0 0 8px!important;color:#fff!important;text-shadow:none!important}
+#viewAbout .apm-team-person .apm-team-title{font-size:12px!important;line-height:1.35!important;margin:0 0 6px!important;color:#fff!important}
+#viewAbout .apm-team-person .apm-team-degree,#viewAbout .apm-team-person .apm-team-bio{display:none!important}
+#viewAbout .apm-team-person .apm-team-open{margin:7px 7px 0 0!important;padding:9px 12px!important;min-height:38px!important;font-size:11px!important;color:#170d18!important;background:#fff!important}
+#viewAbout .apm-team-person .apm-team-edit-button:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;margin:7px 0 0!important;padding:9px 12px!important;min-height:38px!important;font-size:11px!important;font-weight:800!important;border:1px solid #fff9!important;border-radius:999px!important;color:#fff!important;background:#ff3d8366!important;cursor:pointer}
+#viewAbout .apm-team-person .apm-team-edit-button[hidden]{display:none!important}
+#viewAbout .apm-team-person .apm-team-top-label{background:#150e20b5!important;color:#fff!important}
+@media(max-width:640px){#viewAbout .apm-team-person{min-height:500px!important}#viewAbout .apm-team-person .apm-team-photo{height:76%!important}#viewAbout .apm-team-person .apm-team-portrait-fallback{height:140px!important;width:140px!important;top:72px!important}#viewAbout .apm-team-person .apm-team-person-caption h3{font-size:29px!important}}
+</style>
 </head>
 
 
@@ -4315,7 +4336,7 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
     <section id="viewDeals" class="tab-view-page hidden" aria-labelledby="apmDealsTitle">
       <div class="apm-page-head"><h2 id="apmDealsTitle"><i class="fa-solid fa-handshake"></i> Deals</h2><p>Have an idea? Let's talk.</p></div>
       <div class="apm-deals-card">
-        <img src="founder1.jpg" alt="APM Founder" class="apm-deals-founder" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <img alt="APM Founder" class="apm-deals-founder" style="display:none" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
         <div class="apm-deals-fallback" style="display:none"><i class="fa-solid fa-user-tie"></i></div>
         <div class="apm-deals-content"><span class="apm-deals-tag">Talk to the Founder</span><h3>Keventhiran Devandren</h3><p>Partnerships, student projects and new ideas.</p><a id="apmDealsContact" rel="noopener noreferrer" target="_blank" href="https://wa.me/60126384757?text=Good%20day%20Founder%2C%20I%20would%20like%20to%20discuss%20an%20APM%20collaboration."><i class="fa-brands fa-whatsapp"></i> Contact Founder</a></div>
       </div>
@@ -4353,9 +4374,9 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
             <p>Two Computer Science students. One shared vision for a better-connected AIMST campus.</p>
           </div>
           <div class="apm-team-panels">
-            <article class="apm-team-person apm-team-founder" aria-label="APM Founder Keventhiran Devandren">
+            <article class="apm-team-person apm-team-founder apm-team-no-photo" aria-label="APM Founder Keventhiran Devandren">
               <div class="apm-team-giant" aria-hidden="true">01</div>
-              <img class="apm-team-photo" src="founder1.jpg" alt="Portrait of Keventhiran Devandren, APM Founder" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('apm-team-no-photo')">
+              <img class="apm-team-photo" hidden alt="Portrait of Keventhiran Devandren, APM Founder" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('apm-team-no-photo')">
               <div class="apm-team-portrait-fallback" aria-hidden="true">K</div>
               <span class="apm-team-top-label">01 / THE FOUNDER</span>
               <div class="apm-team-person-caption">
@@ -4368,9 +4389,9 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
                 <button class="apm-team-edit-button" data-apm-team-edit="founder" type="button" hidden>Edit Profile</button>
               </div>
             </article>
-            <article class="apm-team-person apm-team-cofounder" aria-label="APM Co-Founder Taarisini Selvakumar">
+            <article class="apm-team-person apm-team-cofounder apm-team-no-photo" aria-label="APM Co-Founder Taarisini Selvakumar">
               <div class="apm-team-giant" aria-hidden="true">02</div>
-              <img class="apm-team-photo" src="founder2.jpg" alt="Portrait of Taarisini Selvakumar, APM Co-Founder" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('apm-team-no-photo')">
+              <img class="apm-team-photo" hidden alt="Portrait of Taarisini Selvakumar, APM Co-Founder" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('apm-team-no-photo')">
               <div class="apm-team-portrait-fallback" aria-hidden="true">T</div>
               <span class="apm-team-top-label">02 / THE CO-FOUNDER</span>
               <div class="apm-team-person-caption">
@@ -5885,13 +5906,13 @@ window.apmRequestAccountDeletion=function(){
     const apmFoundingTeam = [
       { id:'founder',name:'Keventhiran Devandren',role:'Founder · Lead Developer & System Architect',
         degree:'Bachelor of Computer Science (Hons.), AIMST University',
-        photo:'founder1.jpg',
+        photo:'',
         bio:'Turning a student idea into an operational AIMST-focused marketplace through full-stack development, database design, seller verification, interface planning and security review.',
         skills:['Full-Stack Development','System Architecture','Firebase','Database Design'],
         responsibilities:['APM product direction and development','Marketplace architecture, database and application maintenance','Seller-verification workflow and security testing','Planning future platform improvements'] },
       { id:'cofounder',name:'Taarisini Selvakumar',role:'Co-Founder · Project Partner',
         degree:'Bachelor of Computer Science (Hons.), AIMST University',
-        photo:'founder2.jpg',
+        photo:'',
         bio:'Supporting APM through interface ideas, student perspective, project collaboration and efforts to build an accessible community-focused campus platform.',
         skills:['Project Collaboration','User Experience','Student Community'],
         responsibilities:['Contribute to APM planning and interface ideas','Represent student needs and user feedback','Support project presentation and outreach'] }
@@ -5950,7 +5971,28 @@ window.apmRequestAccountDeletion=function(){
         if(role)role.textContent=p.role||'';
         if(degree)degree.textContent=p.degree||'';
         if(bio)bio.textContent=p.bio||'';
-        if(photo && p.photo && (/^https:\/\//i.test(p.photo)||/^(founder1|founder2)\.jpg$/i.test(p.photo)))photo.src=p.photo;
+        const validPhoto=typeof p.photo==='string' && /^https:\/\//i.test(p.photo);
+        if(photo){
+          if(validPhoto){
+            if(photo.getAttribute('src')!==p.photo) photo.src=p.photo;
+            photo.style.display='block';
+            photo.hidden=false;
+            panel.classList.remove('apm-team-no-photo');
+          }else{
+            photo.removeAttribute('src');
+            photo.style.display='none';
+            photo.hidden=true;
+            panel.classList.add('apm-team-no-photo');
+          }
+        }
+        if(p.id==='founder'){
+          const dealsPhoto=document.querySelector('#viewDeals .apm-deals-founder');
+          if(dealsPhoto){
+            const fallback=dealsPhoto.nextElementSibling;
+            if(validPhoto){dealsPhoto.src=p.photo;dealsPhoto.style.display='block';if(fallback)fallback.style.display='none';}
+            else{dealsPhoto.removeAttribute('src');dealsPhoto.style.display='none';if(fallback)fallback.style.display='grid';}
+          }
+        }
       }
     }
     function apmTeamWatchFounders(){
@@ -5961,7 +6003,10 @@ window.apmRequestAccountDeletion=function(){
           if(!p)return;
           const data=record.data();
           for(const key of ['name','role','degree','photo','bio','linkedin','whatsapp','instagram']){
-            if(typeof data[key]==='string')p[key]=data[key];
+            if(typeof data[key]==='string'){
+              if(key==='photo') p.photo = /^https:\/\//i.test(data.photo) ? data.photo : '';
+              else p[key]=data[key];
+            }
           }
           for(const key of ['skills','responsibilities']){
             if(Array.isArray(data[key]))p[key]=data[key];
@@ -5972,6 +6017,7 @@ window.apmRequestAccountDeletion=function(){
           && !document.getElementById('apmTeamDetailOverlay').hidden){window.apmOpenTeamProfile(apmTeamCurrentProfileId);}
       },err=>console.warn('APM founder profile read unavailable:',err.code||err.message));
     }
+    apmTeamUpdateFounderCards();
     apmTeamWatchFounders();
     let apmTeamFuture = [];
     let apmTeamSubscription = null;
@@ -6014,7 +6060,7 @@ window.apmRequestAccountDeletion=function(){
       const overlay=apmTeamElement('apmTeamDetailOverlay');
       apmTeamElement('apmTeamDetailName').textContent=p.name||'APM Team';
       apmTeamElement('apmTeamDetailRole').textContent=p.role||'';
-      const safePortrait=(p.photo && (/^https:\/\//i.test(p.photo)||/^(founder1|founder2)\.jpg$/i.test(p.photo)))
+      const safePortrait=(p.photo && (/^https:\/\//i.test(p.photo)))
         ?'<img src="'+apmEsc(p.photo)+'" alt="'+apmEsc(p.name||'Team member')+'" onerror="this.style.display=\'none\'">' : '';
       const skills=Array.isArray(p.skills)?p.skills:[];
       const responsibilities=Array.isArray(p.responsibilities)?p.responsibilities:[];
