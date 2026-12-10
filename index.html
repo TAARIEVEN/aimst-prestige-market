@@ -5854,9 +5854,20 @@ window.apmRequestAccountDeletion=function(){
       }
       return '';
     }
+    // CLUBS AND EVENTS ONLY: allow Malaysian WhatsApp numbers or a complete HTTPS URL.
+    // Other APM phone-number validation remains unchanged.
+    function apmCommunityHttpsLink(raw) {
+      const value = String(raw ?? '').trim();
+      if (!/^https:\/\//i.test(value) || value.length > 180 || /[\s\u0000-\u001f\u007f]/.test(value)) return '';
+      try {
+        const url = new URL(value);
+        if (url.protocol !== 'https:' || !url.hostname.includes('.') || url.username || url.password) return '';
+        return url.href;
+      } catch (_) { return ''; }
+    }
     function apmValidWhatsAppContact(value, allowGroupLink = false) {
       if (apmValidPhone60(value)) return true;
-      return allowGroupLink && !!apmCommunityWhatsAppHref(value);
+      return allowGroupLink && !!(apmCommunityWhatsAppHref(value) || apmCommunityHttpsLink(value));
     }
     function apmSafeContactUrl(raw, message = '') {
       const value = String(raw ?? '').trim();
@@ -7641,7 +7652,7 @@ Check Firestore Rules and your Founder account permissions.`);
       const desc = sanitizeInput(document.getElementById('clubDesc').value);
       const fileInput = document.getElementById('clubLogoFile');
       if (!apmValidWhatsAppContact(contact, true)) {
-        alert(apmPhoneFormatHelp + ' A valid WhatsApp group invite link is also accepted for clubs.');
+        alert(apmPhoneFormatHelp + ' Clubs also accept a complete https:// link (for example https://forms.gle/...).');
         document.getElementById('clubContact').focus();
         return;
       }
@@ -7814,7 +7825,7 @@ Check Firestore Rules and your Founder account permissions.`);
       const err=document.getElementById('apmEventError');err.classList.add('hidden');
       if(!eventName || !date || !venue || !contact || !details || Date.parse(date)<Date.now()-60000){err.textContent='Enter all details and choose a future event date.';err.classList.remove('hidden');return;}
       if(!apmValidWhatsAppContact(contact,true)){
-        err.textContent=apmPhoneFormatHelp + ' A valid WhatsApp group invite link is also accepted for events.';
+        err.textContent=apmPhoneFormatHelp + ' Events also accept a complete https:// link (for example https://forms.gle/...).';
         err.classList.remove('hidden');
         document.getElementById('apmEventContact').focus();
         return;
@@ -7842,7 +7853,8 @@ Check Firestore Rules and your Founder account permissions.`);
       finally{btn.disabled=false;}
     };
     function apmLinkFor(contact){
-      return apmCommunityWhatsAppHref(contact);
+      // Only called by Club and Event cards; render any permitted HTTPS contact link.
+      return apmCommunityWhatsAppHref(contact) || apmCommunityHttpsLink(contact);
     }
     function apmFormatDate(date){try{return new Date(date).toLocaleString('en-MY',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});}catch{return 'Date unavailable';}}
     // Public event stream never needs private/pending event documents.
