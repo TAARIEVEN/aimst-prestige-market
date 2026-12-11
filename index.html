@@ -5390,7 +5390,7 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
         apmAdCurrent={image,active:true};
         apmAdPreview.src=image;apmAdPreview.hidden=false;
         apmAdStatus.textContent='Advertisement published. It will appear after the intro video on the next page visit.';
-      }catch(err){apmAdStatus.textContent='Publish failed: '+(err.code||err.message);}
+      }catch(err){ console.error('APM advertisement publish error:',err); apmAdStatus.textContent = err.code === 'permission-denied' ? 'Publish blocked by Firestore rules. In Firestore Database → Rules, ensure the apm_public_advertisements/current rule is published and your signed-in account has founder and admin custom claims. No Storage upgrade is needed.' : 'Publish failed: '+(err.code||err.message); }
       finally{apmAdSetBusy(false);}
     });
     apmAdRemoveButton.addEventListener('click',async()=>{
