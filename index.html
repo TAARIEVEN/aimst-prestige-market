@@ -3910,8 +3910,8 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
 #apmAdvertPopup,#apmAdvertManager{position:fixed;inset:0;z-index:99990;background:rgba(10,15,24,.85);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
 #apmAdvertPopup[hidden],#apmAdvertManager[hidden]{display:none!important}
 .apm-ad-wrap{position:relative;width:min(96vw,760px);max-height:96dvh;display:flex;flex-direction:column;align-items:center;gap:9px}
-.apm-ad-close{align-self:flex-end;background:#fff;color:#111827;border-radius:100px;border:0;padding:8px 15px;font:800 14px system-ui;cursor:pointer;min-height:40px}
-#apmAdvertImage{display:block;max-width:100%;max-height:calc(96dvh - 120px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 12px 35px #0008;background:#fff}
+.apm-ad-close{align-self:flex-end;background:#fff;color:#111827;border-radius:50%;border:0;width:40px;height:40px;padding:0;font:800 22px system-ui;cursor:pointer;display:grid;place-items:center}
+#apmAdvertImage{display:block;max-width:100%;max-height:calc(96dvh - 70px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 12px 35px #0008;background:#fff}
 .apm-ad-footnote{color:#fff;font:600 12px system-ui;text-align:center}
 .apm-ad-admin{background:#fff;color:#17202d;border-radius:18px;padding:20px;width:min(95vw,550px);max-height:94dvh;overflow:auto;box-shadow:0 18px 55px #0006;font:14px system-ui}
 .apm-ad-admin h3{font-size:20px;font-weight:850;margin:0 0 8px}
@@ -4054,9 +4054,9 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
   <!-- APM advertising: displayed once after the existing launch video, only when an active advert exists. -->
   <div id="apmAdvertPopup" hidden role="dialog" aria-modal="true" aria-label="APM advertisement">
     <div class="apm-ad-wrap">
-      <button type="button" class="apm-ad-close" id="apmAdvertClose">✕ Close advertisement</button>
+      <button type="button" class="apm-ad-close" id="apmAdvertClose">✕</button>
       <img id="apmAdvertImage" alt="Current APM advertisement" />
-      <div class="apm-ad-footnote">Advertisement · Tap image to view full size</div>
+      
     </div>
   </div>
   <div id="apmAdvertManager" hidden role="dialog" aria-modal="true" aria-label="Manage APM advertisement">
@@ -5300,20 +5300,6 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
     }).finally(() => { apmAdFirstReadDone=true; apmMaybeShowAdvert(); });
     document.getElementById('apmAdvertClose').addEventListener('click',()=>{
       apmAdPopup.hidden = true; apmAdImage.removeAttribute('src');
-    });
-    apmAdImage.addEventListener('click',()=>{
-      if (apmAdCurrent?.image) {
-        const w = window.open('', '_blank');
-        if (w) { // user-initiated popup; no injected HTML from Firestore
-          w.document.title = 'APM Advertisement';
-          const img = w.document.createElement('img');
-          img.src = apmAdCurrent.image;
-          img.alt = 'APM advertisement full resolution';
-          img.style.cssText='display:block;max-width:100%;height:auto;margin:auto';
-          w.document.body.style.cssText='margin:12px;background:#111';
-          w.document.body.appendChild(img);
-        }
-      }
     });
     async function apmAdAuthenticatedFounder() {
       const u=auth.currentUser;
