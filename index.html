@@ -4193,12 +4193,11 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
 
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
           <button onclick="setCategory('all', this)" data-active="true" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">🛍️</span><span class="text-[10px] font-bold text-slate-800">All Items</span></button>
-          <button onclick="setCategory('academic', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">📚</span><span class="text-[10px] font-bold text-slate-800">Study Materials</span></button>
-          <button onclick="setCategory('rentals', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">📅</span><span class="text-[10px] font-bold text-slate-800">Rentals</span></button>
+          <button onclick="setCategory('academic', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">📚</span><span class="text-[10px] font-bold text-slate-800">Academic</span></button>
+          <button onclick="setCategory('rentals', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">🏡</span><span class="text-[10px] font-bold text-slate-800">Rentals</span></button>
           <button onclick="setCategory('tech', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">💻</span><span class="text-[10px] font-bold text-slate-800">Tech & Gadgets</span></button>
           <button onclick="setCategory('hostel', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">🛏️</span><span class="text-[10px] font-bold text-slate-800">Hostel Gear</span></button>
-          <button type="button" onclick="openAPMBusinessShops()" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group" aria-label="Open APM Business Shops"><span class="apm-cute-3d-icon" aria-hidden="true">🏬</span><span class="text-[10px] font-bold text-slate-800">Business Shops</span></button>
-          <button type="button" onclick="openAPMGuide()" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group" aria-label="Open APM Guide"><span class="apm-cute-3d-icon" aria-hidden="true">📖</span><span class="text-[10px] font-bold text-slate-800">APM Guide</span></button>
+          <button onclick="setCategory('services', this)" data-active="false" class="category-btn grab-card p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition-all group"><span class="apm-cute-3d-icon" aria-hidden="true">🛠️</span><span class="text-[10px] font-bold text-slate-800">Services</span></button>
         </div>
 
         <div id="courseFilterSection" class="bg-white p-3.5 rounded-2xl border-2 border-emerald-500/40 mb-4 shadow-lg hidden transition-all">
@@ -4212,77 +4211,6 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
           <div id="coursePillsContainer" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1"></div>
         </div>
       </div>
-
-      <!-- Business Shops public entry: intentionally no unpublished data exposed. -->
-      <section id="apmBusinessShopsPanel" class="hidden mb-7 rounded-3xl border border-emerald-200 bg-white shadow-lg overflow-hidden" aria-label="APM Business Shops" tabindex="-1">
-        <div class="p-4 sm:p-6 bg-gradient-to-r from-emerald-900 to-emerald-600 text-white">
-          <div class="flex justify-between items-start gap-3">
-            <div><p class="text-[10px] font-black uppercase tracking-widest text-emerald-100">APM · Student Entrepreneurship</p><h2 class="text-xl sm:text-2xl font-black mt-1">🏬 Business Shops</h2><p class="mt-2 text-sm text-emerald-50">Explore businesses created by AIMST students, from printing to perfumes and repairs.</p></div>
-            <button type="button" onclick="closeAPMBusinessShops()" class="rounded-xl bg-white/20 hover:bg-white/30 p-2" aria-label="Close Business Shops">✕</button>
-          </div>
-        </div>
-        <div class="p-4 sm:p-6 space-y-4">
-          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center">
-            <div class="text-3xl" aria-hidden="true">🏬</div>
-            <h3 class="font-black text-slate-900 mt-2">No active shops to browse yet</h3>
-            <p class="mt-1 text-sm text-slate-600">Founder-approved shops will appear here after the Business Shops system launches.</p>
-          </div>
-          <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5">
-            <h3 class="font-black text-emerald-950 text-base">Ready to launch your own APM Business Storefront?</h3>
-            <p class="mt-2 text-sm text-slate-700 leading-relaxed">Bring your student business closer to the AIMST community. Register with APM for free and complete seller verification to apply when Business Storefront applications open.</p>
-            <p class="mt-2 text-xs text-emerald-900 font-semibold">APM takes no commission on your sales. Image-publishing service fees are agreed directly with the Founder before activation.</p>
-            <details class="group mt-3 rounded-xl border border-emerald-200 bg-white overflow-hidden">
-              <summary class="cursor-pointer list-none flex items-center justify-between gap-2 p-3 text-sm font-black text-emerald-900 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700" aria-label="Show advantages of opening an APM Business Storefront">
-                <span><i class="fa-solid fa-circle-info mr-1" aria-hidden="true"></i> Why open an APM Business Storefront?</span>
-                <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180" aria-hidden="true"></i>
-              </summary>
-              <div class="px-4 pb-4 pt-1 border-t border-emerald-100">
-                <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 leading-relaxed">
-                  <li><b>Reach the AIMST community:</b> make your business easier for students and staff to discover.</li>
-                  <li><b>Founder-reviewed storefront:</b> display your business as APM-approved after verification (not a guarantee of product quality).</li>
-                  <li><b>Your own shop link:</b> share your business page through WhatsApp, Instagram or a QR code.</li>
-                  <li><b>Direct customer enquiries:</b> let buyers contact you on WhatsApp; APM takes no sales commission.</li>
-                  <li><b>Shop insights:</b> see shop views and contact-button clicks, not claimed completed sales.</li>
-                  <li><b>Manage your offers:</b> update variation prices and set discounts after your storefront is approved.</li>
-                  <li><b>Know when to renew:</b> view your storefront's remaining approved days and request renewal.</li>
-                  <li><b>Controlled image changes:</b> replace images during the authorized review stage; after publication, ask the Founder before changing images.</li>
-                </ul>
-                <p class="mt-3 text-xs text-slate-500">These storefront tools are planned for the secure Business Shops launch and are not available in this preview. Approval is required before a storefront becomes public.</p>
-              </div>
-            </details>
-            <button type="button" onclick="openAPMBusinessEntry()" class="w-full mt-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black py-3 text-sm"><i class="fa-solid fa-user-plus mr-1" aria-hidden="true"></i> Register Free / Seller Access</button>
-          </div>
-          <p class="text-xs text-slate-500 text-center">Business Storefront applications and image uploads are not enabled in this preview. Verified sellers can apply after the secure system launches.</p>
-        </div>
-      </section>
-
-      <!-- Public quick reference: matches the actual current navigation. -->
-      <section id="apmGuidePanel" class="hidden mb-7 rounded-3xl border border-emerald-200 bg-white shadow-lg overflow-hidden" aria-label="APM Guide" tabindex="-1">
-        <div class="bg-gradient-to-r from-slate-900 to-emerald-800 text-white p-4 sm:p-6 flex justify-between items-start gap-3">
-          <div><p class="text-emerald-100 uppercase text-[10px] font-bold tracking-wider">Easy-to-follow help</p><h2 class="font-black text-2xl mt-1">📖 APM Guide</h2><p class="text-sm mt-2 text-slate-100">What each button does, what belongs in each category, and how to use APM.</p></div>
-          <button type="button" onclick="closeAPMGuide()" class="rounded-xl bg-white/20 p-2 hover:bg-white/30" aria-label="Close APM Guide">✕</button>
-        </div>
-        <div class="p-4 sm:p-6 space-y-5 text-sm">
-          <div><h3 class="font-black text-emerald-900 mb-2">Browse by category</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="apmGuideCategories">
-            <div class="rounded-xl border p-3"><b>🛍️ All Items</b><p class="text-slate-600 mt-1">Browse all public student product listings, across every category.</p></div>
-            <div class="rounded-xl border p-3"><b>📚 Study Materials</b><p class="text-slate-600 mt-1">Find textbooks, revision notes and study resources that sellers have permission to share.</p></div>
-            <div class="rounded-xl border p-3"><b>📅 Rentals</b><p class="text-slate-600 mt-1">Borrow listed items for an agreed period, such as calculators, blazers or laptops. Confirm terms with the owner.</p></div>
-            <div class="rounded-xl border p-3"><b>💻 Tech &amp; Gadgets</b><p class="text-slate-600 mt-1">Find devices, electronics and their accessories.</p></div>
-            <div class="rounded-xl border p-3"><b>🛏️ Hostel Gear</b><p class="text-slate-600 mt-1">Shop for hostel essentials such as organisers, baskets, stationery and small appliances.</p></div>
-            <div class="rounded-xl border p-3"><b>🏬 Business Shops</b><p class="text-slate-600 mt-1">View approved student businesses. Eligible verified sellers will be able to apply when shop applications launch.</p></div>
-          </div></div>
-          <div><h3 class="font-black text-emerald-900 mb-2">Bottom menu</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div class="rounded-xl border p-3"><b>🏠 Home</b><p class="text-slate-600 mt-1">Return to the marketplace and browse public listings.</p></div>
-            <div class="rounded-xl border p-3"><b>💗 Favourite</b><p class="text-slate-600 mt-1">Open items you saved for later.</p></div>
-            <div class="rounded-xl border p-3"><b>📦 My Listings</b><p class="text-slate-600 mt-1">Manage your own listings. Posting requires seller verification.</p></div>
-            <div class="rounded-xl border p-3"><b>ℹ️ About APM</b><p class="text-slate-600 mt-1">Learn about the marketplace, its founders and its purpose.</p></div>
-            <div class="rounded-xl border p-3"><b>⚙️ Settings</b><p class="text-slate-600 mt-1">Access available account and app preferences.</p></div>
-            <div class="rounded-xl border p-3"><b>➕ Post Listing</b><p class="text-slate-600 mt-1">Create a listing after your seller account is approved. Free sellers have a five-listing limit.</p></div>
-          </div></div>
-          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2"><h3 class="font-black text-emerald-900">How to buy or sell safely</h3><p>Browsing does not require an account. To sell, register and complete Founder verification before posting. Describe items honestly, use real photos, avoid prohibited goods and choose public campus areas for handovers.</p><p>Confirm condition, prices and handover arrangements directly with the seller. APM does not guarantee third-party transactions.</p></div>
-          <p class="text-xs text-slate-500">Business Shop application, discount editing, approvals and seller analytics are planned features; they are not active in this preview.</p>
-        </div>
-      </section>
 
       <!-- SPONSORED ADS ELECTRIC-GATE CONTINUOUS SLIDER -->
       <div id="apmPremiumOfferBanner" class="apm-ceremony-offer"><div><span class="apm-gold-kicker"><i class="fa-solid fa-sparkles"></i> APM PREMIUM MEMBERSHIP</span><h3>Premium Seller · <strong>RM5.00</strong> / 30 days</h3><p>One-time 24-hour free trial for verified sellers · Standard monthly price RM5.</p></div><button type="button" onclick="window.openAPMOffers()">Explore Benefits <i class="fa-solid fa-arrow-right"></i></button></div>
@@ -8574,45 +8502,6 @@ Check Firestore Rules and your Founder account permissions.`);
       const href=apmSafeContactUrl(item.contact || '',`Hi ${item.seller || 'Seller'}, I am interested in your listing: ${item.title || 'Item'}`);
       window.handleChatClick?.(item.id,href);
     });
-</script>
-<script id="apm-business-shops-entry">
-  window.openAPMBusinessShops = function() {
-    const panel = document.getElementById('apmBusinessShopsPanel');
-    if (!panel) return;
-    panel.classList.remove('hidden');
-    panel.scrollIntoView({behavior:'smooth',block:'start'});
-    panel.focus({preventScroll:true});
-  };
-  window.closeAPMBusinessShops = function() {
-    const panel = document.getElementById('apmBusinessShopsPanel');
-    if (panel) panel.classList.add('hidden');
-  };
-  window.openAPMGuide = function() {
-    const panel = document.getElementById('apmGuidePanel');
-    if (!panel) return;
-    panel.classList.remove('hidden');
-    panel.scrollIntoView({behavior:'smooth', block:'start'});
-    panel.focus({preventScroll:true});
-  };
-  window.closeAPMGuide = function() {
-    document.getElementById('apmGuidePanel')?.classList.add('hidden');
-  };
-  window.openAPMBusinessEntry = function() {
-    // Registration must use the existing application flow; no shop payment or
-    // image upload is enabled by this guide-only update.
-    if (typeof window.openAuthModal === 'function') window.openAuthModal();
-    else alert('Please register or sign in using the APM Login button.');
-  };
-  window.apmRequestBusinessShop = function() {
-    // The existing Founder contact mechanism is used for enquiries only.
-    // The verified-seller gate and shop approval must be enforced on the backend
-    // before uploads, payments and shop creation can be enabled.
-    if (typeof window.openAPMFounderHelp === 'function') {
-      window.openAPMFounderHelp();
-    } else {
-      alert('Please contact the APM Founder about a Business Shop application.');
-    }
-  };
 </script>
 <!-- APM Stage 4: public-shell PWA update management (local test only). -->
 <script id="apmStage4PwaRegistration">
