@@ -3905,6 +3905,24 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
 #viewAbout .apm-team-person .apm-team-top-label{background:#150e20b5!important;color:#fff!important}
 @media(max-width:640px){#viewAbout .apm-team-person{min-height:500px!important}#viewAbout .apm-team-person .apm-team-photo{height:76%!important}#viewAbout .apm-team-person .apm-team-portrait-fallback{height:140px!important;width:140px!important;top:72px!important}#viewAbout .apm-team-person .apm-team-person-caption h3{font-size:29px!important}}
 </style>
+<style id="apmAdvertisementStyles">
+/* APM public advertisement: separate from existing marketplace modals. */
+#apmAdvertPopup,#apmAdvertManager{position:fixed;inset:0;z-index:99990;background:rgba(10,15,24,.85);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+#apmAdvertPopup[hidden],#apmAdvertManager[hidden]{display:none!important}
+.apm-ad-wrap{position:relative;width:min(96vw,760px);max-height:96dvh;display:flex;flex-direction:column;align-items:center;gap:9px}
+.apm-ad-close{align-self:flex-end;background:#fff;color:#111827;border-radius:100px;border:0;padding:8px 15px;font:800 14px system-ui;cursor:pointer;min-height:40px}
+#apmAdvertImage{display:block;max-width:100%;max-height:calc(96dvh - 120px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 12px 35px #0008;background:#fff}
+.apm-ad-footnote{color:#fff;font:600 12px system-ui;text-align:center}
+.apm-ad-admin{background:#fff;color:#17202d;border-radius:18px;padding:20px;width:min(95vw,550px);max-height:94dvh;overflow:auto;box-shadow:0 18px 55px #0006;font:14px system-ui}
+.apm-ad-admin h3{font-size:20px;font-weight:850;margin:0 0 8px}
+.apm-ad-admin p{margin:5px 0 12px;line-height:1.5}
+.apm-ad-admin input[type=file]{display:block;width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin:10px 0}
+#apmAdvertPreview{max-width:100%;max-height:45dvh;object-fit:contain;display:block;margin:10px auto;background:#f8fafc}
+.apm-ad-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.apm-ad-actions button{border-radius:11px;padding:12px 15px;font-weight:800;cursor:pointer;border:1px solid #cbd5e1}
+#apmAdvertSave{background:#047857;color:#fff}#apmAdvertRemove{background:#fff1f2;color:#be123c}
+#apmAdvertStatus{font:600 13px system-ui;color:#334155;margin-top:10px;white-space:pre-wrap}
+</style>
 </head>
 
 
@@ -4031,6 +4049,32 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
       start();
     })();
   </script>
+
+
+  <!-- APM advertising: displayed once after the existing launch video, only when an active advert exists. -->
+  <div id="apmAdvertPopup" hidden role="dialog" aria-modal="true" aria-label="APM advertisement">
+    <div class="apm-ad-wrap">
+      <button type="button" class="apm-ad-close" id="apmAdvertClose">✕ Close advertisement</button>
+      <img id="apmAdvertImage" alt="Current APM advertisement" />
+      <div class="apm-ad-footnote">Advertisement · Tap image to view full size</div>
+    </div>
+  </div>
+  <div id="apmAdvertManager" hidden role="dialog" aria-modal="true" aria-label="Manage APM advertisement">
+    <div class="apm-ad-admin">
+      <h3>Manage APM Advertisement</h3>
+      <p>Upload an A4 poster or image from your device. Only a verified Founder can publish or remove it. The advert appears after the opening video; without an advert, no popup appears.</p>
+      <label for="apmAdvertFile"><strong>Choose an advertisement image (JPG, PNG, WebP)</strong></label>
+      <input type="file" id="apmAdvertFile" accept="image/jpeg,image/png,image/webp" />
+      <img id="apmAdvertPreview" alt="Advertisement preview" hidden />
+      <p style="font-size:12px;color:#64748b">A4 portrait ratio is preserved. Pictures are optimized for Firestore's free-plan document size limit; fine print in very large posters may lose some sharpness.</p>
+      <div class="apm-ad-actions">
+        <button type="button" id="apmAdvertSave">Publish / Replace</button>
+        <button type="button" id="apmAdvertRemove">Remove advertisement</button>
+        <button type="button" id="apmAdvertCancel">Close</button>
+      </div>
+      <div id="apmAdvertStatus" aria-live="polite"></div>
+    </div>
+  </div>
 
   <!-- WELCOME POPUP MODAL -->
   <div id="welcomeModal" style="display:none" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4 transition-all duration-300">
@@ -4945,6 +4989,7 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
   <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="verified" onclick="apmOpenFounderPanel('verified')"><i class="fa-solid fa-user-check"></i><span>All Verified Users &amp; Sellers</span><b class="apm-founder-notif" id="apmFounderBadgeVerified" aria-label="Verified seller total">0</b></button>
   <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="quota" onclick="apmOpenFounderPanel('quota')"><i class="fa-solid fa-database"></i><span>Firestore Usage &amp; Limits</span><b class="apm-founder-notif apm-quota-indicator" id="apmFounderBadgeQuota" aria-label="Usage not available on website">—</b></button>
 </nav>
+<div style="margin:10px 0"><button type="button" onclick="window.apmOpenAdvertManager?.()" style="background:#064e3b;color:white;padding:11px 16px;border-radius:12px;font-weight:850;width:100%;border:0;cursor:pointer"><i class="fa-solid fa-rectangle-ad"></i> Upload / Change Advertisement</button></div>
 <p id="apmFounderCountHelp" class="apm-founder-count-help">Red counts indicate pending reviews; grey counts are record totals. A dash means unavailable here. New requests add a red indicator.</p>
 
       <div class="space-y-6 max-h-[70vh] overflow-y-auto pr-2">
@@ -5220,6 +5265,147 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
     const auth = getAuth(app);
 
     window.db = db; window.auth = auth;
+
+    // ONE public advertisement stored as a bounded, compressed image in Firestore.
+    // Use the existing verified Firebase Auth claims, never a client-only role flag.
+    const apmAdRef = doc(db, 'apm_public_advertisements', 'current');
+    let apmAdFirstReadDone = false;
+    let apmAdSplashFinished = !document.body.classList.contains('apm-splash-active');
+    let apmAdShownForVisit = false;
+    let apmAdCurrent = null;
+    const apmAdPopup = document.getElementById('apmAdvertPopup');
+    const apmAdImage = document.getElementById('apmAdvertImage');
+    const apmAdManager = document.getElementById('apmAdvertManager');
+    const apmAdFile = document.getElementById('apmAdvertFile');
+    const apmAdPreview = document.getElementById('apmAdvertPreview');
+    const apmAdStatus = document.getElementById('apmAdvertStatus');
+    let apmAdPreviewUrl = '';
+    let apmAdBusy = false;
+    function apmMaybeShowAdvert() {
+      if (!apmAdFirstReadDone || !apmAdSplashFinished || apmAdShownForVisit) return;
+      apmAdShownForVisit = true; // once per page load, even when no ad exists
+      if (!apmAdCurrent?.active || !apmAdCurrent.image?.startsWith('data:image/jpeg;base64,')) return;
+      // A valid public advert is the ONLY reason this popup is displayed.
+      apmAdImage.src = apmAdCurrent.image;
+      apmAdPopup.hidden = false;
+    }
+    window.addEventListener('apm:splash-finished', () => { apmAdSplashFinished=true; apmMaybeShowAdvert(); });
+    // If the splash ended before this module downloaded, don't miss the transition.
+    if (!document.body.classList.contains('apm-splash-active')) apmAdSplashFinished=true;
+    getDocFromServer(apmAdRef).then(snap => {
+      apmAdCurrent = snap.exists() ? snap.data() : null;
+    }).catch(err => {
+      console.warn('APM advertisement unavailable:', err.code || err.message);
+      apmAdCurrent = null; // fail open for normal browsing (no advert)
+    }).finally(() => { apmAdFirstReadDone=true; apmMaybeShowAdvert(); });
+    document.getElementById('apmAdvertClose').addEventListener('click',()=>{
+      apmAdPopup.hidden = true; apmAdImage.removeAttribute('src');
+    });
+    apmAdImage.addEventListener('click',()=>{
+      if (apmAdCurrent?.image) {
+        const w = window.open('', '_blank');
+        if (w) { // user-initiated popup; no injected HTML from Firestore
+          w.document.title = 'APM Advertisement';
+          const img = w.document.createElement('img');
+          img.src = apmAdCurrent.image;
+          img.alt = 'APM advertisement full resolution';
+          img.style.cssText='display:block;max-width:100%;height:auto;margin:auto';
+          w.document.body.style.cssText='margin:12px;background:#111';
+          w.document.body.appendChild(img);
+        }
+      }
+    });
+    async function apmAdAuthenticatedFounder() {
+      const u=auth.currentUser;
+      if (!u) return false;
+      try {
+        const r=await u.getIdTokenResult(true);
+        return r.claims.founder===true && r.claims.admin===true;
+      } catch(_) { return false; }
+    }
+    window.apmOpenAdvertManager=async function() {
+      // UI checks are only convenience; Firestore rules are the actual security boundary.
+      if (!(await apmAdAuthenticatedFounder())) { alert('Founder account required.'); return; }
+      apmAdManager.hidden=false;
+      apmAdStatus.textContent='';
+      apmAdFile.value='';
+      apmAdPreview.hidden=true;
+      if (apmAdCurrent?.image) {apmAdPreview.src=apmAdCurrent.image;apmAdPreview.hidden=false;}
+      try {
+        const snap=await getDocFromServer(apmAdRef);
+        apmAdCurrent=snap.exists()?snap.data():null;
+        if(apmAdCurrent?.image){apmAdPreview.src=apmAdCurrent.image;apmAdPreview.hidden=false;}
+        else {apmAdPreview.removeAttribute('src');apmAdPreview.hidden=true;}
+      }catch(err){apmAdStatus.textContent='Could not refresh advert: '+(err.code||err.message);}
+    };
+    document.getElementById('apmAdvertCancel').addEventListener('click',()=>{if(!apmAdBusy) apmAdManager.hidden=true;});
+    apmAdFile.addEventListener('change',()=>{
+      if(apmAdPreviewUrl)URL.revokeObjectURL(apmAdPreviewUrl);
+      const file=apmAdFile.files?.[0];
+      if(!file){apmAdPreview.hidden=true;return;}
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type)){apmAdStatus.textContent='Please choose JPG, PNG or WebP.';apmAdFile.value='';return;}
+      apmAdPreviewUrl=URL.createObjectURL(file);
+      apmAdPreview.src=apmAdPreviewUrl;
+      apmAdPreview.hidden=false;
+      apmAdStatus.textContent='Image selected. Click Publish / Replace to update the advert.';
+    });
+    // A4 ratio preserved with high resolution first, reducing only when the 780k string cap requires it.
+    async function apmPrepareAdvert(file) {
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Use JPG, PNG or WebP.');
+      if(file.size>20*1024*1024)throw new Error('Please choose an image under 20 MB.');
+      const objectUrl=URL.createObjectURL(file);
+      try {
+        const img=new Image();
+        await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Could not read image. Try JPG.'));img.src=objectUrl;});
+        for(const edge of [1900,1700,1500,1300,1100,900]){
+          const scale=Math.min(1,edge/Math.max(img.naturalWidth,img.naturalHeight));
+          const canvas=document.createElement('canvas');
+          canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+          canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+          const ctx=canvas.getContext('2d',{alpha:false});
+          if(!ctx)throw new Error('Image processing is not supported on this device.');
+          ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(img,0,0,canvas.width,canvas.height);
+          for(const quality of [.88,.78,.68,.55]){
+            const result=canvas.toDataURL('image/jpeg',quality);
+            if(result.length<=760000)return result;
+          }
+        }
+        throw new Error('This poster is too complex for the Firestore free-plan image limit. Try a simpler JPG.');
+      }finally {URL.revokeObjectURL(objectUrl);}
+    }
+    const apmAdSaveButton=document.getElementById('apmAdvertSave');
+    const apmAdRemoveButton=document.getElementById('apmAdvertRemove');
+    function apmAdSetBusy(b){apmAdBusy=b;apmAdSaveButton.disabled=b;apmAdRemoveButton.disabled=b;}
+    apmAdSaveButton.addEventListener('click',async()=>{
+      if(apmAdBusy)return;
+      const file=apmAdFile.files?.[0];
+      if(!file){apmAdStatus.textContent='Choose a poster image first.';return;}
+      apmAdSetBusy(true);apmAdStatus.textContent='Preparing poster…';
+      try{
+        if(!(await apmAdAuthenticatedFounder()))throw new Error('Founder authorization failed.');
+        const image=await apmPrepareAdvert(file);
+        apmAdStatus.textContent='Publishing advertisement…';
+        await setDoc(apmAdRef,{image,active:true,updatedAt:serverTimestamp()});
+        apmAdCurrent={image,active:true};
+        apmAdPreview.src=image;apmAdPreview.hidden=false;
+        apmAdStatus.textContent='Advertisement published. It will appear after the intro video on the next page visit.';
+      }catch(err){apmAdStatus.textContent='Publish failed: '+(err.code||err.message);}
+      finally{apmAdSetBusy(false);}
+    });
+    apmAdRemoveButton.addEventListener('click',async()=>{
+      if(apmAdBusy)return;
+      if(!confirm('Remove the current APM advertisement? No popup will be shown to new visitors.'))return;
+      apmAdSetBusy(true);apmAdStatus.textContent='Removing advertisement…';
+      try{
+        if(!(await apmAdAuthenticatedFounder()))throw new Error('Founder authorization failed.');
+        await deleteDoc(apmAdRef);
+        apmAdCurrent=null;apmAdFile.value='';apmAdPreview.hidden=true;apmAdPreview.removeAttribute('src');
+        apmAdStatus.textContent='Advertisement removed. Visitors will not see an advertisement popup.';
+      }catch(err){apmAdStatus.textContent='Remove failed: '+(err.code||err.message);}
+      finally{apmAdSetBusy(false);}
+    });
+
 
     const AIMST_COURSES = [
       { id: 'general', name: 'General / Storybooks / Novels / Open Source', nick: 'General' },
