@@ -5429,16 +5429,78 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
       // Only after ALL images and variation records succeeded should the shop be public.
       try { await updateDoc(shopRef,{status:'active',approvedSlots:used,expiresAt,updatedAt:serverTimestamp()}); }
       catch(e) { throw new Error('STEP 4 — final Founder publication blocked: '+(e.code||e.message)+'. Images may be saved privately but the shop is NOT public.'); }
+      try { await window.apmSyncPublicShopDirectory?.(); }
+      catch(e) {
+        console.error('Founder shop was published, but directory sync failed:',e);
+        // Do NOT throw here: the shop is already active. Retrying submission
+        // would create a duplicate. Directory will resync next Founder visit.
+        alert('Your shop was published, but public directory synchronization failed ('+(e.code||e.message)+'). Do not create a duplicate. Open Business Shops after updating Firebase rules.');
+      }
+    };
+    // PUBLIC BUSINESS SHOP DIRECTORY — no composite Firestore index required.
+    // A trusted Founder maintains a list of ACTIVE shop IDs only. It contains no
+    // images, WhatsApp numbers, private drafts, or payment details.
+    // The public fetches each shop with getDocFromServer: Firestore rules still
+    // independently reject private or expired shops, even if an ID is stale.
+    const apmPublicDirectoryRef=doc(db,'apm_public_shop_directory','current');
+    let apmShopSyncInFlight=null;
+    window.apmSyncPublicShopDirectory=async function(){
+      const user=auth.currentUser;
+      if(!user)return false;
+      const role=(await user.getIdTokenResult()).claims||{};
+      if(role.founder!==true || role.admin!==true)return false;
+      if(apmShopSyncInFlight)return apmShopSyncInFlight;
+      apmShopSyncInFlight=(async()=>{
+        // Single equality field: uses Firestore's automatic single-field index.
+        const active=await getDocsFromServer(query(collection(db,'apm_business_shops'),where('status','==','active')));
+        const now=Date.now();
+        const ids=active.docs.filter(s=>s.data().expiresAt?.toMillis?.()>now)
+          .map(s=>s.id).sort();
+        if(ids.length>300)throw new Error('Public shop directory is limited to 300 active shops. Contact the developer to paginate safely.');
+        const previous=await getDocFromServer(apmPublicDirectoryRef);
+        const priorIds=previous.exists()&&Array.isArray(previous.data().shopIds)?previous.data().shopIds:[];
+        if(JSON.stringify(priorIds)!==JSON.stringify(ids)){
+          await setDoc(apmPublicDirectoryRef,{shopIds:ids,updatedAt:serverTimestamp()});
+        }
+        return true;
+      })();
+      try{return await apmShopSyncInFlight;}
+      finally{apmShopSyncInFlight=null;}
     };
     window.apmRefreshPublicShops=async function(){
       const grid=document.getElementById('apmPublicShopsGrid');if(!grid)return;
       grid.replaceChildren();grid.className='grid gap-3 sm:grid-cols-2 lg:grid-cols-3';
       try{
-        // Firebase may request a composite index for status + expiresAt queries.
-        // The query includes BOTH conditions required by our public security rules.
-        const snapshot=await getDocs(query(collection(db,'apm_business_shops'),where('status','==','active'),where('expiresAt','>',Timestamp.now())));
-        if(snapshot.empty){grid.className='rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center';grid.textContent='No active Business Shops available yet.';return;}
-        for(const shopDoc of snapshot.docs){
+        // If a Founder is viewing, seed/repair the directory automatically.
+        // This also registers shops created before the directory existed.
+        if(auth.currentUser){await window.apmSyncPublicShopDirectory();}
+        const directory=await getDocFromServer(apmPublicDirectoryRef);
+        if(!directory.exists()){
+          grid.className='rounded-xl border border-slate-200 bg-slate-50 p-5 text-center';
+          grid.textContent='Business Shops are being prepared. A Founder needs to open Business Shops once to initialize the public directory.';
+          return;
+        }
+        const ids=Array.isArray(directory.data().shopIds)?directory.data().shopIds:[];
+        // IDs are chosen only by trusted Founders, but still validate before use.
+        const validIds=ids.filter(id=>typeof id==='string'&&id.length>0&&id.length<=200&&!id.includes('/')).slice(0,300);
+        const outcomes=await Promise.all(validIds.map(async id=>{
+          try {return {snap:await getDocFromServer(doc(db,'apm_business_shops',id))};}
+          catch(error){return {error};}
+        }));
+        const publicShopDocs=outcomes.filter(r=>r.snap?.exists() && r.snap.data().status==='active'
+          && r.snap.data().expiresAt?.toMillis?.()>Date.now()).map(r=>r.snap);
+        if(!publicShopDocs.length){
+          const denied=outcomes.filter(r=>r.error?.code==='permission-denied');
+          // Expired shops can be denied when the directory still contains their IDs.
+          // A Founder will remove them during the next sync.
+          if(denied.length===validIds.length && validIds.length>0 && window.apmShopEntryMode==='founder'){
+            throw denied[0].error;
+          }
+          grid.className='rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center';
+          grid.textContent='No active Business Shops available yet.';
+          return;
+        }
+        for(const shopDoc of publicShopDocs){
           const shop=shopDoc.data();
           const card=document.createElement('article');card.className='rounded-xl border border-slate-200 p-3 bg-white shadow-sm space-y-2';
           const banner=document.createElement('img');banner.alt='Marketing image for '+shop.businessName;banner.className='w-full rounded-xl object-cover max-h-44';
@@ -5474,12 +5536,12 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
         grid.className='rounded-xl bg-slate-50 border p-4 text-center text-sm text-slate-700 space-y-2';
         const msg=document.createElement('p');msg.className='font-bold';
         const info=document.createElement('p');info.className='text-xs';
-        if(e?.code==='failed-precondition'){
-          msg.textContent='Business Shops need a Firestore query index.';
-          info.textContent='Founder: create the (status ASC, expiresAt ASC) composite index for apm_business_shops in Firestore → Indexes, then refresh this page.';
-        }else if(e?.code==='permission-denied'){
-          msg.textContent='Business Shops could not load: Firestore permission denied.';
-          info.textContent='Founder: confirm the published rules allow public listing of active, unexpired Business Shops.';
+        if(e?.code==='permission-denied'){
+          msg.textContent='Business Shops directory access was denied by Firebase.';
+          info.textContent='Founder: publish the matching Firestore rules (including apm_public_shop_directory), then open Business Shops again. Existing shops are still saved.';
+        }else if(e?.code==='failed-precondition'){
+          msg.textContent='Business Shops could not be loaded (Firebase precondition).';
+          info.textContent='The index-free directory should not require a composite index. Check the browser console for the exact Firebase error.';
         }else{
           msg.textContent='Business Shops could not load.';
           info.textContent='Please retry. Firebase error: '+(e?.code||e?.message||'unknown');
