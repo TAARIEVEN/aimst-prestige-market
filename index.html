@@ -5870,6 +5870,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       if(!founder && window.apmShopEntryMode!=='seller')throw new Error('Founder seller verification is required.');
       const payload={
         ownerUid:user.uid,
+        sellerEmail: /^[a-z0-9._%+-]+@apm\.com$/i.test(String(user.email||'')) ? String(user.email).toLowerCase() : '',
         businessName:draft.businessName,
         category:draft.category,
         description:draft.description,
@@ -5947,6 +5948,33 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       apmShopSyncInFlight=(async()=>{
         // Single equality field: uses Firestore's automatic single-field index.
         const active=await getDocsFromServer(query(collection(db,'apm_business_shops'),where('status','==','active')));
+        // One-time public display field backfill for older active shops.
+        // Private verified_sellers profiles remain Founder-only. The public UI
+        // reads ONLY the approved shop's sellerEmail, never a seller profile.
+        // Limit to 15 old shops per synchronization to avoid a burst of writes.
+        const sellerEmailPattern=/^[a-z0-9._%+-]+@apm\.com$/i;
+        let patchedCount=0;
+        for(const shopDoc of active.docs){
+          const data=shopDoc.data();
+          if(patchedCount>=15)break;
+          if(sellerEmailPattern.test(String(data.sellerEmail||'')))continue;
+          if(!data.ownerUid)continue;
+          let email='';
+          if(data.ownerUid===user.uid){email=String(user.email||'').toLowerCase();}
+          else{
+            try{
+              const ownerRecord=await getDocFromServer(doc(db,'verified_sellers','seller-'+data.ownerUid));
+              if(ownerRecord.exists()&&ownerRecord.data().uid===data.ownerUid){
+                email=String(ownerRecord.data().email||'').toLowerCase();
+              }
+            }catch(error){console.warn('APM seller email lookup unavailable',error.code||error.message);}
+          }
+          if(!sellerEmailPattern.test(email))continue;
+          try{
+            await updateDoc(shopDoc.ref,{sellerEmail:email});
+            patchedCount++;
+          }catch(error){console.warn('APM shop seller-email backfill unavailable',error.code||error.message);}
+        }
         const now=Date.now();
         const ids=active.docs.filter(s=>s.data().expiresAt?.toMillis?.()>now)
           .map(s=>s.id).sort();
@@ -6176,7 +6204,16 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       titleHolder.append(kicker,title);brand.append(avatar,titleHolder);
       const meta=document.createElement('div');meta.className='apm-shop-meta';
       const type=document.createElement('span');type.textContent='🏷 '+(shop.category||'Business');
-      const seller=document.createElement('span');seller.textContent='Seller contact: WhatsApp';
+      const seller=document.createElement('span');
+      const publicSellerEmail=String(shop.sellerEmail||'').trim().toLowerCase();
+      if(/^[a-z0-9._%+-]+@apm\.com$/.test(publicSellerEmail)){
+        seller.textContent='👤 Seller: '+publicSellerEmail;
+        seller.title='Verified APM seller account';
+      }else{
+        seller.textContent='👤 APM Seller';
+        seller.title='Seller account is being linked by the Founder';
+      }
+      seller.style.overflowWrap='anywhere';
       meta.append(type,seller);
       const about=document.createElement('p');about.className='apm-shop-about-heading';about.textContent='About the business';
       const desc=document.createElement('p');desc.className='apm-shop-text';desc.style.marginTop='5px';desc.textContent=shop.description||'Explore the available variations below and contact the shop owner for further information.';
