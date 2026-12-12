@@ -4264,14 +4264,14 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
           <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-950"><b>Protected application:</b> Seller uploads are disabled at this stage to prevent unnecessary image storage and help Founders review each proposed business first. You can discuss your images with the Founder over WhatsApp. This form only saves shop details.</div>
           <form id="apmShopDraftForm" class="space-y-3">
             <label class="block text-sm font-bold">Business name <input id="apmShopDraftName" required maxlength="100" class="w-full border rounded-xl p-3 mt-1" placeholder="e.g. Campus Print Express"></label>
-            <label class="block text-sm font-bold">Business type <select id="apmShopDraftCategory" required class="w-full border rounded-xl p-3 mt-1"><option value="">Select a type</option><option>Printing</option><option>Perfumes & Fragrances</option><option>Gadget Repairs</option><option>Food & Beverages</option><option>Creative Services</option><option>Other</option></select></label>
+            <label class="block text-sm font-bold">Business type <select id="apmShopDraftCategory" required class="w-full border rounded-xl p-3 mt-1"><option value="">Select a type</option><option>Printing</option><option>Perfumes & Fragrances</option><option>Gadget Repairs</option><option>Food & Beverages</option><option>Creative Services</option><option>Rentals</option><option>Other</option></select></label>
             <label class="block text-sm font-bold">Business description <textarea id="apmShopDraftDescription" maxlength="1000" rows="3" class="w-full border rounded-xl p-3 mt-1" placeholder="What do you offer?"></textarea></label>
             <label class="block text-sm font-bold">WhatsApp number (Malaysia format, starting 60) <input id="apmShopDraftWhatsapp" required inputmode="numeric" pattern="60[0-9]{8,11}" class="w-full border rounded-xl p-3 mt-1" placeholder="60XXXXXXXXX"></label>
             <div id="apmShopFounderImages" class="hidden space-y-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
               <p class="text-sm font-bold text-emerald-950">Founder direct publishing — no first or second verification</p>
-              <label class="block text-sm font-bold">Main shop marketing image (required to publish) <input id="apmShopMainImage" type="file" accept="image/jpeg,image/png,image/webp" class="block w-full mt-2 text-sm"></label>
+              <label class="block text-sm font-bold">Shop logo (square image recommended; displayed in a circle) <input id="apmShopMainImage" type="file" accept="image/jpeg,image/png,image/webp" class="block w-full mt-2 text-sm"></label>
               <label class="block text-sm font-bold">Public shop duration (days) <input id="apmShopFounderDays" type="number" min="1" max="365" value="30" class="block w-full border rounded-xl p-3 mt-1"></label>
-              <p class="text-xs text-slate-700">Each variation may have its own image and price. Images are compressed locally before saving. Founder shops can publish directly after review.</p>
+              <p class="text-xs text-slate-700">Upload your shop logo once. It appears in a circular shop window, not as a large banner. Each variation can have its own image and price. Photos are compressed before saving.</p>
             </div>
             <div class="space-y-2">
               <div class="flex justify-between items-center"><label class="text-sm font-bold">Variations / services (maximum 50)</label><span id="apmShopVariationCount" class="text-xs font-bold text-emerald-900">0 / 50</span></div>
@@ -5415,8 +5415,8 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
       if(claims.founder!==true||claims.admin!==true)throw new Error('Only trusted APM Founders may publish directly.');
       const shopRef=doc(db,'apm_business_shops',shopId);
       const mainImage=await apmCompressShopPhoto(config.mainFile);
-      try { await setDoc(doc(db,'apm_business_shops',shopId,'images','slot-1'),{ownerUid:user.uid,slotNumber:1,kind:'banner',name:'Shop marketing image',image:mainImage,price:0,discountPrice:null}); }
-      catch(e) { throw new Error('STEP 2 — main marketing image blocked: '+(e.code||e.message)+'. The private shop draft may already exist.'); }
+      try { await setDoc(doc(db,'apm_business_shops',shopId,'images','slot-1'),{ownerUid:user.uid,slotNumber:1,kind:'banner',name:'Shop logo',image:mainImage,price:0,discountPrice:null}); }
+      catch(e) { throw new Error('STEP 2 — shop logo upload blocked: '+(e.code||e.message)+'. The private shop draft may already exist.'); }
       let used=1;
       for(const variation of config.variations){
         // Every variation has its own numbered slot, even when no photo selected yet.
@@ -5559,6 +5559,55 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
             .apm-modal-card{border-radius:22px;margin:8px auto}
             .apm-shop-info-card h3{font-size:24px}
           }
+
+          /* Cartoon storefront scene — CSS artwork, each shop logo uses existing image slot-1. */
+          .apm-shop-carousel-shell{background:linear-gradient(180deg,#e6faff 0%,#f3fcff 53%,#f7fff7 54%,#fff 100%);border-color:#cce8dd;overflow:hidden;padding:14px 16px 16px}
+          .apm-shop-strip{gap:14px;padding:4px 3px 12px;align-items:stretch}
+          .apm-shop-cute-card{padding-top:0;flex:0 0 min(280px,80vw);filter:drop-shadow(0 6px 8px rgba(75,53,24,.07))}
+          .apm-shop-body{min-height:0;padding:12px 14px 14px;gap:7px;border:1px solid #eed8ae;border-top:0;border-radius:0 0 21px 21px;background:#fffdf8;box-shadow:0 6px 0 #dec9a6,0 15px 28px rgba(76,50,14,.1)}
+          .apm-shop-body:before,.apm-shop-body:after{display:none!important}
+          .apm-shop-roof,.apm-shop-roof-badge{display:none!important}
+          .apm-shop-title{font-size:19px;white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;color:#2b1a10}
+          .apm-shop-pill{background:#d8f8de;border-color:#b2ebbf;color:#116238;font-size:11px}
+          .apm-shop-desc{font-size:12px;color:#665649;min-height:31px}
+          .apm-shop-view-btn{border-radius:999px;background:linear-gradient(180deg,#16953b,#087f30);border:2px solid #06772b;color:#fff;font-size:14px;box-shadow:0 4px 0 #075e27,0 8px 13px #086d2a1c}
+          .apm-shop-view-btn:hover{background:#087a2d;transform:translateY(-1px)}
+          .apm-shop-note{color:#807b75;font-size:10px}
+          .apm-cartoon-scene{height:219px;position:relative;overflow:hidden;border-radius:22px 22px 0 0;background:linear-gradient(180deg,#d7f4ff 0%,#effdff 71%,#94d67a 72%,#81bf71 87%,#c3d9dc 88%,#b9d0d4 100%);isolation:isolate;display:flex;justify-content:center;align-items:flex-end}
+          .apm-cartoon-scene:before{content:"";position:absolute;left:-38px;bottom:22px;width:115px;height:91px;border-radius:56% 62% 0 0;background:radial-gradient(circle at 70% 35%,#8bd36d 0 17%,transparent 18%),#53ad51;box-shadow:248px 4px 0 -12px #55ae58;opacity:.84;z-index:0}
+          .apm-cartoon-scene:after{content:"";position:absolute;inset:auto 0 9px;border-top:4px solid #98b4b7;z-index:0;opacity:.8}
+          .apm-cartoon-cloud{position:absolute;top:22px;left:13px;width:43px;height:15px;border-radius:999px;background:#fff;opacity:.65;box-shadow:11px -8px 0 3px white,23px 0 0 0 white,210px 8px 0 -2px #fff;z-index:0}
+          .apm-cartoon-shop{width:257px;height:213px;position:relative;flex:none;z-index:1;transform-origin:center bottom}
+          .apm-cartoon-rooftop{position:absolute;top:7px;left:33px;right:33px;height:19px;border-radius:4px 4px 0 0;background:linear-gradient(#5c2d12,#3c1b0d);border:2px solid #6a361b;box-shadow:0 4px 0 #ca8531}
+          .apm-cartoon-rooftrim{position:absolute;top:25px;left:9px;right:9px;height:12px;border-radius:4px;background:linear-gradient(#865024,#512508);box-shadow:0 3px 0 #301508;z-index:3}
+          .apm-cartoon-fascia{position:absolute;top:32px;left:20px;right:20px;height:67px;border:3px solid #a25b14;background:linear-gradient(90deg,#d88a20 0%,#f9b53d 30%,#ec9c26 70%,#d58824 100%);box-shadow:inset 0 -9px 0 #c2781b,0 5px 0 #5b3418}
+          .apm-cartoon-sign{position:absolute;left:49px;right:49px;top:43px;height:37px;border-radius:9px 9px 11px 11px;background:#6c3917;border:3px solid #f8ca70;box-shadow:inset 0 0 0 2px #4f280f,0 2px 0 #46210b;display:grid;place-items:center;font-family:inherit;font-size:19px;letter-spacing:1px;color:#fff9e6;font-weight:950;z-index:4}
+          .apm-cartoon-ledge{position:absolute;top:91px;left:8px;right:8px;height:9px;background:#603317;border-radius:4px;z-index:4;box-shadow:0 3px 0 #b56e19}
+          .apm-cartoon-wall{position:absolute;top:99px;left:23px;right:23px;height:104px;background:linear-gradient(90deg,#ed9727,#ffd277 45%,#ed982b);border:4px solid #925017;border-top:none}
+          .apm-cartoon-awning{position:absolute;z-index:5;top:100px;left:11px;right:11px;height:28px;background:repeating-linear-gradient(90deg,#138e42 0 21px,#fff8e5 21px 42px);border-top:5px solid #604121;border-radius:4px 4px 10px 10px;clip-path:polygon(0 0,100% 0,100% 75%,95% 100%,90% 75%,85% 100%,80% 75%,75% 100%,70% 75%,65% 100%,60% 75%,55% 100%,50% 75%,45% 100%,40% 75%,35% 100%,30% 75%,25% 100%,20% 75%,15% 100%,10% 75%,5% 100%,0 75%)}
+          .apm-cartoon-window{position:absolute;top:124px;left:34px;width:113px;height:75px;background:linear-gradient(130deg,#addfee 0%,#eaffff 34%,#c3e9ec 36%,#b6e2e9 100%);border:6px solid #925322;box-shadow:inset 0 0 0 2px #dbf8ff;display:flex;justify-content:center;align-items:center;z-index:3}
+          .apm-cartoon-roundlogo{width:73px;height:73px;border-radius:50%;border:4px solid #754022;background:#fff;box-shadow:0 3px 5px #55331d52;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:5;transform:translateY(-2px)}
+          .apm-cartoon-roundlogo img{width:100%;height:100%;object-fit:cover;display:block;background:white}
+          .apm-cartoon-fallback{font-size:25px;font-weight:950;line-height:1;color:#0f766e;text-align:center}
+          .apm-cartoon-door{position:absolute;top:124px;right:32px;width:62px;height:75px;background:linear-gradient(110deg,#96d6ec 0%,#e9fdff 36%,#a5dfef 38%,#cef5f8 100%);border:6px solid #925322;z-index:3;display:flex;align-items:center;justify-content:center}
+          .apm-cartoon-open{background:#76401a;color:#ffde7a;font-size:11px;font-weight:950;border:2px solid #c79b54;border-radius:4px;transform:rotate(-3deg);padding:5px 7px;box-shadow:0 2px 0 #452411}
+          .apm-cartoon-door:after{content:"";position:absolute;right:3px;top:42px;width:4px;height:10px;border-radius:99px;background:#6c4022}
+          .apm-cartoon-step{position:absolute;left:14px;right:14px;bottom:5px;height:13px;background:linear-gradient(#91541e 0 56%,#693711 57%);border-radius:3px;box-shadow:0 4px 0 #542806;z-index:6}
+          .apm-cartoon-scene--large{height:259px;border-radius:20px;background:linear-gradient(180deg,#d8f4ff 0%,#f0fcff 74%,#a0d987 75%,#67b160 88%,#bed2d5 89%,#c6d5d8 100%)}
+          .apm-cartoon-scene--large .apm-cartoon-shop{transform:scale(1.15)}
+          .apm-shop-profile{padding:16px;grid-template-columns:minmax(0,1fr);gap:15px}
+          @media(min-width:780px){.apm-shop-profile{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+          .apm-shop-info-card{background:#fffefb;border:1px solid #f1dfc0;border-radius:20px;box-shadow:0 6px 18px #7254310b}
+          .apm-shop-info-card h3{color:#3b2613}
+          .apm-shop-brand-circle{background:#fff;border-color:#f1ca7d;overflow:hidden}
+          .apm-shop-brand-circle img{width:100%;height:100%;object-fit:cover}
+          .apm-shop-welcome-ribbon{font-family:Georgia,serif;display:inline-block;background:linear-gradient(110deg,#ffebb2,#ffd86b,#ffeeb8);border-radius:10px;padding:9px 15px;color:#3b2613;font-size:19px;font-style:italic;font-weight:900;transform:rotate(-1deg);box-shadow:0 3px 0 #f1bc42;margin-bottom:14px}
+          .apm-modal-head{background:linear-gradient(135deg,#067f42,#0b9f59);padding:15px 18px}
+          .apm-modal-card{background:#fffaf0}
+          .apm-variation-panel{background:#fff9f0;border-color:#f0dab6}
+          .apm-variation-card{background:#fff;border-color:#eadac6}
+          .apm-variation-enquire{border-radius:999px}
+          @media(max-width:540px){.apm-shop-carousel-shell{padding:12px 10px}.apm-shop-cute-card{flex-basis:min(272px,82vw)}.apm-cartoon-scene--large{height:233px}.apm-cartoon-scene--large .apm-cartoon-shop{transform:scale(1.04)}.apm-shop-profile{padding:12px;gap:12px}}
         `;
         document.head.appendChild(style);
       }
@@ -5647,6 +5696,21 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
       img.src=src;img.alt=alt||'Variation image';
       box.hidden=false;
     };
+
+    window.apmMakeCartoonShopfront = function(shopName,logoSrc,large){
+      const scene=document.createElement('div');
+      scene.className='apm-cartoon-scene'+(large?' apm-cartoon-scene--large':'');
+      scene.setAttribute('aria-label','Illustrated storefront for '+(shopName||'Business Shop'));
+      scene.innerHTML='<div class="apm-cartoon-cloud" aria-hidden="true"></div><div class="apm-cartoon-shop" aria-hidden="true"><div class="apm-cartoon-rooftop"></div><div class="apm-cartoon-rooftrim"></div><div class="apm-cartoon-fascia"></div><div class="apm-cartoon-sign">STORE</div><div class="apm-cartoon-ledge"></div><div class="apm-cartoon-wall"></div><div class="apm-cartoon-awning"></div><div class="apm-cartoon-window"><div class="apm-cartoon-roundlogo"></div></div><div class="apm-cartoon-door"><div class="apm-cartoon-open">OPEN</div></div><div class="apm-cartoon-step"></div></div>';
+      const disc=scene.querySelector('.apm-cartoon-roundlogo');
+      if(typeof logoSrc==='string' && logoSrc.startsWith('data:image/jpeg;base64,')){
+        const img=document.createElement('img');img.src=logoSrc;img.alt='';disc.appendChild(img);
+      }else{
+        const mark=document.createElement('span');mark.className='apm-cartoon-fallback';mark.textContent=(shopName||'APM').trim().split(/\s+/).slice(0,2).map(v=>v.slice(0,1)).join('').toUpperCase().slice(0,2)||'APM';disc.appendChild(mark);
+      }
+      return scene;
+    };
+
     window.apmOpenPublicShopViewer = async function(shopDocId, shop, bannerSrc){
       window.apmEnsureBusinessShopUI();
       const modal=document.getElementById('apmPublicShopModal');
@@ -5654,28 +5718,28 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
       const body=document.getElementById('apmPublicShopModalBody');
       const grid=document.getElementById('apmPublicShopVariationGrid');
       const badge=document.getElementById('apmVariationCountBadge');
-      heading.textContent='Welcome to '+(shop.businessName||'our business shop');
+      heading.textContent='Business Shop';
       body.replaceChildren();grid.replaceChildren();
       badge.textContent='Loading variations…';
       const safeShopName=shop.businessName||'APM Business Shop';
       const baseWhatsapp=/^60[0-9]{8,11}$/.test(String(shop.whatsapp||''))?String(shop.whatsapp):'';
       const makeWhatsAppLink=(itemName)=>baseWhatsapp?'https://wa.me/'+baseWhatsapp+'?text='+encodeURIComponent('Hello! I found '+safeShopName+' through AIMST Prestige Market (APM).'+(itemName?' I would like to enquire about '+itemName+'.':' I would like to enquire about your business.')+' Could you share more details? Thank you!'):'';
       const left=document.createElement('div');
-      const bannerFrame=document.createElement('div');bannerFrame.className='apm-shop-banner-frame';
-      const cover=document.createElement('img');cover.className='apm-shop-cover';cover.alt='Shop marketing banner for '+safeShopName;
-      cover.src=bannerSrc||'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#f8fafc"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="42" fill="#94a3b8">APM Business Shop</text></svg>');
-      const bannerCaption=document.createElement('div');bannerCaption.className='apm-shop-banner-caption';bannerCaption.textContent='Main shop image';
-      bannerFrame.append(cover,bannerCaption);left.appendChild(bannerFrame);
+      left.appendChild(window.apmMakeCartoonShopfront(safeShopName,bannerSrc,true));
       const right=document.createElement('div');right.className='apm-shop-info-card';
+      const welcome=document.createElement('div');welcome.className='apm-shop-welcome-ribbon';welcome.textContent='✦ Welcome to Our Shop! ✦';right.appendChild(welcome);
       const brand=document.createElement('div');brand.className='apm-shop-brand';
-      const avatar=document.createElement('div');avatar.className='apm-shop-brand-circle';avatar.setAttribute('aria-hidden','true');avatar.textContent=safeShopName.trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase().slice(0,2);
+      const avatar=document.createElement('div');avatar.className='apm-shop-brand-circle';avatar.setAttribute('aria-hidden','true');
+      if(bannerSrc?.startsWith('data:image/jpeg;base64,')){
+        const logoImage=document.createElement('img');logoImage.src=bannerSrc;logoImage.alt='';avatar.appendChild(logoImage);
+      }else avatar.textContent=safeShopName.trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase().slice(0,2);
       const titleHolder=document.createElement('div');titleHolder.style.minWidth='0';
       const kicker=document.createElement('p');kicker.className='text-xs font-black text-emerald-700';kicker.textContent='Welcome to our shop';
       const title=document.createElement('h3');title.textContent=safeShopName;
       titleHolder.append(kicker,title);brand.append(avatar,titleHolder);
       const meta=document.createElement('div');meta.className='apm-shop-meta';
       const type=document.createElement('span');type.textContent='🏷 '+(shop.category||'Business');
-      const seller=document.createElement('span');seller.textContent='Seller: Contact shop owner';
+      const seller=document.createElement('span');seller.textContent='Seller contact: WhatsApp';
       meta.append(type,seller);
       const about=document.createElement('p');about.className='apm-shop-about-heading';about.textContent='About the business';
       const desc=document.createElement('p');desc.className='apm-shop-text';desc.style.marginTop='5px';desc.textContent=shop.description||'Explore the available variations below and contact the shop owner for further information.';
@@ -5788,17 +5852,14 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
           const cover=await getDocFromServer(doc(db,'apm_business_shops',shopDoc.id,'images','slot-1')).catch(()=>null);
           if(cover?.exists()&&cover.data().image?.startsWith('data:image/jpeg;base64,'))bannerSrc=cover.data().image;
           const card=document.createElement('article');card.className='apm-shop-cute-card';
-          const roof=document.createElement('div');roof.className='apm-shop-roof';
-          const roofBadge=document.createElement('div');roofBadge.className='apm-shop-roof-badge';roofBadge.textContent='🏬 APM Shop';
+          const facade=window.apmMakeCartoonShopfront(shop.businessName||'Business Shop',bannerSrc,false);
           const body=document.createElement('div');body.className='apm-shop-body';
-          const banner=document.createElement('img');banner.alt='Marketing image for '+(shop.businessName||'Business Shop');banner.className='apm-shop-banner';banner.src=bannerSrc||'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><rect width="800" height="450" fill="#f8fafc"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="42" fill="#94a3b8">APM Business Shop</text></svg>');
           const title=document.createElement('h3');title.className='apm-shop-title';title.textContent=shop.businessName||'Business Shop';
           const pill=document.createElement('div');pill.className='apm-shop-pill';pill.textContent=shop.category||'Business';
           const desc=document.createElement('p');desc.className='apm-shop-desc';desc.textContent=shop.description||'Tap to explore this student-run shop and browse the available variations.';
-          const view=document.createElement('button');view.type='button';view.className='apm-shop-view-btn';view.textContent='View Shop';view.onclick=()=>window.apmOpenPublicShopViewer(shopDoc.id, shop, bannerSrc);
-          const note=document.createElement('div');note.className='apm-shop-note';note.textContent='APM active storefront · Direct seller contact';
-          body.append(banner,title,pill,desc,view,note);
-          card.append(roof,roofBadge,body);
+          const view=document.createElement('button');view.type='button';view.className='apm-shop-view-btn';view.textContent='🏬 View Shop';view.onclick=()=>window.apmOpenPublicShopViewer(shopDoc.id, shop, bannerSrc);
+          body.append(title,pill,desc,view);
+          card.append(facade,body);
           strip.appendChild(card);
         }
         shell.append(head,strip);grid.appendChild(shell);
@@ -5861,7 +5922,33 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
               del.disabled=false;del.textContent='Delete';
             }
           };
-          row.append(left,del);panel.append(row);
+          if(window.apmShopEntryMode==='founder'){
+            const logoBtn=document.createElement('button');logoBtn.type='button';
+            logoBtn.className='shrink-0 rounded-lg border border-emerald-300 text-emerald-800 bg-white px-3 py-2 text-xs font-bold hover:bg-emerald-50';
+            logoBtn.textContent='Change Logo';logoBtn.setAttribute('aria-label','Change logo for '+(shop.businessName||'Business Shop'));
+            logoBtn.onclick=async()=>{
+              const current=auth.currentUser;
+              if(!current||current.uid!==shop.ownerUid){alert('Only the original Founder shop owner can update this logo.');return;}
+              const claims=(await current.getIdTokenResult(true)).claims||{};
+              if(claims.founder!==true||claims.admin!==true){alert('Trusted Founder access required.');return;}
+              const picker=document.createElement('input');picker.type='file';picker.accept='image/jpeg,image/png,image/webp';
+              picker.onchange=async()=>{
+                const file=picker.files?.[0];if(!file)return;
+                if(!confirm('Replace the current circular logo for '+(shop.businessName||'this shop')+'?'))return;
+                logoBtn.disabled=true;logoBtn.textContent='Saving…';
+                try{
+                  const image=await apmCompressShopPhoto(file);
+                  await updateDoc(doc(db,'apm_business_shops',shop.id,'images','slot-1'),{image,name:'Shop logo'});
+                  await window.apmRefreshPublicShops?.();
+                  alert('Shop logo updated successfully.');
+                }catch(e){console.error('Founder shop logo update failed',e);alert('Could not update shop logo: '+(e.code||e.message||'Unknown error'));}
+                finally{logoBtn.disabled=false;logoBtn.textContent='Change Logo';}
+              };
+              picker.click();
+            };
+            const actions=document.createElement('div');actions.className='flex items-center gap-2 flex-wrap';actions.append(logoBtn,del);row.append(left,actions);
+          }else row.append(left,del);
+          panel.append(row);
         });
         const create=document.createElement('button');create.type='button';create.className='mt-3 rounded-xl border border-emerald-600 text-emerald-800 font-bold text-sm px-4 py-2';create.textContent='+ Create Another Shop';create.onclick=()=>window.apmOpenShopDraft?.();panel.append(create);
       }catch(err){console.warn('Shop listing failed',err);const p=document.createElement('p');p.className='text-sm text-rose-700';p.textContent='Cannot load shop records ('+(err.code||err.message)+'). Check the Business Shops Firebase rules.';panel.append(p);}
@@ -9218,7 +9305,7 @@ Check Firestore Rules and your Founder account permissions.`);
       error.textContent='Check all required fields. WhatsApp must start with 60, and provide up to 50 separate variation names (80 characters each).';return;
     }
     if(isFounder && (!mainFile||!Number.isInteger(founderDays)||founderDays<1||founderDays>365)){
-      error.textContent='Founders must select a main marketing image and a valid publishing duration (1–365 days).';return;
+      error.textContent='Founders must select a shop logo and a valid publishing duration (1–365 days).';return;
     }
     const summary=`Business: ${name}\nCategory: ${category}\nWhatsApp: ${whatsapp}\nVariations: ${variations.length}\n${variations.map((v,i)=>(i+1)+'. '+v).join('\n')}\n\n${isFounder?'Founder: publish directly for '+founderDays+' days, including selected images. No seller verification required.':'Seller: submit text-only proposal to Founder. No images uploaded.'}\n\nPlease recheck everything and proceed?`;
     if(!confirm(summary))return;
