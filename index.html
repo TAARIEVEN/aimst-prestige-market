@@ -5385,7 +5385,9 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
         approvedSlots:0,expiresAt:null,paidAmount:0,
         createdAt:serverTimestamp(),updatedAt:serverTimestamp()
       };
-      const ref=await addDoc(collection(db,'apm_business_shops'),payload);
+      let ref;
+      try { ref=await addDoc(collection(db,'apm_business_shops'),payload); }
+      catch(e) { throw new Error('STEP 1 — shop record creation blocked: '+(e.code||e.message)+'. Confirm the latest Business Storefront Firestore rules are published and Founder Auth claims are present.'); }
       if(!founder){
         try{await updateDoc(ref,{status:'pending_review',updatedAt:serverTimestamp()});}
         catch(err){console.warn('Shop saved as draft but submit failed:',err);throw new Error('Shop draft saved, but final submission failed. Check My Shop Proposals and contact the Founder.');}
@@ -5413,17 +5415,20 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
       if(claims.founder!==true||claims.admin!==true)throw new Error('Only trusted APM Founders may publish directly.');
       const shopRef=doc(db,'apm_business_shops',shopId);
       const mainImage=await apmCompressShopPhoto(config.mainFile);
-      await setDoc(doc(db,'apm_business_shops',shopId,'images','slot-1'),{ownerUid:user.uid,slotNumber:1,kind:'banner',name:'Shop marketing image',image:mainImage,price:0,discountPrice:null});
+      try { await setDoc(doc(db,'apm_business_shops',shopId,'images','slot-1'),{ownerUid:user.uid,slotNumber:1,kind:'banner',name:'Shop marketing image',image:mainImage,price:0,discountPrice:null}); }
+      catch(e) { throw new Error('STEP 2 — main marketing image blocked: '+(e.code||e.message)+'. The private shop draft may already exist.'); }
       let used=1;
       for(const variation of config.variations){
         // Every variation has its own numbered slot, even when no photo selected yet.
         const data=variation.file?await apmCompressShopPhoto(variation.file):'';
-        await setDoc(doc(db,'apm_business_shops',shopId,'images','slot-'+variation.slot),{ownerUid:user.uid,slotNumber:variation.slot,kind:'variation',name:variation.name,image:data,price:variation.price,discountPrice:null});
+        try { await setDoc(doc(db,'apm_business_shops',shopId,'images','slot-'+variation.slot),{ownerUid:user.uid,slotNumber:variation.slot,kind:'variation',name:variation.name,image:data,price:variation.price,discountPrice:null}); }
+        catch(e) { throw new Error('STEP 3 — variation image/record '+variation.slot+' blocked: '+(e.code||e.message)+'. The shop has NOT been published.'); }
         if(data)used++;
       }
       const expiresAt=Timestamp.fromMillis(Date.now()+config.days*86400000);
       // Only after ALL images and variation records succeeded should the shop be public.
-      await updateDoc(shopRef,{status:'active',approvedSlots:used,expiresAt,updatedAt:serverTimestamp()});
+      try { await updateDoc(shopRef,{status:'active',approvedSlots:used,expiresAt,updatedAt:serverTimestamp()}); }
+      catch(e) { throw new Error('STEP 4 — final Founder publication blocked: '+(e.code||e.message)+'. Images may be saved privately but the shop is NOT public.'); }
     };
     window.apmRefreshPublicShops=async function(){
       const grid=document.getElementById('apmPublicShopsGrid');if(!grid)return;
@@ -8856,7 +8861,7 @@ Check Firestore Rules and your Founder account permissions.`);
       alert(isFounder?'Your Founder shop has been published. You can create another shop whenever you like.':'Your private shop proposal has been submitted. No photos uploaded.');
       await window.apmLoadMyShopProposals?.();
       if(isFounder)await window.apmRefreshPublicShops?.();
-    }catch(ex){console.error('APM shop save failed',ex);error.textContent='Could not finish: '+(ex.code||ex.message||'unknown error')+'. If the draft was saved, it remains private and is not published.';}
+    }catch(ex){console.error('APM shop save failed',ex);error.textContent='Could not finish: '+(ex.message||ex.code||'unknown error')+' Check Your Business Shops before creating another draft.';}
     finally{button.disabled=false;}
   });
   window.apmRequestBusinessShop = function() {
