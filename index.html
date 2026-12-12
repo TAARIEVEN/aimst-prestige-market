@@ -5469,7 +5469,23 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
           };
           card.append(name,desc,see,offers,contact);grid.append(card);
         }
-      }catch(e){console.warn('Public business listing unavailable',e);grid.className='rounded-xl bg-slate-50 border p-4 text-center text-sm text-slate-700';grid.textContent='Business Shops could not load. Please retry later.';}
+      }catch(e){
+        console.warn('Public business listing unavailable',e);
+        grid.className='rounded-xl bg-slate-50 border p-4 text-center text-sm text-slate-700 space-y-2';
+        const msg=document.createElement('p');msg.className='font-bold';
+        const info=document.createElement('p');info.className='text-xs';
+        if(e?.code==='failed-precondition'){
+          msg.textContent='Business Shops need a Firestore query index.';
+          info.textContent='Founder: create the (status ASC, expiresAt ASC) composite index for apm_business_shops in Firestore → Indexes, then refresh this page.';
+        }else if(e?.code==='permission-denied'){
+          msg.textContent='Business Shops could not load: Firestore permission denied.';
+          info.textContent='Founder: confirm the published rules allow public listing of active, unexpired Business Shops.';
+        }else{
+          msg.textContent='Business Shops could not load.';
+          info.textContent='Please retry. Firebase error: '+(e?.code||e?.message||'unknown');
+        }
+        grid.append(msg,info);
+      }
     };
     window.apmLoadMyShopProposals = async function() {
       const panel=document.getElementById('apmShopMyShops');
@@ -5488,7 +5504,33 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
           const title=document.createElement('b');title.className='block text-slate-900';title.textContent=shop.businessName||'Untitled shop';
           const desc=document.createElement('p');desc.className='text-xs text-slate-600';
           desc.textContent=(shop.category||'Business')+' · '+({'founder_ready':'Founder-created (no verification required)','pending_review':'Pending Founder review','draft':'Draft — submission pending','upload_authorized':'Image uploads authorized','final_review':'Awaiting final approval','active':'Active','expired':'Expired'}[shop.status]||shop.status||'Unknown');
-          left.append(title,desc);row.append(left);panel.append(row);
+          left.append(title,desc);
+          const del=document.createElement('button');del.type='button';
+          del.className='shrink-0 rounded-lg border border-rose-300 text-rose-700 bg-white px-3 py-2 text-xs font-bold hover:bg-rose-50';
+          del.textContent='Delete';del.setAttribute('aria-label','Delete shop '+(shop.businessName||'Untitled shop'));
+          del.onclick=async()=>{
+            const owner=auth.currentUser;
+            if(!owner||owner.uid!==shop.ownerUid){alert('Only the shop owner can delete this shop from this panel.');return;}
+            if(!confirm('Permanently delete "'+(shop.businessName||'Untitled shop')+'" and all its images? This cannot be undone.'))return;
+            const typed=prompt('To confirm, type DELETE (capital letters):','');
+            if(typed!=='DELETE')return;
+            del.disabled=true;del.textContent='Deleting…';
+            try{
+              const shopRef=doc(db,'apm_business_shops',shop.id);
+              const images=await getDocs(collection(db,'apm_business_shops',shop.id,'images'));
+              const batch=writeBatch(db);
+              images.forEach(im=>batch.delete(im.ref));
+              batch.delete(shopRef);
+              await batch.commit();
+              await window.apmLoadMyShopProposals?.();
+              await window.apmRefreshPublicShops?.();
+            }catch(err){
+              console.error('APM shop deletion error',err);
+              alert('Shop deletion was not completed: '+(err.code||err.message||'unknown error')+'. No local change was made.');
+              del.disabled=false;del.textContent='Delete';
+            }
+          };
+          row.append(left,del);panel.append(row);
         });
         const create=document.createElement('button');create.type='button';create.className='mt-3 rounded-xl border border-emerald-600 text-emerald-800 font-bold text-sm px-4 py-2';create.textContent='+ Create Another Shop';create.onclick=()=>window.apmOpenShopDraft?.();panel.append(create);
       }catch(err){console.warn('Shop listing failed',err);const p=document.createElement('p');p.className='text-sm text-rose-700';p.textContent='Cannot load shop records ('+(err.code||err.message)+'). Check the Business Shops Firebase rules.';panel.append(p);}
