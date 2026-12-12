@@ -2640,11 +2640,12 @@ body.apm-verified .apm-clean-bottom-nav .nav-bottom-btn.active-tab{background:#f
 .apm-theme-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.apm-theme-tile{padding:10px;border:2px solid #d8dee3;border-radius:15px;background:#fff;display:grid;gap:8px;font-size:12px;color:#111!important;min-height:104px}.apm-theme-tile[aria-pressed="true"]{border-color:#a67c22;box-shadow:0 0 0 2px #eedaab}.apm-theme-tile:disabled{opacity:.45;cursor:not-allowed}
 .apm-theme-preview{display:flex;height:48px;width:100%;overflow:hidden;border-radius:9px;border:1px solid #d8d8d8}.apm-theme-preview span{flex:1}.apm-preview-gold span:first-child{background:#d2d6df}.apm-preview-gold span:last-child{background:#edc96f}.apm-preview-pink span:first-child{background:#f6afd1}.apm-preview-pink span:last-child{background:#fff}
 .apm-settings-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.apm-settings-actions>button{border-radius:12px;border:1px solid #cbd5e1;background:#f1f5f9;padding:12px 8px;min-height:46px;font-size:12px;font-weight:850}.apm-settings-actions>button i{margin-right:5px}
-.apm-deals-card{display:flex;flex-wrap:wrap;gap:22px;align-items:center;padding:20px;border-radius:20px;border:1px solid #d2d5da;background:linear-gradient(130deg,#f4f8fb,#ece4c8);overflow:hidden}
-.apm-deals-founder,.apm-deals-fallback{width:min(100%,235px);height:235px;object-fit:cover;object-position:center 28%;border-radius:16px;border:3px solid #fff;box-shadow:0 4px 18px #0002;flex:none}.apm-deals-fallback{display:grid;place-items:center;font-size:60px;background:#e6edee}
-.apm-deals-content{flex:1 1 220px;min-width:0}.apm-deals-tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#d9f2e7;font-size:10px;font-weight:900}
-.apm-deals-content h3{font-size:20px;font-weight:900;margin:11px 0 8px}.apm-deals-content p{font-size:13px;line-height:1.6;margin-bottom:18px}.apm-deals-content a{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:11px 16px;background:#065f46;border-radius:12px;color:#fff!important;font-size:13px;font-weight:850;min-height:45px}
-.apm-deals-footnote{font-size:12px;color:#555;margin-top:13px}
+.apm-deals-card{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding:24px;border-radius:24px;border:1px solid #d2d5da;background:linear-gradient(135deg,#f8fbff,#ece4c8);overflow:hidden;box-shadow:0 10px 30px #00000010}
+.apm-deals-founder-wrap{width:min(100%,240px);display:grid;place-items:center;flex:none}
+.apm-deals-founder,.apm-deals-fallback{width:220px;height:220px;object-fit:cover;object-position:center 24%;border-radius:999px;border:6px solid #fff;box-shadow:0 12px 30px #0f172a20;flex:none;background:#e6edee}
+.apm-deals-fallback{display:grid;place-items:center;font-size:64px}
+.apm-deals-content{flex:1 1 260px;min-width:0}.apm-deals-tag{display:inline-block;padding:6px 11px;border-radius:999px;background:#d9f2e7;font-size:10px;font-weight:900;color:#065f46;letter-spacing:.04em;text-transform:uppercase}
+.apm-deals-content h3{font-size:30px;line-height:1.1;font-weight:900;margin:13px 0 10px;color:#0f172a}.apm-deals-content p{font-size:14px;line-height:1.7;margin-bottom:14px;color:#334155}.apm-deals-points{display:grid;gap:9px;margin:0 0 18px;padding:0;list-style:none}.apm-deals-points li{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#334155}.apm-deals-points i{color:#0f766e;margin-top:2px}.apm-deals-content a{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:13px 18px;background:#065f46;border-radius:14px;color:#fff!important;font-size:14px;font-weight:850;min-height:48px}.apm-deals-footnote{font-size:12px;color:#555;margin-top:13px}
 /* Readable contrast: light surfaces get black; saturated dark red/blue/green buttons get white. */
 body :is(.bg-rose-600,.bg-rose-500,.bg-rose-700,.bg-slate-900,.bg-slate-800,.bg-purple-700) ,body :is(.bg-rose-600,.bg-rose-500,.bg-rose-700,.bg-slate-900,.bg-slate-800,.bg-purple-700) :is(span,i,small,strong){color:#fff!important}
 body :is(button.bg-rose-600,button.bg-rose-500,button.bg-rose-700,button.bg-slate-900,button.bg-slate-800,button.bg-purple-700) :is(span,i){color:#fff!important}
@@ -2652,7 +2653,7 @@ body .apm-more-menu :is(button,span,i),body .apm-settings-page :is(h2,h3,p,span,
 body :is(.apm-deals-content a,.apm-deals-content a i){color:#fff!important}
 body :is(#registerError.apm-info-notice){color:#065f46!important;background:#dcfce7;border:1px solid #86efac;padding:10px;border-radius:10px}
 @media(max-width:420px){header>div{padding:10px 9px!important} header>div>div:first-child{gap:6px!important;min-width:0}header>div>div:first-child h1{font-size:10px!important}header>div>div:last-child{gap:5px!important;flex:none} #headerAuthBtn{padding:7px 9px!important;max-width:102px;overflow:hidden}#headerAuthText{max-width:58px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.apm-more-toggle{width:35px;height:35px}.apm-clean-bottom-nav .nav-bottom-btn span{font-size:9px}}
-@media(max-width:600px){.apm-deals-card{padding:15px;justify-content:center;text-align:center}.apm-deals-founder,.apm-deals-fallback{width:100%;max-width:100%;height:195px}.apm-deals-content h3{font-size:18px}.apm-deals-content a{width:100%}.apm-account-facts{gap:7px}.apm-account-facts strong{font-size:11px}}
+@media(max-width:600px){.apm-deals-card{padding:16px;justify-content:center;text-align:center}.apm-deals-founder-wrap{width:100%}.apm-deals-founder,.apm-deals-fallback{width:170px;height:170px}.apm-deals-content h3{font-size:22px}.apm-deals-content a{width:100%}.apm-deals-points{text-align:left}.apm-account-facts{gap:7px}.apm-account-facts strong{font-size:11px}}
 
 /* Verified-only personal theme: pink & white (guest stays green). */
 body.apm-verified.apm-theme-pink{background:linear-gradient(145deg,#fff 0%,#fff0f8 55%,#f6cde2 100%)!important}
@@ -3949,6 +3950,8 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
 #apmShopMyShops .apm-seller-action.apm-seller-delete:hover{background:#ffe4e6}
 #apmShopMyShops .apm-seller-action.apm-seller-logo{color:#065f46;background:#ecfdf5;border-color:#a7f3d0}
 #apmShopMyShops .apm-seller-action.apm-seller-create{width:100%;max-width:270px;margin-top:16px;color:#fff;background:#064e3b;border-color:#064e3b}
+.apm-guide-item{border:1px solid #d7e2e0;border-radius:18px;background:#fff;overflow:hidden}.apm-guide-item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;cursor:pointer;font-weight:900;color:#0f172a}.apm-guide-item summary::-webkit-details-marker{display:none}.apm-guide-icon-label{display:flex;align-items:center;gap:10px;font-size:15px}.apm-guide-pill{display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;border-radius:999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:11px;font-weight:900;white-space:nowrap}.apm-guide-item-body{padding:0 16px 14px;color:#475569;line-height:1.65}.apm-guide-item-body p+p{margin-top:8px}
+#apmMyShopsDashboardList .apm-shop-dashboard-card{border:1px solid #d7e2e0;background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 18px #0f172a08}.apm-shop-dash-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.apm-shop-dash-title{font-size:20px;font-weight:900;color:#0f172a;line-height:1.15}.apm-shop-dash-sub{font-size:14px;color:#475569;margin-top:3px}.apm-shop-dash-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.apm-shop-dash-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:900;border:1px solid #dbe4e4;background:#f8fafc;color:#334155}.apm-shop-dash-badge.active{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}.apm-shop-dash-badge.alert{background:#fff1f2;border-color:#fecdd3;color:#9f1239}.apm-shop-dash-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.apm-shop-dash-stat{border:1px solid #e2e8f0;border-radius:16px;padding:10px 12px;background:#f8fafc}.apm-shop-dash-stat span{display:block;font-size:11px;color:#64748b;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.apm-shop-dash-stat strong{display:block;font-size:20px;line-height:1.1;color:#0f172a;margin-top:6px}.apm-shop-dash-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.apm-shop-dash-btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:14px;font-size:13px;font-weight:900;border:1px solid transparent;transition:transform .15s,filter .15s;cursor:pointer;text-align:center}.apm-shop-dash-btn:active{transform:translateY(1px)}.apm-shop-dash-btn.primary{background:#065f46;color:#fff;border-color:#065f46}.apm-shop-dash-btn.secondary{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}.apm-shop-dash-btn.warn{background:#fff7ed;color:#9a3412;border-color:#fdba74}.apm-shop-dash-btn.soft{background:#f3f4f6;color:#475569;border-color:#d1d5db}.apm-shop-dash-btn.danger{background:#fff1f2;color:#9f1239;border-color:#fecdd3}.apm-shop-dash-alert{margin-top:13px;padding:12px 14px;border-radius:16px;border:1px solid #fecdd3;background:#fff1f2;color:#881337;font-size:13px;font-weight:700;line-height:1.6}.apm-shop-dash-lockline{margin-top:10px;font-size:12px;color:#64748b}.apm-shop-dash-actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}@media(max-width:700px){#apmMyShopsDashboardList .apm-shop-dashboard-card{padding:14px}.apm-shop-dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.apm-shop-dash-tools{grid-template-columns:1fr}.apm-guide-item summary{padding:13px 14px}.apm-guide-icon-label{font-size:14px}}
 @media(max-width:620px){
  #apmShopMyShops .apm-seller-shop-card{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}
  #apmShopMyShops .apm-seller-shop-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(98px,.65fr);width:100%;gap:9px}
@@ -4065,6 +4068,49 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
  .apm-virtual-owner-zone{margin:0 12px 12px}
  .apm-virtual-search-wrap{margin:12px 12px 4px}
 }
+
+/* APM ACCESSIBILITY FIX — dark-green buttons always have white labels and icons.
+   Pale-green, grey, yellow, and disabled buttons retain their readable foreground. */
+body#appBodyTag#appBodyTag.apm-guest :is(
+  .apm-virtual-card-action,.apm-virtual-create-btn,.apm-shop-view-btn,
+  .apm-seller-action.apm-seller-upload-ready,.apm-seller-action.apm-seller-create,
+  .apm-shop-dash-btn.primary,.apm-seller-pick-btn:not(:disabled),
+  .apm-seller-submit-btn:not(:disabled),.apm-shop-cta.primary,
+  .apm-contact-primary,.apm-terms-primary:not(:disabled),.apm-approve-btn,
+  .apm-deals-content a,.apm-login-btn,button.bg-emerald-600,button.bg-emerald-700,
+  button.bg-emerald-800,button.bg-green-600,button.bg-green-700,
+  a.bg-emerald-600,a.bg-emerald-700
+),
+body#appBodyTag#appBodyTag.apm-verified :is(
+  .apm-virtual-card-action,.apm-virtual-create-btn,.apm-shop-view-btn,
+  .apm-seller-action.apm-seller-upload-ready,.apm-seller-action.apm-seller-create,
+  .apm-shop-dash-btn.primary,.apm-seller-pick-btn:not(:disabled),
+  .apm-seller-submit-btn:not(:disabled),.apm-shop-cta.primary,
+  .apm-contact-primary,.apm-terms-primary:not(:disabled),.apm-approve-btn,
+  .apm-deals-content a,.apm-login-btn,button.bg-emerald-700,
+  button.bg-emerald-800,button.bg-green-600,button.bg-green-700,
+  a.bg-emerald-700
+){color:#fff!important;-webkit-text-fill-color:#fff!important;}
+body#appBodyTag#appBodyTag.apm-guest :is(
+  .apm-virtual-card-action,.apm-virtual-create-btn,.apm-shop-view-btn,
+  .apm-seller-action.apm-seller-upload-ready,.apm-seller-action.apm-seller-create,
+  .apm-shop-dash-btn.primary,.apm-seller-pick-btn:not(:disabled),
+  .apm-seller-submit-btn:not(:disabled),.apm-shop-cta.primary,
+  .apm-contact-primary,.apm-terms-primary:not(:disabled),.apm-approve-btn,
+  .apm-deals-content a,.apm-login-btn,button.bg-emerald-600,button.bg-emerald-700,
+  button.bg-emerald-800,button.bg-green-600,button.bg-green-700,
+  a.bg-emerald-600,a.bg-emerald-700
+) :is(i,span,strong,small,svg),
+body#appBodyTag#appBodyTag.apm-verified :is(
+  .apm-virtual-card-action,.apm-virtual-create-btn,.apm-shop-view-btn,
+  .apm-seller-action.apm-seller-upload-ready,.apm-seller-action.apm-seller-create,
+  .apm-shop-dash-btn.primary,.apm-seller-pick-btn:not(:disabled),
+  .apm-seller-submit-btn:not(:disabled),.apm-shop-cta.primary,
+  .apm-contact-primary,.apm-terms-primary:not(:disabled),.apm-approve-btn,
+  .apm-deals-content a,.apm-login-btn,button.bg-emerald-700,
+  button.bg-emerald-800,button.bg-green-600,button.bg-green-700,
+  a.bg-emerald-700
+) :is(i,span,strong,small,svg){color:#fff!important;-webkit-text-fill-color:#fff!important;}
 </style>
 
 </head>
@@ -4438,28 +4484,37 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
       <!-- Public quick reference: matches the actual current navigation. -->
       <section id="apmGuidePanel" class="hidden mb-7 rounded-3xl border border-emerald-200 bg-white shadow-lg overflow-hidden" aria-label="APM Guide" tabindex="-1">
         <div class="bg-gradient-to-r from-slate-900 to-emerald-800 text-white p-4 sm:p-6 flex justify-between items-start gap-3">
-          <div><p class="text-emerald-100 uppercase text-[10px] font-bold tracking-wider">Easy-to-follow help</p><h2 class="font-black text-2xl mt-1">📖 APM Guide</h2><p class="text-sm mt-2 text-slate-100">What each button does, what belongs in each category, and how to use APM.</p></div>
+          <div><p class="text-emerald-100 uppercase text-[10px] font-bold tracking-wider">Easy-to-follow help</p><h2 class="font-black text-2xl mt-1">📖 APM Guide</h2><p class="text-sm mt-2 text-slate-100">Tap the Meaning button beside each icon to see what it does and how to use it properly.</p></div>
           <button type="button" onclick="closeAPMGuide()" class="rounded-xl bg-white/20 p-2 hover:bg-white/30" aria-label="Close APM Guide">✕</button>
         </div>
         <div class="p-4 sm:p-6 space-y-5 text-sm">
-          <div><h3 class="font-black text-emerald-900 mb-2">Browse by category</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="apmGuideCategories">
-            <div class="rounded-xl border p-3"><b>🛍️ All Items</b><p class="text-slate-600 mt-1">Browse all public student product listings, across every category.</p></div>
-            <div class="rounded-xl border p-3"><b>📚 Study Materials</b><p class="text-slate-600 mt-1">Find textbooks, revision notes and study resources that sellers have permission to share.</p></div>
-            <div class="rounded-xl border p-3"><b>📅 Rentals</b><p class="text-slate-600 mt-1">Borrow listed items for an agreed period, such as calculators, blazers or laptops. Confirm terms with the owner.</p></div>
-            <div class="rounded-xl border p-3"><b>💻 Tech &amp; Gadgets</b><p class="text-slate-600 mt-1">Find devices, electronics and their accessories.</p></div>
-            <div class="rounded-xl border p-3"><b>🛏️ Hostel Gear</b><p class="text-slate-600 mt-1">Shop for hostel essentials such as organisers, baskets, stationery and small appliances.</p></div>
-            <div class="rounded-xl border p-3"><b>🏬 APM Virtual Shops</b><p class="text-slate-600 mt-1">View approved student businesses. Verified sellers can submit private shop proposals for Founder review.</p></div>
-          </div></div>
-          <div><h3 class="font-black text-emerald-900 mb-2">Bottom menu</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div class="rounded-xl border p-3"><b>🏠 Home</b><p class="text-slate-600 mt-1">Return to the marketplace and browse public listings.</p></div>
-            <div class="rounded-xl border p-3"><b>💗 Favourite</b><p class="text-slate-600 mt-1">Open items you saved for later.</p></div>
-            <div class="rounded-xl border p-3"><b>📦 My Listings</b><p class="text-slate-600 mt-1">Manage your own listings. Posting requires seller verification.</p></div>
-            <div class="rounded-xl border p-3"><b>ℹ️ About APM</b><p class="text-slate-600 mt-1">Learn about the marketplace, its founders and its purpose.</p></div>
-            <div class="rounded-xl border p-3"><b>⚙️ Settings</b><p class="text-slate-600 mt-1">Access available account and app preferences.</p></div>
-            <div class="rounded-xl border p-3"><b>➕ Post Listing</b><p class="text-slate-600 mt-1">Create a listing after your seller account is approved. Free sellers have a five-listing limit.</p></div>
-          </div></div>
-          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2"><h3 class="font-black text-emerald-900">How to buy or sell safely</h3><p>Browsing does not require an account. To sell, register and complete Founder verification before posting. Describe items honestly, use real photos, avoid prohibited goods and choose public campus areas for handovers.</p><p>Confirm condition, prices and handover arrangements directly with the seller. APM does not guarantee third-party transactions.</p></div>
-          <p class="text-xs text-slate-500">Business Shop applications are available to verified sellers. Founder approval is required for image uploads and publication; seller analytics and discount editing may be added separately.</p>
+          <div>
+            <h3 class="font-black text-emerald-900 mb-3">Browse by category</h3>
+            <div class="grid grid-cols-1 gap-3" id="apmGuideCategories">
+              <details class="apm-guide-item" open><summary><span class="apm-guide-icon-label">🛍️ All Items</span><span class="apm-guide-pill">Meaning</span></summary><div class="apm-guide-item-body"><p>Browse all public student product listings across every category.</p><p><b>Use it for:</b> A full marketplace overview in one place.</p></div></details>
+              <details class="apm-guide-item"><summary><span class="apm-guide-icon-label">🏬 APM Virtual Shops</span><span class="apm-guide-pill">Meaning</span></summary><div class="apm-guide-item-body"><p>View approved student businesses and service-based storefronts.</p><p><b>Use it for:</b> Perfume shops, printing services, rentals, repair services and more.</p></div></details>
+              <details class="apm-guide-item"><summary><span class="apm-guide-icon-label">📚 Study Materials</span><span class="apm-guide-pill">Meaning</span></summary><div class="apm-guide-item-body"><p>Find textbooks, notes, tutorials, lab manuals and academic resources sellers are allowed to share.</p><p><b>Sell here:</b> Notes, books, printed tutorials, assignment references.</p></div></details>
+              <details class="apm-guide-item"><summary><span class="apm-guide-icon-label">💻 Tech &amp; Gadgets</span><span class="apm-guide-pill">Meaning</span></summary><div class="apm-guide-item-body"><p>Find electronics, accessories and study-related gadgets.</p><p><b>Sell here:</b> Keyboards, mouse, calculators, tablets, chargers and accessories.</p></div></details>
+              <details class="apm-guide-item"><summary><span class="apm-guide-icon-label">🛏️ Hostel Gear</span><span class="apm-guide-pill">Meaning</span></summary><div class="apm-guide-item-body"><p>Browse useful hostel and room essentials.</p><p><b>Sell here:</b> Storage boxes, racks, small appliances, organisers and room tools.</p></div></details>
+              <details class="apm-guide-item"><summary><span class="apm-guide-icon-label">📅 Rentals</span><span class="apm-guide-pill">Meaning</span></summary><div class="apm-guide-item-body"><p>Borrow items for a period agreed between owner and renter.</p><p><b>List here:</b> Blazers, calculators, cameras, laptops or event-use items.</p></div></details>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-black text-emerald-900 mb-3">Buttons and menu</h3>
+            <div class="grid grid-cols-1 gap-3">
+              <details class="apm-guide-item"><summary><span class="apm-guide-icon-label">🏠 Home</span><span class="apm-guide-pill">Meaning</span></summary><div class="apm-guide-item-body"><p>Returns you to the main marketplace and category browsing area.</p></div></details>
+              <details class="apm-guide-item"><summary><span class="apm-guide-icon-label">💗 Favourite</span><span class="apm-guide-pill">Meaning</span></summary><div class="apm-guide-item-body"><p>Opens the items you saved for later viewing.</p></div></details>
+              <details class="apm-guide-item"><summary><span class="apm-guide-icon-label">📦 My Listings</span><span class="apm-guide-pill">Meaning</span></summary><div class="apm-guide-item-body"><p>Manage your own product listings and your virtual shop dashboard.</p></div></details>
+              <details class="apm-guide-item"><summary><span class="apm-guide-icon-label">ℹ️ About APM</span><span class="apm-guide-pill">Meaning</span></summary><div class="apm-guide-item-body"><p>Learn about APM, the Founder, contacts and APM’s purpose.</p></div></details>
+              <details class="apm-guide-item"><summary><span class="apm-guide-icon-label">⚙️ Settings</span><span class="apm-guide-pill">Meaning</span></summary><div class="apm-guide-item-body"><p>Access available account and app preferences.</p></div></details>
+              <details class="apm-guide-item"><summary><span class="apm-guide-icon-label">➕ Post Listing</span><span class="apm-guide-pill">Meaning</span></summary><div class="apm-guide-item-body"><p>Create a product listing after your seller account is approved. Free sellers can post up to five active product listings.</p></div></details>
+            </div>
+          </div>
+          <details class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-slate-700">
+            <summary class="cursor-pointer font-black text-emerald-900">How to buy or sell safely</summary>
+            <div class="mt-3 space-y-2"><p>Browsing does not require an account. To sell, register and complete Founder verification before posting. Describe items honestly, use real photos, avoid prohibited goods and choose public campus areas for handovers.</p><p>Confirm condition, prices and handover arrangements directly with the seller. APM does not guarantee third-party transactions.</p></div>
+          </details>
+          <p class="text-xs text-slate-500">Virtual Shop applications are available to verified sellers. Founder approval is required for image uploads, publication and selected modifications.</p>
         </div>
       </section>
 
@@ -4553,6 +4608,10 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
       </div>
       <div id="apmMyListingsSummary" class="apm-usage-summary" role="status">Free pilot · 5 active listings per verified seller</div>
       <div id="myProductsTabContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+      <section id="apmMyShopsDashboard" class="hidden mt-5 rounded-3xl border border-emerald-200 bg-white p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-3 mb-3 flex-wrap"><div><h4 class="text-base font-black text-slate-900">My Virtual Shops</h4><p class="text-xs text-slate-500">Edit shop prices, review performance, renew expired shops and contact the Founder when locked changes are needed.</p></div><button type="button" onclick="openAPMBusinessShops(document.getElementById('apmVirtualShopsCategory'))" class="px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 font-bold text-xs">Open Virtual Shops</button></div>
+        <div id="apmMyShopsDashboardList" class="space-y-3"></div>
+      </section>
     </div>
 
     <!-- FAVOURITE / WISHLIST TAB VIEW PAGE -->
@@ -4633,9 +4692,11 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
     <section id="viewDeals" class="tab-view-page hidden" aria-labelledby="apmDealsTitle">
       <div class="apm-page-head"><h2 id="apmDealsTitle"><i class="fa-solid fa-handshake"></i> Deals</h2><p>Have an idea? Let's talk.</p></div>
       <div class="apm-deals-card">
-        <img alt="APM Founder" class="apm-deals-founder" style="display:none" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-        <div class="apm-deals-fallback" style="display:none"><i class="fa-solid fa-user-tie"></i></div>
-        <div class="apm-deals-content"><span class="apm-deals-tag">Talk to the Founder</span><h3>Keventhiran Devandren</h3><p>Partnerships, student projects and new ideas.</p><a id="apmDealsContact" rel="noopener noreferrer" target="_blank" href="https://wa.me/60126384757?text=Good%20day%20Founder%2C%20I%20would%20like%20to%20discuss%20an%20APM%20collaboration."><i class="fa-brands fa-whatsapp"></i> Contact Founder</a></div>
+        <div class="apm-deals-founder-wrap">
+          <img alt="APM Founder" class="apm-deals-founder" style="display:none" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+          <div class="apm-deals-fallback" style="display:none"><i class="fa-solid fa-user-tie"></i></div>
+        </div>
+        <div class="apm-deals-content"><span class="apm-deals-tag">Founder support &amp; collaborations</span><h3>Keventhiran Devandren</h3><p>Contact the Founder for APM business matters, virtual shops, entrepreneurship opportunities, hackathons, student collaborations, future partnerships and official APM-related enquiries.</p><ul class="apm-deals-points"><li><i class="fa-solid fa-briefcase"></i> Business &amp; entrepreneur support</li><li><i class="fa-solid fa-store"></i> Virtual Shop approvals &amp; renewals</li><li><i class="fa-solid fa-lightbulb"></i> APM ideas, hackathons &amp; partnerships</li></ul><a id="apmDealsContact" rel="noopener noreferrer" target="_blank" href="https://wa.me/60126384757?text=Good%20day%20Founder%2C%20I%20would%20like%20to%20discuss%20an%20APM-related%20matter."><i class="fa-brands fa-whatsapp"></i> Contact Founder</a></div>
       </div>
       <p class="apm-deals-footnote">APM's university pilot has no paid ads or subscriptions.</p>
     </section>
@@ -5873,6 +5934,48 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
       return scene;
     };
 
+    function apmReadShopMetrics(){
+      try{return JSON.parse(localStorage.getItem('apmShopMetrics')||'{}')||{};}catch(_){return {};}
+    }
+    function apmWriteShopMetrics(map){
+      try{localStorage.setItem('apmShopMetrics', JSON.stringify(map||{}));}catch(_){ }
+    }
+    function apmGetShopMetrics(shopId){
+      const all=apmReadShopMetrics();
+      return all[String(shopId||'')]||{views:0,contacts:0};
+    }
+    function apmIncrementShopMetric(shopId,key){
+      const all=apmReadShopMetrics();
+      const id=String(shopId||'');
+      if(!id)return {views:0,contacts:0};
+      all[id]=all[id]||{views:0,contacts:0};
+      all[id][key]=Number(all[id][key]||0)+1;
+      apmWriteShopMetrics(all);
+      return all[id];
+    }
+    function apmShopContactFounder(reason){
+      const suffix=reason?(' '+reason):'';
+      window.open('https://wa.me/60126384757?text='+encodeURIComponent('Good day Founder, I would like help regarding my APM Virtual Shop.'+suffix),'_blank','noopener');
+    }
+    function apmShopLockedAlert(){
+      alert('This area is locked for safety. Please wait for the Founder to contact you via WhatsApp, or contact the Founder to request approval to unlock and modify this section.');
+    }
+    function apmFormatShopExpiry(shop){
+      const ms=shop?.expiresAt?.toMillis?.()||0;
+      if(!ms)return 'No expiry date';
+      try{return new Date(ms).toLocaleDateString('en-MY',{day:'2-digit',month:'short',year:'numeric'});}catch(_){return 'No expiry date';}
+    }
+    function apmShopIsExpired(shop){
+      const ms=shop?.expiresAt?.toMillis?.()||0;
+      return !!ms && ms<=Date.now() || shop?.status==='expired';
+    }
+    function apmMaybeWarnExpiredShop(shop){
+      if(!apmShopIsExpired(shop))return;
+      const key='apmExpiredWarn:'+String(shop.id||shop.businessName||'shop');
+      if(sessionStorage.getItem(key)==='1')return;
+      sessionStorage.setItem(key,'1');
+      alert('Alert: your shop "'+(shop.businessName||'Virtual Shop')+'" has expired and may be removed after 3 days. For immediate renewal, please contact the Founder on WhatsApp.');
+    }
     window.apmOpenPublicShopViewer = async function(shopDocId, shop, bannerSrc){
       window.apmEnsureBusinessShopUI();
       const modal=document.getElementById('apmPublicShopModal');
@@ -5880,7 +5983,8 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
       const body=document.getElementById('apmPublicShopModalBody');
       const grid=document.getElementById('apmPublicShopVariationGrid');
       const badge=document.getElementById('apmVariationCountBadge');
-      heading.textContent='Business Shop';
+      const metricState=apmIncrementShopMetric(shopDocId,'views');
+      heading.textContent='APM Virtual Shop';
       body.replaceChildren();grid.replaceChildren();
       badge.textContent='Loading variations…';
       const safeShopName=shop.businessName||'APM Business Shop';
@@ -5908,7 +6012,7 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
       const trust=document.createElement('div');trust.className='apm-shop-trust';trust.textContent='✓ APM-listed active business · Enquiries go directly to the owner';
       const ctaRow=document.createElement('div');ctaRow.className='apm-shop-cta-row';
       if(baseWhatsapp){
-        const wa=document.createElement('a');wa.className='apm-shop-cta primary';wa.target='_blank';wa.rel='noopener noreferrer';wa.href=makeWhatsAppLink('');wa.textContent='💬 Contact on WhatsApp';ctaRow.append(wa);
+        const wa=document.createElement('a');wa.className='apm-shop-cta primary';wa.target='_blank';wa.rel='noopener noreferrer';wa.href=makeWhatsAppLink('');wa.textContent='💬 Contact on WhatsApp';wa.addEventListener('click',()=>apmIncrementShopMetric(shopDocId,'contacts'));ctaRow.append(wa);
       }
       const focusBtn=document.createElement('button');focusBtn.type='button';focusBtn.className='apm-shop-cta secondary';focusBtn.textContent='View variations ↓';
       focusBtn.onclick=()=>document.getElementById('apmPublicShopVariationGrid')?.scrollIntoView({behavior:'smooth',block:'center'});
@@ -5962,7 +6066,7 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
           }
           card.append(prices);
           if(baseWhatsapp){
-            const enquire=document.createElement('a');enquire.className='apm-variation-enquire';enquire.href=makeWhatsAppLink(v.name||'this variation');enquire.target='_blank';enquire.rel='noopener noreferrer';enquire.textContent='Enquire about this';card.append(enquire);
+            const enquire=document.createElement('a');enquire.className='apm-variation-enquire';enquire.href=makeWhatsAppLink(v.name||'this variation');enquire.target='_blank';enquire.rel='noopener noreferrer';enquire.textContent='Enquire about this';enquire.addEventListener('click',()=>apmIncrementShopMetric(shopDocId,'contacts'));card.append(enquire);
           }
           grid.appendChild(card);
         }
@@ -6050,22 +6154,82 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
       }
     };
 
-    window.apmLoadMyShopProposals = async function() {
-      const panel=document.getElementById('apmShopMyShops');
+    async function apmOpenShopPriceEditor(shop){
       const user=auth.currentUser;
-      if(!panel || !user || !['seller','founder'].includes(window.apmShopEntryMode))return;
-      panel.classList.remove('hidden');
-      panel.replaceChildren();
-      const headingBar=document.createElement('div');headingBar.className='apm-seller-list-header';
-      const heading=document.createElement('h3');heading.textContent='Your Virtual Shops';
-      const count=document.createElement('span');count.className='apm-seller-count';count.textContent='Loading…';
-      headingBar.append(heading,count);panel.append(headingBar);
+      if(!user||user.uid!==shop.ownerUid){alert('Only the shop owner can edit this shop.');return;}
+      const wrapper=document.createElement('div');
+      wrapper.className='fixed inset-0 z-[90] bg-slate-950/70 p-3 sm:p-6 overflow-y-auto';
+      const card=document.createElement('div');
+      card.className='max-w-2xl mx-auto bg-white rounded-3xl shadow-2xl p-5 sm:p-6 my-6';
+      card.innerHTML=`<div class="flex items-start justify-between gap-3 mb-4"><div><p class="text-[11px] font-black uppercase tracking-widest text-emerald-700">APM Virtual Shops</p><h3 class="text-2xl font-black text-slate-900">Edit Shop Prices</h3><p class="text-sm text-slate-500 mt-1">${apmEsc(shop.businessName||'Virtual Shop')} · Only prices are editable here.</p></div><button type="button" class="rounded-xl border px-3 py-2 font-bold" aria-label="Close price editor">✕</button></div><div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><b>Locked fields:</b> Shop logo, description and published images require Founder approval to unlock. Use the buttons below if you need a secondary verification for modifications.</div><div class="grid sm:grid-cols-2 gap-3 my-4"><button type="button" class="apm-shop-dash-btn soft" data-lock-help="logo"><i class="fa-solid fa-image"></i> Request Logo Unlock</button><button type="button" class="apm-shop-dash-btn soft" data-lock-help="description"><i class="fa-solid fa-align-left"></i> Request Description Unlock</button></div><div id="apmPriceEditorFields" class="space-y-3"><p class="text-sm text-slate-500">Loading shop variations…</p></div><div class="mt-5 flex gap-2"><button type="button" class="flex-1 rounded-2xl border border-slate-200 px-4 py-3 font-bold">Close</button><button type="button" class="flex-1 rounded-2xl bg-emerald-700 text-white px-4 py-3 font-bold" id="apmPriceEditorSaveAll">Save Updated Prices</button></div>`;
+      wrapper.appendChild(card);document.body.appendChild(wrapper);document.body.style.overflow='hidden';
+      const close=()=>{document.body.style.overflow='';wrapper.remove();};
+      card.querySelectorAll('button[aria-label="Close price editor"], button.flex-1.rounded-2xl.border').forEach(btn=>btn.onclick=close);
+      card.querySelectorAll('[data-lock-help]').forEach(btn=>btn.onclick=()=>{alert('This section is locked for safety. Please contact the Founder on WhatsApp to request approval to unlock and modify it. After modification, another secondary verification is required before going live again.');apmShopContactFounder('I would like to request unlock approval for my '+btn.getAttribute('data-lock-help')+' in '+(shop.businessName||'my shop')+'.');});
+      const fields=card.querySelector('#apmPriceEditorFields');
+      const saveAll=card.querySelector('#apmPriceEditorSaveAll');
+      let docs=[];
       try{
-        const snap=await getDocs(query(collection(db,'apm_business_shops'),where('ownerUid','==',user.uid)));
-        const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
-        count.textContent=rows.length+' shop'+(rows.length===1?'':'s');
-        if(!rows.length){const p=document.createElement('p');p.className='text-sm text-slate-600';p.textContent='No shops created yet. Select Create Shop to start your first one.';panel.append(p);return;}
-        rows.forEach(shop=>{
+        const snap=await getDocsFromServer(collection(db,'apm_business_shops',shop.id,'images'));
+        docs=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.kind==='variation').sort((a,b)=>(a.slotNumber||0)-(b.slotNumber||0));
+        if(!docs.length){fields.innerHTML='<div class="rounded-2xl border p-4 text-sm text-slate-600">No variations found yet. Once the Founder approves and your variations are published, you can update the prices here.</div>';saveAll.disabled=true;return;}
+        fields.innerHTML='';
+        docs.forEach((v,idx)=>{const row=document.createElement('div');row.className='rounded-2xl border border-slate-200 p-4';row.innerHTML=`<div class="flex items-start justify-between gap-3 mb-3"><div><h4 class="font-black text-slate-900">${apmEsc(v.name||('Variation '+(idx+1)))}</h4><p class="text-xs text-slate-500 mt-1">Price and optional discount can be updated. Images remain locked after publication.</p></div><span class="text-[11px] font-black px-3 py-1 rounded-full bg-slate-100 border border-slate-200">Slot ${Number(v.slotNumber||idx+2)}</span></div><div class="grid sm:grid-cols-2 gap-3"><label class="block text-sm font-bold text-slate-700">Normal price (RM)<input data-price-id="${apmEsc(v.id)}" type="number" min="0" max="100000" step="0.01" value="${Number(v.price||0)}" class="w-full mt-1 border rounded-xl p-3 font-bold"></label><label class="block text-sm font-bold text-slate-700">Discount price (optional)<input data-discount-id="${apmEsc(v.id)}" type="number" min="0" max="100000" step="0.01" value="${v.discountPrice===null||v.discountPrice===undefined?'':Number(v.discountPrice)}" class="w-full mt-1 border rounded-xl p-3 font-bold" placeholder="Leave empty if no discount"></label></div>`;fields.appendChild(row);});
+      }catch(err){fields.innerHTML='<div class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">Could not load shop variations: '+apmEsc(err.code||err.message||'Unknown error')+'</div>';saveAll.disabled=true;return;}
+      saveAll.onclick=async()=>{
+        saveAll.disabled=true;saveAll.textContent='Saving…';
+        try{
+          for(const v of docs){
+            const priceInput=fields.querySelector('[data-price-id="'+CSS.escape(v.id)+'"]');
+            const discountInput=fields.querySelector('[data-discount-id="'+CSS.escape(v.id)+'"]');
+            const price=Number(priceInput?.value||0);
+            const discountRaw=String(discountInput?.value||'').trim();
+            const discount=discountRaw===''?null:Number(discountRaw);
+            if(!Number.isFinite(price)||price<0) throw new Error('Invalid price for '+(v.name||'a variation'));
+            if(discount!==null && (!Number.isFinite(discount)||discount<0||discount>=price)) throw new Error('Discount price for '+(v.name||'a variation')+' must be smaller than the normal price.');
+            await updateDoc(doc(db,'apm_business_shops',shop.id,'images',v.id),{price,discountPrice:discount});
+          }
+          alert('Shop prices updated successfully. If you later need to modify images, description or logo, please contact the Founder for another approval.');
+          close();
+          await window.apmLoadMyShopProposals?.();
+          if(typeof renderListings==='function') renderListings();
+        }catch(err){alert('Could not save the updated prices: '+(err.code||err.message||'Unknown error'));}
+        finally{saveAll.disabled=false;saveAll.textContent='Save Updated Prices';}
+      };
+    }
+    function apmCreateShopDashboardCard(shop){
+      const metrics=apmGetShopMetrics(shop.id);
+      const expired=apmShopIsExpired(shop);
+      const holder=document.createElement('article');holder.className='apm-shop-dashboard-card';
+      holder.innerHTML=`<div class="apm-shop-dash-top"><div><h4 class="apm-shop-dash-title">${apmEsc(shop.businessName||'Untitled shop')}</h4><p class="apm-shop-dash-sub">${apmEsc(shop.category||'Business')}</p><div class="apm-shop-dash-badges"><span class="apm-shop-dash-badge ${shop.status==='active'?'active':expired?'alert':''}">${shop.status==='active'?'● Active shop':expired?'● Expired shop':'● '+apmEsc((shop.status||'pending').replace(/_/g,' '))}</span><span class="apm-shop-dash-badge"><i class="fa-regular fa-calendar"></i> Expires: ${apmEsc(apmFormatShopExpiry(shop))}</span></div></div></div><div class="apm-shop-dash-stats"><div class="apm-shop-dash-stat"><span>Shop views</span><strong>${Number(metrics.views||0)}</strong></div><div class="apm-shop-dash-stat"><span>Contact clicks</span><strong>${Number(metrics.contacts||0)}</strong></div><div class="apm-shop-dash-stat"><span>Tools</span><strong>4</strong></div><div class="apm-shop-dash-stat"><span>Status</span><strong>${expired?'Expired':shop.status==='active'?'Live':'Review'}</strong></div></div><div class="apm-shop-dash-tools"><button type="button" class="apm-shop-dash-btn primary" data-shop-action="edit"><i class="fa-solid fa-pen"></i> Edit Shop Prices</button><button type="button" class="apm-shop-dash-btn ${shop.status==='upload_authorized'?'secondary':'soft'}" data-shop-action="upload"><i class="fa-solid ${shop.status==='upload_authorized'?'fa-cloud-arrow-up':'fa-lock'}"></i> ${shop.status==='upload_authorized'?'Upload Images':'Upload Locked'}</button><button type="button" class="apm-shop-dash-btn secondary" data-shop-action="receipt"><i class="fa-solid fa-receipt"></i> Receipt Generator</button><button type="button" class="apm-shop-dash-btn warn" data-shop-action="renew"><i class="fa-solid fa-rotate"></i> Renewal</button><button type="button" class="apm-shop-dash-btn soft" data-shop-action="logo"><i class="fa-solid fa-image"></i> Logo Locked</button><button type="button" class="apm-shop-dash-btn soft" data-shop-action="description"><i class="fa-solid fa-align-left"></i> Description Locked</button><button type="button" class="apm-shop-dash-btn secondary" data-shop-action="founder"><i class="fa-brands fa-whatsapp"></i> Contact Founder</button><button type="button" class="apm-shop-dash-btn danger" data-shop-action="delete"><i class="fa-solid fa-trash-can"></i> Delete Shop</button></div><p class="apm-shop-dash-lockline">Image, logo and description modifications require Founder approval to unlock. After modification, another secondary verification is required before your shop goes live again.</p>${expired?'<div class="apm-shop-dash-alert">This shop has expired and may be removed after 3 days. For immediate renewal, contact the Founder on WhatsApp.</div>':''}`;
+      holder.querySelector('[data-shop-action="edit"]').onclick=()=>apmOpenShopPriceEditor(shop);
+      holder.querySelector('[data-shop-action="upload"]').onclick=()=>{
+        if(shop.status==='upload_authorized'){window.apmOpenShopSellerUpload?.(shop.id);return;}
+        if(shop.status==='active'){alert('Your shop is already live. Image uploads are locked. You may edit prices here, but image, logo and description changes require Founder approval.');}
+        else alert('Please wait for the Founder to contact you via WhatsApp and authorize your image slots.');
+      };
+      holder.querySelector('[data-shop-action="receipt"]').onclick=()=>{window.switchMainTab?.('myproducts'); if(window.openAPMPremiumHub){window.openAPMPremiumHub();} else alert('Receipt generator tools are available from your seller tools area.');};
+      holder.querySelector('[data-shop-action="renew"]').onclick=()=>apmShopContactFounder('My shop '+(shop.businessName||'Virtual Shop')+' needs renewal.');
+      holder.querySelector('[data-shop-action="logo"]').onclick=()=>{apmShopLockedAlert();apmShopContactFounder('Please approve logo modification for '+(shop.businessName||'my shop')+'.');};
+      holder.querySelector('[data-shop-action="description"]').onclick=()=>{apmShopLockedAlert();apmShopContactFounder('Please approve description modification for '+(shop.businessName||'my shop')+'.');};
+      holder.querySelector('[data-shop-action="founder"]').onclick=()=>apmShopContactFounder('I need assistance for '+(shop.businessName||'my shop')+'.');
+      holder.querySelector('[data-shop-action="delete"]').onclick=async()=>{
+        const owner=auth.currentUser;if(!owner||owner.uid!==shop.ownerUid){alert('Only the shop owner can delete this shop.');return;}
+        if(!confirm('Permanently delete "'+(shop.businessName||'Untitled shop')+'" and all its images? This cannot be undone.'))return;
+        const typed=prompt('To confirm, type DELETE (capital letters):','');
+        if(typed!=='DELETE')return;
+        try{const shopRef=doc(db,'apm_business_shops',shop.id);const images=await getDocs(collection(db,'apm_business_shops',shop.id,'images'));const batch=writeBatch(db);images.forEach(im=>batch.delete(im.ref));batch.delete(shopRef);await batch.commit();await window.apmLoadMyShopProposals?.();await window.apmRefreshPublicShops?.();}catch(err){alert('Shop deletion was not completed: '+(err.code||err.message||'unknown error'));}
+      };
+      return holder;
+    }
+    window.apmRenderMyShopsDashboard=async function(rows){
+      const shell=document.getElementById('apmMyShopsDashboard');
+      const list=document.getElementById('apmMyShopsDashboardList');
+      if(!shell||!list){return;}
+      list.replaceChildren();
+      if(!Array.isArray(rows)||!rows.length){shell.classList.add('hidden');return;}
+      shell.classList.remove('hidden');        rows.forEach(shop=>{
+          apmMaybeWarnExpiredShop(shop);
           const row=document.createElement('div');row.className='apm-seller-shop-card';
           const left=document.createElement('div');left.className='apm-seller-shop-info';
           const title=document.createElement('b');title.className='apm-seller-shop-name';title.textContent=shop.businessName||'Untitled shop';
@@ -6074,9 +6238,11 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
           const status=document.createElement('span');
           const tagClass=shop.status==='upload_authorized'||shop.status==='active'?'apm-status-ready':shop.status==='final_review'?'apm-status-review':'apm-status-pending';
           status.className='apm-seller-status '+tagClass;
-          status.textContent=(shop.status==='upload_authorized'?'● ':shop.status==='active'?'● ':'● ')+(labelMap[shop.status]||shop.status||'Unknown status');
+          status.textContent='● '+(labelMap[shop.status]||shop.status||'Unknown status');
           left.append(title,desc,status);
           const actions=document.createElement('div');actions.className='apm-seller-shop-actions';
+          const edit=document.createElement('button');edit.type='button';edit.className='apm-seller-action apm-seller-logo';edit.innerHTML='<i class="fa-solid fa-pen" aria-hidden="true"></i> Edit Prices';edit.onclick=()=>apmOpenShopPriceEditor(shop);
+          const founder=document.createElement('button');founder.type='button';founder.className='apm-seller-action apm-seller-upload-ready';founder.innerHTML='<i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Contact Founder';founder.onclick=()=>apmShopContactFounder('I need assistance for '+(shop.businessName||'my shop')+'.');
           const del=document.createElement('button');del.type='button';del.className='apm-seller-action apm-seller-delete';
           del.innerHTML='<i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete';
           del.setAttribute('aria-label','Delete shop '+(shop.businessName||'Untitled shop'));
@@ -6087,71 +6253,31 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
             const typed=prompt('To confirm, type DELETE (capital letters):','');
             if(typed!=='DELETE')return;
             del.disabled=true;del.textContent='Deleting…';
-            try{
-              const shopRef=doc(db,'apm_business_shops',shop.id);
-              const images=await getDocs(collection(db,'apm_business_shops',shop.id,'images'));
-              const batch=writeBatch(db);
-              images.forEach(im=>batch.delete(im.ref));
-              batch.delete(shopRef);
-              await batch.commit();
-              await window.apmLoadMyShopProposals?.();
-              await window.apmRefreshPublicShops?.();
-            }catch(err){
-              console.error('APM shop deletion error',err);
-              alert('Shop deletion was not completed: '+(err.code||err.message||'unknown error')+'. No local change was made.');
-              del.disabled=false;del.innerHTML='<i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete';
-            }
+            try{const shopRef=doc(db,'apm_business_shops',shop.id);const images=await getDocs(collection(db,'apm_business_shops',shop.id,'images'));const batch=writeBatch(db);images.forEach(im=>batch.delete(im.ref));batch.delete(shopRef);await batch.commit();await window.apmLoadMyShopProposals?.();await window.apmRefreshPublicShops?.();}catch(err){console.error('APM shop deletion error',err);alert('Shop deletion was not completed: '+(err.code||err.message||'unknown error')+'. No local change was made.');del.disabled=false;del.innerHTML='<i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete';}
           };
+          actions.append(edit);
           if(window.apmShopEntryMode==='seller'){
             const authorized=shop.status==='upload_authorized';
             const uploadBtn=document.createElement('button');uploadBtn.type='button';
             uploadBtn.className='apm-seller-action '+(authorized?'apm-seller-upload-ready':'apm-seller-upload-locked');
             uploadBtn.innerHTML=authorized?'<i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Upload Images':'<i class="fa-solid fa-lock" aria-hidden="true"></i> Upload Locked';
-            uploadBtn.setAttribute('aria-label',authorized?'Upload images for '+shop.businessName:'Images locked for '+shop.businessName+'. Click for information');
             uploadBtn.onclick=()=>{
               if(authorized){window.apmOpenShopSellerUpload?.(shop.id);return;}
-              if(shop.status==='pending_review'||shop.status==='draft'){
-                alert('Image uploads are locked for your protection. Please wait for the APM Founder to contact you on WhatsApp and authorize your image slots. You do not need to upload anything yet.');
-              }else if(shop.status==='final_review'){
-                alert('Your images have already been submitted for final Founder review. Please wait for the Founder to contact you on WhatsApp.');
-              }else if(shop.status==='active'){
-                alert('Your shop is already approved and published. Images are locked. You may update prices and discounts; contact the Founder through WhatsApp for an image change.');
-              }else{
-                alert('Shop image uploads are currently locked. Please wait for the Founder to contact you on WhatsApp for further instructions.');
-              }
+              if(shop.status==='pending_review'||shop.status==='draft'){alert('Wait for the Founder to contact you via WhatsApp and authorize your upload stage.');}
+              else if(shop.status==='final_review'){alert('Your images are already under final Founder review. Please wait for the Founder to contact you on WhatsApp.');}
+              else if(shop.status==='active'){alert('Your shop is already live. Images are locked. If you need image, logo or description changes, please contact the Founder for approval to unlock them.');}
+              else{alert('Shop image uploads are currently locked. Please wait for the Founder to contact you on WhatsApp for further instructions.');}
             };
-            actions.append(uploadBtn,del);
+            actions.append(uploadBtn,founder,del);
           }else if(window.apmShopEntryMode==='founder'){
-            const logoBtn=document.createElement('button');logoBtn.type='button';
-            logoBtn.className='apm-seller-action apm-seller-logo';
-            logoBtn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i> Change Logo';
-            logoBtn.setAttribute('aria-label','Change logo for '+(shop.businessName||'Business Shop'));
-            logoBtn.onclick=async()=>{
-              const current=auth.currentUser;
-              if(!current||current.uid!==shop.ownerUid){alert('Only the original Founder shop owner can update this logo.');return;}
-              const claims=(await current.getIdTokenResult(true)).claims||{};
-              if(claims.founder!==true||claims.admin!==true){alert('Trusted Founder access required.');return;}
-              const picker=document.createElement('input');picker.type='file';picker.accept='image/jpeg,image/png,image/webp';
-              picker.onchange=async()=>{
-                const file=picker.files?.[0];if(!file)return;
-                if(!confirm('Replace the current circular logo for '+(shop.businessName||'this shop')+'?'))return;
-                logoBtn.disabled=true;logoBtn.textContent='Saving…';
-                try{
-                  const image=await apmCompressShopPhoto(file);
-                  await updateDoc(doc(db,'apm_business_shops',shop.id,'images','slot-1'),{image,name:'Shop logo'});
-                  await window.apmRefreshPublicShops?.();
-                  alert('Shop logo updated successfully.');
-                }catch(e){console.error('Founder shop logo update failed',e);alert('Could not update shop logo: '+(e.code||e.message||'Unknown error'));}
-                finally{logoBtn.disabled=false;logoBtn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i> Change Logo';}
-              };
-              picker.click();
-            };
-            actions.append(logoBtn,del);
-          }else actions.append(del);
+            const logoBtn=document.createElement('button');logoBtn.type='button';logoBtn.className='apm-seller-action apm-seller-logo';logoBtn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i> Change Logo';logoBtn.onclick=async()=>{const current=auth.currentUser;if(!current||current.uid!==shop.ownerUid){alert('Only the original Founder shop owner can update this logo.');return;}const claims=(await current.getIdTokenResult(true)).claims||{};if(claims.founder!==true||claims.admin!==true){alert('Trusted Founder access required.');return;}const picker=document.createElement('input');picker.type='file';picker.accept='image/jpeg,image/png,image/webp';picker.onchange=async()=>{const file=picker.files?.[0];if(!file)return;if(!confirm('Replace the current circular logo for '+(shop.businessName||'this shop')+'?'))return;logoBtn.disabled=true;logoBtn.textContent='Saving…';try{const image=await apmCompressShopPhoto(file);await updateDoc(doc(db,'apm_business_shops',shop.id,'images','slot-1'),{image,name:'Shop logo'});await window.apmRefreshPublicShops?.();alert('Shop logo updated successfully.');}catch(e){console.error('Founder shop logo update failed',e);alert('Could not update shop logo: '+(e.code||e.message||'Unknown error'));}finally{logoBtn.disabled=false;logoBtn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i> Change Logo';}};picker.click();};
+            actions.append(logoBtn,founder,del);
+          }else actions.append(founder,del);
           row.append(left,actions);panel.append(row);
         });
+        window.apmRenderMyShopsDashboard?.(rows);
         const create=document.createElement('button');create.type='button';create.className='apm-seller-action apm-seller-create';create.innerHTML='<i class="fa-solid fa-plus" aria-hidden="true"></i> Create Another Shop';create.onclick=()=>window.apmOpenShopDraft?.();panel.append(create);
-      }catch(err){console.warn('Shop listing failed',err);const p=document.createElement('p');p.className='text-sm text-rose-700';p.textContent='Cannot load shop records ('+(err.code||err.message)+'). Check the APM Virtual Shops Firebase rules.';panel.append(p);}
+      }catch(err){window.apmRenderMyShopsDashboard?.([]);console.warn('Shop listing failed',err);const p=document.createElement('p');p.className='text-sm text-rose-700';p.textContent='Cannot load shop records ('+(err.code||err.message)+'). Check the APM Virtual Shops Firebase rules.';panel.append(p);}
     };
 
 
@@ -7066,7 +7192,7 @@ window.apmFilterFounderPanel=function(key,needle){
       const route=routes[tabName]||routes.home;
       document.getElementById(route[0])?.classList.remove('hidden');
       if(route[1])document.getElementById(route[1])?.classList.add('active-tab');
-      if (tabName==='myproducts')renderMyProductsTab();
+      if (tabName==='myproducts'){renderMyProductsTab();window.apmLoadMyShopProposals?.();}
       if (tabName==='wishlist')renderWishlistTab();
       if (tabName==='settings'){window.apmRenderSettings?.();window.apmRefreshDeletionRequest?.();}
       if (tabName==='me')renderMeTabDetails();
@@ -7184,6 +7310,7 @@ window.apmRequestAccountDeletion=function(){
       if (summary) summary.textContent = `My Listings · ${own.filter(x => !x.isDisabled).length} / 5 active slots used · Free AIMST Pilot`;
       if (!own.length) {
         container.innerHTML = `<div class="col-span-full py-12 text-center grab-card rounded-2xl p-6 border border-slate-200"><i class="fa-solid fa-box-open text-3xl mb-3"></i><h4 class="font-black text-sm">No listings yet</h4><p class="text-xs my-3">Verified sellers can publish up to 5 items for free.</p><button class="apm-listing-action apm-edit" type="button" onclick="openAddListingModal()">Add Your First Item</button></div>`;
+        window.apmLoadMyShopProposals?.();
         return;
       }
       container.innerHTML = own.map(item => {
@@ -7192,6 +7319,7 @@ window.apmRequestAccountDeletion=function(){
         const id = apmEsc(item.id);
         return `<article class="grab-card rounded-2xl p-3 border border-slate-200"><div class="flex gap-3 mb-3"><img src="${img}" alt="${label}" loading="lazy" decoding="async" class="w-16 h-16 rounded-xl object-cover shrink-0"><div class="min-w-0 flex-1"><h4 class="text-xs font-black text-slate-900" style="overflow-wrap:anywhere">${label}</h4><p class="text-xs font-extrabold mt-1">RM ${(Number(item.price)||0).toFixed(2)}</p><span class="apm-review-badge">${item.isDisabled ? 'Hidden' : 'Active'}</span></div></div><div class="grid grid-cols-3 gap-2"><button class="apm-listing-action apm-edit" onclick="${apmSafeInlineCall('openEditListingModal', item.id)}" type="button"><i class="fa-solid fa-pen"></i> Edit</button><button class="apm-listing-action apm-sold" onclick="${apmSafeInlineCall('markItemSold', item.id)}" type="button"><i class="fa-solid fa-check"></i> Sold</button><button class="apm-listing-action apm-delete" onclick="${apmSafeInlineCall('terminateListing', item.id)}" type="button"><i class="fa-solid fa-trash"></i> Delete</button></div></article>`;
       }).join('');
+      window.apmLoadMyShopProposals?.();
     }
 
     // APM Security Stage 1: treat every Firestore/user-controlled string as untrusted.
@@ -7315,6 +7443,7 @@ window.apmRequestAccountDeletion=function(){
         const contactHref = apmSafeContactUrl(rawContact, `Hi ${item.seller || 'Seller'}, I am interested in your favourite item: ${item.title || 'Item'}`);
         return `<div class="grab-card rounded-2xl p-3 border border-slate-200 flex items-center justify-between space-x-3"><div class="flex items-center space-x-3 min-w-0"><img src="${apmEsc(apmSafeImageSrc(item.image))}" alt="${apmEsc(item.title)}" loading="lazy" decoding="async" class="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0"><div class="min-w-0"><h4 class="font-bold text-xs text-slate-900 truncate mb-0.5">${apmEsc(item.title)}</h4><p class="text-[10px] text-emerald-700 font-extrabold mb-0.5">RM ${Number(item.price).toFixed(2)}</p><p class="text-[9px] text-slate-500">Seller: ${apmEsc(item.seller)}</p></div></div><div class="flex items-center space-x-1.5 shrink-0"><button onclick="${apmSafeInlineCall('handleChatClick', item.id, contactHref)}" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-[10px] shadow-sm flex items-center space-x-1"><i class="fa-brands fa-whatsapp text-xs"></i><span>Chat</span></button><button onclick="${apmSafeInlineCall('toggleWishlist', item.id)}" class="px-2 py-1.5 rounded-xl bg-slate-100 text-rose-500 hover:bg-rose-50 text-xs"><i class="fa-solid fa-trash-can"></i></button></div></div>`;
       }).join('');
+      window.apmLoadMyShopProposals?.();
     }
 
     function renderMeTabDetails() {
@@ -7483,6 +7612,7 @@ window.apmRequestAccountDeletion=function(){
         const safePhoto=photo ? '<img alt="'+apmEsc(p.name||'Team member')+'" src="'+apmEsc(photo)+'" loading="lazy" onerror="this.style.display=\'none\'">' : '<span class="apm-team-initials">'+apmEsc((p.name||'T').slice(0,1).toUpperCase())+'</span>';
         return '<article class="apm-team-card"><div class="apm-team-card-cover">'+safePhoto+'</div><div class="apm-team-card-body"><h3>'+apmEsc(p.name||'Team Member')+'</h3><p class="apm-team-card-role">'+apmEsc(p.role||'Team Member')+'</p><p>'+apmEsc(p.degree||'APM Team')+'</p><div class="apm-team-card-actions"><button type="button" data-apm-team-open="'+apmEsc(p.id)+'">View Profile</button>'+(apmTeamCanEdit()?'<button type="button" data-apm-team-edit="'+apmEsc(p.id)+'">Edit Profile</button><button type="button" data-apm-team-remove="'+apmEsc(p.id)+'" aria-label="Remove '+apmEsc(p.name||'team member')+'">Remove</button>':'')+'</div></div></article>';
       }).join('');
+      window.apmLoadMyShopProposals?.();
     }
     function apmWatchTeam(){
       if(apmTeamSubscription)return;
@@ -7692,6 +7822,7 @@ window.apmRequestAccountDeletion=function(){
         const fallback = `<div class="apm-contrib-initials" style="${c.photo?'display:none':''}">${initials}</div>`;
         return `<article class="apm-person-tile apm-contributor-card"><div class="apm-contrib-head">${picture}${fallback}<div><h4>${apmEsc(c.name)}</h4><p class="apm-contrib-program">${apmEsc(c.program)}</p></div></div><p class="apm-contrib-note">${apmEsc(c.desc)}</p>${isFounderUser ? `<button type="button" onclick="${apmSafeInlineCall('deleteContributor', c.id)}" title="Remove contributor" class="apm-contrib-remove"><i class="fa-solid fa-trash-can"></i> Remove</button>` : ''}</article>`;
       }).join('');
+      window.apmLoadMyShopProposals?.();
     }
 
     // Search belongs inside the Firebase module; the old inline window.renderAboutContributors()
@@ -8379,6 +8510,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
         const count = courseCounts[c.id] || 0;
         return `<button type="button" onclick="toggleCourseFilter('${c.id}')" aria-pressed="${isSelected}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all border flex items-center space-x-1.5 ${isSelected ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}"><span>${c.nick} (${count})</span>${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}</button>`;
       }).join('');
+      window.apmLoadMyShopProposals?.();
     };
 
     window.toggleCourseFilter = function(courseId) {
@@ -8645,7 +8777,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
 
       const courseBadge = item.courseNick ? `<span class="absolute top-8 left-2.5 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 text-[8px] font-black uppercase tracking-wider shadow-sm border border-emerald-200">${apmEsc(item.courseNick)}</span>` : '';
 
-      return `<div class="grab-card apm-openable-product-card rounded-2xl overflow-hidden transition-all group flex flex-col justify-between relative text-left" data-apm-product-card="${apmEsc(item.id)}" role="button" tabindex="0" aria-label="Open product details: ${apmEsc(item.title||'Product')}"><div><div class="relative w-full aspect-square overflow-hidden bg-slate-100"><button type="button" data-apm-view-product="${apmEsc(item.id)}" class="apm-product-photo-open" aria-label="View larger product photo and details: ${apmEsc(item.title||'Product')}"><img src="${apmEsc(apmSafeImageSrc(item.image))}" alt="${apmEsc(item.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover"></button><span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-white/95 backdrop-blur-md text-[9px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm border border-slate-200">${item.category === 'rentals' ? 'Belongings Rental' : apmEsc(item.category || 'general')}</span>${courseBadge}${apmSale ? `<span class="apm-sale-tag">${apmSale.percent}% DISCOUNT</span>` : ''}<button onclick="${apmSafeInlineCall('toggleWishlist', item.id)}" title="Save to Favourite" class="absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-full bg-white/95 backdrop-blur-md shadow-md flex items-center justify-center transition-all hover:scale-110"><i class="fa-solid fa-heart ${isWishlisted ? 'text-rose-500' : 'text-slate-300'} text-xs"></i></button>${(isFounderUser || isOwner) ? `<button onclick="${apmSafeInlineCall('terminateListing', item.id)}" class="absolute top-11 right-2.5 px-2 py-0.5 rounded-lg bg-rose-600 text-white font-bold text-[9px] shadow-md hover:bg-rose-700 z-10 transition-all">${isFounderUser ? 'TERMINATE' : 'Delete'}</button>` : ''}</div><div class="p-2.5 sm:p-3"><h4 class="font-bold text-xs sm:text-sm text-slate-900 mb-1 line-clamp-2 leading-snug">${apmEsc(item.title || 'Item Title')}</h4><div class="text-[10px] text-slate-500 mb-2 leading-relaxed">${apmEsc(isExpanded || !shouldTruncate ? fullDesc : fullDesc.substring(0, 55) + '...')}${shouldTruncate ? `<button onclick="${apmSafeInlineCall('toggleDescription', item.id)}" class="text-emerald-700 font-bold hover:underline ml-1 focus:outline-none">${isExpanded ? 'Show Less' : 'Show More'}</button>` : ''}</div><div class="flex items-baseline justify-between mb-1"><div class="flex items-baseline space-x-1"><span class="apm-offer-price-tag">${apmSale ? `<span class="apm-sale-price text-base sm:text-lg">RM ${apmSale.price.toFixed(2)}</span><span class="apm-old-price">RM ${safePrice.toFixed(2)}</span>` : `<span class="text-base sm:text-lg font-black text-emerald-700">RM ${safePrice.toFixed(2)}</span>`}</span>${priceUnit ? `<span class="text-[9px] text-slate-500 font-bold">${priceUnit}</span>` : ''}</div><span class="text-[9px] text-slate-400 flex items-center space-x-1"><i class="fa-solid fa-location-dot text-emerald-500 text-[8px]"></i><span>AIMST</span></span></div></div></div><div class="p-2.5 sm:p-3 pt-0 mt-auto"><div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-[10px]"><span class="text-slate-600 truncate max-w-[50%] font-semibold">${apmEsc(itemSeller)}</span><div class="flex items-center space-x-1 shrink-0">${(isOwner || isFounderUser) ? `<button onclick="${apmSafeInlineCall('markItemSold', item.id)}" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-600 hover:text-white font-bold text-[9px] transition-all border border-slate-200">Sold</button>` : ''}<button onclick="${apmSafeInlineCall('handleChatClick', item.id, contactHref)}" class="px-2 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 font-bold transition-all border border-slate-200 flex items-center space-x-1 text-[10px] shadow-sm"><i class="fa-brands fa-whatsapp text-xs"></i><span>Chat</span></button><button type="button" onclick="${apmSafeInlineCall('openAPMReportModal', item.id)}" title="Report unsafe or incorrect listing" aria-label="Report ${apmEsc(item.title||'product')}" class="apm-listing-action"><i class="fa-solid fa-flag"></i></button></div></div></div></div>`;
+      return `<div class="grab-card apm-openable-product-card rounded-2xl overflow-hidden transition-all group flex flex-col justify-between relative text-left" data-apm-product-card="${apmEsc(item.id)}" role="button" tabindex="0" aria-label="Open product details: ${apmEsc(item.title||'Product')}"><div><div class="relative w-full aspect-square overflow-hidden bg-slate-100"><button type="button" data-apm-view-product="${apmEsc(item.id)}" class="apm-product-photo-open" aria-label="View larger product photo and details: ${apmEsc(item.title||'Product')}"><img src="${apmEsc(apmSafeImageSrc(item.image))}" alt="${apmEsc(item.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover"></button><span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-white/95 backdrop-blur-md text-[9px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm border border-slate-200">${item.category === 'rentals' ? 'Belongings Rental' : apmEsc(item.category || 'general')}</span>${courseBadge}${apmSale ? `<span class="apm-sale-tag">${apmSale.percent}% DISCOUNT</span>` : ''}<button onclick="${apmSafeInlineCall('toggleWishlist', item.id)}" title="Save to Favourite" class="absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-full bg-white/95 backdrop-blur-md shadow-md flex items-center justify-center transition-all hover:scale-110"><i class="fa-solid fa-heart ${isWishlisted ? 'text-rose-500' : 'text-slate-300'} text-xs"></i></button>${(isFounderUser || isOwner) ? `<button onclick="${apmSafeInlineCall('terminateListing', item.id)}" class="absolute top-11 right-2.5 px-2 py-0.5 rounded-lg bg-rose-600 text-white font-bold text-[9px] shadow-md hover:bg-rose-700 z-10 transition-all">${isFounderUser ? 'TERMINATE' : 'Delete'}</button>` : ''}</div><div class="p-2.5 sm:p-3 min-h-[10.4rem] flex flex-col"><h4 class="font-bold text-xs sm:text-sm text-slate-900 mb-1 line-clamp-2 leading-snug">${apmEsc(item.title || 'Item Title')}</h4><div class="text-[10px] text-slate-500 leading-relaxed line-clamp-2 min-h-[2.7rem] mb-2">${apmEsc(fullDesc || '')}</div><div class="mt-auto"><div class="flex items-end justify-between gap-2 mb-1"><div class="flex items-baseline space-x-1 min-w-0"><span class="apm-offer-price-tag">${apmSale ? `<span class="apm-sale-price text-base sm:text-lg">RM ${apmSale.price.toFixed(2)}</span><span class="apm-old-price">RM ${safePrice.toFixed(2)}</span>` : `<span class="text-base sm:text-lg font-black text-emerald-700">RM ${safePrice.toFixed(2)}</span>`}</span>${priceUnit ? `<span class="text-[9px] text-slate-500 font-bold">${priceUnit}</span>` : ''}</div><span class="text-[9px] text-slate-400 flex items-center space-x-1 shrink-0"><i class="fa-solid fa-location-dot text-emerald-500 text-[8px]"></i><span>AIMST</span></span></div></div></div></div><div class="p-2.5 sm:p-3 pt-0 mt-auto"><div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-[10px]"><span class="text-slate-600 truncate max-w-[50%] font-semibold">${apmEsc(itemSeller)}</span><div class="flex items-center space-x-1 shrink-0">${(isOwner || isFounderUser) ? `<button onclick="${apmSafeInlineCall('markItemSold', item.id)}" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-600 hover:text-white font-bold text-[9px] transition-all border border-slate-200">Sold</button>` : ''}<button onclick="${apmSafeInlineCall('handleChatClick', item.id, contactHref)}" class="px-2 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 font-bold transition-all border border-slate-200 flex items-center space-x-1 text-[10px] shadow-sm"><i class="fa-brands fa-whatsapp text-xs"></i><span>Chat</span></button><button type="button" onclick="${apmSafeInlineCall('openAPMReportModal', item.id)}" title="Report unsafe or incorrect listing" aria-label="Report ${apmEsc(item.title||'product')}" class="apm-listing-action"><i class="fa-solid fa-flag"></i></button></div></div></div></div>`;
     }
 
     window.renderClubs = function() {
@@ -9314,6 +9446,7 @@ Check Firestore Rules and your Founder account permissions.`);
         const founderActions=isFounderUser?`<div class="apm-card-mod-tools">${pending?`<button type="button" class="apm-approve-btn" ${apmActionAttrs('apmModerateCampus','campus_events',x.id,'approved')}><i class="fa-solid fa-check-circle"></i> Approve</button>`:''}<button type="button" class="apm-terminate-btn" ${apmActionAttrs('apmTerminateCampus','campus_events',x.id)}><i class="fa-solid fa-trash-can"></i> Delete Event</button></div>`:'';
         return `<article class="apm-event-card"><div class="apm-event-cover">${x.poster?`<img class="apm-event-poster" loading="lazy" decoding="async" alt="${apmEsc(x.title||'Event')} poster" src="${apmEsc(apmSafeImageSrc(x.poster))}">`:'<i class="fa-solid fa-calendar-days apm-event-placeholder" aria-hidden="true"></i>'}</div><div class="apm-event-body"><h4>${apmEsc(x.title||'Campus Event')}</h4><div class="apm-event-time"><i class="fa-solid fa-calendar-day"></i> ${apmEsc(apmFormatDate(x.eventAt))}</div><p class="apm-event-venue"><i class="fa-solid fa-location-dot"></i> ${apmEsc(x.venue||'AIMST')}</p>${x.desc?`<p class="apm-event-desc">${apmEsc(x.desc)}</p>`:''}<div class="apm-community-card-footer">${pending?'<span class="apm-review-badge">Awaiting Approval</span>':''}${founderActions}${link?`<a class="apm-event-link" rel="noopener noreferrer" target="_blank" href="${apmEsc(link)}">Contact Organizer <i class="fa-brands fa-whatsapp"></i></a>`:''}</div></div></article>`;
       }).join('');
+      window.apmLoadMyShopProposals?.();
     };
     function apmListenEvents(){
       // Query ONLY approved events for guests. This also works with restrictive read rules.
