@@ -2283,6 +2283,39 @@
   }
 }
 
+
+/* Virtual Shop edit workflow: full-screen workspace on phones, never behind the nav. */
+.apm-lightbox{z-index:999999!important}
+.apm-edit-overlay{position:fixed;inset:0;z-index:999990;background:rgba(2,6,23,.78);display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}
+.apm-edit-dialog{width:min(100%,760px);max-height:min(92vh,920px);background:#fff;display:flex;flex-direction:column;border:1px solid #cbd5e1;border-radius:26px;box-shadow:0 28px 76px #02061760;overflow:hidden}
+.apm-edit-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:20px 22px;background:linear-gradient(120deg,#ecfdf5,#fffbeb);border-bottom:1px solid #dbe4e4}
+.apm-edit-head strong{display:block;color:#0f172a;font-size:21px;line-height:1.2}
+.apm-edit-head p{color:#475569;font-size:13px;margin-top:5px}
+.apm-edit-close{min-width:42px;height:42px;border:1px solid #cbd5e1;border-radius:14px;font-size:24px;color:#0f172a;background:#fff}
+.apm-edit-body{overflow:auto;padding:20px 22px;overscroll-behavior:contain;flex:1;min-height:0}
+.apm-edit-subtitle{font-size:14px;font-weight:900;color:#065f46;margin-bottom:8px}
+.apm-edit-field{display:block;font-size:13px;font-weight:900;color:#334155;margin:12px 0 6px}
+.apm-edit-input{display:block;width:100%;padding:12px 14px;border-radius:14px;border:1px solid #cbd5e1;background:#fff;font-size:14px;color:#0f172a;line-height:1.5;min-height:48px}
+.apm-edit-input:focus{outline:2px solid #10b981;outline-offset:2px}
+.apm-edit-btn{min-height:45px;padding:10px 15px;border-radius:13px;border:1px solid #d1d5db;font-size:13px;font-weight:900;background:#f8fafc;color:#0f172a;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.apm-edit-btn:disabled{opacity:.55;cursor:wait}
+.apm-edit-btn.primary{background:#047857;border-color:#047857;color:#fff}
+.apm-edit-btn.warn{background:#fffbeb;border-color:#fbbf24;color:#92400e}
+.apm-edit-btn.danger{background:#fff1f2;border-color:#fda4af;color:#9f1239}
+.apm-edit-section{background:#f8fafc;border:1px solid #e2e8f0;padding:16px;border-radius:18px;margin-top:14px}
+.apm-edit-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.apm-edit-image-box{padding:10px;border:1px solid #dbe4e4;background:#fff;border-radius:14px;min-width:0}
+.apm-edit-image-box img{width:100%;height:125px;object-fit:contain;border-radius:12px;background:#f1f5f9}
+.apm-edit-image-label{font-size:11px;font-weight:900;color:#475569;margin-bottom:7px}
+.apm-edit-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.apm-edit-note{border:1px solid #a7f3d0;border-radius:15px;background:#ecfdf5;color:#065f46;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:12px}
+.apm-edit-error{border:1px solid #fecaca;border-radius:14px;background:#fff1f2;color:#9f1239;padding:10px 13px;font-size:13px;margin-top:12px}
+.apm-edit-diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.apm-edit-diff pre{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:13px;color:#334155;min-height:72px}
+.apm-edit-queue-card{padding:16px;border:1px solid #dbe4e4;border-radius:19px;background:#fff;box-shadow:0 8px 20px #0f172a09}
+.apm-edit-status{font-size:12px;font-weight:900;border-radius:999px;background:#fef3c7;color:#92400e;padding:5px 10px;display:inline-flex}
+@media(max-width:700px){.apm-edit-overlay{padding:0}.apm-edit-dialog{width:100%;height:100dvh;max-height:100dvh;border-radius:0}.apm-edit-body{padding:17px}.apm-edit-head{padding:16px}.apm-edit-image-box img{height:110px}.apm-edit-section{padding:12px}}
+
 </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -5433,7 +5466,8 @@ body#appBodyTag#appBodyTag.apm-verified :is(
 <!-- Founder-only section launcher: live data access remains protected by Firebase rules/claims. -->
 <nav id="apmFounderNav" class="apm-founder-nav" aria-label="Founder Admin Hub sections">
   <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="pending" onclick="apmOpenFounderPanel('pending')"><i class="fa-solid fa-user-clock"></i><span>Pending Student Verifications</span><b class="apm-founder-notif" id="apmFounderBadgePending" aria-label="Pending student verifications">0</b></button>
-  <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="shops" onclick="apmOpenFounderPanel('shops')"><i class="fa-solid fa-store"></i><span>Business Shop Reviews</span><b class="apm-founder-notif" id="apmFounderBadgeShops" aria-label="Pending business shop applications">—</b></button>
+  <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="shops" onclick="apmOpenFounderPanel('shops')"><i class="fa-solid fa-store"></i><span>Virtual Shop Reviews</span><b class="apm-founder-notif" id="apmFounderBadgeShops" aria-label="Pending business shop applications">—</b></button>
+  <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="shopedits" onclick="apmOpenFounderPanel('shopedits')"><i class="fa-solid fa-file-pen"></i><span>Shop Edit Requests</span><b class="apm-founder-notif" id="apmFounderBadgeShopEdits" aria-label="Shop edits awaiting review">0</b></button>
   <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="overview" onclick="apmOpenFounderPanel('overview')"><i class="fa-solid fa-chart-line"></i><span>Live Overview</span><b class="apm-founder-notif" id="apmFounderBadgeOverview" aria-label="Overview alerts not separately tracked">0</b></button>
   <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="manage" onclick="apmOpenFounderPanel('manage')"><i class="fa-solid fa-sitemap"></i><span>Manage Clubs &amp; Events</span><b class="apm-founder-notif" id="apmFounderBadgeManage" aria-label="Club and event items">0</b></button>
   <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="reports" onclick="apmOpenFounderPanel('reports')"><i class="fa-solid fa-flag"></i><span>Product Reports</span><b class="apm-founder-notif" id="apmFounderBadgeReports" aria-label="Pending product reports">0</b></button>
@@ -5468,12 +5502,17 @@ body#appBodyTag#appBodyTag.apm-verified :is(
         </section>
         <section class="apm-founder-review-block apm-founder-panel" data-apm-founder-panel="shops" aria-label="Founder Business Shop Reviews">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h4 class="font-black text-slate-900 text-sm"><i class="fa-solid fa-store text-emerald-700"></i> Business Shop Applications <span id="apmFounderShopPendingLabel" class="text-[10px] rounded-full bg-rose-100 text-rose-800 px-2 py-1">—</span></h4>
+            <h4 class="font-black text-slate-900 text-sm"><i class="fa-solid fa-store text-emerald-700"></i> Virtual Shop Applications <span id="apmFounderShopPendingLabel" class="text-[10px] rounded-full bg-rose-100 text-rose-800 px-2 py-1">—</span></h4>
             <button type="button" onclick="window.apmRenderFounderShopReviews?.()" class="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800"><i class="fa-solid fa-rotate"></i> Refresh</button>
           </div>
           <p class="text-xs text-slate-600 mb-3">Review private business proposals, contact sellers on WhatsApp, authorize their image slots, then check submitted images before publication.</p>
           <label class="block mb-3"><span class="sr-only">Search business shop applications</span><input type="search" id="apmFounderShopSearch" oninput="window.apmFilterFounderShopReviews?.()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="Search shop name, seller or status…"></label>
           <div id="apmFounderShopReviewList" class="space-y-3" aria-live="polite"><p class="text-sm text-slate-500">Open this section to load private applications.</p></div>
+        </section>
+        <section class="apm-founder-review-block apm-founder-panel" data-apm-founder-panel="shopedits" aria-label="Founder Shop Edit Requests">
+          <div class="flex items-center justify-between gap-3 mb-2 flex-wrap"><h4 class="font-black text-slate-900 text-sm"><i class="fa-solid fa-file-pen text-emerald-700"></i> Shop Edit Requests <span id="apmFounderShopEditLabel" class="text-[10px] rounded-full bg-amber-100 px-2 py-1">0 pending</span></h4><button type="button" onclick="window.apmRefreshFounderShopEditRequests?.()" class="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-black text-emerald-900"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+          <p class="text-xs text-slate-600 mb-3">Authorize private shop edits, compare the current and proposed images/description, then approve or reject. Unapproved edits never replace the live shop.</p>
+          <div id="apmFounderShopEditList" class="space-y-3" aria-live="polite"><p class="text-sm text-slate-600">Open this section to review seller edit requests.</p></div>
         </section>
         <section class="apm-founder-review-block apm-founder-panel" data-apm-founder-panel="overview">
           <label class="apm-founder-search-label"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search overview metrics..." aria-label="Search overview metrics" oninput="apmFilterFounderPanel('overview',this.value)"></label>
@@ -5955,24 +5994,66 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       return scene;
     };
 
-    function apmReadShopMetrics(){
-      try{return JSON.parse(localStorage.getItem('apmShopMetrics')||'{}')||{};}catch(_){return {};}
-    }
-    function apmWriteShopMetrics(map){
-      try{localStorage.setItem('apmShopMetrics', JSON.stringify(map||{}));}catch(_){ }
-    }
+    // Shared Firestore metrics — all visitors contribute, not browser-local storage.
+    // For Spark safety: one event/action/device every 60s + 20s global rule throttle.
+    // Rejected throttled writes never interfere with navigation or WhatsApp.
+    const apmShopMetricsCache=new Map();
+    const apmShopMetricsListeners=new Map();
     function apmGetShopMetrics(shopId){
-      const all=apmReadShopMetrics();
-      return all[String(shopId||'')]||{views:0,contacts:0};
+      return apmShopMetricsCache.get(shopId)||{views:0,contacts:0};
     }
-    function apmIncrementShopMetric(shopId,key){
-      const all=apmReadShopMetrics();
-      const id=String(shopId||'');
-      if(!id)return {views:0,contacts:0};
-      all[id]=all[id]||{views:0,contacts:0};
-      all[id][key]=Number(all[id][key]||0)+1;
-      apmWriteShopMetrics(all);
-      return all[id];
+    function apmUpdateMetricValues(shopId,metrics){
+      apmShopMetricsCache.set(shopId,metrics);
+      document.querySelectorAll('[data-apm-shop-metric-id]').forEach(el=>{
+        if(el.getAttribute('data-apm-shop-metric-id')!==shopId)return;
+        const metric=el.getAttribute('data-apm-shop-metric');
+        if(metric==='views'||metric==='contacts')el.textContent=Number(metrics[metric]||0).toLocaleString('en-MY');
+      });
+    }
+    function apmStopShopMetricsListeners(){
+      for(const stop of apmShopMetricsListeners.values()){try{stop();}catch(_){}}
+      apmShopMetricsListeners.clear();apmShopMetricsCache.clear();
+    }
+    function apmEnsureShopMetricListeners(rows){
+      const ids=new Set((rows||[]).filter(x=>x.status==='active'||x.status==='expired').map(x=>x.id));
+      for(const [id,stop] of apmShopMetricsListeners){
+        if(!ids.has(id)){try{stop();}catch(_){}apmShopMetricsListeners.delete(id);}
+      }
+      for(const id of ids){
+        if(apmShopMetricsListeners.has(id))continue;
+        const unsubscribe=onSnapshot(doc(db,'apm_shop_metrics',id),snap=>{
+          const data=snap.exists()?snap.data():{};
+          apmUpdateMetricValues(id,{views:Number(data.views||0),contacts:Number(data.contacts||0)});
+        },error=>console.warn('Shop metric display unavailable',id,error.code||error.message));
+        apmShopMetricsListeners.set(id,unsubscribe);
+      }
+    }
+    async function apmTrackShopMetric(shopId,metric){
+      if(!['views','contacts'].includes(metric)||!shopId)return;
+      const key='apm_shop_metric_v2_'+metric+'_'+shopId;
+      const now=Date.now();
+      try{
+        const recorded=Number(localStorage.getItem(key)||0);
+        if(recorded && now-recorded<60000)return;
+        localStorage.setItem(key,String(now));
+      }catch(_){ }
+      const ref=doc(db,'apm_shop_metrics',shopId);
+      try{
+        await runTransaction(db,async tx=>{
+          const existing=await tx.get(ref);
+          if(!existing.exists()){
+            tx.set(ref,{views:metric==='views'?1:0,contacts:metric==='contacts'?1:0,
+              lastViewAt:metric==='views'?serverTimestamp():null,
+              lastContactAt:metric==='contacts'?serverTimestamp():null});
+          }else{
+            const field=metric==='views'?'lastViewAt':'lastContactAt';
+            tx.update(ref,{[metric]:increment(1),[field]:serverTimestamp()});
+          }
+        });
+      }catch(error){
+        // Throttle, offline or Spark quota errors do not block viewing a shop.
+        console.info('APM shop metric not recorded',metric,error.code||error.message);
+      }
     }
     function apmShopContactFounder(reason){
       const suffix=reason?(' '+reason):'';
@@ -6004,7 +6085,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       const body=document.getElementById('apmPublicShopModalBody');
       const grid=document.getElementById('apmPublicShopVariationGrid');
       const badge=document.getElementById('apmVariationCountBadge');
-      const metricState=apmIncrementShopMetric(shopDocId,'views');
+      void apmTrackShopMetric(shopDocId,'views');
       heading.textContent='APM Virtual Shop';
       body.replaceChildren();grid.replaceChildren();
       badge.textContent='Loading variations…';
@@ -6033,7 +6114,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       const trust=document.createElement('div');trust.className='apm-shop-trust';trust.textContent='✓ APM-listed active business · Enquiries go directly to the owner';
       const ctaRow=document.createElement('div');ctaRow.className='apm-shop-cta-row';
       if(baseWhatsapp){
-        const wa=document.createElement('a');wa.className='apm-shop-cta primary';wa.target='_blank';wa.rel='noopener noreferrer';wa.href=makeWhatsAppLink('');wa.textContent='💬 Contact on WhatsApp';wa.addEventListener('click',()=>apmIncrementShopMetric(shopDocId,'contacts'));ctaRow.append(wa);
+        const wa=document.createElement('a');wa.className='apm-shop-cta primary';wa.target='_blank';wa.rel='noopener noreferrer';wa.href=makeWhatsAppLink('');wa.textContent='💬 Contact on WhatsApp';wa.addEventListener('click',()=>{void apmTrackShopMetric(shopDocId,'contacts');});ctaRow.append(wa);
       }
       const focusBtn=document.createElement('button');focusBtn.type='button';focusBtn.className='apm-shop-cta secondary';focusBtn.textContent='View variations ↓';
       focusBtn.onclick=()=>document.getElementById('apmPublicShopVariationGrid')?.scrollIntoView({behavior:'smooth',block:'center'});
@@ -6087,7 +6168,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
           }
           card.append(prices);
           if(baseWhatsapp){
-            const enquire=document.createElement('a');enquire.className='apm-variation-enquire';enquire.href=makeWhatsAppLink(v.name||'this variation');enquire.target='_blank';enquire.rel='noopener noreferrer';enquire.textContent='Enquire about this';enquire.addEventListener('click',()=>apmIncrementShopMetric(shopDocId,'contacts'));card.append(enquire);
+            const enquire=document.createElement('a');enquire.className='apm-variation-enquire';enquire.href=makeWhatsAppLink(v.name||'this variation');enquire.target='_blank';enquire.rel='noopener noreferrer';enquire.textContent='Enquire about this';enquire.addEventListener('click',()=>{void apmTrackShopMetric(shopDocId,'contacts');});card.append(enquire);
           }
           grid.appendChild(card);
         }
@@ -6194,7 +6275,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
           const logoSrc=old?.logoSrc||'';
           apmPublicShopCards.set(id,{id,shop:snapshot.data(),logoSrc});
           apmDisplayShopCache();
-          if(!old || !logoSrc)void apmFetchShopLogo(id);
+          if(!old || !logoSrc || (old.shop.updatedAt?.toMillis?.()||0)!==(snapshot.data().updatedAt?.toMillis?.()||0))void apmFetchShopLogo(id);
         },err=>{
           console.warn('Live shop update failed',id,err.code||err.message);
           if(err.code==='permission-denied'){
@@ -6263,6 +6344,407 @@ body#appBodyTag#appBodyTag.apm-verified :is(
         catch(err){console.warn('Public directory update pending',err.code||err.message);}
       }
     };
+    // ------------------------------------------------------------------
+    // Shop edits: REQUEST → Founder UNLOCK → seller STAGES edits privately
+    // → Founder compares before/after and atomically approves or rejects.
+    // ------------------------------------------------------------------
+    let apmEditModal=null;
+    function apmEditClose(){
+      if(!apmEditModal)return;
+      apmEditModal.remove();apmEditModal=null;
+      document.body.style.overflow=apmEditPreviousOverflow||'';
+      apmEditPreviousOverflow=null;
+    }
+    let apmEditPreviousOverflow=null;
+    function apmEditMount(title,subtitle){
+      apmEditClose();
+      apmEditPreviousOverflow=document.body.style.overflow;
+      document.body.style.overflow='hidden';
+      const outer=document.createElement('div');outer.className='apm-edit-overlay';
+      const card=document.createElement('div');card.className='apm-edit-dialog';
+      const head=document.createElement('div');head.className='apm-edit-head';
+      const heading=document.createElement('div');
+      heading.innerHTML='<strong></strong><p></p>';
+      heading.querySelector('strong').textContent=title;
+      heading.querySelector('p').textContent=subtitle||'';
+      const close=document.createElement('button');close.type='button';close.className='apm-edit-close';close.textContent='✕';close.setAttribute('aria-label','Close edit workspace');close.onclick=apmEditClose;
+      head.append(heading,close);
+      const body=document.createElement('div');body.className='apm-edit-body';
+      card.append(head,body);outer.append(card);document.body.appendChild(outer);
+      outer.addEventListener('click',e=>{if(e.target===outer)apmEditClose();});
+      apmEditModal=outer;
+      return body;
+    }
+    function apmEditNote(parent,text){
+      const p=document.createElement('p');p.className='apm-edit-note';p.textContent=text;parent.append(p);return p;
+    }
+    function apmEditButton(text,css,handler){
+      const btn=document.createElement('button');btn.type='button';btn.className='apm-edit-btn '+(css||'');btn.textContent=text;
+      btn.addEventListener('click',async()=>{if(btn.disabled)return;await handler(btn);});return btn;
+    }
+    const apmEditRef=(shopId)=>doc(db,'apm_shop_edit_requests',shopId);
+    const apmEditImagesRef=(shopId)=>collection(db,'apm_shop_edit_requests',shopId,'images');
+    function apmEditStatusWord(status){
+      return {requested:'Waiting for Founder to unlock',editing:'Editing authorized',submitted:'Awaiting final approval',approved:'Approved and published',rejected:'Rejected — old shop is unchanged'}[status]||status||'Not requested';
+    }
+    // Founders publish their own shop modifications directly: no seller-stage approvals.
+    async function apmFounderEditShopDirect(shop){
+      try{await apmRequireTrustedFounder();}
+      catch(error){alert('Founder verification required: '+(error.code||error.message));return;}
+      const body=apmEditMount('Founder — Edit Shop Directly',shop.businessName||'APM Virtual Shop');
+      apmEditNote(body,'Trusted Founder accounts may update their own shop directly. Each saved change becomes live immediately. No first or second seller verification is required.');
+      const label=document.createElement('label');label.className='apm-edit-field';label.textContent='Shop description';
+      const textarea=document.createElement('textarea');textarea.className='apm-edit-input';textarea.rows=4;textarea.maxLength=1000;textarea.value=shop.description||'';
+      const saveDesc=apmEditButton('Save Live Description','primary',async btn=>{
+        btn.disabled=true;
+        try{const value=textarea.value.trim();if(value.length>1000)throw new Error('Description too long.');
+          await updateDoc(doc(db,'apm_business_shops',shop.id),{description:value,updatedAt:serverTimestamp()});
+          shop.description=value;alert('Founder description published successfully.');
+        }catch(error){alert('Could not save Founder description: '+(error.code||error.message));}
+        finally{btn.disabled=false;}
+      });
+      body.append(label,textarea,saveDesc);
+      const imagesPanel=document.createElement('section');imagesPanel.className='apm-edit-section';
+      const head=document.createElement('h3');head.className='apm-edit-subtitle';head.textContent='Replace an existing logo or variation image';
+      imagesPanel.append(head);
+      try{
+        const docs=await getDocsFromServer(collection(db,'apm_business_shops',shop.id,'images'));
+        for(const fileDoc of docs.docs){
+          const record=fileDoc.data();
+          const box=document.createElement('div');box.className='apm-edit-section';
+          const title=document.createElement('strong');title.className='text-sm font-black text-slate-800';title.textContent=record.kind==='banner'?'Circular shop logo':record.name||fileDoc.id;
+          const image=document.createElement('img');image.src=record.image;image.alt=title.textContent;image.style.cssText='width:110px;height:110px;object-fit:contain;border:1px solid #dbe4e4;border-radius:13px;margin:9px 0';
+          const input=document.createElement('input');input.type='file';input.accept='image/jpeg,image/png,image/webp';input.hidden=true;
+          const pick=apmEditButton('Choose New Photo','',()=>input.click());
+          const save=apmEditButton('Publish Photo','primary',async btn=>{
+            const file=input.files?.[0];if(!file){alert('Choose a photo first.');return;}
+            if(!confirm('Replace the live photo for '+title.textContent+'?'))return;
+            btn.disabled=true;
+            try{const compressed=await apmCompressShopPhoto(file);
+              const batch=writeBatch(db);
+              batch.update(fileDoc.ref,{image:compressed});
+              batch.update(doc(db,'apm_business_shops',shop.id),{updatedAt:serverTimestamp()});
+              await batch.commit();image.src=compressed;
+              if(record.kind==='banner')await apmFetchShopLogo(shop.id);
+              window.apmRefreshPublicShops?.();
+              alert('Founder image published successfully.');input.value='';
+            }catch(error){alert('Could not update image: '+(error.code||error.message));}
+            finally{btn.disabled=false;}
+          });
+          const action=document.createElement('div');action.className='apm-edit-buttons';action.append(pick,save);
+          box.append(title,image,input,action);imagesPanel.append(box);
+        }
+      }catch(error){const p=document.createElement('p');p.className='apm-edit-error';p.textContent='Could not load Founder images: '+(error.code||error.message);imagesPanel.append(p);}
+      body.append(imagesPanel);
+    }
+    window.apmOpenShopEditRequest=async function(shop){
+      const user=auth.currentUser;
+      if(!user||user.uid!==shop.ownerUid){alert('Sign in as the original shop owner.');return;}
+      if(isFounderUser){await apmFounderEditShopDirect(shop);return;}
+      if(shop.status!=='active'||apmShopIsExpired(shop)){
+        alert('This shop is not currently active. Contact the Founder for renewal or the original approval stage first.');return;
+      }
+      const body=apmEditMount('Request a Shop Edit',shop.businessName||'APM Virtual Shop');
+      body.textContent='Checking your existing shop edit request…';
+      try{
+        const snap=await getDocFromServer(apmEditRef(shop.id));
+        const request=snap.exists()?{id:snap.id,...snap.data()}:null;
+        if(!request||['approved','rejected'].includes(request.status)){
+          body.replaceChildren();
+          apmEditNote(body,'Only a private edit request is created at first. Your current live shop stays available. Once the Founder unlocks editing, you may upload new logos/images and propose description changes.');
+          if(request){const prior=document.createElement('p');prior.className='text-sm text-slate-600 mb-2';prior.textContent='Last request: '+apmEditStatusWord(request.status)+(request.founderNote?' · Founder note: '+request.founderNote:'');body.append(prior);}
+          const label=document.createElement('label');label.className='apm-edit-field';label.textContent='What would you like to edit?';
+          const reason=document.createElement('textarea');reason.className='apm-edit-input';reason.rows=4;reason.maxLength=500;reason.placeholder='Example: Replace the shop logo and update the description. I will send the photos for Founder review.';
+          body.append(label,reason);
+          const send=apmEditButton('Send Edit Request','primary',async btn=>{
+            const message=reason.value.trim();if(!message){alert('Please explain which changes you need.');return;}
+            if(!confirm('Submit this edit request to the Founder? Your live shop will NOT be changed.'))return;
+            btn.disabled=true;
+            try{
+              const payload={shopId:shop.id,ownerUid:user.uid,shopName:shop.businessName||'',status:'requested',reason:message,
+                oldDescription:shop.description||'',proposedDescription:shop.description||'',
+                revision:request?Number(request.revision||1)+1:1,
+                createdAt:serverTimestamp(),updatedAt:serverTimestamp(),reviewedAt:null,founderNote:''};
+              if(request){await updateDoc(apmEditRef(shop.id),{status:'requested',reason:message,
+                oldDescription:payload.oldDescription,proposedDescription:payload.proposedDescription,
+                revision:payload.revision,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),
+                reviewedAt:null,founderNote:''});}
+              else{await setDoc(apmEditRef(shop.id),payload);}
+              apmEditNote(body,'Your request has been sent successfully. The live shop remains unchanged.');
+              window.apmOpenShopEditRequest?.(shop);
+            }catch(err){alert('Could not send edit request: '+(err.code||err.message));btn.disabled=false;}
+          });
+          const line=document.createElement('div');line.className='apm-edit-buttons';line.append(send);body.append(line);
+          return;
+        }
+        if(request.ownerUid!==user.uid){throw new Error('This edit request belongs to a different owner.');}
+        if(request.status==='requested'||request.status==='submitted'){
+          body.replaceChildren();
+          apmEditNote(body,request.status==='requested'?
+            'Your request is waiting for the Founder to authorize editing. Images, logo and description are still locked. Your current live shop is unchanged.':
+            'Your proposed changes have been submitted for final Founder review. Until approved, customers continue to see your previous shop.');
+          const p=document.createElement('p');p.className='text-sm text-slate-600 mt-3';p.textContent='Status: '+apmEditStatusWord(request.status)+' · Reason: '+request.reason;body.append(p);
+          if(request.status==='submitted'){
+            await apmRenderEditDiff(body,shop,request,false);
+          }
+          body.append(apmEditButton('Contact Founder on WhatsApp','primary',()=>apmShopContactFounder('I am checking my shop edit request for '+(shop.businessName||'my virtual shop')+'.')));
+          return;
+        }
+        if(request.status==='editing'){
+          await apmRenderShopEditWorkspace(body,shop,request);
+          return;
+        }
+        body.textContent='Unknown edit request status. Please contact the Founder.';
+      }catch(error){body.replaceChildren();const p=document.createElement('p');p.className='apm-edit-error';p.textContent='Cannot load the request: '+(error.code||error.message);body.append(p);}
+    };
+    async function apmRenderShopEditWorkspace(body,shop,request){
+      body.replaceChildren();
+      apmEditNote(body,'Founder authorized editing. Save proposed changes below, then submit for final review. Current public images and description will remain unchanged until the Founder approves.');
+      const dlabel=document.createElement('label');dlabel.className='apm-edit-field';dlabel.textContent='Proposed shop description (private draft)';
+      const desc=document.createElement('textarea');desc.className='apm-edit-input';desc.rows=4;desc.maxLength=1000;desc.value=request.proposedDescription||'';
+      const before=document.createElement('p');before.className='text-xs text-slate-600 mt-2';before.textContent='Live description: '+(shop.description||'(empty)');
+      const saveDesc=apmEditButton('Save Proposed Description','primary',async btn=>{
+        const value=desc.value.trim();
+        if(value.length>1000){alert('Description is too long.');return;}
+        btn.disabled=true;
+        try{await updateDoc(apmEditRef(shop.id),{proposedDescription:value,updatedAt:serverTimestamp()});
+          request.proposedDescription=value;alert('Private description saved. The live description is unchanged.');}
+        catch(err){alert('Could not save description: '+(err.code||err.message));}
+        finally{btn.disabled=false;}
+      });
+      body.append(dlabel,desc,before,saveDesc);
+      const sec=document.createElement('div');sec.className='apm-edit-section';
+      const heading=document.createElement('h3');heading.className='apm-edit-subtitle';heading.textContent='Proposed image changes';sec.append(heading);
+      const help=document.createElement('p');help.className='text-xs text-slate-600';help.textContent='Replace only existing image slots. Each choice is compressed and saved privately; choosing another file before Save does not use additional Firebase writes.';sec.append(help);
+      let staged=new Map();
+      const [liveSnap,stageSnap]=await Promise.all([
+        getDocsFromServer(collection(db,'apm_business_shops',shop.id,'images')),
+        getDocsFromServer(apmEditImagesRef(shop.id))
+      ]);
+      stageSnap.docs.forEach(d=>{if(d.data().revision===request.revision)staged.set(d.id,d.data());});
+      const live=liveSnap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.slotNumber||0)-(b.slotNumber||0));
+      for(const item of live){
+        const row=document.createElement('div');row.className='apm-edit-section';
+        const name=document.createElement('h4');name.className='apm-edit-subtitle';name.textContent=(item.kind==='banner'?'Shop Logo':item.name||'Variation')+' · Slot '+item.slotNumber;
+        const cells=document.createElement('div');cells.className='apm-edit-image-grid';
+        const old=document.createElement('div');old.className='apm-edit-image-box';
+        const oldLabel=document.createElement('p');oldLabel.className='apm-edit-image-label';oldLabel.textContent='BEFORE · Currently live';
+        const oldImage=document.createElement('img');oldImage.alt='Current image of '+name.textContent;oldImage.src=item.image||'';
+        old.append(oldLabel,oldImage);
+        const next=document.createElement('div');next.className='apm-edit-image-box';
+        const nextLabel=document.createElement('p');nextLabel.className='apm-edit-image-label';nextLabel.textContent=staged.has(item.id)?'AFTER · Saved privately':'AFTER · No new image';
+        const nextImage=document.createElement('img');nextImage.alt='Proposed image of '+name.textContent;
+        if(staged.has(item.id))nextImage.src=staged.get(item.id).image;
+        else nextImage.src=item.image||'';
+        next.append(nextLabel,nextImage);cells.append(old,next);
+        const picker=document.createElement('input');picker.type='file';picker.accept='image/jpeg,image/png,image/webp';picker.hidden=true;
+        const pick=apmEditButton('Choose Replacement Photo','',()=>picker.click());
+        const state=document.createElement('p');state.className='text-xs text-slate-500 mt-2';state.textContent=staged.has(item.id)?'This slot has a private replacement saved.':'No replacement saved; current live image will be preserved.';
+        picker.addEventListener('change',()=>{
+          const file=picker.files?.[0];if(!file)return;
+          if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024){alert('Select JPG, PNG or WebP under 8 MB.');picker.value='';return;}
+          nextLabel.textContent='AFTER · Selected, not saved';
+          const url=URL.createObjectURL(file);nextImage.onload=()=>URL.revokeObjectURL(url);nextImage.src=url;
+          state.textContent=file.name+' · Choose again to replace the selection, then press Save.';
+        });
+        const save=apmEditButton('Save Proposed Photo','primary',async btn=>{
+          const file=picker.files?.[0];if(!file){alert('Choose a replacement image first.');return;}
+          btn.disabled=true;
+          try{const image=await apmCompressShopPhoto(file);
+            await setDoc(doc(db,'apm_shop_edit_requests',shop.id,'images',item.id),{
+              ownerUid:shop.ownerUid,revision:request.revision,slotNumber:Number(item.slotNumber),image,updatedAt:serverTimestamp()
+            });
+            staged.set(item.id,{revision:request.revision,image});
+            nextImage.src=image;nextLabel.textContent='AFTER · Saved privately';state.textContent='Private image saved. The live storefront image is unchanged.';picker.value='';
+          }catch(error){alert('Could not save the private image: '+(error.code||error.message));}
+          finally{btn.disabled=false;}
+        });
+        const controls=document.createElement('div');controls.className='apm-edit-buttons';controls.append(pick,save);
+        row.append(name,cells,picker,controls,state);sec.append(row);
+      }
+      body.append(sec);
+      const submit=apmEditButton('Submit All Changes for Final Founder Review','primary',async btn=>{
+        btn.disabled=true;
+        try{
+          // Save textarea if it changed; do not silently lose seller edits.
+          const newText=desc.value.trim();
+          if(newText!==request.proposedDescription){
+            await updateDoc(apmEditRef(shop.id),{proposedDescription:newText,updatedAt:serverTimestamp()});
+            request.proposedDescription=newText;
+          }
+          const stages=await getDocsFromServer(apmEditImagesRef(shop.id));
+          const changed=stages.docs.some(d=>d.data().revision===request.revision);
+          if(!changed && newText===(shop.description||''))throw new Error('Make a change to the description or save a proposed image before submitting.');
+          if(!confirm('Send all proposed changes to the Founder for a BEFORE / AFTER comparison? The current shop will remain live until final approval.'))return;
+          await updateDoc(apmEditRef(shop.id),{status:'submitted',updatedAt:serverTimestamp()});
+          alert('Edit proposal submitted. Your original live storefront remains visible until Founder approval.');
+          apmEditClose();
+        }catch(error){alert('Could not submit: '+(error.code||error.message));}
+        finally{btn.disabled=false;}
+      });
+      const buttons=document.createElement('div');buttons.className='apm-edit-buttons';buttons.append(submit);body.append(buttons);
+    }
+    async function apmRenderEditDiff(target,shop,request,founderMode){
+      const section=document.createElement('div');section.className='apm-edit-section';
+      const title=document.createElement('h3');title.className='apm-edit-subtitle';title.textContent='Before & After — private changes';section.append(title);
+      const diff=document.createElement('div');diff.className='apm-edit-diff';
+      const old=document.createElement('div');old.innerHTML='<p class="apm-edit-image-label">BEFORE · Current live description</p>';
+      const oldText=document.createElement('pre');oldText.textContent=shop.description||'(empty)';old.append(oldText);
+      const next=document.createElement('div');next.innerHTML='<p class="apm-edit-image-label">AFTER · Proposed description</p>';
+      const newText=document.createElement('pre');newText.textContent=request.proposedDescription||'(empty)';next.append(newText);diff.append(old,next);section.append(diff);
+      const [stageSnap,liveSnap]=await Promise.all([
+        getDocsFromServer(apmEditImagesRef(shop.id)),
+        getDocsFromServer(collection(db,'apm_business_shops',shop.id,'images'))
+      ]);
+      const live=new Map(liveSnap.docs.map(d=>[d.id,d.data()]));
+      const proposed=stageSnap.docs.filter(d=>d.data().revision===request.revision);
+      if(!proposed.length){const p=document.createElement('p');p.className='text-xs text-slate-500 mt-3';p.textContent='No image replacements are proposed for this revision.';section.append(p);}
+      for(const d of proposed){
+        const before=live.get(d.id);
+        const after=d.data();
+        const wrap=document.createElement('div');wrap.className='apm-edit-section';
+        const h=document.createElement('h4');h.className='apm-edit-subtitle';h.textContent=(before?.kind==='banner'?'Shop Logo':before?.name||d.id)+' · Image comparison';
+        const images=document.createElement('div');images.className='apm-edit-image-grid';
+        for(const [label,src] of [['BEFORE · Live',before?.image],['AFTER · Proposed',after.image]]){
+          const box=document.createElement('div');box.className='apm-edit-image-box';
+          const p=document.createElement('p');p.className='apm-edit-image-label';p.textContent=label;
+          const img=document.createElement('img');img.alt=label;img.src=src||'';img.style.cursor='zoom-in';
+          img.onclick=()=>window.apmOpenVariationImageViewer?.(img.src,img.alt);
+          box.append(p,img);images.append(box);
+        }
+        wrap.append(h,images);section.append(wrap);
+      }
+      target.append(section);
+      return {changedImages:proposed.length};
+    }
+
+    // Founder edit reviews: single live owner-protected queue; no access to guest/seller.
+    let apmFounderEditListener=null;
+    let apmFounderEditRows=[];
+    function apmStopFounderEditListener(){
+      if(apmFounderEditListener){try{apmFounderEditListener();}catch(_){}}
+      apmFounderEditListener=null;apmFounderEditRows=[];
+    }
+    window.apmRefreshFounderShopEditRequests=async function(){
+      const list=document.getElementById('apmFounderShopEditList');
+      if(!list||!auth.currentUser||!isFounderUser)return;
+      try{await apmRequireTrustedFounder();}
+      catch(error){list.textContent='Founder authorization failed: '+(error.code||error.message);return;}
+      if(apmFounderEditListener){apmRenderFounderShopEditQueue();return;}
+      list.innerHTML='<p class="text-xs text-slate-500">Connecting to edit requests…</p>';
+      apmFounderEditListener=onSnapshot(collection(db,'apm_shop_edit_requests'),snap=>{
+        apmFounderEditRows=snap.docs.map(d=>({id:d.id,...d.data()}));
+        apmRenderFounderShopEditQueue();
+      },error=>{list.textContent='Edit review listener failed: '+(error.code||error.message);});
+    };
+    function apmRenderFounderShopEditQueue(){
+      const list=document.getElementById('apmFounderShopEditList');if(!list)return;
+      list.replaceChildren();
+      const queue=apmFounderEditRows.filter(r=>['requested','editing','submitted'].includes(r.status)).sort((a,b)=>(b.updatedAt?.toMillis?.()||0)-(a.updatedAt?.toMillis?.()||0));
+      const count=queue.filter(r=>['requested','submitted'].includes(r.status)).length;
+      const badge=document.getElementById('apmFounderBadgeShopEdits');if(badge)badge.textContent=String(count);
+      const label=document.getElementById('apmFounderShopEditLabel');if(label)label.textContent=count+' need review';
+      if(!queue.length){list.innerHTML='<p class="text-sm text-slate-600 p-4 bg-slate-50 border rounded-xl">No pending shop edit requests right now.</p>';return;}
+      for(const request of queue){
+        const card=document.createElement('article');card.className='apm-edit-queue-card';
+        const h=document.createElement('div');h.className='flex flex-wrap gap-3 items-center justify-between';
+        const name=document.createElement('strong');name.className='text-sm font-black text-slate-900';name.textContent=request.shopName||'Virtual Shop';
+        const status=document.createElement('span');status.className='apm-edit-status';status.textContent=apmEditStatusWord(request.status);
+        h.append(name,status);
+        const reason=document.createElement('p');reason.className='text-xs text-slate-600 mt-2';reason.textContent='Seller request: '+(request.reason||'No reason');
+        const actions=document.createElement('div');actions.className='apm-edit-buttons';
+        if(request.status==='requested')actions.append(apmEditButton('Authorize Private Editing','primary',()=>apmFounderUpdateEditStatus(request,'editing')));
+        if(request.status==='submitted')actions.append(apmEditButton('Review Before / After','primary',()=>apmFounderInspectEditRequest(request)));
+        if(request.status==='editing'){
+          const p=document.createElement('p');p.className='text-xs text-slate-500';p.textContent='Seller is preparing private changes. No live content is affected.';actions.append(p);
+        }
+        actions.append(apmEditButton('Reject Request','danger',()=>apmFounderUpdateEditStatus(request,'rejected')));
+        card.append(h,reason,actions);list.append(card);
+      }
+    }
+    async function apmFounderUpdateEditStatus(request,status){
+      if(!['editing','rejected'].includes(status))return;
+      try{
+        await apmRequireTrustedFounder();
+        const note=status==='rejected'?(prompt('Optional reason for rejection (maximum 500 characters):','')??null):'';
+        if(note===null)return;
+        if(note.length>500){alert('Rejection reason is too long.');return;}
+        if(!confirm((status==='editing'?'Authorize seller to stage private edits':'Reject this edit request')+' for '+request.shopName+'? The live shop remains unchanged.'))return;
+        const payload={status,founderNote:note,updatedAt:serverTimestamp()};
+        if(status==='rejected')payload.reviewedAt=serverTimestamp();
+        await updateDoc(apmEditRef(request.shopId),payload);
+      }catch(error){alert('Unable to update edit request: '+(error.code||error.message));}
+    }
+    async function apmFounderInspectEditRequest(request){
+      if(request.status!=='submitted')return;
+      const body=apmEditMount('Review Shop Modifications',request.shopName||'APM Virtual Shop');
+      body.textContent='Loading current and proposed shop content…';
+      try{
+        await apmRequireTrustedFounder();
+        const [shopSnap,requestSnap]=await Promise.all([
+          getDocFromServer(doc(db,'apm_business_shops',request.shopId)),
+          getDocFromServer(apmEditRef(request.shopId))
+        ]);
+        if(!shopSnap.exists()||!requestSnap.exists()||requestSnap.data().status!=='submitted')throw new Error('The shop or submitted request is no longer available.');
+        const shop={id:request.shopId,...shopSnap.data()};
+        const fresh={id:request.shopId,...requestSnap.data()};
+        body.replaceChildren();
+        apmEditNote(body,'Nothing proposed is live yet. Compare all changes, inspect the pictures, then choose Approve or Reject. Rejecting will keep the existing public shop unchanged.');
+        const reason=document.createElement('p');reason.className='text-sm text-slate-700';reason.textContent='Seller reason: '+fresh.reason;body.append(reason);
+        const result=await apmRenderEditDiff(body,shop,fresh,true);
+        const controls=document.createElement('div');controls.className='apm-edit-buttons';
+        controls.append(apmEditButton('Approve Changes & Publish','primary',async btn=>{
+          if(!confirm('FINAL APPROVAL: Publish the proposed description and '+result.changedImages+' image replacement(s) for '+(shop.businessName||'this shop')+'?'))return;
+          btn.disabled=true;
+          try{
+            await apmRequireTrustedFounder();
+            // Fetch and verify the current revision AGAIN before committing.
+            const [nowShop,nowReq,images]=await Promise.all([
+              getDocFromServer(doc(db,'apm_business_shops',request.shopId)),
+              getDocFromServer(apmEditRef(request.shopId)),
+              getDocsFromServer(apmEditImagesRef(request.shopId))
+            ]);
+            if(!nowShop.exists()||!nowReq.exists()||nowReq.data().status!=='submitted')throw new Error('The request changed; reopen it.');
+            if(nowShop.data().status!=='active'||!nowShop.data().expiresAt?.toMillis?.()||nowShop.data().expiresAt.toMillis()<=Date.now())throw new Error('The shop has expired or is not active. Renew before approving.');
+            const activeRev=nowReq.data().revision;
+            const updates=images.docs.filter(d=>d.data().revision===activeRev);
+            const batch=writeBatch(db);
+            // Last-write wins is prevented by checking currently live description.
+            if(nowShop.data().description!==nowReq.data().oldDescription)throw new Error('Live description changed since the seller requested an edit; reopen the request.');
+            // Always touch updatedAt so public listeners detect approved image-only edits.
+            batch.update(nowShop.ref,{description:nowReq.data().proposedDescription,updatedAt:serverTimestamp()});
+            // Check changed slots in small concurrent groups, not 50 sequential requests.
+            for(let start=0;start<updates.length;start+=8){
+              const group=updates.slice(start,start+8);
+              const checked=await Promise.all(group.map(async proposed=>{
+                const target=doc(db,'apm_business_shops',request.shopId,'images',proposed.id);
+                const current=await getDocFromServer(target);
+                if(!current.exists()||current.data().slotNumber!==proposed.data().slotNumber)
+                  throw new Error('Variation slot '+proposed.id+' changed. Review it again.');
+                return {target,image:proposed.data().image};
+              }));
+              checked.forEach(item=>batch.update(item.target,{image:item.image}));
+            }
+            batch.update(apmEditRef(request.shopId),{status:'approved',founderNote:'Approved after before/after review',reviewedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+            await batch.commit();
+            apmEditClose();
+            await apmFetchShopLogo?.(request.shopId);
+            window.apmRefreshPublicShops?.();
+            alert('Edit approved. The changes are live; the seller keeps the same shop and remaining expiry period.');
+          }catch(error){alert('Changes were NOT published: '+(error.code||error.message));}
+          finally{btn.disabled=false;}
+        }));
+        controls.append(apmEditButton('Reject — Keep Current Shop','danger',async()=>{
+          apmEditClose();await apmFounderUpdateEditStatus(fresh,'rejected');
+        }));
+        controls.append(apmEditButton('Return for Corrections','warn',async()=>{
+          if(!confirm('Return this private edit proposal to the seller without changing the current shop?'))return;
+          try{await updateDoc(apmEditRef(request.shopId),{status:'editing',updatedAt:serverTimestamp()});apmEditClose();}
+          catch(error){alert('Unable to return proposal: '+(error.code||error.message));}
+        }));
+        body.append(controls);
+      }catch(error){body.replaceChildren();const p=document.createElement('p');p.className='apm-edit-error';p.textContent='Review unavailable: '+(error.code||error.message);body.append(p);}
+    }
     async function apmOpenShopPriceEditor(shop){
       const user=auth.currentUser;
       if(!user||user.uid!==shop.ownerUid){alert('Only the shop owner can edit this shop.');return;}
@@ -6274,7 +6756,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       wrapper.appendChild(card);document.body.appendChild(wrapper);document.body.style.overflow='hidden';
       const close=()=>{document.body.style.overflow='';wrapper.remove();};
       card.querySelectorAll('button[aria-label="Close price editor"], button.flex-1.rounded-2xl.border').forEach(btn=>btn.onclick=close);
-      card.querySelectorAll('[data-lock-help]').forEach(btn=>btn.onclick=()=>{alert('This section is locked for safety. Please contact the Founder on WhatsApp to request approval to unlock and modify it. After modification, another secondary verification is required before going live again.');apmShopContactFounder('I would like to request unlock approval for my '+btn.getAttribute('data-lock-help')+' in '+(shop.businessName||'my shop')+'.');});
+      card.querySelectorAll('[data-lock-help]').forEach(btn=>btn.onclick=()=>{close();window.apmOpenShopEditRequest?.(shop);});
       const fields=card.querySelector('#apmPriceEditorFields');
       const saveAll=card.querySelector('#apmPriceEditorSaveAll');
       let docs=[];
@@ -6310,17 +6792,17 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       const metrics=apmGetShopMetrics(shop.id);
       const expired=apmShopIsExpired(shop);
       const holder=document.createElement('article');holder.className='apm-shop-dashboard-card';
-      holder.innerHTML=`<div class="apm-shop-dash-top"><div><h4 class="apm-shop-dash-title">${apmEsc(shop.businessName||'Untitled shop')}</h4><p class="apm-shop-dash-sub">${apmEsc(shop.category||'Business')}</p><div class="apm-shop-dash-badges"><span class="apm-shop-dash-badge ${shop.status==='active'?'active':expired?'alert':''}">${shop.status==='active'?'● Active shop':expired?'● Expired shop':'● '+apmEsc((shop.status||'pending').replace(/_/g,' '))}</span><span class="apm-shop-dash-badge"><i class="fa-regular fa-calendar"></i> Expires: ${apmEsc(apmFormatShopExpiry(shop))}</span></div></div></div><div class="apm-shop-dash-stats"><div class="apm-shop-dash-stat"><span>Shop views</span><strong>${Number(metrics.views||0)}</strong></div><div class="apm-shop-dash-stat"><span>Contact clicks</span><strong>${Number(metrics.contacts||0)}</strong></div><div class="apm-shop-dash-stat"><span>Tools</span><strong>4</strong></div><div class="apm-shop-dash-stat"><span>Status</span><strong>${expired?'Expired':shop.status==='active'?'Live':'Review'}</strong></div></div><div class="apm-shop-dash-tools"><button type="button" class="apm-shop-dash-btn primary" data-shop-action="edit"><i class="fa-solid fa-pen"></i> Edit Shop Prices</button><button type="button" class="apm-shop-dash-btn ${shop.status==='upload_authorized'?'secondary':'soft'}" data-shop-action="upload"><i class="fa-solid ${shop.status==='upload_authorized'?'fa-cloud-arrow-up':'fa-lock'}"></i> ${shop.status==='upload_authorized'?'Upload Images':'Upload Locked'}</button><button type="button" class="apm-shop-dash-btn secondary" data-shop-action="receipt"><i class="fa-solid fa-receipt"></i> Receipt Generator</button><button type="button" class="apm-shop-dash-btn warn" data-shop-action="renew"><i class="fa-solid fa-rotate"></i> Renewal</button><button type="button" class="apm-shop-dash-btn soft" data-shop-action="logo"><i class="fa-solid fa-image"></i> Logo Locked</button><button type="button" class="apm-shop-dash-btn soft" data-shop-action="description"><i class="fa-solid fa-align-left"></i> Description Locked</button><button type="button" class="apm-shop-dash-btn secondary" data-shop-action="founder"><i class="fa-brands fa-whatsapp"></i> Contact Founder</button><button type="button" class="apm-shop-dash-btn danger" data-shop-action="delete"><i class="fa-solid fa-trash-can"></i> Delete Shop</button></div><p class="apm-shop-dash-lockline">Image, logo and description modifications require Founder approval to unlock. After modification, another secondary verification is required before your shop goes live again.</p>${expired?'<div class="apm-shop-dash-alert">This shop has expired and may be removed after 3 days. For immediate renewal, contact the Founder on WhatsApp.</div>':''}`;
+      holder.innerHTML=`<div class="apm-shop-dash-top"><div><h4 class="apm-shop-dash-title">${apmEsc(shop.businessName||'Untitled shop')}</h4><p class="apm-shop-dash-sub">${apmEsc(shop.category||'Business')}</p><div class="apm-shop-dash-badges"><span class="apm-shop-dash-badge ${shop.status==='active'?'active':expired?'alert':''}">${shop.status==='active'?'● Active shop':expired?'● Expired shop':'● '+apmEsc((shop.status||'pending').replace(/_/g,' '))}</span><span class="apm-shop-dash-badge"><i class="fa-regular fa-calendar"></i> Expires: ${apmEsc(apmFormatShopExpiry(shop))}</span></div></div></div><div class="apm-shop-dash-stats"><div class="apm-shop-dash-stat"><span>Shop views*</span><strong data-apm-shop-metric-id="${apmEsc(shop.id)}" data-apm-shop-metric="views">${Number(metrics.views||0)}</strong></div><div class="apm-shop-dash-stat"><span>Contact clicks*</span><strong data-apm-shop-metric-id="${apmEsc(shop.id)}" data-apm-shop-metric="contacts">${Number(metrics.contacts||0)}</strong></div><div class="apm-shop-dash-stat"><span>Data</span><strong>Est.</strong></div><div class="apm-shop-dash-stat"><span>Status</span><strong>${expired?'Expired':shop.status==='active'?'Live':'Review'}</strong></div></div><div class="apm-shop-dash-tools"><button type="button" class="apm-shop-dash-btn primary" data-shop-action="edit"><i class="fa-solid fa-pen"></i> Edit Shop Prices</button><button type="button" class="apm-shop-dash-btn ${shop.status==='upload_authorized'?'secondary':'soft'}" data-shop-action="upload"><i class="fa-solid ${shop.status==='upload_authorized'?'fa-cloud-arrow-up':'fa-lock'}"></i> ${shop.status==='upload_authorized'?'Upload Images':'Upload Locked'}</button><button type="button" class="apm-shop-dash-btn secondary" data-shop-action="request"><i class="fa-solid fa-file-pen"></i> ${isFounderUser?'Edit Shop (Founder)':'Request Shop Edit'}</button><button type="button" class="apm-shop-dash-btn warn" data-shop-action="renew"><i class="fa-solid fa-rotate"></i> Renewal</button><button type="button" class="apm-shop-dash-btn secondary" data-shop-action="founder"><i class="fa-brands fa-whatsapp"></i> Contact Founder</button><button type="button" class="apm-shop-dash-btn danger" data-shop-action="delete"><i class="fa-solid fa-trash-can"></i> Delete Shop</button></div><p class="apm-shop-dash-lockline">*Estimated recorded interactions across browsers, not verified unique visitors or sales.</p><p class="apm-shop-dash-lockline">Image, logo and description modifications require Founder approval to unlock. Proposed logo, image and description edits stay private until final Founder approval. The current live shop remains unchanged if edits are rejected.</p>${expired?'<div class="apm-shop-dash-alert">This shop has expired and may be removed after 3 days. For immediate renewal, contact the Founder on WhatsApp.</div>':''}`;
       holder.querySelector('[data-shop-action="edit"]').onclick=()=>apmOpenShopPriceEditor(shop);
       holder.querySelector('[data-shop-action="upload"]').onclick=()=>{
         if(shop.status==='upload_authorized'){window.apmOpenShopSellerUpload?.(shop.id);return;}
         if(shop.status==='active'){alert('Your shop is already live. Image uploads are locked. You may edit prices here, but image, logo and description changes require Founder approval.');}
         else alert('Please wait for the Founder to contact you via WhatsApp and authorize your image slots.');
       };
-      holder.querySelector('[data-shop-action="receipt"]').onclick=()=>{window.switchMainTab?.('myproducts'); if(window.openAPMPremiumHub){window.openAPMPremiumHub();} else alert('Receipt generator tools are available from your seller tools area.');};
+      holder.querySelector('[data-shop-action="request"]').onclick=()=>window.apmOpenShopEditRequest?.(shop);
       holder.querySelector('[data-shop-action="renew"]').onclick=()=>apmShopContactFounder('My shop '+(shop.businessName||'Virtual Shop')+' needs renewal.');
-      holder.querySelector('[data-shop-action="logo"]').onclick=()=>{apmShopLockedAlert();apmShopContactFounder('Please approve logo modification for '+(shop.businessName||'my shop')+'.');};
-      holder.querySelector('[data-shop-action="description"]').onclick=()=>{apmShopLockedAlert();apmShopContactFounder('Please approve description modification for '+(shop.businessName||'my shop')+'.');};
+
+
       holder.querySelector('[data-shop-action="founder"]').onclick=()=>apmShopContactFounder('I need assistance for '+(shop.businessName||'my shop')+'.');
       holder.querySelector('[data-shop-action="delete"]').onclick=async()=>{
         const owner=auth.currentUser;if(!owner||owner.uid!==shop.ownerUid){alert('Only the shop owner can delete this shop.');return;}
@@ -6336,9 +6818,14 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       const list=document.getElementById('apmMyShopsDashboardList');
       if(!shell||!list)return;
       list.replaceChildren();
-      if(!Array.isArray(rows)||!rows.length){shell.classList.add('hidden');return;}
+      if(!Array.isArray(rows)||!rows.length || document.getElementById('viewMyProducts')?.classList.contains('hidden')){
+        shell.classList.add('hidden');
+        apmStopShopMetricsListeners(); // Do not spend Firestore reads on a closed dashboard.
+        return;
+      }
       shell.classList.remove('hidden');
       rows.forEach(shop=>list.appendChild(apmCreateShopDashboardCard(shop)));
+      apmEnsureShopMetricListeners(rows);
     };
     // APM performance: ONE live owner-shop query per authenticated account.
     // Firestore onSnapshot drives the UI after a successful approval, upload, or deletion.
@@ -6347,6 +6834,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       if(apmOwnShopListener){apmOwnShopListener();apmOwnShopListener=null;}
       apmOwnShopListenerUid='';apmOwnShopRows=null;apmOwnShopError='';
       window.apmRenderMyShopsDashboard?.([]);
+      apmStopShopMetricsListeners();
     }
     function apmStartOwnShopListener(){
       const user=auth.currentUser;
@@ -6416,6 +6904,13 @@ body#appBodyTag#appBodyTag.apm-verified :is(
             try{const shopRef=doc(db,'apm_business_shops',shop.id);const images=await getDocs(collection(db,'apm_business_shops',shop.id,'images'));const batch=writeBatch(db);images.forEach(im=>batch.delete(im.ref));batch.delete(shopRef);await batch.commit();await window.apmAfterShopMutation?.(shop.id,true);}catch(err){console.error('APM shop deletion error',err);alert('Shop deletion was not completed: '+(err.code||err.message||'unknown error')+'. No local change was made.');del.disabled=false;del.innerHTML='<i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete';}
           };
           actions.append(edit);
+          if(window.apmShopEntryMode==='seller' && shop.status==='active'){
+            const requestEdit=document.createElement('button');requestEdit.type='button';
+            requestEdit.className='apm-seller-action apm-seller-upload-ready';
+            requestEdit.innerHTML='<i class="fa-solid fa-file-pen" aria-hidden="true"></i> Request Shop Edit';
+            requestEdit.onclick=()=>window.apmOpenShopEditRequest?.(shop);
+            actions.append(requestEdit);
+          }
           if(window.apmShopEntryMode==='seller'){
             const authorized=shop.status==='upload_authorized';
             const uploadBtn=document.createElement('button');uploadBtn.type='button';
@@ -6430,7 +6925,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
             };
             actions.append(uploadBtn,founder,del);
           }else if(window.apmShopEntryMode==='founder'){
-            const logoBtn=document.createElement('button');logoBtn.type='button';logoBtn.className='apm-seller-action apm-seller-logo';logoBtn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i> Change Logo';logoBtn.onclick=async()=>{const current=auth.currentUser;if(!current||current.uid!==shop.ownerUid){alert('Only the original Founder shop owner can update this logo.');return;}const claims=(await current.getIdTokenResult(true)).claims||{};if(claims.founder!==true||claims.admin!==true){alert('Trusted Founder access required.');return;}const picker=document.createElement('input');picker.type='file';picker.accept='image/jpeg,image/png,image/webp';picker.onchange=async()=>{const file=picker.files?.[0];if(!file)return;if(!confirm('Replace the current circular logo for '+(shop.businessName||'this shop')+'?'))return;logoBtn.disabled=true;logoBtn.textContent='Saving…';try{const image=await apmCompressShopPhoto(file);await updateDoc(doc(db,'apm_business_shops',shop.id,'images','slot-1'),{image,name:'Shop logo'});await apmFetchShopLogo(shop.id);await window.apmRefreshPublicShops?.();alert('Shop logo updated successfully.');}catch(e){console.error('Founder shop logo update failed',e);alert('Could not update shop logo: '+(e.code||e.message||'Unknown error'));}finally{logoBtn.disabled=false;logoBtn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i> Change Logo';}};picker.click();};
+            const logoBtn=document.createElement('button');logoBtn.type='button';logoBtn.className='apm-seller-action apm-seller-logo';logoBtn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i> Change Logo';logoBtn.onclick=async()=>{const current=auth.currentUser;if(!current||current.uid!==shop.ownerUid){alert('Only the original Founder shop owner can update this logo.');return;}const claims=(await current.getIdTokenResult(true)).claims||{};if(claims.founder!==true||claims.admin!==true){alert('Trusted Founder access required.');return;}const picker=document.createElement('input');picker.type='file';picker.accept='image/jpeg,image/png,image/webp';picker.onchange=async()=>{const file=picker.files?.[0];if(!file)return;if(!confirm('Replace the current circular logo for '+(shop.businessName||'this shop')+'?'))return;logoBtn.disabled=true;logoBtn.textContent='Saving…';try{const image=await apmCompressShopPhoto(file);const batch=writeBatch(db);batch.update(doc(db,'apm_business_shops',shop.id,'images','slot-1'),{image,name:'Shop logo'});batch.update(doc(db,'apm_business_shops',shop.id),{updatedAt:serverTimestamp()});await batch.commit();await apmFetchShopLogo(shop.id);await window.apmRefreshPublicShops?.();alert('Shop logo updated successfully.');}catch(e){console.error('Founder shop logo update failed',e);alert('Could not update shop logo: '+(e.code||e.message||'Unknown error'));}finally{logoBtn.disabled=false;logoBtn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i> Change Logo';}};picker.click();};
             actions.append(logoBtn,founder,del);
           }else actions.append(founder,del);
           row.append(left,actions);panel.append(row);
@@ -7027,7 +7522,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
 let apmFounderSelectedPanel='pending';
 const apmFounderPriorCounts=new Map();
 const apmFounderNewPanels=new Set();
-const apmFounderPanelKeys=['pending','shops','overview','manage','reports','clubs','events','verified','quota'];
+const apmFounderPanelKeys=['pending','shops','shopedits','overview','manage','reports','clubs','events','verified','quota'];
 window.apmOpenFounderPanel=function(key){
   if(!isFounderUser || !auth.currentUser)return;
   if(!apmFounderPanelKeys.includes(key))return;
@@ -7044,6 +7539,7 @@ window.apmOpenFounderPanel=function(key){
   if(content)content.scrollTop=0;
   window.apmUpdateFounderBadges();
   if(key==='shops')window.apmRenderFounderShopReviews?.();
+  if(key==='shopedits')window.apmRefreshFounderShopEditRequests?.();
 };
 window.apmUpdateFounderBadges=function(){
   const panel=document.getElementById('sellerManagerModal');
@@ -7398,6 +7894,7 @@ window.apmFilterFounderPanel=function(key,needle){
       document.getElementById(route[0])?.classList.remove('hidden');
       if(route[1])document.getElementById(route[1])?.classList.add('active-tab');
       if (tabName==='myproducts'){renderMyProductsTab();window.apmLoadMyShopProposals?.();}
+      else apmStopShopMetricsListeners(); // Lazy subscriber: only when My Listings is open.
       if (tabName==='wishlist')renderWishlistTab();
       if (tabName==='settings'){window.apmRenderSettings?.();window.apmRefreshDeletionRequest?.();}
       if (tabName==='me')renderMeTabDetails();
@@ -8565,6 +9062,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
     const founderUnsubscribers = [];
     function stopFounderRealtimeListeners() {
       apmStopFounderShopReviewListeners();
+      apmStopFounderEditListener();
       while (founderUnsubscribers.length) {
         try { founderUnsubscribers.pop()(); } catch(err) {console.warn('Unsubscribe:',err);}
       }
@@ -9245,7 +9743,7 @@ Check Firestore Rules and your Founder account permissions.`);
     window.closeAuthModal = function() { document.getElementById('authModal').classList.add('hidden'); };
     window.performLogout = function() { signOut(auth).then(() => { applyUserTheme(false); switchMainTab('home'); }); };
 
-    window.openSellerManagerModal = function() { if(!founderOnlyAction())return; window.apmCloseMoreMenu?.(); document.getElementById('sellerManagerModal').classList.remove('hidden'); renderSellerManagerTable(); apmStartReportsListener(); apmRenderFounderReviews(); apmRenderFounderOverview(); window.apmOpenFounderPanel(apmFounderSelectedPanel); window.apmRenderFounderShopReviews?.(); };
+    window.openSellerManagerModal = function() { if(!founderOnlyAction())return; window.apmCloseMoreMenu?.(); document.getElementById('sellerManagerModal').classList.remove('hidden'); renderSellerManagerTable(); apmStartReportsListener(); apmRenderFounderReviews(); apmRenderFounderOverview(); window.apmOpenFounderPanel(apmFounderSelectedPanel); window.apmRenderFounderShopReviews?.(); window.apmRefreshFounderShopEditRequests?.(); };
     window.closeSellerManagerModal = function() { document.getElementById('sellerManagerModal').classList.add('hidden'); };
     window.openUpgradeModal = function() { apmPilotToast('All APM listings are free during the university pilot.'); };
     window.openAPMPremiumPayment = function() { apmPilotToast('Payments are paused during the free university pilot.'); };
