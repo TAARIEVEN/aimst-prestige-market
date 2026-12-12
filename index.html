@@ -4228,8 +4228,8 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
             <p class="mt-1 text-sm text-slate-600">Founder-approved shops will appear here after the Business Shops system launches.</p>
           </div>
           <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5">
-            <h3 class="font-black text-emerald-950 text-base">Ready to launch your own APM Business Storefront?</h3>
-            <p class="mt-2 text-sm text-slate-700 leading-relaxed">Bring your student business closer to the AIMST community. Register with APM for free and complete seller verification to apply when Business Storefront applications open.</p>
+            <h3 id="apmShopEntryTitle" class="font-black text-emerald-950 text-base">Ready to launch your own APM Business Storefront?</h3>
+            <p id="apmShopEntryDescription" class="mt-2 text-sm text-slate-700 leading-relaxed">Bring your student business closer to the AIMST community. Register with APM for free and complete seller verification to apply.</p>
             <p class="mt-2 text-xs text-emerald-900 font-semibold">APM takes no commission on your sales. Image-publishing service fees are agreed directly with the Founder before activation.</p>
             <details class="group mt-3 rounded-xl border border-emerald-200 bg-white overflow-hidden">
               <summary class="cursor-pointer list-none flex items-center justify-between gap-2 p-3 text-sm font-black text-emerald-900 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700" aria-label="Show advantages of opening an APM Business Storefront">
@@ -4250,11 +4250,30 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
                 <p class="mt-3 text-xs text-slate-500">These storefront tools are planned for the secure Business Shops launch and are not available in this preview. Approval is required before a storefront becomes public.</p>
               </div>
             </details>
-            <button type="button" onclick="openAPMBusinessEntry()" class="w-full mt-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black py-3 text-sm"><i class="fa-solid fa-user-plus mr-1" aria-hidden="true"></i> Register Free / Seller Access</button>
+            <button id="apmShopEntryButton" type="button" onclick="openAPMBusinessEntry()" class="w-full mt-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black py-3 text-sm"><i class="fa-solid fa-user-plus mr-1" aria-hidden="true"></i> Register for Free</button>
           </div>
-          <p class="text-xs text-slate-500 text-center">Business Storefront applications and image uploads are not enabled in this preview. Verified sellers can apply after the secure system launches.</p>
+          <p id="apmShopPolicyNote" class="text-xs text-slate-500 text-center">Verified sellers may submit text-only shop proposals. Image uploads remain locked until Founder authorization.</p>
+          <div id="apmShopMyShops" class="hidden rounded-2xl border border-slate-200 p-4" aria-live="polite"></div>
         </div>
       </section>
+
+      <!-- APM Business Shop proposal: no image field is available before Founder approval. -->
+      <div id="apmShopDraftModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 p-3 sm:p-8 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="apmShopDraftTitle">
+        <div class="bg-white max-w-xl mx-auto rounded-2xl shadow-2xl p-5 sm:p-7 my-8 space-y-4">
+          <div class="flex justify-between items-center gap-3"><h2 id="apmShopDraftTitle" class="text-xl font-black text-emerald-950">Create Business Shop</h2><button type="button" onclick="window.apmCloseShopDraft()" class="rounded-lg border px-3 py-2" aria-label="Close shop form">✕</button></div>
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-950"><b>Protected application:</b> Uploads are disabled at this stage to prevent unnecessary image storage and help Founders review each proposed business first. You can discuss your images with the Founder over WhatsApp. This form only saves shop details.</div>
+          <form id="apmShopDraftForm" class="space-y-3">
+            <label class="block text-sm font-bold">Business name <input id="apmShopDraftName" required maxlength="100" class="w-full border rounded-xl p-3 mt-1" placeholder="e.g. Campus Print Express"></label>
+            <label class="block text-sm font-bold">Business type <select id="apmShopDraftCategory" required class="w-full border rounded-xl p-3 mt-1"><option value="">Select a type</option><option>Printing</option><option>Perfumes & Fragrances</option><option>Gadget Repairs</option><option>Food & Beverages</option><option>Creative Services</option><option>Other</option></select></label>
+            <label class="block text-sm font-bold">Business description <textarea id="apmShopDraftDescription" maxlength="1000" rows="3" class="w-full border rounded-xl p-3 mt-1" placeholder="What do you offer?"></textarea></label>
+            <label class="block text-sm font-bold">WhatsApp number (Malaysia format, starting 60) <input id="apmShopDraftWhatsapp" required inputmode="numeric" pattern="60[0-9]{8,11}" class="w-full border rounded-xl p-3 mt-1" placeholder="60XXXXXXXXX"></label>
+            <label class="block text-sm font-bold">Proposed variations / services (one per line, max 20) <textarea id="apmShopDraftVariations" maxlength="1200" rows="4" class="w-full border rounded-xl p-3 mt-1" placeholder="Black & White Printing&#10;Colour Printing"></textarea></label>
+            <p class="text-xs text-slate-600">No photos are uploaded here. After Founder discussion and permission, approved sellers will be able to add the authorised images for final review. Founder accounts skip those approval stages.</p>
+            <div id="apmShopDraftError" role="alert" class="text-sm text-red-700" aria-live="polite"></div>
+            <div class="flex gap-2"><button type="button" onclick="window.apmCloseShopDraft()" class="flex-1 border rounded-xl p-3 font-bold">Cancel</button><button id="apmShopDraftSubmit" type="submit" class="flex-1 rounded-xl bg-emerald-700 text-white p-3 font-bold">Review & Submit</button></div>
+          </form>
+        </div>
+      </div>
 
       <!-- Public quick reference: matches the actual current navigation. -->
       <section id="apmGuidePanel" class="hidden mb-7 rounded-3xl border border-emerald-200 bg-white shadow-lg overflow-hidden" aria-label="APM Guide" tabindex="-1">
@@ -5337,6 +5356,55 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
     const auth = getAuth(app);
 
     window.db = db; window.auth = auth;
+    // MULTI-SHOP APPLICATIONS: each submission creates a unique document; no photo data.
+    // Every write is still checked by Firestore Rules. Founder claims are checked fresh.
+    window.apmSaveShopProposal = async function(draft) {
+      const user=auth.currentUser;
+      if(!user)throw new Error('Sign in to APM first.');
+      const claims=(await user.getIdTokenResult(true)).claims||{};
+      const founder=claims.founder===true&&claims.admin===true;
+      if(!founder && window.apmShopEntryMode!=='seller')throw new Error('Founder seller verification is required.');
+      const payload={
+        ownerUid:user.uid,
+        businessName:draft.businessName,
+        category:draft.category,
+        description:draft.description,
+        whatsapp:draft.whatsapp,
+        proposedVariations:draft.proposedVariations,
+        status:founder?'founder_ready':'draft',
+        approvedSlots:0,expiresAt:null,paidAmount:0,
+        createdAt:serverTimestamp(),updatedAt:serverTimestamp()
+      };
+      const ref=await addDoc(collection(db,'apm_business_shops'),payload);
+      if(!founder){
+        try{await updateDoc(ref,{status:'pending_review',updatedAt:serverTimestamp()});}
+        catch(err){console.warn('Shop saved as draft but submit failed:',err);throw new Error('Shop draft saved, but final submission failed. Check My Shop Proposals and contact the Founder.');}
+      }
+      return {id:ref.id,founder};
+    };
+    window.apmLoadMyShopProposals = async function() {
+      const panel=document.getElementById('apmShopMyShops');
+      const user=auth.currentUser;
+      if(!panel || !user || !['seller','founder'].includes(window.apmShopEntryMode))return;
+      panel.classList.remove('hidden');
+      panel.replaceChildren();
+      const heading=document.createElement('h3');heading.className='font-black mb-2 text-emerald-950';heading.textContent='Your Business Shops';panel.append(heading);
+      try{
+        const snap=await getDocs(query(collection(db,'apm_business_shops'),where('ownerUid','==',user.uid)));
+        const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+        if(!rows.length){const p=document.createElement('p');p.className='text-sm text-slate-600';p.textContent='No shops created yet. Select Create Shop to start your first one.';panel.append(p);return;}
+        rows.forEach(shop=>{
+          const row=document.createElement('div');row.className='rounded-xl border border-slate-200 p-3 mt-2 flex justify-between items-center gap-3';
+          const left=document.createElement('div');
+          const title=document.createElement('b');title.className='block text-slate-900';title.textContent=shop.businessName||'Untitled shop';
+          const desc=document.createElement('p');desc.className='text-xs text-slate-600';
+          desc.textContent=(shop.category||'Business')+' · '+({'founder_ready':'Founder-created (no verification required)','pending_review':'Pending Founder review','draft':'Draft — submission pending','upload_authorized':'Image uploads authorized','final_review':'Awaiting final approval','active':'Active','expired':'Expired'}[shop.status]||shop.status||'Unknown');
+          left.append(title,desc);row.append(left);panel.append(row);
+        });
+        const create=document.createElement('button');create.type='button';create.className='mt-3 rounded-xl border border-emerald-600 text-emerald-800 font-bold text-sm px-4 py-2';create.textContent='+ Create Another Shop';create.onclick=()=>window.apmOpenShopDraft?.();panel.append(create);
+      }catch(err){console.warn('Shop listing failed',err);const p=document.createElement('p');p.className='text-sm text-rose-700';p.textContent='Cannot load shop records ('+(err.code||err.message)+'). Check the Business Shops Firebase rules.';panel.append(p);}
+    };
+
 
     // ONE public advertisement stored as a bounded, compressed image in Firestore.
     // Use the existing verified Firebase Auth claims, never a client-only role flag.
@@ -7022,10 +7090,13 @@ window.apmRequestAccountDeletion=function(){
           document.getElementById('sellerManagerNavBtn').style.display='none';
           apmUpdateApprovalUI(profile);
           if(profile)startCurrentSellerListener(profile.id,user.uid);
+          window.apmUpdateShopEntry?.('pending');
           loadClubs();apmListenEvents();updateNavTabVisuals();renderListings();renderClubs();window.apmRenderEvents();
           return;
         }
         apmPendingAccount=false;
+        window.apmUpdateShopEntry?.(isFounderUser?'founder':'seller');
+        window.apmLoadMyShopProposals?.();
         applyUserTheme(true);
         document.getElementById('floatingPostBtn').style.display='block';
         document.getElementById('addClubBtn').style.display='flex';
@@ -7036,6 +7107,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
       }else{
         stopFounderRealtimeListeners();apmStopReportsListener();if(apmOverviewUnsub){apmOverviewUnsub();apmOverviewUnsub=null;}apmOverviewDay='';
         currentUser=null;currentUserEmail=null;isFounderUser=false;allSellers=[];apmPendingAccount=false;apmPendingLastStatus='';
+        window.apmUpdateShopEntry?.('guest');
         apmRenderFutureTeam();
         applyUserTheme(false);
         document.getElementById('floatingPostBtn').style.display='none';
@@ -8597,12 +8669,68 @@ Check Firestore Rules and your Founder account permissions.`);
   window.closeAPMGuide = function() {
     document.getElementById('apmGuidePanel')?.classList.add('hidden');
   };
-  window.openAPMBusinessEntry = function() {
-    // Registration must use the existing application flow; no shop payment or
-    // image upload is enabled by this guide-only update.
-    if (typeof window.openAuthModal === 'function') window.openAuthModal();
-    else alert('Please register or sign in using the APM Login button.');
+  window.apmShopEntryMode = 'guest';
+  window.apmUpdateShopEntry = function(mode) {
+    window.apmShopEntryMode = ['guest','pending','seller','founder'].includes(mode) ? mode : 'guest';
+    const title=document.getElementById('apmShopEntryTitle');
+    const description=document.getElementById('apmShopEntryDescription');
+    const button=document.getElementById('apmShopEntryButton');
+    if (!title || !description || !button) return;
+    const states={
+      guest:['Ready to launch your own APM Business Storefront?','Have a business idea? Register with APM for free, then complete seller verification to create your own shop.','Register for Free','fa-user-plus'],
+      pending:['Your APM verification is pending','Your account is registered. Once the Founder verifies you as a seller, you can create Business Shop proposals. No need to register again.','View Verification Status','fa-hourglass-half'],
+      seller:['Start your own APM Business Storefront','You are a verified seller. Create and submit your shop proposal directly—no second registration. You may create more than one business shop.','+ Create Shop','fa-store'],
+      founder:['Founder Business Storefront','As an APM Founder, you can create multiple shops directly without first-stage or second-stage Founder verification.','+ Create Shop (Founder)','fa-store']
+    };
+    const state=states[window.apmShopEntryMode];
+    title.textContent=state[0];description.textContent=state[1];
+    button.replaceChildren();
+    const icon=document.createElement('i');icon.className='fa-solid '+state[3]+' mr-1';icon.setAttribute('aria-hidden','true');
+    button.append(icon,document.createTextNode(' '+state[2]));
+    document.getElementById('apmShopMyShops')?.classList.toggle('hidden', !['seller','founder'].includes(window.apmShopEntryMode));
   };
+  window.openAPMBusinessEntry = function() {
+    if(window.apmShopEntryMode==='founder'||window.apmShopEntryMode==='seller'){
+      window.apmOpenShopDraft?.();return;
+    }
+    if(window.apmShopEntryMode==='pending'){
+      window.openAPMApprovalPanel?.();return;
+    }
+    if(typeof window.openAuthModal==='function'){
+      window.openAuthModal();document.getElementById('tabRegisterBtn')?.click();
+    }else alert('Please register for APM first.');
+  };
+  window.apmOpenShopDraft = function() {
+    if(!['seller','founder'].includes(window.apmShopEntryMode))return;
+    const form=document.getElementById('apmShopDraftForm'); form?.reset();
+    document.getElementById('apmShopDraftError').textContent='';
+    document.getElementById('apmShopDraftModal')?.classList.remove('hidden');
+    document.getElementById('apmShopDraftName')?.focus();
+  };
+  window.apmCloseShopDraft = function() {document.getElementById('apmShopDraftModal')?.classList.add('hidden');};
+  document.getElementById('apmShopDraftForm')?.addEventListener('submit',async function(e){
+    e.preventDefault();
+    const error=document.getElementById('apmShopDraftError');const button=document.getElementById('apmShopDraftSubmit');
+    const name=document.getElementById('apmShopDraftName').value.trim();
+    const category=document.getElementById('apmShopDraftCategory').value;
+    const description=document.getElementById('apmShopDraftDescription').value.trim();
+    const whatsapp=document.getElementById('apmShopDraftWhatsapp').value.trim();
+    const variations=document.getElementById('apmShopDraftVariations').value.split('\n').map(x=>x.trim()).filter(Boolean);
+    if(!name||!category||!/^60[0-9]{8,11}$/.test(whatsapp)||variations.length>20||variations.some(v=>v.length>80)){
+      error.textContent='Please complete the required fields. WhatsApp must start with 60 and variations must be 20 or fewer (80 characters each).';return;
+    }
+    const summary=`Business: ${name}\nCategory: ${category}\nWhatsApp: ${whatsapp}\nProposed variations: ${variations.length?variations.join(', '):'None yet'}\n\nNo images will be uploaded. ${window.apmShopEntryMode==='founder'?'Founder shop is created without seller verification.':'Your proposal will go to the Founder for review.'}\n\nRecheck these details and submit?`;
+    if(!confirm(summary))return;
+    if(typeof window.apmSaveShopProposal!=='function'){error.textContent='Shop database is not ready. No shop has been submitted.';return;}
+    button.disabled=true;error.textContent='Submitting secure shop proposal…';
+    try{
+      const result=await window.apmSaveShopProposal({businessName:name,category,description,whatsapp,proposedVariations:variations});
+      window.apmCloseShopDraft();
+      alert(result.founder?'Founder shop created. You may create another shop at any time. The public shop and image publishing screens are not yet enabled.':'Shop proposal submitted to the Founder. No images were uploaded. You can create another shop at any time.');
+      await window.apmLoadMyShopProposals?.();
+    }catch(ex){console.error('APM shop application failed',ex);error.textContent='Could not save shop: '+(ex.code||ex.message||'unknown error')+'. No approval was granted.';}
+    finally{button.disabled=false;}
+  });
   window.apmRequestBusinessShop = function() {
     // The existing Founder contact mechanism is used for enquiries only.
     // The verified-seller gate and shop approval must be enforced on the backend
