@@ -4285,6 +4285,17 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
         </div>
       </div>
 
+      <!-- Verified-seller image stage: available only after Founder authorization; access enforced by Firestore rules. -->
+      <div id="apmShopSellerUploadModal" class="hidden fixed inset-0 z-[65] bg-slate-950/75 p-3 sm:p-7 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="apmShopSellerUploadHeading">
+        <div class="bg-white max-w-xl mx-auto rounded-3xl shadow-2xl my-7 p-5 sm:p-7 space-y-3">
+          <div class="flex items-start justify-between gap-3"><div><p class="text-xs font-black text-emerald-700 uppercase tracking-widest">Founder-authorized upload stage</p><h2 id="apmShopSellerUploadHeading" class="text-xl font-black text-slate-950">Upload Shop Logo &amp; Variations</h2></div><button type="button" onclick="window.apmCloseShopSellerUpload?.()" class="rounded-xl border border-slate-300 px-3 py-2 font-black" aria-label="Close business shop upload form">✕</button></div>
+          <p class="text-xs text-slate-600 bg-emerald-50 rounded-xl border border-emerald-200 p-3">Only the image slots approved by the Founder can be uploaded. You may replace images before final submission. After the final Founder approval, images and variation names are locked; prices and discounts remain editable.</p>
+          <div id="apmShopSellerUploadFields" class="space-y-3"></div>
+          <div id="apmShopSellerUploadStatus" class="text-sm text-rose-700" role="alert" aria-live="polite"></div>
+          <button type="button" id="apmShopSellerSendFinal" onclick="window.apmSubmitShopForFinalReview?.()" class="w-full rounded-xl bg-emerald-700 text-white font-black py-3 px-4">Submit Images for Final Founder Review</button>
+        </div>
+      </div>
+
       <!-- Public quick reference: matches the actual current navigation. -->
       <section id="apmGuidePanel" class="hidden mb-7 rounded-3xl border border-emerald-200 bg-white shadow-lg overflow-hidden" aria-label="APM Guide" tabindex="-1">
         <div class="bg-gradient-to-r from-slate-900 to-emerald-800 text-white p-4 sm:p-6 flex justify-between items-start gap-3">
@@ -4298,7 +4309,7 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
             <div class="rounded-xl border p-3"><b>📅 Rentals</b><p class="text-slate-600 mt-1">Borrow listed items for an agreed period, such as calculators, blazers or laptops. Confirm terms with the owner.</p></div>
             <div class="rounded-xl border p-3"><b>💻 Tech &amp; Gadgets</b><p class="text-slate-600 mt-1">Find devices, electronics and their accessories.</p></div>
             <div class="rounded-xl border p-3"><b>🛏️ Hostel Gear</b><p class="text-slate-600 mt-1">Shop for hostel essentials such as organisers, baskets, stationery and small appliances.</p></div>
-            <div class="rounded-xl border p-3"><b>🏬 Business Shops</b><p class="text-slate-600 mt-1">View approved student businesses. Eligible verified sellers will be able to apply when shop applications launch.</p></div>
+            <div class="rounded-xl border p-3"><b>🏬 Business Shops</b><p class="text-slate-600 mt-1">View approved student businesses. Verified sellers can submit private shop proposals for Founder review.</p></div>
           </div></div>
           <div><h3 class="font-black text-emerald-900 mb-2">Bottom menu</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div class="rounded-xl border p-3"><b>🏠 Home</b><p class="text-slate-600 mt-1">Return to the marketplace and browse public listings.</p></div>
@@ -4309,7 +4320,7 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
             <div class="rounded-xl border p-3"><b>➕ Post Listing</b><p class="text-slate-600 mt-1">Create a listing after your seller account is approved. Free sellers have a five-listing limit.</p></div>
           </div></div>
           <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2"><h3 class="font-black text-emerald-900">How to buy or sell safely</h3><p>Browsing does not require an account. To sell, register and complete Founder verification before posting. Describe items honestly, use real photos, avoid prohibited goods and choose public campus areas for handovers.</p><p>Confirm condition, prices and handover arrangements directly with the seller. APM does not guarantee third-party transactions.</p></div>
-          <p class="text-xs text-slate-500">Business Shop application, discount editing, approvals and seller analytics are planned features; they are not active in this preview.</p>
+          <p class="text-xs text-slate-500">Business Shop applications are available to verified sellers. Founder approval is required for image uploads and publication; seller analytics and discount editing may be added separately.</p>
         </div>
       </section>
 
@@ -5076,12 +5087,13 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
         <h3 class="text-base font-black text-slate-900"><i class="fa-solid fa-shield-halved text-amber-500"></i> Founder Admin Hub</h3>
         <span class="apm-founder-private-label"><i class="fa-solid fa-lock" aria-hidden="true"></i> Founder access only</span>
       </div>
-      <p class="text-xs text-slate-500 mb-2">Manage student verification, product reports, campus clubs and events.</p>
+      <p class="text-xs text-slate-500 mb-2">Manage student verification, Business Shop applications, product reports, campus clubs and events.</p>
       <p id="apmFounderSyncWarning" class="hidden text-[11px] text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 mb-3" role="alert"></p>
 
 <!-- Founder-only section launcher: live data access remains protected by Firebase rules/claims. -->
 <nav id="apmFounderNav" class="apm-founder-nav" aria-label="Founder Admin Hub sections">
   <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="pending" onclick="apmOpenFounderPanel('pending')"><i class="fa-solid fa-user-clock"></i><span>Pending Student Verifications</span><b class="apm-founder-notif" id="apmFounderBadgePending" aria-label="Pending student verifications">0</b></button>
+  <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="shops" onclick="apmOpenFounderPanel('shops')"><i class="fa-solid fa-store"></i><span>Business Shop Reviews</span><b class="apm-founder-notif" id="apmFounderBadgeShops" aria-label="Pending business shop applications">—</b></button>
   <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="overview" onclick="apmOpenFounderPanel('overview')"><i class="fa-solid fa-chart-line"></i><span>Live Overview</span><b class="apm-founder-notif" id="apmFounderBadgeOverview" aria-label="Overview alerts not separately tracked">0</b></button>
   <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="manage" onclick="apmOpenFounderPanel('manage')"><i class="fa-solid fa-sitemap"></i><span>Manage Clubs &amp; Events</span><b class="apm-founder-notif" id="apmFounderBadgeManage" aria-label="Club and event items">0</b></button>
   <button type="button" class="apm-founder-nav-btn" data-apm-founder-open="reports" onclick="apmOpenFounderPanel('reports')"><i class="fa-solid fa-flag"></i><span>Product Reports</span><b class="apm-founder-notif" id="apmFounderBadgeReports" aria-label="Pending product reports">0</b></button>
@@ -5113,6 +5125,15 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
           <div id="pendingProContainer" class="space-y-2"></div>
         </div>
         </details>
+        </section>
+        <section class="apm-founder-review-block apm-founder-panel" data-apm-founder-panel="shops" aria-label="Founder Business Shop Reviews">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h4 class="font-black text-slate-900 text-sm"><i class="fa-solid fa-store text-emerald-700"></i> Business Shop Applications <span id="apmFounderShopPendingLabel" class="text-[10px] rounded-full bg-rose-100 text-rose-800 px-2 py-1">—</span></h4>
+            <button type="button" onclick="window.apmRenderFounderShopReviews?.()" class="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          </div>
+          <p class="text-xs text-slate-600 mb-3">Review private business proposals, contact sellers on WhatsApp, authorize their image slots, then check submitted images before publication.</p>
+          <label class="block mb-3"><span class="sr-only">Search business shop applications</span><input type="search" id="apmFounderShopSearch" oninput="window.apmFilterFounderShopReviews?.()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="Search shop name, seller or status…"></label>
+          <div id="apmFounderShopReviewList" class="space-y-3" aria-live="polite"><p class="text-sm text-slate-500">Open this section to load private applications.</p></div>
         </section>
         <section class="apm-founder-review-block apm-founder-panel" data-apm-founder-panel="overview">
           <label class="apm-founder-search-label"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search overview metrics..." aria-label="Search overview metrics" oninput="apmFilterFounderPanel('overview',this.value)"></label>
@@ -5922,6 +5943,14 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
               del.disabled=false;del.textContent='Delete';
             }
           };
+          if(window.apmShopEntryMode==='seller' && shop.status==='upload_authorized'){
+            const uploadBtn=document.createElement('button');uploadBtn.type='button';
+            uploadBtn.className='shrink-0 rounded-xl bg-emerald-700 text-white px-3 py-2 text-xs font-black hover:bg-emerald-800';
+            uploadBtn.textContent='Upload Images';
+            uploadBtn.onclick=()=>window.apmOpenShopSellerUpload?.(shop.id);
+            const buttons=document.createElement('div');buttons.className='flex flex-wrap items-center gap-2';buttons.append(uploadBtn,del);row.append(left,buttons);
+            panel.append(row);return;
+          }
           if(window.apmShopEntryMode==='founder'){
             const logoBtn=document.createElement('button');logoBtn.type='button';
             logoBtn.className='shrink-0 rounded-lg border border-emerald-300 text-emerald-800 bg-white px-3 py-2 text-xs font-bold hover:bg-emerald-50';
@@ -5954,6 +5983,296 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
       }catch(err){console.warn('Shop listing failed',err);const p=document.createElement('p');p.className='text-sm text-rose-700';p.textContent='Cannot load shop records ('+(err.code||err.message)+'). Check the Business Shops Firebase rules.';panel.append(p);}
     };
 
+
+
+    // SHOP APPROVALS — founder-only read/write through trusted Firebase Auth custom claims.
+    // Uses single-field status queries; does not alter the working public directory.
+    let apmFounderShopReviewRows=[];
+    let apmFounderShopReviewBusy=false;
+    const apmShopActionBusy=new Set();
+    const apmSellerShopStage={shopId:null,shop:null,saved:new Map()};
+    async function apmRequireTrustedFounder(){
+      const user=auth.currentUser;
+      if(!user)throw new Error('Sign in as an APM Founder first.');
+      const claims=(await user.getIdTokenResult(true)).claims||{};
+      if(claims.founder!==true||claims.admin!==true)throw new Error('Trusted Founder account required.');
+      return user;
+    }
+    function apmShopMakeButton(label,classes,callback){
+      const b=document.createElement('button');b.type='button';b.textContent=label;b.className=classes;
+      b.addEventListener('click',callback);return b;
+    }
+    function apmShopNote(target,text,isError=false){
+      if(!target)return;
+      target.textContent=text||'';target.classList.toggle('text-rose-700',!!isError);
+    }
+    window.apmRenderFounderShopReviews=async function(){
+      const panel=document.getElementById('apmFounderShopReviewList');
+      if(!panel||apmFounderShopReviewBusy)return;
+      apmFounderShopReviewBusy=true;
+      panel.replaceChildren();
+      const loading=document.createElement('p');loading.className='text-xs text-slate-600';loading.textContent='Loading private Business Shop applications…';panel.append(loading);
+      try{
+        await apmRequireTrustedFounder();
+        const statuses=['pending_review','upload_authorized','final_review'];
+        const snaps=await Promise.all(statuses.map(status=>getDocsFromServer(query(collection(db,'apm_business_shops'),where('status','==',status)))));
+        const rows=snaps.flatMap(s=>s.docs.map(d=>({id:d.id,...d.data()}))).sort((a,b)=>(b.updatedAt?.toMillis?.()||0)-(a.updatedAt?.toMillis?.()||0));
+        // Resolve seller details by canonical verified seller document, not by assuming an account's username.
+        const uids=[...new Set(rows.map(r=>r.ownerUid).filter(Boolean))];
+        const people=await Promise.all(uids.map(async uid=>{
+          try{const snap=await getDocFromServer(doc(db,'verified_sellers','seller-'+uid));return [uid,snap.exists()?snap.data():null];}
+          catch(e){return [uid,null];}
+        }));
+        const peopleMap=new Map(people);
+        apmFounderShopReviewRows=rows.map(r=>({...r,apmSellerProfile:peopleMap.get(r.ownerUid)||null}));
+        window.apmFounderBusinessShopPendingCount=rows.filter(r=>['pending_review','final_review'].includes(r.status)).length;
+        const pill=document.getElementById('apmFounderShopPendingLabel');if(pill)pill.textContent=window.apmFounderBusinessShopPendingCount+' need review';
+        window.apmUpdateFounderBadges?.();
+        window.apmFilterFounderShopReviews?.();
+      }catch(err){
+        console.error('APM Founder Business Shop queue failed:',err);
+        panel.replaceChildren();
+        const message=document.createElement('p');message.className='text-sm text-rose-700';message.textContent='Could not load private shop applications: '+(err.code||err.message||'Unknown error');panel.append(message);
+      }finally{apmFounderShopReviewBusy=false;}
+    };
+    window.apmFilterFounderShopReviews=function(){
+      const panel=document.getElementById('apmFounderShopReviewList');if(!panel)return;
+      const needle=String(document.getElementById('apmFounderShopSearch')?.value||'').trim().toLowerCase();
+      panel.replaceChildren();
+      const filtered=apmFounderShopReviewRows.filter(r=>[
+        r.businessName,r.category,r.description,r.whatsapp,r.status,r.apmSellerProfile?.username,r.apmSellerProfile?.email
+      ].some(x=>String(x||'').toLowerCase().includes(needle)));
+      if(!filtered.length){const p=document.createElement('p');p.className='rounded-xl bg-slate-50 p-4 text-sm text-slate-600 border';p.textContent=needle?'No matching Business Shop applications.':'No pending or in-progress Business Shop applications.';panel.append(p);return;}
+      filtered.forEach(shop=>{
+        const wrap=document.createElement('article');wrap.className='rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 space-y-3';
+        const header=document.createElement('div');header.className='flex flex-wrap items-start justify-between gap-2';
+        const headline=document.createElement('div');
+        const title=document.createElement('h5');title.className='font-black text-slate-950 text-base';title.textContent=shop.businessName||'Untitled Business Shop';
+        const type=document.createElement('p');type.className='text-xs text-slate-600 mt-1';type.textContent=(shop.category||'Business')+' · '+(shop.apmSellerProfile?.username||'Verified seller');
+        headline.append(title,type);
+        const state=document.createElement('span');state.className='rounded-full bg-amber-100 text-amber-900 text-[11px] font-black px-3 py-1';
+        state.textContent=({pending_review:'Pending First Review',upload_authorized:'Upload Authorized',final_review:'Awaiting Final Approval'})[shop.status]||shop.status;
+        header.append(headline,state);
+        const desc=document.createElement('p');desc.className='text-xs sm:text-sm text-slate-700 whitespace-pre-wrap';desc.textContent=shop.description||'No business description provided.';
+        const contact=document.createElement('p');contact.className='text-xs text-slate-600 break-all';
+        contact.textContent='Seller: '+(shop.apmSellerProfile?.username||'Not supplied')+' · '+(shop.apmSellerProfile?.email||'Email unavailable')+' · WhatsApp: '+(shop.whatsapp||'Not provided');
+        const offer=document.createElement('div');offer.className='rounded-xl border border-slate-200 bg-slate-50 p-3';
+        const offerLabel=document.createElement('div');offerLabel.className='text-xs font-black text-slate-800 mb-2';offerLabel.textContent='Proposed variations / services ('+(shop.proposedVariations?.length||0)+')';offer.append(offerLabel);
+        const proposed=Array.isArray(shop.proposedVariations)?shop.proposedVariations.slice(0,50):[];
+        if(proposed.length){const list=document.createElement('ol');list.className='text-xs text-slate-700 list-decimal pl-5 space-y-1';proposed.forEach(v=>{const li=document.createElement('li');li.textContent=String(v);list.append(li);});offer.append(list);}
+        else {const t=document.createElement('p');t.className='text-xs text-slate-500';t.textContent='No variations proposed.';offer.append(t);}
+        const actions=document.createElement('div');actions.className='flex flex-wrap gap-2 items-center';
+        const whatsapp=String(shop.whatsapp||'');
+        if(/^60[0-9]{8,11}$/.test(whatsapp)){
+          const link=document.createElement('a');link.className='rounded-xl bg-emerald-700 text-white px-3 py-2 text-xs font-black';
+          link.href='https://wa.me/'+whatsapp+'?text='+encodeURIComponent('Hello! I am contacting you as an APM Founder regarding your Business Shop application: '+(shop.businessName||'Business Shop')+'.');
+          link.target='_blank';link.rel='noopener noreferrer';link.textContent='Contact Seller on WhatsApp';actions.append(link);
+        }
+        if(shop.status==='pending_review'){
+          actions.append(apmShopMakeButton('Authorize Image Uploads','rounded-xl bg-amber-400 text-slate-950 px-3 py-2 text-xs font-black',()=>window.apmFounderAuthorizeShopUploads?.(shop.id)));
+          actions.append(apmShopMakeButton('Reject Proposal','rounded-xl border border-rose-300 text-rose-700 px-3 py-2 text-xs font-black',()=>window.apmFounderRejectShopProposal?.(shop.id)));
+        }
+        if(shop.status==='upload_authorized'){
+          const count=document.createElement('p');count.className='text-xs text-amber-800 font-bold';count.textContent='Approved image slots: '+(shop.approvedSlots||0)+' (including circular logo). Waiting for seller images.';actions.append(count);
+        }
+        if(shop.status==='final_review'){
+          const reviewBtn=apmShopMakeButton('Inspect Submitted Images','rounded-xl border border-emerald-300 text-emerald-800 bg-emerald-50 px-3 py-2 text-xs font-black',()=>window.apmFounderInspectShopImages?.(shop.id));
+          const publishBtn=apmShopMakeButton('Final Approve & Publish','rounded-xl bg-emerald-700 text-white px-3 py-2 text-xs font-black',()=>window.apmFounderPublishSellerShop?.(shop.id));
+          const reviseBtn=apmShopMakeButton('Return for Corrections','rounded-xl border border-amber-300 text-amber-800 px-3 py-2 text-xs font-black',()=>window.apmFounderReturnShopForCorrection?.(shop.id));
+          actions.append(reviewBtn,publishBtn,reviseBtn);
+        }
+        const preview=document.createElement('div');preview.className='hidden space-y-2 rounded-xl border border-emerald-200 p-3';preview.id='apmFounderShopImages-'+shop.id;
+        wrap.append(header,desc,contact,offer,actions,preview);panel.append(wrap);
+      });
+    };
+    async function apmFounderShopStep(shopId,expectedStatus,nextStatus){
+      if(apmShopActionBusy.has(shopId))return null;
+      apmShopActionBusy.add(shopId);
+      try{
+        await apmRequireTrustedFounder();
+        const ref=doc(db,'apm_business_shops',shopId);
+        const snap=await getDocFromServer(ref);
+        if(!snap.exists()||snap.data().status!==expectedStatus)throw new Error('This shop changed status. Refresh the Founder queue.');
+        return {ref,shop:snap.data()};
+      }catch(e){apmShopActionBusy.delete(shopId);throw e;}
+    }
+    window.apmFounderAuthorizeShopUploads=async function(id){
+      if(apmShopActionBusy.has(id))return;
+      try{
+        const {ref,shop}=await apmFounderShopStep(id,'pending_review','upload_authorized');
+        const proposed=Array.isArray(shop.proposedVariations)?shop.proposedVariations:[];
+        const allowedMax=Math.max(1,Math.min(51,proposed.length+1));
+        const amount=prompt('Authorize how many image slots for '+(shop.businessName||'this shop')+'?\nCount the circular shop logo as 1 slot. Maximum: '+allowedMax+' slots.',String(allowedMax));
+        if(amount===null)return;
+        const slots=Number(amount);
+        if(!Number.isInteger(slots)||slots<1||slots>allowedMax){alert('Enter a whole number between 1 and '+allowedMax+'.');return;}
+        if(!confirm('Authorize '+slots+' total image slot(s) for '+(shop.businessName||'this shop')+'?\nThis is upload-stage approval only. The shop will NOT be public until final Founder review.'))return;
+        await updateDoc(ref,{status:'upload_authorized',approvedSlots:slots,updatedAt:serverTimestamp()});
+        alert('Upload stage authorized. The seller can upload and replace their approved images.');
+      }catch(e){alert('Could not authorize shop uploads: '+(e.code||e.message));}
+      finally{apmShopActionBusy.delete(id);await window.apmRenderFounderShopReviews?.();}
+    };
+    window.apmFounderRejectShopProposal=async function(id){
+      if(apmShopActionBusy.has(id))return;
+      try{
+        const {ref,shop}=await apmFounderShopStep(id,'pending_review','rejected');
+        if(!confirm('Reject '+(shop.businessName||'this shop')+'? The seller will see a rejected status.'))return;
+        await updateDoc(ref,{status:'rejected',updatedAt:serverTimestamp()});
+      }catch(e){alert('Could not reject application: '+(e.code||e.message));}
+      finally{apmShopActionBusy.delete(id);await window.apmRenderFounderShopReviews?.();}
+    };
+    window.apmFounderReturnShopForCorrection=async function(id){
+      if(apmShopActionBusy.has(id))return;
+      try{
+        const {ref,shop}=await apmFounderShopStep(id,'final_review','upload_authorized');
+        if(!confirm('Return '+(shop.businessName||'this shop')+' to the image-upload stage? The seller will be allowed to replace images again.'))return;
+        await updateDoc(ref,{status:'upload_authorized',updatedAt:serverTimestamp()});
+      }catch(e){alert('Could not return shop for corrections: '+(e.code||e.message));}
+      finally{apmShopActionBusy.delete(id);await window.apmRenderFounderShopReviews?.();}
+    };
+    window.apmFounderInspectShopImages=async function(id){
+      const preview=document.getElementById('apmFounderShopImages-'+id);
+      if(!preview)return;
+      if(!preview.classList.contains('hidden')){preview.classList.add('hidden');return;}
+      preview.classList.remove('hidden');preview.textContent='Loading seller-uploaded images…';
+      try{
+        await apmRequireTrustedFounder();
+        const docs=await getDocsFromServer(collection(db,'apm_business_shops',id,'images'));
+        preview.replaceChildren();
+        const variants=docs.docs.map(d=>d.data()).sort((a,b)=>(a.slotNumber||0)-(b.slotNumber||0));
+        if(!variants.length){preview.textContent='No images uploaded yet.';return;}
+        const holder=document.createElement('div');holder.className='grid grid-cols-2 sm:grid-cols-3 gap-3';
+        variants.forEach(v=>{
+          const card=document.createElement('div');card.className='rounded-xl bg-white border border-slate-200 p-2 space-y-2';
+          if(v.image?.startsWith('data:image/jpeg;base64,')){
+            const img=document.createElement('img');img.src=v.image;img.alt=v.name||'Shop image';img.className='rounded-xl w-full h-24 object-contain cursor-zoom-in';img.onclick=()=>window.apmOpenVariationImageViewer?.(img.src,img.alt);card.append(img);
+          }else{const no=document.createElement('p');no.className='text-xs text-rose-700';no.textContent='Image missing';card.append(no);}
+          const name=document.createElement('p');name.className='text-xs font-black text-slate-900';name.textContent=v.name||'Unnamed variation';
+          const price=document.createElement('p');price.className='text-xs text-slate-600';price.textContent=v.kind==='banner'?'Shop logo':'RM '+Number(v.price||0).toFixed(2);
+          card.append(name,price);holder.append(card);
+        });
+        preview.append(holder);
+      }catch(e){preview.textContent='Cannot load these images: '+(e.code||e.message);}
+    };
+    window.apmFounderPublishSellerShop=async function(id){
+      if(apmShopActionBusy.has(id))return;
+      try{
+        const {ref,shop}=await apmFounderShopStep(id,'final_review','active');
+        const images=await getDocsFromServer(collection(db,'apm_business_shops',id,'images'));
+        const bySlot=new Map(images.docs.map(d=>[d.id,d.data()]));
+        const slots=Number(shop.approvedSlots||0);
+        if(!Number.isInteger(slots)||slots<1||slots>51)throw new Error('Invalid approved image slot allowance.');
+        for(let i=1;i<=slots;i++){
+          const v=bySlot.get('slot-'+i);
+          if(!v||!v.image?.startsWith('data:image/jpeg;base64,'))throw new Error('Slot '+i+' is missing a valid image. Return the shop for corrections.');
+        }
+        const daysValue=prompt('How many days should '+(shop.businessName||'this Business Shop')+' be publicly visible? (1–365)', '30');
+        if(daysValue===null)return;
+        const days=Number(daysValue);
+        if(!Number.isInteger(days)||days<1||days>365){alert('Please enter 1–365 whole days.');return;}
+        const payValue=prompt('Enter the amount YOU HAVE VERIFIED RECEIVING (RM). Enter 0 only for an approved free shop.','0.00');
+        if(payValue===null)return;
+        const paid=Number(payValue);
+        if(!/^\d+(\.\d{1,2})?$/.test(payValue.trim())||!Number.isFinite(paid)||paid<0||paid>100000)throw new Error('Enter a valid payment amount in RM, up to two decimals.');
+        if(!confirm('FINAL PUBLISH: '+(shop.businessName||'Business Shop')+'\nDuration: '+days+' days\nReceived payment: RM '+paid.toFixed(2)+'\nApproved image slots: '+slots+'\n\nPublish for all APM visitors now?'))return;
+        const expiresAt=Timestamp.fromMillis(Date.now()+days*86400000);
+        await updateDoc(ref,{status:'active',paidAmount:paid,expiresAt,updatedAt:serverTimestamp()});
+        try{await window.apmSyncPublicShopDirectory?.();}
+        catch(e){alert('Shop is already ACTIVE. Public directory sync failed: '+(e.code||e.message)+'. Do NOT approve twice. Reopen Business Shops as Founder to resync.');}
+        alert('Business Shop final approval saved. The seller’s images are now locked and the shop has a public expiry date.');
+      }catch(e){alert('Shop was NOT published by this action: '+(e.code||e.message));}
+      finally{apmShopActionBusy.delete(id);await window.apmRenderFounderShopReviews?.();}
+    };
+    window.apmCloseShopSellerUpload=function(){document.getElementById('apmShopSellerUploadModal')?.classList.add('hidden');apmSellerShopStage.shopId=null;};
+    window.apmOpenShopSellerUpload=async function(shopId){
+      const user=auth.currentUser;
+      if(!user||window.apmShopEntryMode!=='seller'){alert('This upload stage is for verified sellers after Founder authorization.');return;}
+      const modal=document.getElementById('apmShopSellerUploadModal');
+      const fields=document.getElementById('apmShopSellerUploadFields');
+      const status=document.getElementById('apmShopSellerUploadStatus');
+      if(!modal||!fields)return;
+      modal.classList.remove('hidden');fields.textContent='Loading authorized image slots…';apmShopNote(status,'');
+      apmSellerShopStage.shopId=null;apmSellerShopStage.saved=new Map();
+      try{
+        const [shopSnap,images]=await Promise.all([
+          getDocFromServer(doc(db,'apm_business_shops',shopId)),
+          getDocsFromServer(collection(db,'apm_business_shops',shopId,'images'))
+        ]);
+        if(!shopSnap.exists()||shopSnap.data().ownerUid!==user.uid||shopSnap.data().status!=='upload_authorized')throw new Error('The Founder has not authorized image uploads for this shop.');
+        apmSellerShopStage.shopId=shopId;apmSellerShopStage.shop=shopSnap.data();
+        images.forEach(d=>apmSellerShopStage.saved.set(d.id,d.data()));
+        const limit=Math.min(51,Number(shopSnap.data().approvedSlots||0));
+        const variations=Array.isArray(shopSnap.data().proposedVariations)?shopSnap.data().proposedVariations:[];
+        fields.replaceChildren();
+        const note=document.createElement('p');note.className='font-black text-sm text-slate-900';note.textContent=(shopSnap.data().businessName||'Your shop')+' · '+limit+' approved image slots';fields.append(note);
+        for(let i=1;i<=limit;i++){
+          const slotId='slot-'+i;
+          const saved=apmSellerShopStage.saved.get(slotId);
+          const box=document.createElement('div');box.className='rounded-xl border border-slate-200 p-3 space-y-2';
+          const title=document.createElement('h3');title.className='text-sm font-black text-slate-950';title.textContent=i===1?'Slot 1: Circular Shop Logo':'Slot '+i+': '+(variations[i-2]||'Variation');
+          const tip=document.createElement('p');tip.className='text-xs text-slate-500';tip.textContent=i===1?'Upload your own business logo. This is the storefront’s circular image.':'One approved variation per image. You may replace it until final submission.';
+          const file=document.createElement('input');file.type='file';file.accept='image/jpeg,image/png,image/webp';file.className='block w-full text-sm';
+          let priceInput=null;
+          if(i>1){
+            const priceLabel=document.createElement('label');priceLabel.className='block text-xs font-bold text-slate-700';priceLabel.textContent='Variation price (RM)';
+            priceInput=document.createElement('input');priceInput.type='number';priceInput.min='0';priceInput.max='100000';priceInput.step='0.01';priceInput.value=saved?.price??'0';priceInput.className='block w-full rounded-lg border border-slate-300 p-2 mt-1';priceLabel.append(priceInput);
+            box.append(title,tip,priceLabel,file);
+          }else box.append(title,tip,file);
+          const savedNote=document.createElement('p');savedNote.className='text-xs font-semibold text-emerald-700';savedNote.textContent=saved?.image?'Image saved — you may replace it.':'No image saved yet.';
+          const existingPreview=document.createElement('div');
+          if(saved?.image?.startsWith('data:image/jpeg;base64,')){
+            const img=document.createElement('img');img.src=saved.image;img.alt=title.textContent;img.className='w-24 h-24 object-contain rounded-lg border border-slate-200';existingPreview.append(img);
+          }
+          const save=apmShopMakeButton('Save This '+(i===1?'Logo':'Variation'),'rounded-xl bg-emerald-700 text-white px-3 py-2 text-xs font-black',async()=>{
+            if(!apmSellerShopStage.shopId)return;
+            const chosen=file.files?.[0];
+            if(!chosen && !apmSellerShopStage.saved.get(slotId)?.image){apmShopNote(status,'Please choose an image for slot '+i+'.',true);return;}
+            const price=i===1?0:Number(priceInput?.value||0);
+            if(!Number.isFinite(price)||price<0||price>100000){apmShopNote(status,'Please enter a valid price for slot '+i+'.',true);return;}
+            save.disabled=true;apmShopNote(status,'Saving slot '+i+'…');
+            try{
+              const ref=doc(db,'apm_business_shops',shopId,'images',slotId);
+              // Server-side Firestore rules enforce owner, stage and approvedSlots.
+              const existing=apmSellerShopStage.saved.get(slotId);
+              if(chosen){
+                const image=await apmCompressShopPhoto(chosen);
+                const payload={ownerUid:user.uid,slotNumber:i,kind:i===1?'banner':'variation',name:i===1?'Shop logo':String(variations[i-2]||'Variation'),image,price,discountPrice:null};
+                await setDoc(ref,payload);
+                apmSellerShopStage.saved.set(slotId,payload);
+                existingPreview.replaceChildren();const img=document.createElement('img');img.src=image;img.alt=title.textContent;img.className='w-24 h-24 object-contain rounded-lg border border-slate-200';existingPreview.append(img);
+              }else if(existing){
+                await updateDoc(ref,{price,discountPrice:null});
+                apmSellerShopStage.saved.set(slotId,{...existing,price,discountPrice:null});
+              }
+              savedNote.textContent='Image saved — you may replace it.';
+              file.value='';apmShopNote(status,'Saved slot '+i+' successfully.');
+            }catch(e){apmShopNote(status,'Could not save slot '+i+': '+(e.code||e.message),true);}
+            finally{save.disabled=false;}
+          });
+          box.append(existingPreview,savedNote,save);fields.append(box);
+        }
+      }catch(e){fields.textContent='Unable to open upload stage: '+(e.code||e.message);apmShopNote(status,e.code||e.message,true);}
+    };
+    window.apmSubmitShopForFinalReview=async function(){
+      const id=apmSellerShopStage.shopId;
+      const status=document.getElementById('apmShopSellerUploadStatus');
+      if(!id||!auth.currentUser){apmShopNote(status,'Open an authorized shop first.',true);return;}
+      try{
+        const snap=await getDocFromServer(doc(db,'apm_business_shops',id));
+        if(!snap.exists()||snap.data().ownerUid!==auth.currentUser.uid||snap.data().status!=='upload_authorized')throw new Error('Upload permission is no longer active.');
+        const slots=Number(snap.data().approvedSlots||0);
+        const saved=await getDocsFromServer(collection(db,'apm_business_shops',id,'images'));
+        const map=new Map(saved.docs.map(d=>[d.id,d.data()]));
+        for(let i=1;i<=slots;i++){
+          if(!map.get('slot-'+i)?.image?.startsWith('data:image/jpeg;base64,'))throw new Error('Please upload and save an image for slot '+i+' before final submission.');
+        }
+        if(!confirm('Submit all '+slots+' saved image slots to the Founder for final review? Images will be locked while your application is under review.'))return;
+        await updateDoc(doc(db,'apm_business_shops',id),{status:'final_review',updatedAt:serverTimestamp()});
+        window.apmCloseShopSellerUpload();
+        alert('Your images were submitted for final Founder review. The shop is not public yet.');
+        await window.apmLoadMyShopProposals?.();
+      }catch(e){apmShopNote(status,'Final submission failed: '+(e.code||e.message),true);}
+    };
 
     // ONE public advertisement stored as a bounded, compressed image in Firestore.
     // Use the existing verified Firebase Auth claims, never a client-only role flag.
@@ -6151,7 +6470,7 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
 let apmFounderSelectedPanel='pending';
 const apmFounderPriorCounts=new Map();
 const apmFounderNewPanels=new Set();
-const apmFounderPanelKeys=['pending','overview','manage','reports','clubs','events','verified','quota'];
+const apmFounderPanelKeys=['pending','shops','overview','manage','reports','clubs','events','verified','quota'];
 window.apmOpenFounderPanel=function(key){
   if(!isFounderUser || !auth.currentUser)return;
   if(!apmFounderPanelKeys.includes(key))return;
@@ -6167,6 +6486,7 @@ window.apmOpenFounderPanel=function(key){
   const content=document.querySelector('#sellerManagerModal > div > .space-y-6');
   if(content)content.scrollTop=0;
   window.apmUpdateFounderBadges();
+  if(key==='shops')window.apmRenderFounderShopReviews?.();
 };
 window.apmUpdateFounderBadges=function(){
   const panel=document.getElementById('sellerManagerModal');
@@ -6184,6 +6504,7 @@ window.apmUpdateFounderBadges=function(){
   const manage=[...allClubs,...allAPMEvents].filter(x=>x.status==='approved'||x.status==='pending').length;
   const counts={
     pending:founderProfilesReady?pending.size:null,
+    shops:window.apmFounderBusinessShopPendingCount ?? null,
     overview:null,
     manage,
     reports:allAPMProductReports.filter(x=>x.status==='pending').length,
@@ -6197,9 +6518,9 @@ window.apmUpdateFounderBadges=function(){
     const value=counts[key];
     const badge=document.getElementById('apmFounderBadge'+key[0].toUpperCase()+key.slice(1));
     const button=document.querySelector('#apmFounderNav [data-apm-founder-open="'+key+'"]');
-    if(badge){badge.textContent=value===null?'—':String(value);badge.setAttribute('data-count-positive',String(['pending','reports','clubs','events'].includes(key) && value!==null && value>0));}
+    if(badge){badge.textContent=value===null?'—':String(value);badge.setAttribute('data-count-positive',String(['pending','shops','reports','clubs','events'].includes(key) && value!==null && value>0));}
     const previous=apmFounderPriorCounts.get(key);
-    const actionable=['pending','reports','clubs','events'].includes(key);
+    const actionable=['pending','shops','reports','clubs','events'].includes(key);
     if(actionable && value!==null && value>0 && (previous===undefined || value>previous) && (panel?.classList.contains('hidden') || apmFounderSelectedPanel!==key))apmFounderNewPanels.add(key);
     apmFounderPriorCounts.set(key,value);
     if(button)button.setAttribute('data-unseen',String(apmFounderNewPanels.has(key)));
@@ -8346,7 +8667,7 @@ Check Firestore Rules and your Founder account permissions.`);
     window.closeAuthModal = function() { document.getElementById('authModal').classList.add('hidden'); };
     window.performLogout = function() { signOut(auth).then(() => { applyUserTheme(false); switchMainTab('home'); }); };
 
-    window.openSellerManagerModal = function() { if(!founderOnlyAction())return; window.apmCloseMoreMenu?.(); document.getElementById('sellerManagerModal').classList.remove('hidden'); renderSellerManagerTable(); apmStartReportsListener(); apmRenderFounderReviews(); apmRenderFounderOverview(); window.apmOpenFounderPanel(apmFounderSelectedPanel); };
+    window.openSellerManagerModal = function() { if(!founderOnlyAction())return; window.apmCloseMoreMenu?.(); document.getElementById('sellerManagerModal').classList.remove('hidden'); renderSellerManagerTable(); apmStartReportsListener(); apmRenderFounderReviews(); apmRenderFounderOverview(); window.apmOpenFounderPanel(apmFounderSelectedPanel); window.apmRenderFounderShopReviews?.(); };
     window.closeSellerManagerModal = function() { document.getElementById('sellerManagerModal').classList.add('hidden'); };
     window.openUpgradeModal = function() { apmPilotToast('All APM listings are free during the university pilot.'); };
     window.openAPMPremiumPayment = function() { apmPilotToast('Payments are paused during the free university pilot.'); };
@@ -9204,6 +9525,7 @@ Check Firestore Rules and your Founder account permissions.`);
     panel.scrollIntoView({behavior:'smooth',block:'start'});
     panel.focus({preventScroll:true});
     window.apmRefreshPublicShops?.();
+    if(['seller','founder'].includes(window.apmShopEntryMode))window.apmLoadMyShopProposals?.();
   };
   window.closeAPMBusinessShops = function() {
     const panel = document.getElementById('apmBusinessShopsPanel');
