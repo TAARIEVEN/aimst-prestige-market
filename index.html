@@ -4036,6 +4036,43 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
  #apmShopSellerUploadModal .apm-seller-upload-slot{padding:13px}
 }
 
+/* Founder shop review cards + create-shop modal polish (2026-12-13) */
+#apmShopDraftModal{display:block}
+#apmShopDraftModal.hidden{display:none!important}
+#apmShopDraftModal .apm-shop-draft-shell{max-height:min(94dvh,920px);display:flex;flex-direction:column;overflow:hidden}
+#apmShopDraftModal .apm-shop-draft-form{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:2px}
+#apmShopDraftModal .apm-shop-draft-form label{display:block}
+#apmShopDraftModal .apm-shop-draft-actions{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));margin-top:10px;background:linear-gradient(180deg,rgba(255,255,255,.92),#fff 28%);border-top:1px solid #e2e8f0;box-shadow:0 -8px 24px rgba(15,23,42,.07)}
+#apmShopDraftModal .apm-shop-draft-actions button{min-height:52px}
+#apmShopDraftModal #apmShopDraftSubmit{box-shadow:0 6px 14px rgba(4,120,87,.18)}
+.apm-founder-shop-card{border:1px solid #dbe3e0;background:#fff;border-radius:20px;padding:14px 14px 16px;box-shadow:0 8px 18px rgba(15,23,42,.05);display:flex;flex-direction:column;gap:12px;min-width:0}
+.apm-founder-shop-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.apm-founder-shop-headline{min-width:0;flex:1 1 220px}
+.apm-founder-shop-title{margin:0;font-size:17px;font-weight:900;line-height:1.2;color:#0f172a;overflow-wrap:anywhere}
+.apm-founder-shop-type{margin:4px 0 0;font-size:12px;color:#475569;overflow-wrap:anywhere}
+.apm-founder-shop-state{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:900;line-height:1.2;text-align:center;border:1px solid #fcd34d;background:#fffbeb;color:#92400e}
+.apm-founder-shop-desc,.apm-founder-shop-contact{margin:0;font-size:13px;line-height:1.55;color:#334155;overflow-wrap:anywhere}
+.apm-founder-shop-contact{font-size:12px;color:#475569}
+.apm-founder-shop-offer{border:1px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:12px}
+.apm-founder-shop-offer-title{font-size:12px;font-weight:900;color:#0f172a;margin-bottom:8px}
+.apm-founder-shop-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.apm-founder-shop-actions .apm-founder-shop-note{grid-column:1/-1;font-size:12px;font-weight:800;line-height:1.45;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:10px 12px}
+.apm-founder-shop-btn,.apm-founder-shop-actions a{min-width:0;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;padding:11px 14px;border-radius:14px;font-size:12px;font-weight:900;line-height:1.3;text-decoration:none;transition:transform .15s ease,filter .15s ease;border:1px solid transparent}
+.apm-founder-shop-btn:active,.apm-founder-shop-actions a:active{transform:translateY(1px)}
+.apm-founder-shop-btn.primary,.apm-founder-shop-actions a.apm-founder-shop-btn.primary{background:#047857;border-color:#047857;color:#fff}
+.apm-founder-shop-btn.secondary,.apm-founder-shop-actions a.apm-founder-shop-btn.secondary{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.apm-founder-shop-btn.warn,.apm-founder-shop-actions a.apm-founder-shop-btn.warn{background:#fff7ed;border-color:#fdba74;color:#9a3412}
+.apm-founder-shop-btn.accent,.apm-founder-shop-actions a.apm-founder-shop-btn.accent{background:#facc15;border-color:#eab308;color:#111827}
+.apm-founder-shop-btn.danger,.apm-founder-shop-actions a.apm-founder-shop-btn.danger{background:#fff1f2;border-color:#fecdd3;color:#9f1239}
+@media(max-width:640px){
+ #apmShopDraftModal{padding:8px!important}
+ #apmShopDraftModal .apm-shop-draft-shell{margin:0 auto;max-height:96dvh;border-radius:20px;padding:16px!important}
+ #apmShopDraftModal .apm-shop-draft-actions{grid-template-columns:1fr}
+ .apm-founder-shop-card{padding:13px}
+ .apm-founder-shop-actions{grid-template-columns:1fr}
+ .apm-founder-shop-btn,.apm-founder-shop-actions a{width:100%}
+}
+
 </style>
 <style id="apmBusinessShopDynamicStyles">
 /* APM shop artwork is loaded upfront: prevents brief unstyled storefronts during Firestore updates. */
@@ -4604,14 +4641,14 @@ body#appBodyTag#appBodyTag.apm-verified :is(
 
       <!-- APM Virtual Shop proposal: no image field is available before Founder approval. -->
       <div id="apmShopDraftModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 p-3 sm:p-8 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="apmShopDraftTitle">
-        <div class="bg-white max-w-xl mx-auto rounded-2xl shadow-2xl p-5 sm:p-7 my-8 space-y-4">
+        <div class="apm-shop-draft-shell bg-white max-w-xl mx-auto rounded-2xl shadow-2xl p-5 sm:p-7 my-8 space-y-4">
           <div class="flex justify-between items-center gap-3"><h2 id="apmShopDraftTitle" class="text-xl font-black text-emerald-950">Create Virtual Shop</h2><button type="button" onclick="window.apmCloseShopDraft()" class="rounded-lg border px-3 py-2" aria-label="Close shop form">✕</button></div>
           <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-950"><b>Protected application:</b> Seller uploads are disabled at this stage to prevent unnecessary image storage and help Founders review each proposed business first. You can discuss your images with the Founder over WhatsApp. This form only saves shop details.</div>
           <details class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-950">
             <summary class="cursor-pointer font-bold">How APM Virtual Shops work</summary>
             <p class="mt-2 leading-relaxed">Verified sellers submit shop details first. The Founder contacts you on WhatsApp, authorizes image slots, and reviews your photos before publication. Founders can publish directly. APM takes no commission on sales; any image-publishing fee is agreed before activation.</p>
           </details>
-          <form id="apmShopDraftForm" class="space-y-3">
+          <form id="apmShopDraftForm" class="apm-shop-draft-form space-y-3">
             <label class="block text-sm font-bold">Business name <input id="apmShopDraftName" required maxlength="100" class="w-full border rounded-xl p-3 mt-1" placeholder="e.g. Campus Print Express"></label>
             <label class="block text-sm font-bold">Business type <select id="apmShopDraftCategory" required class="w-full border rounded-xl p-3 mt-1"><option value="">Select a type</option><option>Printing</option><option>Perfumes & Fragrances</option><option>Gadget Repairs</option><option>Food & Beverages</option><option>Creative Services</option><option>Rentals</option><option>Other</option></select></label>
             <label class="block text-sm font-bold">Business description <textarea id="apmShopDraftDescription" maxlength="1000" rows="3" class="w-full border rounded-xl p-3 mt-1" placeholder="What do you offer?"></textarea></label>
@@ -4629,7 +4666,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
             </div>
             <p id="apmShopSellerUploadNotice" class="text-xs text-slate-600">Verified sellers first submit variation names without images. Once a Founder authorizes the upload stage, approved image slots can be uploaded and reviewed.</p>
             <div id="apmShopDraftError" role="alert" class="text-sm text-red-700" aria-live="polite"></div>
-            <div class="flex gap-2"><button type="button" onclick="window.apmCloseShopDraft()" class="flex-1 border rounded-xl p-3 font-bold">Cancel</button><button id="apmShopDraftSubmit" type="submit" class="flex-1 rounded-xl bg-emerald-700 text-white p-3 font-bold">Review & Submit</button></div>
+            <div class="apm-shop-draft-actions"><button type="button" onclick="window.apmCloseShopDraft()" class="flex-1 border rounded-xl p-3 font-bold">Cancel</button><button id="apmShopDraftSubmit" type="submit" class="flex-1 rounded-xl bg-emerald-700 text-white p-3 font-bold">Review & Submit</button></div>
           </form>
         </div>
       </div>
@@ -7032,41 +7069,41 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       ].some(x=>String(x||'').toLowerCase().includes(needle)));
       if(!filtered.length){const p=document.createElement('p');p.className='rounded-xl bg-slate-50 p-4 text-sm text-slate-600 border';p.textContent=needle?'No matching Business Shop applications.':'No pending or in-progress Business Shop applications.';panel.append(p);return;}
       filtered.forEach(shop=>{
-        const wrap=document.createElement('article');wrap.className='rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 space-y-3';
-        const header=document.createElement('div');header.className='flex flex-wrap items-start justify-between gap-2';
-        const headline=document.createElement('div');
-        const title=document.createElement('h5');title.className='font-black text-slate-950 text-base';title.textContent=shop.businessName||'Untitled Business Shop';
-        const type=document.createElement('p');type.className='text-xs text-slate-600 mt-1';type.textContent=(shop.category||'Business')+' · '+(shop.apmSellerProfile?.username||'Verified seller');
+        const wrap=document.createElement('article');wrap.className='apm-founder-shop-card';
+        const header=document.createElement('div');header.className='apm-founder-shop-card-head';
+        const headline=document.createElement('div');headline.className='apm-founder-shop-headline';
+        const title=document.createElement('h5');title.className='apm-founder-shop-title';title.textContent=shop.businessName||'Untitled Business Shop';
+        const type=document.createElement('p');type.className='apm-founder-shop-type';type.textContent=(shop.category||'Business')+' · '+(shop.apmSellerProfile?.username||'Verified seller');
         headline.append(title,type);
-        const state=document.createElement('span');state.className='rounded-full bg-amber-100 text-amber-900 text-[11px] font-black px-3 py-1';
+        const state=document.createElement('span');state.className='apm-founder-shop-state';
         state.textContent=({pending_review:'Pending First Review',upload_authorized:'Upload Authorized',final_review:'Awaiting Final Approval'})[shop.status]||shop.status;
         header.append(headline,state);
-        const desc=document.createElement('p');desc.className='text-xs sm:text-sm text-slate-700 whitespace-pre-wrap';desc.textContent=shop.description||'No business description provided.';
-        const contact=document.createElement('p');contact.className='text-xs text-slate-600 break-all';
+        const desc=document.createElement('p');desc.className='apm-founder-shop-desc whitespace-pre-wrap';desc.textContent=shop.description||'No business description provided.';
+        const contact=document.createElement('p');contact.className='apm-founder-shop-contact';
         contact.textContent='Seller: '+(shop.apmSellerProfile?.username||'Not supplied')+' · '+(shop.apmSellerProfile?.email||'Email unavailable')+' · WhatsApp: '+(shop.whatsapp||'Not provided');
-        const offer=document.createElement('div');offer.className='rounded-xl border border-slate-200 bg-slate-50 p-3';
-        const offerLabel=document.createElement('div');offerLabel.className='text-xs font-black text-slate-800 mb-2';offerLabel.textContent='Proposed variations / services ('+(shop.proposedVariations?.length||0)+')';offer.append(offerLabel);
+        const offer=document.createElement('div');offer.className='apm-founder-shop-offer';
+        const offerLabel=document.createElement('div');offerLabel.className='apm-founder-shop-offer-title';offerLabel.textContent='Proposed variations / services ('+(shop.proposedVariations?.length||0)+')';offer.append(offerLabel);
         const proposed=Array.isArray(shop.proposedVariations)?shop.proposedVariations.slice(0,50):[];
         if(proposed.length){const list=document.createElement('ol');list.className='text-xs text-slate-700 list-decimal pl-5 space-y-1';proposed.forEach(v=>{const li=document.createElement('li');li.textContent=String(v);list.append(li);});offer.append(list);}
         else {const t=document.createElement('p');t.className='text-xs text-slate-500';t.textContent='No variations proposed.';offer.append(t);}
-        const actions=document.createElement('div');actions.className='flex flex-wrap gap-2 items-center';
+        const actions=document.createElement('div');actions.className='apm-founder-shop-actions';
         const whatsapp=String(shop.whatsapp||'');
         if(/^60[0-9]{8,11}$/.test(whatsapp)){
-          const link=document.createElement('a');link.className='rounded-xl bg-emerald-700 text-white px-3 py-2 text-xs font-black';
+          const link=document.createElement('a');link.className='apm-founder-shop-btn primary';
           link.href='https://wa.me/'+whatsapp+'?text='+encodeURIComponent('Hello! I am contacting you as an APM Founder regarding your Business Shop application: '+(shop.businessName||'Business Shop')+'.');
           link.target='_blank';link.rel='noopener noreferrer';link.textContent='Contact Seller on WhatsApp';actions.append(link);
         }
         if(shop.status==='pending_review'){
-          actions.append(apmShopMakeButton('Authorize Image Uploads','rounded-xl bg-amber-400 text-slate-950 px-3 py-2 text-xs font-black',()=>window.apmFounderAuthorizeShopUploads?.(shop.id)));
-          actions.append(apmShopMakeButton('Reject Proposal','rounded-xl border border-rose-300 text-rose-700 px-3 py-2 text-xs font-black',()=>window.apmFounderRejectShopProposal?.(shop.id)));
+          actions.append(apmShopMakeButton('Authorize Image Uploads','apm-founder-shop-btn accent',()=>window.apmFounderAuthorizeShopUploads?.(shop.id)));
+          actions.append(apmShopMakeButton('Reject Proposal','apm-founder-shop-btn danger',()=>window.apmFounderRejectShopProposal?.(shop.id)));
         }
         if(shop.status==='upload_authorized'){
-          const count=document.createElement('p');count.className='text-xs text-amber-800 font-bold';count.textContent='Approved image slots: '+(shop.approvedSlots||0)+' (including circular logo). Waiting for seller images.';actions.append(count);
+          const count=document.createElement('p');count.className='apm-founder-shop-note';count.textContent='Approved image slots: '+(shop.approvedSlots||0)+' (including circular logo). Waiting for seller images.';actions.append(count);
         }
         if(shop.status==='final_review'){
-          const reviewBtn=apmShopMakeButton('Inspect Submitted Images','rounded-xl border border-emerald-300 text-emerald-800 bg-emerald-50 px-3 py-2 text-xs font-black',()=>window.apmFounderInspectShopImages?.(shop.id));
-          const publishBtn=apmShopMakeButton('Final Approve & Publish','rounded-xl bg-emerald-700 text-white px-3 py-2 text-xs font-black',()=>window.apmFounderPublishSellerShop?.(shop.id));
-          const reviseBtn=apmShopMakeButton('Return for Corrections','rounded-xl border border-amber-300 text-amber-800 px-3 py-2 text-xs font-black',()=>window.apmFounderReturnShopForCorrection?.(shop.id));
+          const reviewBtn=apmShopMakeButton('Inspect Submitted Images','apm-founder-shop-btn secondary',()=>window.apmFounderInspectShopImages?.(shop.id));
+          const publishBtn=apmShopMakeButton('Approve 100% & Publish','apm-founder-shop-btn primary',()=>window.apmFounderPublishSellerShop?.(shop.id));
+          const reviseBtn=apmShopMakeButton('Return for Corrections','apm-founder-shop-btn warn',()=>window.apmFounderReturnShopForCorrection?.(shop.id));
           actions.append(reviewBtn,publishBtn,reviseBtn);
         }
         const preview=document.createElement('div');preview.className='hidden space-y-2 rounded-xl border border-emerald-200 p-3';preview.id='apmFounderShopImages-'+shop.id;
