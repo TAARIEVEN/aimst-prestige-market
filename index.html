@@ -5563,6 +5563,30 @@ body#appBodyTag#appBodyTag.apm-verified :is(
     </div>
   </div>
 
+  <script id="apm-fast-ui-bootstrap">
+(function(){
+  // Independent fallback while the Firebase module downloads on mobile networks.
+  // Normal category/navigation handlers take control automatically when ready.
+  document.addEventListener('click',function(event){
+    const category=event.target.closest?.('#apmHomeCategories .category-btn');
+    if(category&&typeof window.setCategory!=='function'){
+      event.preventDefault();event.stopImmediatePropagation();
+      document.querySelectorAll('#apmHomeCategories .category-btn').forEach(b=>b.setAttribute('data-active','false'));
+      category.setAttribute('data-active','true');
+      const info=document.getElementById('listingCount');
+      if(info)info.textContent='Connecting to APM… Please try again shortly.';
+      return;
+    }
+    const navigation=event.target.closest?.('#apmBottomNav .nav-bottom-btn');
+    if(navigation&&typeof window.switchMainTab!=='function'){
+      event.preventDefault();event.stopImmediatePropagation();
+      const info=document.getElementById('listingCount');
+      if(info)info.textContent='Connecting to APM… Please try again shortly.';
+    }
+  },true);
+})();
+</script>
+
   <!-- APM V5 LOCAL ONLY: slot-claim migration required before release.
        Do NOT publish before 40+ emulator tests and legacy seller migration. -->
   <!-- SCRIPT MODULES - PART 1 -->
@@ -6094,7 +6118,11 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       grid.replaceChildren();
       if(!shown.length){
         const empty=document.createElement('p');empty.className='apm-virtual-empty';
-        empty.textContent=mode==='preview'?'No active virtual shops yet.':term?'No shops match your search. Try another name or category.':'No active virtual shops available yet.';
+        empty.textContent=apmPublicShopDirectoryIds && apmPublicShopDirectoryIds.length && !apmPublicShopCards.size
+          ? 'Connecting to available shops… You can continue browsing products.'
+          : apmPublicShopsStatus
+          ? apmPublicShopsStatus
+          : mode==='preview'?'No active virtual shops yet.':term?'No shops match your search. Try another name or category.':'No active virtual shops available yet.';
         grid.appendChild(empty);return;
       }
       const container=document.createElement('div');container.className=mode==='preview'?'apm-virtual-mini-strip':'apm-virtual-card-grid';
@@ -6116,44 +6144,128 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       const input=document.getElementById('apmVirtualShopSearch');if(input){input.value='';input.focus();}
       window.apmFilterVirtualShops();
     };
-    window.apmRefreshPublicShops=async function(){
-      window.apmEnsureBusinessShopUI();
-      const grid=document.getElementById('apmPublicShopsGrid');if(!grid)return;
-      if(!Array.isArray(window.apmVirtualShopCardsCache)){
-        grid.replaceChildren();const loading=document.createElement('p');loading.className='apm-virtual-empty';loading.textContent='Loading virtual shops…';grid.appendChild(loading);
+    // Fast and resilient shop directory: one public directory listener, plus live shop docs
+    // only for up to 24 currently visible shops; other shops use a bounded read pool.
+    // This avoids N x re-reading every image whenever someone changes a category.
+    const apmPublicShopCards=new Map();
+    const apmPublicShopWatches=new Map();
+    const apmPublicShopImageRequests=new Map();
+    const apmPublicShopMaxLive=24;
+    let apmPublicShopDirectoryUnsub=null;
+    let apmPublicShopDirectoryIds=null;
+    let apmPublicShopsStatus='Connecting to virtual shops…';
+    function apmPublicShopActive(data){return data?.status==='active'&&data.expiresAt?.toMillis?.()>Date.now();}
+    let apmPublicShopRenderFrame=0;
+    function apmDisplayShopCache(){
+      if(apmPublicShopRenderFrame)return;
+      apmPublicShopRenderFrame=window.requestAnimationFrame(()=>{
+        apmPublicShopRenderFrame=0;
+        window.apmVirtualShopCardsCache=Array.from(apmPublicShopCards.values());
+        window.apmFilterVirtualShops?.();
+      });
+    }
+    function apmStopPublicShopWatches(){
+      for(const [id,unsubscribe] of apmPublicShopWatches){try{unsubscribe();}catch(_){}}
+      apmPublicShopWatches.clear();
+    }
+    async function apmFetchShopLogo(id){
+      if(apmPublicShopImageRequests.has(id))return apmPublicShopImageRequests.get(id);
+      const request=(async()=>{
+        try{
+          const snap=await getDocFromServer(doc(db,'apm_business_shops',id,'images','slot-1'));
+          const card=apmPublicShopCards.get(id);
+          if(card && snap.exists()){
+            const src=snap.data().image;
+            if(typeof src==='string'&&src.startsWith('data:image/jpeg;base64,')){
+              card.logoSrc=src;
+              apmDisplayShopCache();
+            }
+          }
+        }catch(err){console.warn('Shop logo unavailable',id,err.code||err.message);}
+        finally{apmPublicShopImageRequests.delete(id);}
+      })();
+      apmPublicShopImageRequests.set(id,request);return request;
+    }
+    function apmTrackPublicShop(id, live){
+      if(live && !apmPublicShopWatches.has(id)){
+        const unsub=onSnapshot(doc(db,'apm_business_shops',id),snapshot=>{
+          if(!apmPublicShopDirectoryIds?.includes(id))return;
+          if(!snapshot.exists() || !apmPublicShopActive(snapshot.data())){
+            apmPublicShopCards.delete(id);apmDisplayShopCache();return;
+          }
+          const old=apmPublicShopCards.get(id);
+          const logoSrc=old?.logoSrc||'';
+          apmPublicShopCards.set(id,{id,shop:snapshot.data(),logoSrc});
+          apmDisplayShopCache();
+          if(!old || !logoSrc)void apmFetchShopLogo(id);
+        },err=>{
+          console.warn('Live shop update failed',id,err.code||err.message);
+          if(err.code==='permission-denied'){
+            // A deleted/expired shop can stop granting public reads; hide it immediately.
+            apmPublicShopCards.delete(id);
+          }
+          apmDisplayShopCache();
+        });
+        apmPublicShopWatches.set(id,unsub);
+      }else if(!live && !apmPublicShopCards.has(id)){
+        void getDocFromServer(doc(db,'apm_business_shops',id)).then(snapshot=>{
+          if(!apmPublicShopDirectoryIds?.includes(id))return;
+          if(snapshot.exists()&&apmPublicShopActive(snapshot.data())){
+            apmPublicShopCards.set(id,{id,shop:snapshot.data(),logoSrc:''});
+            apmDisplayShopCache();void apmFetchShopLogo(id);
+          }
+        }).catch(err=>console.warn('Shop details unavailable',id,err.code||err.message));
       }
-      try{
-        // Keep the working index-free directory and Founder synchronization unchanged.
-        if(auth.currentUser){await window.apmSyncPublicShopDirectory();}
-        const directory=await getDocFromServer(apmPublicDirectoryRef);
-        if(!directory.exists()){
-          window.apmVirtualShopCardsCache=[];
-          window.apmFilterVirtualShops();return;
+    }
+    function apmReceivePublicShopIds(ids){
+      const valid=Array.from(new Set((Array.isArray(ids)?ids:[])
+        .filter(id=>typeof id==='string'&&id.length>0&&id.length<=200&&!id.includes('/')))).slice(0,300);
+      apmPublicShopDirectoryIds=valid;
+      apmPublicShopsStatus='';
+      const remaining=new Set(valid);
+      for(const id of apmPublicShopCards.keys())if(!remaining.has(id))apmPublicShopCards.delete(id);
+      for(const [id,unsubscribe] of apmPublicShopWatches){
+        if(!remaining.has(id)){unsubscribe();apmPublicShopWatches.delete(id);}
+      }
+      apmDisplayShopCache();
+      // Limit live listeners and concurrent image reads to protect Spark quotas.
+      // Listen only to the first 24 shops; others are fetched once per directory update.
+      valid.forEach((id,i)=>apmTrackPublicShop(id,i<apmPublicShopMaxLive));
+    }
+    window.apmStartPublicShopsListener=function(){
+      if(apmPublicShopDirectoryUnsub)return;
+      if(!Array.isArray(window.apmVirtualShopCardsCache))window.apmVirtualShopCardsCache=[];
+      apmPublicShopDirectoryUnsub=onSnapshot(apmPublicDirectoryRef,snap=>{
+        apmReceivePublicShopIds(snap.exists()?snap.data().shopIds:[]);
+      },err=>{
+        apmPublicShopsStatus='Could not connect to virtual shops ('+(err.code||err.message||'unknown')+').';
+        console.warn('Shop directory live sync failed',err.code||err.message);
+        apmDisplayShopCache();
+      });
+    };
+    window.apmRefreshPublicShops=async function(force=false){
+      // No blocking Founder-wide synchronisation or sequential per-card reads.
+      window.apmStartPublicShopsListener();
+      if(force){
+        if(isFounderUser)void window.apmSyncPublicShopDirectory?.().catch(err=>console.warn('Founder directory sync failed',err));
+        for(const id of apmPublicShopDirectoryIds||[]){
+          if(!apmPublicShopWatches.has(id))apmTrackPublicShop(id,false);
         }
-        const ids=Array.isArray(directory.data().shopIds)?directory.data().shopIds:[];
-        const validIds=ids.filter(id=>typeof id==='string'&&id.length>0&&id.length<=200&&!id.includes('/')).slice(0,300);
-        const outcomes=await Promise.all(validIds.map(async id=>{try{return {snap:await getDocFromServer(doc(db,'apm_business_shops',id))};}catch(error){return {error};}}));
-        const docs=outcomes.filter(r=>r.snap?.exists() && r.snap.data().status==='active' && r.snap.data().expiresAt?.toMillis?.()>Date.now()).map(r=>r.snap);
-        if(!docs.length){
-          const denied=outcomes.filter(r=>r.error?.code==='permission-denied');
-          if(denied.length===validIds.length&&validIds.length>0&&window.apmShopEntryMode==='founder')throw denied[0].error;
-          window.apmVirtualShopCardsCache=[];
-          window.apmFilterVirtualShops();return;
-        }
-        window.apmVirtualShopCardsCache=await Promise.all(docs.map(async snap=>{
-          let logoSrc='';
-          const cover=await getDocFromServer(doc(db,'apm_business_shops',snap.id,'images','slot-1')).catch(()=>null);
-          if(cover?.exists()&&cover.data().image?.startsWith('data:image/jpeg;base64,'))logoSrc=cover.data().image;
-          return {id:snap.id,shop:snap.data(),logoSrc};
-        }));
-        window.apmFilterVirtualShops();
-      }catch(e){
-        console.warn('Public virtual shops unavailable',e);
-        if(Array.isArray(window.apmVirtualShopCardsCache)){window.apmFilterVirtualShops();return;}
-        grid.replaceChildren();const fail=document.createElement('p');fail.className='apm-virtual-empty';fail.textContent=e?.code==='permission-denied'?'Could not load shops: Firebase denied access.':'Could not load virtual shops. Please try again.';grid.appendChild(fail);
+      }
+      apmDisplayShopCache();
+    };
+    window.apmAfterShopMutation=async function(shopId,deleted=false){
+      if(deleted){
+        apmPublicShopCards.delete(shopId);
+        apmDisplayShopCache();
+      }
+      // Reflect owner's own shop status immediately without a browser reload.
+      window.apmLoadMyShopProposals?.();
+      if(isFounderUser){
+        try{await window.apmSyncPublicShopDirectory?.();}
+        catch(err){console.warn('Public directory update pending',err.code||err.message);}
       }
     };
-
     async function apmOpenShopPriceEditor(shop){
       const user=auth.currentUser;
       if(!user||user.uid!==shop.ownerUid){alert('Only the shop owner can edit this shop.');return;}
@@ -6218,17 +6330,68 @@ body#appBodyTag#appBodyTag.apm-verified :is(
         if(!confirm('Permanently delete "'+(shop.businessName||'Untitled shop')+'" and all its images? This cannot be undone.'))return;
         const typed=prompt('To confirm, type DELETE (capital letters):','');
         if(typed!=='DELETE')return;
-        try{const shopRef=doc(db,'apm_business_shops',shop.id);const images=await getDocs(collection(db,'apm_business_shops',shop.id,'images'));const batch=writeBatch(db);images.forEach(im=>batch.delete(im.ref));batch.delete(shopRef);await batch.commit();await window.apmLoadMyShopProposals?.();await window.apmRefreshPublicShops?.();}catch(err){alert('Shop deletion was not completed: '+(err.code||err.message||'unknown error'));}
+        try{const shopRef=doc(db,'apm_business_shops',shop.id);const images=await getDocs(collection(db,'apm_business_shops',shop.id,'images'));const batch=writeBatch(db);images.forEach(im=>batch.delete(im.ref));batch.delete(shopRef);await batch.commit();await window.apmAfterShopMutation?.(shop.id,true);}catch(err){alert('Shop deletion was not completed: '+(err.code||err.message||'unknown error'));}
       };
       return holder;
     }
     window.apmRenderMyShopsDashboard=async function(rows){
       const shell=document.getElementById('apmMyShopsDashboard');
       const list=document.getElementById('apmMyShopsDashboardList');
-      if(!shell||!list){return;}
+      if(!shell||!list)return;
       list.replaceChildren();
       if(!Array.isArray(rows)||!rows.length){shell.classList.add('hidden');return;}
-      shell.classList.remove('hidden');        rows.forEach(shop=>{
+      shell.classList.remove('hidden');
+      rows.forEach(shop=>list.appendChild(apmCreateShopDashboardCard(shop)));
+    };
+    // APM performance: ONE live owner-shop query per authenticated account.
+    // Firestore onSnapshot drives the UI after a successful approval, upload, or deletion.
+    let apmOwnShopListener=null,apmOwnShopListenerUid='',apmOwnShopRows=null,apmOwnShopError='';
+    function apmStopOwnShopListener(){
+      if(apmOwnShopListener){apmOwnShopListener();apmOwnShopListener=null;}
+      apmOwnShopListenerUid='';apmOwnShopRows=null;apmOwnShopError='';
+      window.apmRenderMyShopsDashboard?.([]);
+    }
+    function apmStartOwnShopListener(){
+      const user=auth.currentUser;
+      if(!user||!['seller','founder'].includes(window.apmShopEntryMode))return;
+      if(apmOwnShopListener&&apmOwnShopListenerUid===user.uid)return;
+      apmStopOwnShopListener();
+      apmOwnShopListenerUid=user.uid;
+      apmOwnShopListener=onSnapshot(query(collection(db,'apm_business_shops'),where('ownerUid','==',user.uid)), snap=>{
+        if(auth.currentUser?.uid!==user.uid)return;
+        apmOwnShopRows=snap.docs.map(d=>({id:d.id,...d.data()}))
+          .sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+        apmOwnShopError='';
+        if(!document.getElementById('viewMyProducts')?.classList.contains('hidden') ||
+           document.getElementById('apmBusinessShopsPanel')?.dataset.mode==='directory'){
+          window.apmLoadMyShopProposals?.();
+        }
+        // A shop may be created in another session; always update the My Listings area.
+        window.apmRenderMyShopsDashboard?.(apmOwnShopRows);
+      }, err=>{
+        apmOwnShopError=err.code||err.message||'unknown-error';
+        console.warn('Own shops real-time listener failed',apmOwnShopError);
+        window.apmLoadMyShopProposals?.();
+      });
+    }
+    window.apmLoadMyShopProposals=async function(){
+      const panel=document.getElementById('apmShopMyShops');
+      const user=auth.currentUser;
+      if(!panel||!user||!['seller','founder'].includes(window.apmShopEntryMode))return;
+      panel.classList.remove('hidden');
+      panel.replaceChildren();
+      const headingBar=document.createElement('div');headingBar.className='apm-seller-list-header';
+      const heading=document.createElement('h3');heading.textContent='Your Virtual Shops';
+      const count=document.createElement('span');count.className='apm-seller-count';count.textContent='Loading…';
+      headingBar.append(heading,count);panel.append(headingBar);
+      try{
+        apmStartOwnShopListener();
+        if(apmOwnShopError)throw new Error(apmOwnShopError);
+        if(!apmOwnShopRows){count.textContent='Syncing…';return;}
+        const rows=apmOwnShopRows;
+        count.textContent=rows.length+' shop'+(rows.length===1?'':'s');
+        if(!rows.length){window.apmRenderMyShopsDashboard?.([]);const p=document.createElement('p');p.className='text-sm text-slate-600';p.textContent='No shops created yet. Select Create Shop to start your first one.';panel.append(p);return;}
+        rows.forEach(shop=>{
           apmMaybeWarnExpiredShop(shop);
           const row=document.createElement('div');row.className='apm-seller-shop-card';
           const left=document.createElement('div');left.className='apm-seller-shop-info';
@@ -6253,7 +6416,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
             const typed=prompt('To confirm, type DELETE (capital letters):','');
             if(typed!=='DELETE')return;
             del.disabled=true;del.textContent='Deleting…';
-            try{const shopRef=doc(db,'apm_business_shops',shop.id);const images=await getDocs(collection(db,'apm_business_shops',shop.id,'images'));const batch=writeBatch(db);images.forEach(im=>batch.delete(im.ref));batch.delete(shopRef);await batch.commit();await window.apmLoadMyShopProposals?.();await window.apmRefreshPublicShops?.();}catch(err){console.error('APM shop deletion error',err);alert('Shop deletion was not completed: '+(err.code||err.message||'unknown error')+'. No local change was made.');del.disabled=false;del.innerHTML='<i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete';}
+            try{const shopRef=doc(db,'apm_business_shops',shop.id);const images=await getDocs(collection(db,'apm_business_shops',shop.id,'images'));const batch=writeBatch(db);images.forEach(im=>batch.delete(im.ref));batch.delete(shopRef);await batch.commit();await window.apmAfterShopMutation?.(shop.id,true);}catch(err){console.error('APM shop deletion error',err);alert('Shop deletion was not completed: '+(err.code||err.message||'unknown error')+'. No local change was made.');del.disabled=false;del.innerHTML='<i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete';}
           };
           actions.append(edit);
           if(window.apmShopEntryMode==='seller'){
@@ -6270,7 +6433,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
             };
             actions.append(uploadBtn,founder,del);
           }else if(window.apmShopEntryMode==='founder'){
-            const logoBtn=document.createElement('button');logoBtn.type='button';logoBtn.className='apm-seller-action apm-seller-logo';logoBtn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i> Change Logo';logoBtn.onclick=async()=>{const current=auth.currentUser;if(!current||current.uid!==shop.ownerUid){alert('Only the original Founder shop owner can update this logo.');return;}const claims=(await current.getIdTokenResult(true)).claims||{};if(claims.founder!==true||claims.admin!==true){alert('Trusted Founder access required.');return;}const picker=document.createElement('input');picker.type='file';picker.accept='image/jpeg,image/png,image/webp';picker.onchange=async()=>{const file=picker.files?.[0];if(!file)return;if(!confirm('Replace the current circular logo for '+(shop.businessName||'this shop')+'?'))return;logoBtn.disabled=true;logoBtn.textContent='Saving…';try{const image=await apmCompressShopPhoto(file);await updateDoc(doc(db,'apm_business_shops',shop.id,'images','slot-1'),{image,name:'Shop logo'});await window.apmRefreshPublicShops?.();alert('Shop logo updated successfully.');}catch(e){console.error('Founder shop logo update failed',e);alert('Could not update shop logo: '+(e.code||e.message||'Unknown error'));}finally{logoBtn.disabled=false;logoBtn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i> Change Logo';}};picker.click();};
+            const logoBtn=document.createElement('button');logoBtn.type='button';logoBtn.className='apm-seller-action apm-seller-logo';logoBtn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i> Change Logo';logoBtn.onclick=async()=>{const current=auth.currentUser;if(!current||current.uid!==shop.ownerUid){alert('Only the original Founder shop owner can update this logo.');return;}const claims=(await current.getIdTokenResult(true)).claims||{};if(claims.founder!==true||claims.admin!==true){alert('Trusted Founder access required.');return;}const picker=document.createElement('input');picker.type='file';picker.accept='image/jpeg,image/png,image/webp';picker.onchange=async()=>{const file=picker.files?.[0];if(!file)return;if(!confirm('Replace the current circular logo for '+(shop.businessName||'this shop')+'?'))return;logoBtn.disabled=true;logoBtn.textContent='Saving…';try{const image=await apmCompressShopPhoto(file);await updateDoc(doc(db,'apm_business_shops',shop.id,'images','slot-1'),{image,name:'Shop logo'});await apmFetchShopLogo(shop.id);await window.apmRefreshPublicShops?.();alert('Shop logo updated successfully.');}catch(e){console.error('Founder shop logo update failed',e);alert('Could not update shop logo: '+(e.code||e.message||'Unknown error'));}finally{logoBtn.disabled=false;logoBtn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i> Change Logo';}};picker.click();};
             actions.append(logoBtn,founder,del);
           }else actions.append(founder,del);
           row.append(left,actions);panel.append(row);
@@ -6303,34 +6466,70 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       if(!target)return;
       target.textContent=text||'';target.classList.toggle('text-rose-700',!!isError);
     }
+    const apmFounderShopLiveUnsubs=[];
+    const apmFounderShopStatusRows=new Map();
+    const apmFounderSellerProfileCache=new Map();
+    const apmFounderSellerProfileInflight=new Set();
+    function apmStopFounderShopReviewListeners(){
+      while(apmFounderShopLiveUnsubs.length){try{apmFounderShopLiveUnsubs.pop()();}catch(_){}}
+      apmFounderShopStatusRows.clear();apmFounderSellerProfileCache.clear();apmFounderSellerProfileInflight.clear();
+      apmFounderShopReviewRows=[];
+    }
+    async function apmFillFounderShopSellerProfiles(rows){
+      const missing=Array.from(new Set(rows.map(r=>r.ownerUid).filter(uid=>uid&&!apmFounderSellerProfileCache.has(uid)&&!apmFounderSellerProfileInflight.has(uid))));
+      // Reuse the existing Founder verified-seller live snapshot when possible.
+      for(const uid of missing){
+        const known=allSellers.find(x=>x.uid===uid||x.id==='seller-'+uid);
+        if(known)apmFounderSellerProfileCache.set(uid,known);
+      }
+      const unresolved=missing.filter(uid=>!apmFounderSellerProfileCache.has(uid));
+      if(!unresolved.length){
+        apmFounderShopReviewRows=apmFounderShopReviewRows.map(r=>({...r,apmSellerProfile:apmFounderSellerProfileCache.get(r.ownerUid)||null}));
+        window.apmFilterFounderShopReviews?.();return;
+      }
+      unresolved.slice(0,30).forEach(uid=>apmFounderSellerProfileInflight.add(uid));
+      await Promise.all(unresolved.slice(0,30).map(async uid=>{
+        try{const snap=await getDocFromServer(doc(db,'verified_sellers','seller-'+uid));
+          apmFounderSellerProfileCache.set(uid,snap.exists()?snap.data():null);
+        }catch(_){apmFounderSellerProfileCache.set(uid,null);}
+        finally{apmFounderSellerProfileInflight.delete(uid);}
+      }));
+      apmFounderShopReviewRows=apmFounderShopReviewRows.map(r=>({...r,apmSellerProfile:apmFounderSellerProfileCache.get(r.ownerUid)||null}));
+      window.apmFilterFounderShopReviews?.();
+    }
+    function apmRenderLiveFounderShopQueue(){
+      const statuses=['pending_review','upload_authorized','final_review'];
+      const rows=statuses.flatMap(status=>apmFounderShopStatusRows.get(status)||[])
+        .sort((a,b)=>(b.updatedAt?.toMillis?.()||0)-(a.updatedAt?.toMillis?.()||0));
+      apmFounderShopReviewRows=rows.map(r=>({...r,apmSellerProfile:apmFounderSellerProfileCache.get(r.ownerUid)||null}));
+      window.apmFounderBusinessShopPendingCount=rows.filter(r=>['pending_review','final_review'].includes(r.status)).length;
+      const pill=document.getElementById('apmFounderShopPendingLabel');
+      if(pill)pill.textContent=window.apmFounderBusinessShopPendingCount+' need review';
+      window.apmUpdateFounderBadges?.();
+      if(document.getElementById('apmFounderShopReviewList'))window.apmFilterFounderShopReviews?.();
+      void apmFillFounderShopSellerProfiles(rows);
+    }
     window.apmRenderFounderShopReviews=async function(){
       const panel=document.getElementById('apmFounderShopReviewList');
-      if(!panel||apmFounderShopReviewBusy)return;
-      apmFounderShopReviewBusy=true;
-      panel.replaceChildren();
-      const loading=document.createElement('p');loading.className='text-xs text-slate-600';loading.textContent='Loading private Business Shop applications…';panel.append(loading);
-      try{
-        await apmRequireTrustedFounder();
-        const statuses=['pending_review','upload_authorized','final_review'];
-        const snaps=await Promise.all(statuses.map(status=>getDocsFromServer(query(collection(db,'apm_business_shops'),where('status','==',status)))));
-        const rows=snaps.flatMap(s=>s.docs.map(d=>({id:d.id,...d.data()}))).sort((a,b)=>(b.updatedAt?.toMillis?.()||0)-(a.updatedAt?.toMillis?.()||0));
-        // Resolve seller details by canonical verified seller document, not by assuming an account's username.
-        const uids=[...new Set(rows.map(r=>r.ownerUid).filter(Boolean))];
-        const people=await Promise.all(uids.map(async uid=>{
-          try{const snap=await getDocFromServer(doc(db,'verified_sellers','seller-'+uid));return [uid,snap.exists()?snap.data():null];}
-          catch(e){return [uid,null];}
-        }));
-        const peopleMap=new Map(people);
-        apmFounderShopReviewRows=rows.map(r=>({...r,apmSellerProfile:peopleMap.get(r.ownerUid)||null}));
-        window.apmFounderBusinessShopPendingCount=rows.filter(r=>['pending_review','final_review'].includes(r.status)).length;
-        const pill=document.getElementById('apmFounderShopPendingLabel');if(pill)pill.textContent=window.apmFounderBusinessShopPendingCount+' need review';
-        window.apmUpdateFounderBadges?.();
-        window.apmFilterFounderShopReviews?.();
-      }catch(err){
-        console.error('APM Founder Business Shop queue failed:',err);
-        panel.replaceChildren();
-        const message=document.createElement('p');message.className='text-sm text-rose-700';message.textContent='Could not load private shop applications: '+(err.code||err.message||'Unknown error');panel.append(message);
-      }finally{apmFounderShopReviewBusy=false;}
+      if(!panel)return;
+      if(!auth.currentUser||!isFounderUser)return;
+      if(apmFounderShopLiveUnsubs.length){apmRenderLiveFounderShopQueue();return;}
+      panel.innerHTML='<p class="text-xs text-slate-600">Connecting to live shop reviews…</p>';
+      try{await apmRequireTrustedFounder();}
+      catch(err){panel.textContent='Founder verification failed: '+(err.code||err.message);return;}
+      if(!auth.currentUser||!isFounderUser)return;
+      const statuses=['pending_review','upload_authorized','final_review'];
+      statuses.forEach(status=>{
+        const unsub=onSnapshot(query(collection(db,'apm_business_shops'),where('status','==',status)),snap=>{
+          apmFounderShopStatusRows.set(status,snap.docs.map(d=>({id:d.id,...d.data()})));
+          apmRenderLiveFounderShopQueue();
+        },err=>{
+          console.warn('Shop review live listener error',status,err.code||err.message);
+          const p=document.createElement('p');p.className='text-sm text-rose-700';
+          p.textContent='Live review unavailable: '+(err.code||err.message||'unknown');panel.replaceChildren(p);
+        });
+        apmFounderShopLiveUnsubs.push(unsub);
+      });
     };
     window.apmFilterFounderShopReviews=function(){
       const panel=document.getElementById('apmFounderShopReviewList');if(!panel)return;
@@ -7023,6 +7222,7 @@ window.apmFilterFounderPanel=function(key,needle){
           document.getElementById('apmAddEventBtn').classList.add('hidden');
           if(['viewMyProducts','viewWishlist','viewMe'].some(id=>!document.getElementById(id)?.classList.contains('hidden')))switchMainTab('home');
         }
+        if(approved){window.apmUpdateShopEntry?.('seller');apmStartOwnShopListener();}
         applyUserTheme(approved);apmUpdateApprovalUI(updated);updateNavTabVisuals();
         renderListings();renderClubs();window.apmRenderEvents();
         if(!document.getElementById('viewMe')?.classList.contains('hidden') && currentUser)renderMeTabDetails();
@@ -7065,7 +7265,7 @@ window.apmFilterFounderPanel=function(key,needle){
       unsubscribeListings = onSnapshot(collection(db, 'listings'), snapshot => {
         // Firestore sends a first snapshot, then automatically sends future changes.
         allListings = snapshot.docs.map(d => ({ clicksCount:0, ...d.data(), id:d.id }));
-        receivedListings = true;
+        if(!snapshot.metadata.fromCache||snapshot.docs.length>0)receivedListings=true;
         listingsRetryDelay = 6000;
         updateRealtimeStatus(snapshot.metadata.fromCache ? 'APM Syncing...' : 'APM Live', !snapshot.metadata.fromCache);
         refreshListingViews();
@@ -7074,6 +7274,7 @@ window.apmFilterFounderPanel=function(key,needle){
         console.warn('APM listings listener unavailable:', err.code || err.message);
         if (unsubscribeListings) { unsubscribeListings(); unsubscribeListings=null; }
         updateRealtimeStatus('APM Reconnecting...', false);
+        if (!receivedListings) renderListings();
         if (navigator.onLine) {
           clearTimeout(listingsRetryTimer);
           listingsRetryTimer = setTimeout(listenToListings, listingsRetryDelay);
@@ -7081,6 +7282,13 @@ window.apmFilterFounderPanel=function(key,needle){
         }
       });
     }
+    window.apmRetryRealtime=function(){
+      clearTimeout(listingsRetryTimer);
+      if(unsubscribeListings){unsubscribeListings();unsubscribeListings=null;}
+      listenToListings();
+      renderListings();
+      window.apmStartPublicShopsListener?.();
+    };
     window.addEventListener('offline', () => updateRealtimeStatus('APM Offline', false));
     window.addEventListener('online', () => {
       if (!unsubscribeListings) listenToListings();
@@ -7310,7 +7518,6 @@ window.apmRequestAccountDeletion=function(){
       if (summary) summary.textContent = `My Listings · ${own.filter(x => !x.isDisabled).length} / 5 active slots used · Free AIMST Pilot`;
       if (!own.length) {
         container.innerHTML = `<div class="col-span-full py-12 text-center grab-card rounded-2xl p-6 border border-slate-200"><i class="fa-solid fa-box-open text-3xl mb-3"></i><h4 class="font-black text-sm">No listings yet</h4><p class="text-xs my-3">Verified sellers can publish up to 5 items for free.</p><button class="apm-listing-action apm-edit" type="button" onclick="openAddListingModal()">Add Your First Item</button></div>`;
-        window.apmLoadMyShopProposals?.();
         return;
       }
       container.innerHTML = own.map(item => {
@@ -7319,7 +7526,6 @@ window.apmRequestAccountDeletion=function(){
         const id = apmEsc(item.id);
         return `<article class="grab-card rounded-2xl p-3 border border-slate-200"><div class="flex gap-3 mb-3"><img src="${img}" alt="${label}" loading="lazy" decoding="async" class="w-16 h-16 rounded-xl object-cover shrink-0"><div class="min-w-0 flex-1"><h4 class="text-xs font-black text-slate-900" style="overflow-wrap:anywhere">${label}</h4><p class="text-xs font-extrabold mt-1">RM ${(Number(item.price)||0).toFixed(2)}</p><span class="apm-review-badge">${item.isDisabled ? 'Hidden' : 'Active'}</span></div></div><div class="grid grid-cols-3 gap-2"><button class="apm-listing-action apm-edit" onclick="${apmSafeInlineCall('openEditListingModal', item.id)}" type="button"><i class="fa-solid fa-pen"></i> Edit</button><button class="apm-listing-action apm-sold" onclick="${apmSafeInlineCall('markItemSold', item.id)}" type="button"><i class="fa-solid fa-check"></i> Sold</button><button class="apm-listing-action apm-delete" onclick="${apmSafeInlineCall('terminateListing', item.id)}" type="button"><i class="fa-solid fa-trash"></i> Delete</button></div></article>`;
       }).join('');
-      window.apmLoadMyShopProposals?.();
     }
 
     // APM Security Stage 1: treat every Firestore/user-controlled string as untrusted.
@@ -7443,7 +7649,6 @@ window.apmRequestAccountDeletion=function(){
         const contactHref = apmSafeContactUrl(rawContact, `Hi ${item.seller || 'Seller'}, I am interested in your favourite item: ${item.title || 'Item'}`);
         return `<div class="grab-card rounded-2xl p-3 border border-slate-200 flex items-center justify-between space-x-3"><div class="flex items-center space-x-3 min-w-0"><img src="${apmEsc(apmSafeImageSrc(item.image))}" alt="${apmEsc(item.title)}" loading="lazy" decoding="async" class="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0"><div class="min-w-0"><h4 class="font-bold text-xs text-slate-900 truncate mb-0.5">${apmEsc(item.title)}</h4><p class="text-[10px] text-emerald-700 font-extrabold mb-0.5">RM ${Number(item.price).toFixed(2)}</p><p class="text-[9px] text-slate-500">Seller: ${apmEsc(item.seller)}</p></div></div><div class="flex items-center space-x-1.5 shrink-0"><button onclick="${apmSafeInlineCall('handleChatClick', item.id, contactHref)}" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-[10px] shadow-sm flex items-center space-x-1"><i class="fa-brands fa-whatsapp text-xs"></i><span>Chat</span></button><button onclick="${apmSafeInlineCall('toggleWishlist', item.id)}" class="px-2 py-1.5 rounded-xl bg-slate-100 text-rose-500 hover:bg-rose-50 text-xs"><i class="fa-solid fa-trash-can"></i></button></div></div>`;
       }).join('');
-      window.apmLoadMyShopProposals?.();
     }
 
     function renderMeTabDetails() {
@@ -7612,7 +7817,6 @@ window.apmRequestAccountDeletion=function(){
         const safePhoto=photo ? '<img alt="'+apmEsc(p.name||'Team member')+'" src="'+apmEsc(photo)+'" loading="lazy" onerror="this.style.display=\'none\'">' : '<span class="apm-team-initials">'+apmEsc((p.name||'T').slice(0,1).toUpperCase())+'</span>';
         return '<article class="apm-team-card"><div class="apm-team-card-cover">'+safePhoto+'</div><div class="apm-team-card-body"><h3>'+apmEsc(p.name||'Team Member')+'</h3><p class="apm-team-card-role">'+apmEsc(p.role||'Team Member')+'</p><p>'+apmEsc(p.degree||'APM Team')+'</p><div class="apm-team-card-actions"><button type="button" data-apm-team-open="'+apmEsc(p.id)+'">View Profile</button>'+(apmTeamCanEdit()?'<button type="button" data-apm-team-edit="'+apmEsc(p.id)+'">Edit Profile</button><button type="button" data-apm-team-remove="'+apmEsc(p.id)+'" aria-label="Remove '+apmEsc(p.name||'team member')+'">Remove</button>':'')+'</div></div></article>';
       }).join('');
-      window.apmLoadMyShopProposals?.();
     }
     function apmWatchTeam(){
       if(apmTeamSubscription)return;
@@ -8336,15 +8540,16 @@ window.apmRequestAccountDeletion=function(){
         }
         apmPendingAccount=false;
         window.apmUpdateShopEntry?.(isFounderUser?'founder':'seller');
-        window.apmLoadMyShopProposals?.();
+        apmStartOwnShopListener();
         applyUserTheme(true);
         document.getElementById('floatingPostBtn').style.display='block';
         document.getElementById('addClubBtn').style.display='flex';
         document.getElementById('apmAddEventBtn').classList.remove('hidden');
-if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='flex';setupFounderRealtimeListeners();apmStartReportsListener();apmWatchOverviewDay();}
+if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='flex';setupFounderRealtimeListeners();apmStartReportsListener();apmWatchOverviewDay();void window.apmSyncPublicShopDirectory?.().catch(err=>console.warn('Founder shop directory resync unavailable',err.code||err.message));}
         else if(profile)startCurrentSellerListener(profile.id,user.uid);
         apmUpdateApprovalUI(profile);
       }else{
+        apmStopOwnShopListener();
         stopFounderRealtimeListeners();apmStopReportsListener();if(apmOverviewUnsub){apmOverviewUnsub();apmOverviewUnsub=null;}apmOverviewDay='';
         currentUser=null;currentUserEmail=null;isFounderUser=false;allSellers=[];apmPendingAccount=false;apmPendingLastStatus='';
         window.apmUpdateShopEntry?.('guest');
@@ -8362,6 +8567,7 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
 
     const founderUnsubscribers = [];
     function stopFounderRealtimeListeners() {
+      apmStopFounderShopReviewListeners();
       while (founderUnsubscribers.length) {
         try { founderUnsubscribers.pop()(); } catch(err) {console.warn('Unsubscribe:',err);}
       }
@@ -8510,7 +8716,6 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
         const count = courseCounts[c.id] || 0;
         return `<button type="button" onclick="toggleCourseFilter('${c.id}')" aria-pressed="${isSelected}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all border flex items-center space-x-1.5 ${isSelected ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}"><span>${c.nick} (${count})</span>${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}</button>`;
       }).join('');
-      window.apmLoadMyShopProposals?.();
     };
 
     window.toggleCourseFilter = function(courseId) {
@@ -8729,7 +8934,11 @@ if(isFounderUser){document.getElementById('sellerManagerNavBtn').style.display='
       if (countLabel) countLabel.textContent = `Showing ${Math.min(filtered.length, visibleListingCount)} of ${filtered.length} matching item(s)`;
       if (moreWrap) moreWrap.classList.toggle('hidden', filtered.length <= visibleListingCount);
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-16 text-center grab-card rounded-3xl p-8 border border-slate-200"><i class="fa-solid fa-box-open text-4xl mb-3 text-emerald-500"></i><h4 class="text-base font-black text-slate-900 mb-1">No products available</h4><p class="text-xs text-slate-500 max-w-sm mx-auto mb-4">No items matching your criteria right now.</p></div>`;
+        if (!receivedListings) {
+          grid.innerHTML = `<div class="col-span-full py-10 text-center grab-card rounded-3xl p-6 border border-slate-200"><i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-emerald-500"></i><h4 class="font-black text-sm">Connecting to APM products…</h4><p class="text-xs text-slate-500 max-w-sm mx-auto mb-4">You can still change categories while products load.</p><button type="button" class="rounded-xl bg-emerald-700 px-4 py-2 text-white text-xs font-black" onclick="window.apmRetryRealtime?.()">Retry connection</button></div>`;
+        } else {
+          grid.innerHTML = `<div class="col-span-full py-12 text-center grab-card rounded-3xl p-6 border border-slate-200"><i class="fa-solid fa-box-open text-3xl mb-3 text-emerald-500"></i><h4 class="font-black text-sm">No matching products</h4><p class="text-xs text-slate-500 max-w-sm mx-auto mb-4">Try a different category or search.</p></div>`;
+        }
         return;
       }
       grid.innerHTML = filtered.slice(0, visibleListingCount).map(item => createCardHTML(item)).join('');
@@ -9446,7 +9655,6 @@ Check Firestore Rules and your Founder account permissions.`);
         const founderActions=isFounderUser?`<div class="apm-card-mod-tools">${pending?`<button type="button" class="apm-approve-btn" ${apmActionAttrs('apmModerateCampus','campus_events',x.id,'approved')}><i class="fa-solid fa-check-circle"></i> Approve</button>`:''}<button type="button" class="apm-terminate-btn" ${apmActionAttrs('apmTerminateCampus','campus_events',x.id)}><i class="fa-solid fa-trash-can"></i> Delete Event</button></div>`:'';
         return `<article class="apm-event-card"><div class="apm-event-cover">${x.poster?`<img class="apm-event-poster" loading="lazy" decoding="async" alt="${apmEsc(x.title||'Event')} poster" src="${apmEsc(apmSafeImageSrc(x.poster))}">`:'<i class="fa-solid fa-calendar-days apm-event-placeholder" aria-hidden="true"></i>'}</div><div class="apm-event-body"><h4>${apmEsc(x.title||'Campus Event')}</h4><div class="apm-event-time"><i class="fa-solid fa-calendar-day"></i> ${apmEsc(apmFormatDate(x.eventAt))}</div><p class="apm-event-venue"><i class="fa-solid fa-location-dot"></i> ${apmEsc(x.venue||'AIMST')}</p>${x.desc?`<p class="apm-event-desc">${apmEsc(x.desc)}</p>`:''}<div class="apm-community-card-footer">${pending?'<span class="apm-review-badge">Awaiting Approval</span>':''}${founderActions}${link?`<a class="apm-event-link" rel="noopener noreferrer" target="_blank" href="${apmEsc(link)}">Contact Organizer <i class="fa-brands fa-whatsapp"></i></a>`:''}</div></div></article>`;
       }).join('');
-      window.apmLoadMyShopProposals?.();
     };
     function apmListenEvents(){
       // Query ONLY approved events for guests. This also works with restrictive read rules.
@@ -9904,7 +10112,7 @@ Check Firestore Rules and your Founder account permissions.`);
     if(zone)zone.classList.toggle('hidden',mode!=='directory');
     if(mode==='hidden')return;
     if(Array.isArray(window.apmVirtualShopCardsCache))window.apmFilterVirtualShops?.();
-    else if(typeof window.apmRefreshPublicShops==='function')window.apmRefreshPublicShops();
+    else if(typeof window.apmStartPublicShopsListener==='function')window.apmStartPublicShopsListener();
     if(mode==='directory'&&['seller','founder'].includes(window.apmShopEntryMode))window.apmLoadMyShopProposals?.();
   };
   window.openAPMBusinessShops = function(btn) {
@@ -10040,7 +10248,7 @@ Check Firestore Rules and your Founder account permissions.`);
       window.apmCloseShopDraft();
       alert(isFounder?'Your Founder shop has been published. You can create another shop whenever you like.':'Your private shop proposal has been submitted. No photos uploaded.');
       await window.apmLoadMyShopProposals?.();
-      if(isFounder)await window.apmRefreshPublicShops?.();
+      if(isFounder)await window.apmRefreshPublicShops?.(true);
     }catch(ex){console.error('APM shop save failed',ex);error.textContent='Could not finish: '+(ex.message||ex.code||'unknown error')+' Check Your Virtual Shops before creating another draft.';}
     finally{button.disabled=false;}
   });
