@@ -6621,7 +6621,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       });
       body.append(label,textarea,saveDesc);
       const imagesPanel=document.createElement('section');imagesPanel.className='apm-edit-section';
-      const head=document.createElement('h3');head.className='apm-edit-subtitle';head.textContent='Replace an existing logo or variation image';
+      const head=document.createElement('h3');head.className='apm-edit-subtitle';head.textContent='Edit variation names or replace existing photos';
       imagesPanel.append(head);
       try{
         const docs=await getDocsFromServer(collection(db,'apm_business_shops',shop.id,'images'));
@@ -6648,7 +6648,39 @@ body#appBodyTag#appBodyTag.apm-verified :is(
             finally{btn.disabled=false;}
           });
           const action=document.createElement('div');action.className='apm-edit-buttons';action.append(pick,save);
-          box.append(title,image,input,action);imagesPanel.append(box);
+          if(record.kind==='variation'){
+            const nameLabel=document.createElement('label');nameLabel.className='apm-edit-field';nameLabel.textContent='Variation name';
+            const variationName=document.createElement('input');variationName.className='apm-edit-input';variationName.type='text';variationName.maxLength=100;variationName.value=record.name||'';
+            nameLabel.append(variationName);
+            const publishName=apmEditButton('Publish Variation Name','primary',async btn=>{
+              const nextName=variationName.value.trim();
+              if(!nextName||nextName.length>100){alert('Enter a variation name of 1–100 characters.');return;}
+              if(nextName===record.name){alert('The variation name has not changed.');return;}
+              if(!confirm('Publish the new variation name "'+nextName+'" immediately for '+(shop.businessName||'your shop')+'?'))return;
+              btn.disabled=true;
+              try{
+                await apmRequireTrustedFounder();
+                const [latestShop,latestVariation]=await Promise.all([
+                  getDocFromServer(doc(db,'apm_business_shops',shop.id)),
+                  getDocFromServer(fileDoc.ref)
+                ]);
+                if(!latestShop.exists()||latestShop.data().ownerUid!==auth.currentUser?.uid||latestShop.data().status!=='active')
+                  throw new Error('Only the owner of an active Founder shop may change variation names.');
+                if(!latestVariation.exists()||latestVariation.data().kind!=='variation')throw new Error('Variation is no longer available.');
+                const batch=writeBatch(db);
+                batch.update(fileDoc.ref,{name:nextName});
+                batch.update(doc(db,'apm_business_shops',shop.id),{updatedAt:serverTimestamp()});
+                await batch.commit();
+                record.name=nextName;title.textContent=nextName;
+                window.apmRefreshPublicShops?.();
+                alert('Variation name published successfully.');
+              }catch(error){alert('Could not publish variation name: '+(error.code||error.message));}
+              finally{btn.disabled=false;}
+            });
+            const nameAction=document.createElement('div');nameAction.className='apm-edit-buttons';nameAction.append(publishName);
+            box.append(title,image,nameLabel,nameAction,input,action);
+          }else box.append(title,image,input,action);
+          imagesPanel.append(box);
         }
       }catch(error){const p=document.createElement('p');p.className='apm-edit-error';p.textContent='Could not load Founder images: '+(error.code||error.message);imagesPanel.append(p);}
       body.append(imagesPanel);
@@ -6879,7 +6911,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       body.append(dlabel,desc,before,saveDesc);
       const sec=document.createElement('div');sec.className='apm-edit-section';
       const heading=document.createElement('h3');heading.className='apm-edit-subtitle';heading.textContent='Proposed image changes';sec.append(heading);
-      const help=document.createElement('p');help.className='text-xs text-slate-600';help.textContent='Replace only existing image slots. Each choice is compressed and saved privately; choosing another file before Save does not use additional Firebase writes.';sec.append(help);
+      const help=document.createElement('p');help.className='text-xs text-slate-600';help.textContent='Rename a variation and/or replace its existing image after Founder authorization. Save privately, then submit for final review. You do not need to upload a photo again just to rename a variation.';sec.append(help);
       let staged=new Map();
       const [liveSnap,stageSnap]=await Promise.all([
         getDocsFromServer(collection(db,'apm_business_shops',shop.id,'images')),
@@ -6890,6 +6922,16 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       for(const item of live){
         const row=document.createElement('div');row.className='apm-edit-section';
         const name=document.createElement('h4');name.className='apm-edit-subtitle';name.textContent=(item.kind==='banner'?'Shop Logo':item.name||'Variation')+' · Slot '+item.slotNumber;
+        const isVariation=item.kind==='variation';
+        const stagedItem=staged.get(item.id);
+        const liveName=String(item.name||'Variation');
+        let renameLabel=null,renameInput=null;
+        if(isVariation){
+          renameLabel=document.createElement('label');renameLabel.className='apm-edit-field';renameLabel.textContent='Proposed variation name (Founder approval required)';
+          renameInput=document.createElement('input');renameInput.type='text';renameInput.className='apm-edit-input';renameInput.maxLength=100;
+          renameInput.value=typeof stagedItem?.name==='string'&&stagedItem.name?stagedItem.name:liveName;
+          renameLabel.append(renameInput);
+        }
         const cells=document.createElement('div');cells.className='apm-edit-image-grid';
         const old=document.createElement('div');old.className='apm-edit-image-box';
         const oldLabel=document.createElement('p');oldLabel.className='apm-edit-image-label';oldLabel.textContent='BEFORE · Currently live';
@@ -6898,12 +6940,13 @@ body#appBodyTag#appBodyTag.apm-verified :is(
         const next=document.createElement('div');next.className='apm-edit-image-box';
         const nextLabel=document.createElement('p');nextLabel.className='apm-edit-image-label';nextLabel.textContent=staged.has(item.id)?'AFTER · Saved privately':'AFTER · No new image';
         const nextImage=document.createElement('img');nextImage.alt='Proposed image of '+name.textContent;
-        if(staged.has(item.id))nextImage.src=staged.get(item.id).image;
+        if(stagedItem?.image)nextImage.src=stagedItem.image;
         else nextImage.src=item.image||'';
         next.append(nextLabel,nextImage);cells.append(old,next);
         const picker=document.createElement('input');picker.type='file';picker.accept='image/jpeg,image/png,image/webp';picker.hidden=true;
         const pick=apmEditButton('Choose Replacement Photo','',()=>picker.click());
-        const state=document.createElement('p');state.className='text-xs text-slate-500 mt-2';state.textContent=staged.has(item.id)?'This slot has a private replacement saved.':'No replacement saved; current live image will be preserved.';
+        const state=document.createElement('p');state.className='text-xs text-slate-500 mt-2';
+        state.textContent=stagedItem?(stagedItem.image?'Private photo saved; you can still change its name.':'Private variation-name change saved. Current photo is preserved.'):'No changes saved; current live photo and name will be preserved.';
         picker.addEventListener('change',()=>{
           const file=picker.files?.[0];if(!file)return;
           if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024){alert('Select JPG, PNG or WebP under 8 MB.');picker.value='';return;}
@@ -6911,20 +6954,33 @@ body#appBodyTag#appBodyTag.apm-verified :is(
           const url=URL.createObjectURL(file);nextImage.onload=()=>URL.revokeObjectURL(url);nextImage.src=url;
           state.textContent=file.name+' · Choose again to replace the selection, then press Save.';
         });
-        const save=apmEditButton('Save Proposed Photo','primary',async btn=>{
-          const file=picker.files?.[0];if(!file){alert('Choose a replacement image first.');return;}
+        const save=apmEditButton(isVariation?'Save Proposed Name / Photo':'Save Proposed Photo','primary',async btn=>{
+          const file=picker.files?.[0];
+          const proposedName=isVariation?renameInput.value.trim():'';
+          if(isVariation&&(!proposedName||proposedName.length>100)){alert('Variation name must be 1–100 characters.');return;}
+          const previous=staged.get(item.id);
+          const nameChanged=isVariation&&proposedName!==liveName;
+          if(!file&&!nameChanged&&!previous?.image){alert(isVariation?'Change the variation name or choose a replacement photo.':'Choose a replacement photo first.');return;}
           btn.disabled=true;
-          try{const image=await apmCompressShopPhoto(file);
-            await setDoc(doc(db,'apm_shop_edit_requests',shop.id,'images',item.id),{
-              ownerUid:shop.ownerUid,revision:request.revision,slotNumber:Number(item.slotNumber),image,updatedAt:serverTimestamp()
-            });
-            staged.set(item.id,{revision:request.revision,image});
-            nextImage.src=image;nextLabel.textContent='AFTER · Saved privately';state.textContent='Private image saved. The live storefront image is unchanged.';picker.value='';
-          }catch(error){alert('Could not save the private image: '+(error.code||error.message));}
+          try{
+            // No new image is stored for a name-only change. Keep any photo already
+            // staged for this revision, without uploading the current live photo again.
+            const image=file?await apmCompressShopPhoto(file):(previous?.image||'');
+            const payload={ownerUid:shop.ownerUid,revision:request.revision,slotNumber:Number(item.slotNumber),image,updatedAt:serverTimestamp()};
+            if(isVariation)payload.name=proposedName;
+            await setDoc(doc(db,'apm_shop_edit_requests',shop.id,'images',item.id),payload);
+            staged.set(item.id,{revision:request.revision,image,...(isVariation?{name:proposedName}:{})});
+            nextImage.src=image||item.image||'';
+            nextLabel.textContent='AFTER · Saved privately';
+            state.textContent=isVariation?'Private variation name/photo saved for Founder review. Live version is unchanged.':'Private photo saved for Founder review. Live version is unchanged.';
+            picker.value='';
+          }catch(error){alert('Could not save the private change: '+(error.code||error.message));}
           finally{btn.disabled=false;}
         });
         const controls=document.createElement('div');controls.className='apm-edit-buttons';controls.append(pick,save);
-        row.append(name,cells,picker,controls,state);sec.append(row);
+        if(renameLabel)row.append(name,renameLabel,cells,picker,controls,state);
+        else row.append(name,cells,picker,controls,state);
+        sec.append(row);
       }
       body.append(sec);
       const submit=apmEditButton('Submit All Changes for Final Founder Review','primary',async btn=>{
@@ -6938,7 +6994,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
           }
           const stages=await getDocsFromServer(apmEditImagesRef(shop.id));
           const changed=stages.docs.some(d=>d.data().revision===request.revision);
-          if(!changed && newText===(shop.description||''))throw new Error('Make a change to the description or save a proposed image before submitting.');
+          if(!changed && newText===(shop.description||''))throw new Error('Make a change to the description, variation name, or image before submitting.');
           if(!confirm('Send all proposed changes to the Founder for a BEFORE / AFTER comparison? The current shop will remain live until final approval.'))return;
           await updateDoc(apmEditRef(shop.id),{status:'submitted',updatedAt:serverTimestamp()});
           alert('Edit proposal submitted. Your original live storefront remains visible until Founder approval.');
@@ -6962,24 +7018,34 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       ]);
       const live=new Map(liveSnap.docs.map(d=>[d.id,d.data()]));
       const proposed=stageSnap.docs.filter(d=>d.data().revision===request.revision);
-      if(!proposed.length){const p=document.createElement('p');p.className='text-xs text-slate-500 mt-3';p.textContent='No image replacements are proposed for this revision.';section.append(p);}
+      if(!proposed.length){const p=document.createElement('p');p.className='text-xs text-slate-500 mt-3';p.textContent='No variation-name or photo changes proposed for this revision.';section.append(p);}
       for(const d of proposed){
         const before=live.get(d.id);
         const after=d.data();
         const wrap=document.createElement('div');wrap.className='apm-edit-section';
-        const h=document.createElement('h4');h.className='apm-edit-subtitle';h.textContent=(before?.kind==='banner'?'Shop Logo':before?.name||d.id)+' · Image comparison';
+        const h=document.createElement('h4');h.className='apm-edit-subtitle';h.textContent=(before?.kind==='banner'?'Shop Logo':before?.name||d.id)+' · Proposed change';
+        if(before?.kind==='variation'&&typeof after.name==='string'){
+          const nameComparison=document.createElement('div');nameComparison.className='apm-edit-diff';
+          const oldName=document.createElement('div');oldName.className='apm-edit-image-box';
+          const oldTitle=document.createElement('p');oldTitle.className='apm-edit-image-label';oldTitle.textContent='BEFORE · Variation name';
+          const oldValue=document.createElement('strong');oldValue.textContent=before.name||'Variation';oldName.append(oldTitle,oldValue);
+          const newName=document.createElement('div');newName.className='apm-edit-image-box';
+          const newTitle=document.createElement('p');newTitle.className='apm-edit-image-label';newTitle.textContent='AFTER · Variation name';
+          const newValue=document.createElement('strong');newValue.textContent=after.name;newName.append(newTitle,newValue);
+          nameComparison.append(oldName,newName);wrap.append(h,nameComparison);
+        }else wrap.append(h);
         const images=document.createElement('div');images.className='apm-edit-image-grid';
-        for(const [label,src] of [['BEFORE · Live',before?.image],['AFTER · Proposed',after.image]]){
+        for(const [label,src] of [['BEFORE · Live',before?.image],['AFTER · Proposed',after.image||before?.image]]){
           const box=document.createElement('div');box.className='apm-edit-image-box';
           const p=document.createElement('p');p.className='apm-edit-image-label';p.textContent=label;
           const img=document.createElement('img');img.alt=label;img.src=src||'';img.style.cursor='zoom-in';
           img.onclick=()=>window.apmOpenVariationImageViewer?.(img.src,img.alt);
           box.append(p,img);images.append(box);
         }
-        wrap.append(h,images);section.append(wrap);
+        wrap.append(images);section.append(wrap);
       }
       target.append(section);
-      return {changedImages:proposed.length};
+      return {changedImages:proposed.filter(d=>!!d.data().image).length,changedNames:proposed.filter(d=>{const current=live.get(d.id);return current?.kind==='variation'&&typeof d.data().name==='string'&&d.data().name!==current.name;}).length};
     }
 
     // Founder edit reviews: single live owner-protected queue; no access to guest/seller.
@@ -7170,7 +7236,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
         const result=await apmRenderEditDiff(body,shop,fresh,true);
         const controls=document.createElement('div');controls.className='apm-edit-buttons';
         controls.append(apmEditButton('Approve Changes & Publish','primary',async btn=>{
-          if(!confirm('FINAL APPROVAL: Publish the proposed description and '+result.changedImages+' image replacement(s) for '+(shop.businessName||'this shop')+'?'))return;
+          if(!confirm('FINAL APPROVAL: Publish the proposed description, '+result.changedNames+' renamed variation(s) and '+result.changedImages+' photo replacement(s) for '+(shop.businessName||'this shop')+'?'))return;
           btn.disabled=true;
           try{
             await apmRequireTrustedFounder();
@@ -7197,9 +7263,21 @@ body#appBodyTag#appBodyTag.apm-verified :is(
                 const current=await getDocFromServer(target);
                 if(!current.exists()||current.data().slotNumber!==proposed.data().slotNumber)
                   throw new Error('Variation slot '+proposed.id+' changed. Review it again.');
-                return {target,image:proposed.data().image};
+                const p=proposed.data();
+                const patch={};
+                if(p.image){
+                  if(typeof p.image!=='string'||!p.image.startsWith('data:image/jpeg;base64,'))throw new Error('Invalid staged photo for '+proposed.id);
+                  patch.image=p.image;
+                }
+                if(typeof p.name==='string'){
+                  if(current.data().kind!=='variation')throw new Error('Only variation names can be changed.');
+                  const name=p.name.trim();
+                  if(!name||name.length>100)throw new Error('Invalid proposed name for '+proposed.id);
+                  if(name!==current.data().name)patch.name=name;
+                }
+                return {target,patch};
               }));
-              checked.forEach(item=>batch.update(item.target,{image:item.image}));
+              checked.forEach(item=>{if(Object.keys(item.patch).length)batch.update(item.target,item.patch);});
             }
             batch.update(apmEditRef(request.shopId),{status:'approved',founderNote:'Approved after before/after review',reviewedAt:serverTimestamp(),updatedAt:serverTimestamp()});
             await batch.commit();
