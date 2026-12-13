@@ -4083,6 +4083,22 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
 #apmShopDraftModal .apm-shop-draft-actions button{display:flex!important;align-items:center;justify-content:center;gap:6px;min-height:52px;min-width:0;width:100%;margin:0!important;border-radius:14px;padding:11px 10px;font-size:clamp(13px,3.5vw,15px);font-weight:900;line-height:1.2;white-space:normal;text-align:center;visibility:visible!important;opacity:1}
 #apmShopDraftModal #apmShopDraftSubmit{background:#047857!important;border:1px solid #047857!important;color:#fff!important;box-shadow:0 6px 14px rgba(4,120,87,.18)}
 #apmShopDraftModal #apmShopDraftSubmit:disabled{opacity:.65!important;cursor:wait}
+/* Desktop submit remains visible even when theme CSS is injected later. */
+#apmShopDraftModal .apm-shop-draft-footer #apmShopDraftSubmit,
+#apmShopDraftModal .apm-shop-draft-footer #apmShopDraftSubmit:focus,
+#apmShopDraftModal .apm-shop-draft-footer #apmShopDraftSubmit:hover{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ background-color:#047857!important;background-image:none!important;
+ color:white!important;-webkit-text-fill-color:white!important;
+ border-color:#047857!important;opacity:1!important;visibility:visible!important;
+}
+#apmShopDraftModal .apm-shop-draft-footer #apmShopDraftSubmit > span,
+#apmShopDraftModal .apm-shop-draft-footer #apmShopDraftSubmit > i{
+ color:white!important;-webkit-text-fill-color:white!important;opacity:1!important;
+}
+#apmShopDraftModal .apm-shop-draft-footer{isolation:isolate}
+#apmShopDraftModal .apm-shop-draft-footer #apmShopDraftSubmit{position:relative;z-index:1}
+
 #apmShopDraftModal #apmShopDraftError{font-size:12px;line-height:1.35;max-height:60px;overflow:auto;font-weight:700;color:#be123c;overflow-wrap:anywhere}
 @media(max-width:640px){
  #apmShopDraftModal{padding:0!important;align-items:stretch}
@@ -4713,7 +4729,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
           <!-- Crucial: always-visible footer OUTSIDE the form scroller; submit is associated via form ID. -->
           <div class="apm-shop-draft-footer">
             <div id="apmShopDraftError" role="alert" class="text-sm text-red-700" aria-live="polite"></div>
-            <div class="apm-shop-draft-actions"><button type="button" onclick="window.apmCloseShopDraft()" class="border border-slate-300 bg-white text-slate-800">Cancel</button><button id="apmShopDraftSubmit" type="submit" form="apmShopDraftForm" class="bg-emerald-700 text-white"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span>Review &amp; Submit</span></button></div>
+            <div class="apm-shop-draft-actions"><button type="button" onclick="window.apmCloseShopDraft()" class="border border-slate-300 bg-white text-slate-800">Cancel</button><button id="apmShopDraftSubmit" type="submit" form="apmShopDraftForm" class="bg-emerald-700 text-white" style="display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;background:#047857!important;background-color:#047857!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;visibility:visible!important;min-height:52px!important;min-width:0;width:100%;border:1px solid #047857!important;border-radius:14px!important;font-size:15px!important;font-weight:900!important;box-shadow:0 6px 14px rgba(4,120,87,.18)!important;cursor:pointer!important;"><i class="fa-solid fa-paper-plane" aria-hidden="true" style="color:#fff!important;-webkit-text-fill-color:#fff!important"></i> <span style="color:#fff!important;-webkit-text-fill-color:#fff!important;display:inline!important;opacity:1!important">Review &amp; Submit</span></button></div>
           </div>
         </div>
       </div>
