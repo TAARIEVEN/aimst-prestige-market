@@ -3494,10 +3494,9 @@ body.apm-product-detail-open{overflow:hidden!important}
 #viewAbout .apm-team-header h2{font-size:clamp(31px,5vw,62px)!important;line-height:1.04;font-weight:780!important;letter-spacing:-.06em;margin:15px 0 13px;color:white!important;max-width:710px}
 #viewAbout .apm-team-header h2 em{font-style:normal;background:linear-gradient(100deg,#ffab60,#fd458f);background-clip:text;-webkit-background-clip:text;color:transparent}
 #viewAbout .apm-team-header>p{font-size:clamp(12px,1.5vw,15px);line-height:1.55;color:#e8dfe8;max-width:570px}
-#viewAbout .apm-team-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:580px}
+#viewAbout .apm-team-panels{display:grid;grid-template-columns:1fr;min-height:580px}
 #viewAbout .apm-team-person{position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:560px;background:#450e54}
 #viewAbout .apm-team-founder{background:linear-gradient(150deg,#bc257e 0%,#86216a 42%,#210e36 100%)}
-#viewAbout .apm-team-cofounder{background:linear-gradient(146deg,#fa6317 0%,#e2243a 44%,#510d2f 100%)}
 #viewAbout .apm-team-person:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 65% 24%,#fff4 0%,transparent 42%)}
 #viewAbout .apm-team-person:after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(0deg,#080710 0%,#080710e8 21%,#08071024 67%,transparent 100%);pointer-events:none}
 #viewAbout .apm-team-giant{position:absolute;top:15%;right:-3%;font-size:clamp(160px,25vw,320px);font-weight:950;letter-spacing:-.12em;line-height:1;color:#ffffff16;z-index:0;pointer-events:none}
@@ -3941,9 +3940,10 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
 <style id="apm-team-editor-social-photo-v3">
 #viewAbout .apm-team-edit-button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;padding:10px 18px;margin:10px 0 0 10px;background:#ffca86;color:#221221!important;font-weight:850;font-size:12px;border:1px solid #ffd8ac;cursor:pointer}
 #viewAbout .apm-team-edit-button[hidden]{display:none!important}
-.apm-team-dialog .apm-team-social-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:18px 0 5px}
-.apm-team-dialog .apm-team-social-links a{display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;min-height:40px;border:1px solid #f6a4cf;border-radius:12px;color:#fff!important;background:#ffffff1a;font-weight:800;text-decoration:none;font-size:13px}
-.apm-team-dialog .apm-team-social-links a:hover{background:#ffffff34}
+.apm-team-dialog .apm-team-social-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0 5px}
+.apm-team-dialog .apm-team-social-links a{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;min-width:46px;min-height:46px;padding:0;border:1px solid #f6a4cf;border-radius:14px;color:#fff!important;background:#ffffff1a;font-weight:800;text-decoration:none;font-size:18px;transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.apm-team-dialog .apm-team-social-links a i{font-size:18px;line-height:1}
+.apm-team-dialog .apm-team-social-links a:hover{background:#ffffff34;border-color:#ffd0a8;transform:translateY(-1px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
 .apm-team-editor-grid input[type="file"]{background:#fff!important;color:#19121a!important;cursor:pointer}
 .apm-team-upload-preview{display:block;object-fit:cover;width:110px;height:110px;border-radius:16px;border:2px solid #ffe0e9;margin-top:12px}
 .apm-team-editor-grid .apm-team-photo-note{font-size:12px;color:#fff!important;margin:7px 0}
@@ -3952,7 +3952,7 @@ body #viewHome .apm-hero-post-btn, body.apm-verified.apm-theme-yellow #viewHome 
 </style>
 
 <style id="apm-portrait-first-founder-design-dec2026">
-/* Portrait-first Founder / Co-Founder cards. Profile information stays in View Full Profile. */
+/* Portrait-first Founder card. Profile information stays in View Full Profile. */
 #viewAbout .apm-team-person .apm-team-photo[hidden]{display:none!important}
 #viewAbout .apm-team-panels{min-height:0!important}
 #viewAbout .apm-team-person{min-height:555px!important;background-color:#261126!important}
@@ -4973,7 +4973,7 @@ body#appBodyTag#appBodyTag.apm-verified :is(
       <p class="apm-deals-footnote">APM's university pilot has no paid ads or subscriptions.</p>
     </section>
 
-    <!-- ABOUT APM & FOUNDERS TAB VIEW PAGE -->
+    <!-- ABOUT APM & FOUNDER TAB VIEW PAGE -->
     <div id="viewAbout" class="tab-view-page hidden">
       <div class="max-w-6xl mx-auto space-y-6">
         <!-- APM 2026 EDITORIAL ABOUT HERO — styling only; existing platform behaviour unchanged -->
@@ -4996,12 +4996,12 @@ body#appBodyTag#appBodyTag.apm-verified :is(
             <div class="apm-vision-device"><div class="apm-vision-device-top"></div><div class="apm-vision-device-screen"><div class="apm-vision-awning"><i></i><i></i><i></i><i></i><i></i></div><img class="apm-vision-device-logo" src="market-logo.png" alt="APM logo inside phone" onload="this.nextElementSibling.style.display='none'" onerror="this.onerror=null;this.src='data:image/webp;base64,UklGRsY2AABXRUJQVlA4ILo2AABQ2QCdASpsAXwBPkkijkQioiGVWf10KASEpu8VAlwGzXpxLgvbze/J/4P91PaV417NvXf3z9gfG5dO9d/yvLR6F/8v+b9m3+o/7f+o90P6B/8n+T/f/6Cf16/Zn3F/8/9tfeX/gv/F6mP63/vv2294b/wevD+t+pN/Xv8r//+yi9Ef9zvTs/dr4lv3V/cj2wP//rIXoz+0+k/xb/Pf4jyd/IPrn89+XHMC3u/4D1K/kX4Q/U/4T9xf77+1XzR/3PCn80/i/+p/hvYF/If5v/m/7r+4f+D+Mr7P/n95huX+z9Av2t+xf7z+8/j/8Ov23/Q9Ov47/Gf8P7hvsG/pX9j/2Htj37HpfsB/1T/Gf+f/I+7f/f/+//Uf6r2Cfnf+p/9n+t+Bj+cf3j/tf438lzV6t1WkWjXIVyFchXIVyFchWH8uqqa4eN8FE4nYB/LyPqnJForAEVjyRrs5aWWllpZaWWllmVpOCQHCKh6H5faXLpMEkAI5GQtvrmmNiy0stLLSspLSy0siXDSfyCH/daGma0oXJJWp/hqtT4B/RAw333HLxSuEwYPUH1B9QfQmCCfd3ipjXebalG5/odQL//USr5Hg/9x+yNj6pFV0L2a5MqBmT2LKvkthCCV4CTA4OXBqe+nZ/B1AC94KPhFJvsq8rHyUiTPFvhpsOznigZY4OWQfZOhIDp4+unKVeaEgAbaDH7iOm1DIHdjq/R4/CPsBTd4VvA32WjkHylcFmWUsl/gbnyZYilm8mv9V5qshbdjLvwVzfLbNhxw6SSMvz9wbpJMbM3n1RRm1ZJsPU/7uTCcPYqPoNgb9Q3Nhl4sHnGDdL7Zjb+nRbTledSyjZpHNRxCH1/6KUnEX43nscw5S6i0a2nKHoRffhgRB4YkO+HnR96vC1JmrTQBEkNjjJk0RZGews3YTgTBT3OnS5vglqIbpgv7Me8268997t8++dawEA5fl6n6bJ5BXoCPR4SnUl2kwigJBbRvwPXOdXkB1D4wrp+X3YP/+BrPAafoe3L5jPs9KYFAU0FDG2j/TYkB313fFUJ/QEpoi/Cu08frd7RLSrcZEG+MtpNl3B4mnMIWBEMa/cd1GwWbP0oe4Y1VuwNHC1gZO5smUJx511NpdTJJpaOPm1bBn+Ez6qODhYuVmu9oo0cnQfuNLkwUJzHWYQzHkaQ78YLdIA1ZuXLg/njUfDcaIPmI2X8h6+Qv4U9EFIbsq//Fs4V5l7PkJWV/ou2+tdEzEGMTDYM5zHTmRepgWGOOGe/QPkWcz8+/OaspkfwMTz9hr3atvLlk7bkf7jbPQ5RYmK2Fg1NHyZPzEvoiTj2q+o/fecf1RhH14fCf5IcKQ//r1Q07X6o+BXDZNf6sLWkZJixCcuP3jhSkgUvpveZ5XKgPbDEr2TrGfNSWhZf/xz9tv3W72+BFbNa0dtDL22McF5bIabqBCbI+M0c2v/e4HsAIgCIAYmRLBwULfOLyW5j5XIq/9Qcjt0wwbbEpuMxqx9/1cLeNrffiHJZ8iyiMngvQDRxLKQVMYhJ1bRmF3/pNeVj5AEN+1i9FTBKL8GkOkVOB6XQGv5/ZD+C7ylHzutl+89F9CbuFOKGeVe9bX3x63FVulDACfFWHNRzUMPumwX7mYoKOxhFlFF2qdEakH5lq3kNSB/ex40N7JByOp5ybi67XyD9m/pFnuy9ZFJLbcf/xpxfAiWucUXGOBBdvrxwIv/h5RT+Fma8Y4PpoeEPz3OrDZKPStM+GCbaur+q99nMlk1BszljzwhheMRZskie9U1E2BzCat2I1xtL0sJRHckBrZ5PvLzFuy5Uz7viAVomtpz0+3HO7nX8ATMPiy0p/dhs4o7Rd6bYmYsYqZ1+nBN95VVYF5HENfHxxjlvH2Vs2BBKNqqLOsQAEWOT7XHaeFDSp0pvBj/tQ38e8BrjNDyy7JcV+OhMftPfY4WOwrCYf/4BG/FeRtqikMx0cLaSbTTV6i34Ov2vlY+OKHyEOEPKzJXC4iJYl7bo8Ut15w6K4bTayPRaLD+Fdl3C7GHk7SFUmXoSabAonyGoEst3f4icW/z5hjlAcPnSeU1/Ht2NjhZAOC77plHYwCPD2Nuw6CBygQ3ZNFnse/9qLE4Vvg1ERRKehAjHuwT7mT3NrnxAtkTYHl7Za1DKgohJBldDWuAoKTpR407CMyr7+eTScUVi2JapaRV0VpREP59Io7UW+Pww6FBuXA1R0l+/I0CyYXIrLy0crDf/stu3mNcvHD5lFuayPY/J/rBKGxnS/rDttMiAWqrJj4sD25oj5jm0Kvcv8yYuvEshQdnJTu9oo9QfauhiPkARAFoFMAAP7/kP5Pbm2kb2otAk8gp9yAAAPOppBOUFUZLeXAo/AB+tTf4UYpFayOFmwl9Io/mdOB2jgFtnrvcC7PJwY0izaIb4iebekD6HpfuXDpFyk//iXnh0g//AyMl7P2S98iM0FwWzFY0gBl8B8LT/jpfu3IsT/Rq5JLA+QUdcXQlo2cszrJP1UMWkNlzC/H3TmkAXrHYDDV/aTy9XZGo3ldgFQyySafZrdUYzsJuVhD/j6aUo2SccnZ04wjWGQHuCxgYyUlf4ANhXHjWzgdZ/TmnPLy9ps+BjklCFinA+rYsrlfEnbxeLWWRjQAAZohBru6W0IKx4XPUv9NgdSNveJqvLIqIlZthZiRO3BppD0SuGAWPYCle/pIV6eEv8kZ8+tJWFC3VXqT0uOVEpLDjIUqEFmn3XpNRAy3zl8BbhKQ5fap13lsZe7DQa972t4sE1Aq60egI2CCvjA63mJBIpht2B2dzSZQw14XMOKxbZgODtan+RDGJRvLtmZBH6z7EYJ4UcrZZi9Zrw0nRkA/UtmBHcw4wob4iilnfR46LTFqGm8kC4uJHNjhgRs8wE6r0Z3rtM/HQEft8wBCoXytNonboBnL94lXBJNGW4/lMeK57cBdj+F2unimmXgsIr8fJUkGds3RmSaEBA6HbMsRLYnsT41P12vd5EToMlrxMMaSoH8gcysmemh+lZ5hsIH7hX8v+MW7/plTUJM1bS1kOp0UJek7W0XuqvupfTkAZ+aJCMtZuaKge+T6nqNCFuix9OhyTS5+knxqEPC8xc/K6KGTsNp9UMOneuXo89xfO7N8F0RyRCx61MMTBQEYalkya8m/ZuDVBQLTBp4wzGzYV9naV/1QYgOBAxXNW/GYnQ3XuHFOU6Gbuw93jrMh+bwp8lZRNdAlz/ZPj7bRXMqnBxojavlNGueR8O4zgcj2Mfa4lB5K+jfrj4tDZxjrDQNsSg7uMGkPcLlWJP0mqMstXLoAvfOUdqB25dCHOYMhQCnfpzthnF2JQkCfPGobkelgWTL6slHjQNHnFGFzmQ3unNSDq0JvJxJkQb8qtFmSJVMlfNmjU8CYqiVPTXCxy/VFN4KGhuyVgjptFc3FsqNlnCKUtF4HynZ2jq3+rpW5wMEg4hERmptLRoEdwdcf8mMgmjMngevrDKoOy2vQi2yQ5NVzzy+glJLLgmwkFe0DbLcCtplFk06XDquOhj/sTZEBQBsW1ghz0Uidx1nZ0kz/61HP9O9ITrlPY08Jm9tHIoi6cQEduHq6THHDRypf/CsNe5rkMih8kf3kPXAWFpMpjD3WbADapJqTBTaezOx6OkVDJhjSTE0x+QPWmbEEiGlh9FuzLARLKwTNJ+D2MFa3YPbAIGGH5+d3QubrVyzTAbHxljDrmWJ3v+IcFeDor49POCl8zIzm5IBFgZZQgZ4tM8c0YX2Xa8ZRf/L2Wy72YUwCxhTqBzxfCygWWYGt9lTtzJ3WRzXiyBLoWM1fdmNq7C9AsczLjtVZtIA1JOu8X3F1nBnuYTaj72BQp4657sB9tK+WZOpHkr8TnVpH5iiKQwkU4ZGMFyZtRSfPwhIOqjk7WWBw8bPsvvrSoK2yWSecYHU0sSEDth3laZb8lbib6zmh09wPZme4VYSUriVUsrRhhFl9lM+qpFUp5SqyqZWxN8Z6qEvGsDvrlhZpoxpHKy1csWHTzT1jGAUurgpppE8gf4cLoH+h/AC8quqc4L5KZ+GSOZ9JR8aHey+W/RcitzT2+4jotsc00hcEk/74g8TudHgTvleL6+//TqTwth8Xta6nxpJ2GtC0V6yIidNwvg1lNXlfHWB6mQUFMzYRR+XX23iAlTFYY0/wNuUmJ2glpYY+Eos61SEKTJncHdFZKD4jlgvYv1sqfH5iPzHNIVkHF1H3tQUhRcKEaxakQnZIpQuXeGJt4ANQ4YBV1q3kkjYdw7WwzQHKaaqWUEbjoSEeRRgidugAUK3ksR4lfjOg/N8c+mPl6Hj0FTQ5rIyJLONpcesoMdE1knYCXSNQBRuTkL+WyxYx+o5LUKN9Y8YpMpzoRiLATgrh8gx4DIeZMitrtRw+mwIaXrNGdeRFAufqaZuL9AQx26FH6j6Rwa7IG+0TRSJRDO6o2SNijVTlNDT8pqv2Y3uAG3zTzzAvJCqwHgVkvFsu0IvqbxF8zvZJ7WcBzlqAQs7fiWOmHbb4M8aIF4HlTFhxl6JBETYSmhxzAIqm+REbYNsA9JVJHJ7imlGbn1ylA176eE2+wwbfoPid5YhwT2fgtavovJGr4kDbwWOTka+RO9s2tCgtA54ttBzkrhLr6yL6iHUBv3dfmXyDJw3ZCZ+6Emxdx7K+4FBJfnPBTHBy43WvcylN/V+7Ns9aBFSLArn0NzfaeULD5WJuouWSxfGvZny9QTrAotZs7a5esmPwEm2iB3Q7ueB0g7Esq9WboQ8P/YxKlzF9ZpmMuAc0lDTvP4HY4TZgAt9bYLNAyz2GpcLO+aJu/vAvg/rZN6bwUQ2MMMETrSMO2dsoDwZNIv6P4jlzs/UhUt+5fF2kI4xuyphyhGL8aLbOCVwo2rDhn2H6jxA2DNVYwNAiSeSvbmNRrKhgZcf7DQU+9IX95hDsZUMw93vptPPwinFAMPCBrU4IY5vmlHgpUuLKtMjPZ98HiiqP0XqwMlSBDPiqg4WCQN+ruJ4FqLQC+xAtBjGKQx34T6sBr37vS18qbZ/2mF6l6G3xsggVfaX3GVO5rueWt+pszOS3zB//8/Icz6FrZFgikxD/wAEJLMAv0FroF5RYR7N+6lDGRs5jvWGq5TKaU8zO6zlkd2FwoRD4XIIcHi7azUcwmg7J/aL4MbJy9faFvz7jC8SER3Afu2Q+1TcaVOWStYXgYkiDDDveBZeGyVwSEeq4u/M+KwHRksAVlqtSK+w8IB8mENWDnQ+Tflp38URgR8Z/Hbx78uYLaxDfxZymh4HQsRjQQOiKuY2Id+6e6WwCamvN4qlBrLflBfzMmUUbMZS6eHmdYmQENHbZ4OapSEtRF6WoOy6O85dcGPaB1pVI+p9ZJysO7FC9GzkTtiCBFOJYaouni6rGTu6JDKQpde8dqKjeQ8D6FBZGSr79xSyLLFKvu31zvwSN6EgqKPBY1UnjoEGWUd6IIxyC27ropZsAVgObOdYXkVLPQKP4ap89uQEK5hZWAuRdJKLPYXaY2E5VQZ55ZjnvjP6NC4qyifmhFe+/tfNywfMK/yZhhYKXzFnUpIbq5mKe6j/hdrxScO+1iSQzRx7cr0w1XjIbfyQ3MvpwOgwzf10RznxvgAJABmeRdA2YvbqG+XYouKM56XbOTpt8+d3zhUyCUg1rSkZ6Q139mrVsX7mfQufyFin6keAq2zar/iV5tJzUstOsJ2W4eIhMGufU1yiQmNvjNkEXymo95YEeue6wPDs5OAcYiTCSM9PPnwUttF2cfAJ4ROG7laUNd0jf2MNXWaKHafWvC9gbdYKlJfijmW7qDzvfgtl0I2pHfz+NODo4OtlMhWSrDJ4mK50hijijfkF287lV1pitRzzfTWA1djfb1x7jXScOgB2yfywGYvEuTl38LZK9jylLMSK9Kg6IfwMo5mmUR9AdZ4h56YGn160tuY4O4zWRnPs+VNNLxv6gF/ardhoVlsVQgbb5Knk4oF+06GBSFBCIm88vX5aX2IPOlaYTcCBx7exa5oDitRY0CQaKLeXLC+M6V073WUChdH92tbSyS+QLCU9mwZ2A/ghRsCDrO/Ru77RzC+9VJfrP5snxGIez/hYlczHkXl1q8qknN9Xs5UGRCo7FuEuZh3JLMt7Ybto4ZfPSvlk3jOZtbFe8F2VF5haDtG2gCCMQoN66xO0R4RzN1HnSsWbLm/mi2ocpy9lNxzAZaMWGNVor5xFqDpCxh3s9j4DLasyXDHTd2CTw3NkIU0zLWLlqYIHHehAnmahRN/+gtYP360vpiPkRiEHQYSx/dC2TPUaDHWtpiIN9hbsqq52EQMrmaXc1ASEZl7PST7+janmnsNdLsCUw02VOb8V3ed3O7o74uJYjad5sFtAtgbvC2bgFNaLuY8BCmeESXyPDAuE44jLckI1Qg59FErMwh6dCcmGncA2h944wB5VAS6aR8fE1ijuOwir6yA1rZKnHiIQj4bxD4lt8wiPO9NgZu7XoxB8bGRx4narZ4iF632zQDfWF9rkrNipMhwCEcIP5asoHRFIMv+LT637Rp+2MwmJbk2aKg0irCz9kaml7xd3WZcHedJWp4vkU1QUy3dCVmmtZTFInBrHz6xVku/Emx+4UsKtmUkXn376sxOwfdh890UpZkb8PJT37ufVi+PtWug6QmEvnBavN15XnJ7cSTaPuTHFkstsGiiMGG6jyugKx7DVB+TwIzCl4QevU0kXQhKZ1kyBMXNV/JAOQAh/RuNbo0Shgf6SVSnwCNlVK/zIqSnq3Xl3ZrANIFBKckSjZ6REtAFz8aS9nqFzowNAqwMpN8ri3G0yrJ4o+aRdCmB7tteHdNLdJJEj5Zly8KeokWCkNcbWAR33qOvSIRpwt9Xrt+5ix/BZrfyu6DmMzR876mtKj3yVvy8//ZRspfWe3+V3Q6tOJvFNqKt2zDxLfGcu/OgENvmAKc7kn/3Y/uhyxj6J0dFoG5ooEBylZ2zw57PGN9p7GA/zKHDo8YFRi/hnGQgNnAjBBAaiU4ySgl2nHaJH0NWtfBfpZPf6FsevgUsKzvEKAObgHqhboN+Uw7LlCodYNJ4mpWvIMr1dxAzDlpfmJX/j4uz/zevtcOHW8RK16Rxr32tUixRZYt2JTAnETtR0GP54NTc56UZxWhBH4sS0CL0veehlPueieyS3+YWRF0ftFWlXEFtxMnr6rHj3r2FlBBqveuZwgIC/JVVYGuGn0asDtGLScpsbsI5amuHGLRCLZmzreqBDQTpFucICFaMyR1TYYKexF4FkFpqCvRIc3GiWUEBD+E+e9f6v+1gA4gKafM43kU7bNRtWDMtPd+Otyvr58L1w5QnShtLkY4WxZuOMxkrGklKAH0KInvPos5V1xaL74SCFqNP5yPWODyPcOA7lL2P0cUj9RWFXvIzVslTYn6xqxkMXzBjIYLCRnMN9Ap/J+H+HwZfruq7A3Hb5D0UIy6ONXX6IdqwFFoKuu5LdlV0w1pkSpupF8xDNQOCJ+YikKMJKh0JdI7kSKPKsDJ2RxQm9jFu28EDgzK8RKwJ+RsM0MtZqk0MfNiSNf6G9LEDY2QZM1jUCwYJljGON9a5MsjJhykGdRx7sZVraz+rzgNFrXsz8z0Soe/Ca2dL5p28E8I+74SogZmW0rVP9Uq6WrnJjWtoAaJ+sqYkNQHa6SPFRyqRd4/7e7kqVuif9CRJi7l/FMKlDoo9T2X4PHr5gB6JIjD0n00gGdflg2BrprK+Z6Of0xDHrRNz+5rU86vGfULgxIv+3XADvv9AHQAlkWwZyH+1AoaCUFSe4qvl5/iIU2FJnZCVwXAT5S+kUDHuTxew8yHThNC6tP2QPp8ld5D2kroD0sqYdZsDTUXoz/DoIbcCU4cZKK8Vzvv79gIgkE04yyBTazRdg0LCbfnmbL83e70O8TtvyV6yJTTzaUf5nRX5v+ou+B7rpi1IS37+3r6X72glZ0js0bfzbfPCdAZIah8byHmhHSbF+iI3ZnRy0SaHAD2WWGGTNRR9AbEE615c5Tc/zZQUsyb1fpYouju3myOtu2CJdRBaWQ01EkCQo6XRVNdqbisLbmdMok4DtlLX+SKo3+k8UEQY0jUa7SWRf0cAV18MbVzmgfQZiJqd7VKuahp00/b/VUU48FGhs3ueva5zQJg07K7e2DIU1/W9vwRv+DJxkcEUYctEhjGfiN7ZXrsyVUIvqsPmMmYQYBZW+zxESv8W7uxhanap8eYTFibCLdRFeFpJzoHQT7ATdthfSvaTWFZd2PmGt2W6w9OjK50SNkgVuEAPHraAPX9pgX6eo8XHOlOZh2hv2uuhRHD6Av3pM/3A8ii+TZR6B8GhszmumYuwVZHF/CBu2DGi8siJW6Vd+J30zKV8JRaiEun7kX6OP2gVv94KVyhLx+X4Tj3H4mAWSZpybEy+1d26+ABBXL7L3E8dynmX4q/1S/EGc/eKFoBfemwiawEpROudXXH5YpMhZT9MaqkxgXPKWRY6x55VYHaWqT/zFhFVjj0y2NhvGm3ZJ1fo9iOKgO1hblWKFPt1G9x68oGzPIJ4VL6Rk37oBBA7ZQvul2xvqMiVXnrVfEcT+2Qn6R3rJCwciYLablItIVoqBkJzA49f5IpNhecmoTsXWiE+Vp72dHI4QpKN9ha0NQMLV5XsMNXPM93G0J9/YT3BeButqfQvvNFuXCzeMHYzE0zuVBg2pbNyyiNmd4gBcGnFWmXEYMJXPM+ouKyawL7ROSF3Z2DrlzCIl//Iu0DQj94r9ngy9bb9tkQu8KV9uuNxKtHTZXMMcVASywEIXSn53e+gu2TaqkG+t/l6buDPkPsG1JXXXFIdmAK/5qXVMgsWEU3T/8nPAitpIFmoS9RixB/KwhWanEFJZuDmgtFW97b0lErYeT7IJTD5nJ+CgmOIfidXKszZrnxgi9Zy54NNOGuNxPat2l53CwWrKo3Z85zxMisFnHlsVlMHphy0PyRHkHa4EbCPKXgPlDrIWr3nD/c0DxK0OnKED2yKGpKO+InFg0FimCZhZs/HOO5cXhJwra+vfcpMGEnGoMlc1Jhe6JIGV1bzhgCbXcvYg8BO5yblQb5DoQnt6Ane7yIMhFhylkdfe+P+MFHmeKQYtaTrJH0XQrJ084gecLSjy4qDkXGAVXp7/QORfnwjKehnQjQNOn7p1ZZhj21KY2BpqWmWMDYuedSxzE02FQ8ATUlvKCf3wfSVVcF351uXunch8fPRLcVkuumLesAHCNeoBpu0hIphgRn+9aRm6EQ7d+8xne3bPlcqY2CY0ZXQg+mvRtzQGohdWEQqp+ywpTobfjgHXOdVuRHo0Nh7HyK42SOYdofgrWUON8E6K2XzBaHiw+5c0E1fgmxxDLVtHPR/Hyse1OOGDoQxV84oskuSWwyGjr3A43AwrnGZWnLe2MZTBcAveTKtP0I8De2lR8c1arTOM55Hf7LoRSpDY5oTU48vbThrKb2J1QAvHggmLBJIJQ85fDGVxAwJWBBEceTVAvvkFpD9Bqfm9LhZ0NY8uyv8JSKGN30meZA8VN6Ouo8yQ/Olo+zLnBR42QAJ7fgmvjCnlvOIXtb99AkkSko4W+Ek0i4cpaR3CSF/KGMs0PYPVKKrMZ+ArwDmpN9OElaxwWwYBWDw1oA/DQauCXpe/i5fp3rD5S2c1CvjI8LEoE2aEp6earr0cYMwXHvdfRobhcj0haTnsrRIzxyIidtNFMXL8K5u1fEPX3hK2crqbMGURUh0gFFB5ey1kitypDtKX+KP/r5OvShwEEPcnrBPwiwztmwtCJ1Yy82IpcDEiPzyA8L1NFkeUAt1jpiS2o8+lKYlE1xp8Shk8eGfDfW+BjbYNxipv7Bz1V8PoPTuWeqqebzgifwNPUfibF0tka6pFPZPRbJ0U6jOZhhSnHBRKWhcsFNm4BC/+5wFGlOa836o5RKYLlVL/kVAcIX8JloM/VTy+Ust9ToQpgap92FlN3h1vRfwNLw3IH5Ih74YhRhG+do82dd9WFK6mPjL0mA5IpoG7Hj72mkLC0GcRmT0fBhv46aj6/n3GVAAysBKIB66T+aMVrLsgPzi+OLwjG7JwYbWQjryMpUiEpDpZfupQ3OIVdoL/gbWl8gQ6BAfoANlujB912c1F93n3TLu8Tv8PirUCvli5kryLVN9qsLdo4H9gYk7K2vrFfFvpFeOvdVIOHsL2i+a4u/S8eQtsdyhrQMle9hltwNGdhIVfJJokRzXqUhQaUNqZuoCqetYvmh90tJgay3btmOhi1dbWM28XN2+8HgRXxNDj7BcFcNWogVOf6zdIvdXpyXiWeeBO8RdcWsC94xloIv/YKURMu3ltZUJitiGLES/ITpvyxuec6SRG0SyAPYxgIKSutO2Wmg8Gzp0Cz0jUgSV49jKT9ETSg3NTG/OWAUjCahawWdS6uxffopUx43P/qoq9umVONzghl4Q9OC7VF3BvwqxKg8PYtNi50t9YjHwzmBqBBHPdJPTdvaM3h9ONzYGzpm+QZVdPzYt5CPsznEOhN4ZP9zU273XbtF8tdKWDpIJne+Bj8JtK+qDOEflr4AnwXMRjXhkxzzrk5uqV0UCAhEsvhjTviS9pvVbW32ceZSmKhQpBez1dVxlKVDhkSikT0gHnkUKoGulLPVl/0rLxtk3NSCO2E/qfAeW3yBmMkLvpQV16Ogk2LybbNbyPW0bZLpwjXTnIfs7UP+Pfx4oupwCRef7hePdADpc5vxGN1LdkSAnCaVJR5XkjhTUM9nGhUIrQRLjRtoJzGL9mU0bfkDQaXydhWX7Ex6sBCXLZbow3H5rS67vRvPBPOp7BA9lDzRohNHPVqfDCo8VAoW5Be2MKK04goANGqnPaUGEe22LZpL6NB9vFYEwWRGVf5YNQYvLSj6N61Y76+5A5QBYZBm+Td25I1IJVnPI8IslmAVuZebZoDVFmqBH+WbQA/5k55lYac8VWCyehH+RpCizUl5D+ZwdGh2UUx7WkWMc7mO61hOXdIyiMsNAW5TPf3TKSmbgmBvWKM2UIAS5aov4Uz+JMOQMbR7H6YQHRgQIkewfo50QadNgvBS8snEjggooWecmU2pW40NMm6Sj+fg6fqqq0JiNcN7Jp60/Kb1CDosirIS7oVkIYo8ughhpq5SeX5JqYpjmgejxpXWVcn51fUKkVqFNY+dZdp/dY3lzbvS0sCfP+r7L72sNNzdcj/xoOXlRUu0clJWX1aSm6+9OnA0Wj/Gd7DwpN1lcA0asIM1MnmIupPnq4q/lkeJD//G000VctA/cqjeAvgE6I2UmlJUAR9ugRbXwrqDrW10Wklu1hyjnCKNfqV2RNOLVeNyMoXbpgAXKlnpznZ8MQjv/9pXVYNBYJHHSuTyNIe9NgRfAQQoMwWpNYmvIKPNbnx0rhD7xU5LCLfqaf/YoAZMFDk0ONUhnVLfNLJlL5JPevnYhFbPbSgiFi6vhFjRL3kab6qlO0QMll7pRDslUM9EwABrHCMUfVfiXuYzYrleQJwRA3SGxh3JohnA1NmcZH8+NskfPpBz2IihApzNVFd8bQ2hsBTnxyuJvkXxzIzYm4CNLUZkHRSpWmYy4E8B4fctfmPKugVc5w1XSo0iCQLrrr0mzj6f6S3aJdbsf3YgY6nCfI4247Njmf9sAADRMXe6EJckR+uUSSEcKQNEfQ/M3vAV6sevVG7xj/SfXVlnJh7GyMwHZMjJFNj+cO1qdYso9ue16g4cym5eqqyFaWQUopbhe4j1iILXW7rAEJfM7LKf3/sTQ+8S3wVpkCk3ATjQ+xhhudUmxAM4oiThU40xrUziUpmHiALgxA7jafz2xp2B7yi7THd6xJ02QV7n/cW6LI3qrqgCImv2laGrpvkF+NxaqGmgbAQDNHmU1BRCkWy1nnnl+dAuzhyQyJU2WojPtvS3hROlJPzQ2uMnN4gwVIvt/PVd+qPZjsj/S/+trhDw9Gb+0wozK8wpPOgYHAkF9HVApAVz1bApJEiDLdPGnTeQd7mGeJOzsFp3sOnWJvy8mrCKq8axPWOKMONQsaM02YZ6i088X3Sak51YXkWNUziEF7xD8w/i6AIPU9VrDnZbEy0UpoeIgvkGGRFUUpSmtNr5c762p4pD1EcrO755MelxxOwOIYTfBjw8Ea4H7mMNKepOEXDirBZkX6pL+ciitaxTLwXVucYGc6WTH+ohFZnDTDg5clw76B81M3dbH8nHudVbVkEGnNPsvQhs+QEVjXaNUYAWBHwg8g6uUXfBWgqICY6SWEoATyNvmpQEXLR2iQQaXYL2Rc7x7edBEYib/fRyYopuMJsgdP/ldK+M2E7gAugr02Cv2iv013zCQkWDuBVB69fvPpB/eEb+mpUzCD0vEKdpoIlkTS+1u1cyvtlQ0CBeTlJMRmA3opv+xepN6tSaxKi7u/FN2xvWi2bOMJzFlUxxFshwlK1lRpsHTo7NQWgWjmrG8eUZ7BOvuw5EissvrOwJFV1ungR6YDn3iMCS3aw7+m2zbMuRVRbheE8ouazICy43R0CjLc33WL8/4YqJ/Pd5V2g6Bul3gE1kjC4eqS+VyFwUJ2i9ht7m2AOvjGCOuL63k+NnPjqN2zm33Hom/nNEy5LTEWCZugouHW1szULXqPSYwpqMjCMOi2oU3ktMBTDBf/S/FJKfw7vr4/Xc0DTFlwi54YSG8fprmyu4hnfP3Rtgw0sKAaHJAgjX21P0748EOd0FQEl67FH5oDzu5e/xoBf1aOebvQ8N/ZnJVBKAxHQzlG61ILqVRncLsXPgJXEMPDNWer2y37ZYRu71hahLMehJjaCmH51ZVKinHFk1NHTDnBNcFZs3IE+CL9tsKWHpkGcmucy7KqmCudWWY8BUuiAcVq8JEOUiS//Owp11BFtBUI0ZHcj1JwNjyePFtIvI8C+9fgl1txFAIyY6jvFG4t36fLSZsUvj9/qu/2DTHeElmKOhEoxVPAXXIMN1jWpA6tZoZKlFOgi1bDan8FE2zDnf8OUf+o5xmATdFiHckWCFEb7N2ZUTFD/L5b4VQqeWrnpVq/Zb9eXkwwMqfYS8SOhhreKlt1gUZr8YHU6phrfOv+Np9cGVrm94DGFTfCEseuXruBXg+3gFUiLDt015Ikif8xb8P2KuTx5Sjncavhqss5nflENRlTtXhDRO95WTCxcU4XVNsC7bmDkuSxiH+Adci2u7QD1QS9a6PUwfrRQ+WhMM8buD5FykYmnawAcuxvg3NBRlcQKWOk7Y2YM4bj8f8z4ZuRr4hG14BgCQEn9d7YSiP29FU2SjHuGeJDCWn4Y+TmacWdd3y2wYD2t/MBxJJl47o5HEBYCT5S5GAMNb+Bg9ulxmhp0MTMyAAAAAAAAMsArKe6P5cTAeqY5rbk6z8L3PfvdCm+uD0z9bRvEpzPFbR+SxsG8jrsAWVwmzz5D5PXdGn20sluq/7a25strFyS7lwjuN6iX+cY1DviLndA3F4dfgALlbrBJliCOicerv9k2HmBirum5RXUc+Tkj7hf2grpfF9LnNhTuNoAwJpJv+uvJAbv86qpxZg2/Kwvu1yGJ11/+IRdfNPivlx3TJHO5oPZyNN21jCUb/i6GU/G9AL0EzrKOpHVGOemqOzvnU8iXiT/wwMSd6p6PJwpe/GHhghe8LoLJMKd6JDy7A5WUxh9ACFSXOvhWA5emSr1hHdrYXaxlEo6u6t95Chy//HMV2bmsXeIrTYoXnV2QIRWltrEVIu7HafyB4oJtnP5UXRV/RjXtHlGt4SsRS+3QtIsZHSeqr0QQ3d3p4xe9QrmPovCS6Xx1AiOi3fUg28rpnj2m+7HUSoxydOZ7H078R568N3m+0ZrGwMPy3wL0DiAf0DKdA/b6eBgtUW+ZkcBVwwlarWNP2/bjKaVR5+i4KzIxpOM4t0P9/7gg7j8bq/0q5JXGfQxRuNndrHV2Cw9CNA8z2fog1Dnom5W7EsGzQRLQ5AYKi9g8PX4BYzmqxEeHcPffcujLaWEhWh3k5kiC3XVe725AYe7dl52gKmYNwv7Z9i92W/+BKUJFWVcfXxcqOKid25aG/HctlIR3wF1fTB0Lxp+RpGGR2jKptBMp1WegCEMABOHHkbrJuW98+RaAvtCjnGubQhWVDH2K0VRJegVHApstkOt974YoFgZVXoJcR3bMDUJr4HRqJ8T5LTVv45YarGwNhK3FZlLOhYptsuTZ9Q4UIdCRJgriH6e0HJZ2OyhQlKEnwGY9NUBw+/7e13wgPVseh0NVhKCOK1XvxhkC/aFK0OfdAfjIZgSHaADb1Ta36AyPpJJ/QjGtoq49qXK/5a/lPkVe53XEpQIGjbUvK2z6F6pqRqE0Uy/FYBoxfJa/5uYyDIMH2ZEVv+3TVtsQOUP5P8PGcTfN0JbQr5d90sR6ko7J/3ag0nBzJSt4ZYUdOXvAFjfF+rGRryzvV21jQlh4ae6Eu6xsDj6tSSHY40UmaAu8dRTrxxqfSNElt+OEXn6MBLY6XyksaxvlKWV2+v1t9lSFMrZUHgae/0BckWtUJxcIUzlvZ3jvgiorjhYR13sXommTqV/zaERtyhAP4B1K73WpSEfui9LHxBbIrWDtZc76VHyzjq3Slc4HeDN/gTR2x4IqMwDW8eZKfiQisI1aLk6Bw+GV7zlQ7FxDq1Bq85HT5iOLDl+/sVeuUSxKcDXoOY4opNAt3rgaUdCDPflY0Xugeze1DOllbX4wO19R2/o1m3WmaHxTIF7/CZXBlvZbaS3RZY6GZuSvpcq6zGJvSMSTEHVWShhB3b0CdcZYKITMKlISBCeOSmjzO3H2r7SyygJlzXWcybkFBrLcPblzb/A5L03hTaNobe0OFuZVKl4xvaGP6/T1cZ58CVYHfxB6aluiooOIlPI8w78JcOb0oJ/huK9kjSBtu1w29qz/GuTKLEohm+qJh2lxOdTmba0PCrys1hWZwgsb2sc+ONfxJWm5fFLdE3QsvTtm3bVfQJa85dQ/ChuTb5YtBdTBBmFoH24E1Kk8QJjLVjWk/J+gZZg9AKpeuA3SsXNOO20MwZ0ntCexE2OJYkIgR5fL63+lgaRK4LB39Q8piQFtjntMzipCDebYKjYoUfODj5DxwSovQhizSyHh7+Pw7WNYvj7f7eC+YsEPSfrhwk8X2wXWmeSIR66krRiwO5ay/nJODSHDQA5sOL6PUt4wRmduCNp81DJ390BEPO2np1DlWUUbtUz3UmmJ2kjlMJ3jLo42+u5vSH68aPb61lzP6nLG6sKU9KJCthi5dYMu7d172NfX9ZAU2NlQZvu35ohN20J5yGzLLtZhbEMQAPwPEzPHwlA+VoYE5mrAL0lYBeC1syWQ3v7zFOBzYFmjCDhMQSYBvBbtxh7+HiYvGUWqPk1k87Z0BVx/uvvCOBufawQkL4VKb5gJ3Wb+6zR32bZ1/6QSX9ICxpDL0gYx2PmJFLPYuwsQ6nciorPhWmQiZA2d4Sv9+2FvguNQi6wKdKetzdhfBUs2XKGvT1zwQ3dYxxivLprch9Om9KmNRG+2yAr4eTa0SSidJ/YIoLMlJyrLbjZAy8/Hfn7mC+12sv8ab+GakhO/eSuvfPHGEfVW+gNczAUvjyGRfZxseXS8ESWE2B3ueVoQAD8Utz1qcvL1agjHbpY57X4P9MJ0eIUH5LQMw1GsPoEcT6PvzzJ35SsrPIPCMIRB5QW1tP0p/pfjCbi8e1y3frr/Mdz/c5/FGFB/nW+2w7YnIdt6yEItCgxYhnURdVb9Ddcpew44IwZL8Wmtsz/qnUG68HWoFSrTaV/4Z4ihKxT21Hm7p2Q83B04N4Fr/m1eQ+AYtd1ZYAR7B8dd2Rfa1qMIKa4U++3JXeIZqpsjVuHKrC9ZhW/+3H4F2e6r+rxSyG4rO9wtQMhQcigRlx7ZsQmW7//ZOzybCOnKLpWD14eCDCP6JEwHAGjf7/1NzsCBXCpqUqB0ClGwfyEr93w6wHqeVYiYrfyNKg9xliGQWiz17uhA2Rro3bnjpN/xbxLUFGWBYKCVrBFrAFXRgusiUNNPRo5Gv8uzpxUlEZYUYbTG58SNJOYmo4wHT/+krqUvPscpUMlth/+l0/rlsDdgegVlr5gKx4qxvNdmpbgRXo+3ukPHreko0Q1I8o5AKwHkVNy+d4le1OOmJYqLklJkTWxy/YEhxpdwv2Y9Vxex1xqRLxN4NOPbO3tTadfOjgsKdb31NFZP19p8VU6is4MxkhODiNUsA0cAEx2YxL1WH4t8NdVSnlmp8giXMu42I5r2T2y0/CyZtbyIr4igWLzuX2JByYkbnMr0wpsz8CRm125eYCwdntg/EsbglnS2J+248F+dBfS/v3mVI4p3/pFHV8CPAUenv5wKosDds6+uteem5PjldoZj7AlONijIeBD3zABTdgo0kjxYVCLpbm3ksUpMTfJQQgWWKuB+Z1Bt1zjWtqKn0fKQzYOgRobiIgkyGuGOpuZpNW0ONF6fAVBrn/Wn3mZi29iQ2kGcEg/Ez2csv0/XVo2oeK/t/npME2EASuAVxfVL1731zRXTdTWdelNd0nV0tko3h4OgDO2C6ZSepV1WfViI3/+BZbh1gh/8YHTIiWX9M8qytaMPBpkBHuJPEdKFaAW/qeqdLREWVuJfBT5If/zS0qBnGj4KfOYbYkSuv+d5D6m10SW8LK3Zrez4Cg2924rESj6GO//WzS6wmQNr5HaAd7cw2+RJ/HGewUyxxC/Yb2UQXOWjgUm5ZJ0x8ws77XuYtjq3/JZvTKH2QHxjIvkjOC2VrT3k/RGAj8Z5XTSPFId4LvoPsmVfBOuX7tMZgCvFr5pv2/kPULzBNuQ8nRKk0Jgu4x3RVB1Ksfau5cW5bCzriQS6Y+foHVCmFIcPxnW2mqULRNq3HfqT5XSjVQ4zMumNDPImiJJdS7nGkV3Ni/ohI+3KFijHRUHsvmRqXTWDXtlUMxC+y/CnLCSR/DwFGhA8dZ97KoBf8/a6RIWwdAnIch5sQlT4LLUwe6IBAVZCvdT3beC/ajDbbaP4MVD3tVxtOlPx3+Dapk7mP3RSBhwL7uB54jsUdmwtAcGTp1CZhlFGCQ4X6kPlq9nfTKQQc49o9UbTnmzziNVoVWE1wknOWjbhM0KaWbz7DK6ZOYw0abk9b7ScXW+aZ3EDWwiHgp+JD6+W5INgypElI2kaK83hP+BPpcajGc6mfXEipmmzilo8m/dPM8WA1Q+CYzuUwkNNg7zfiLJoeQ9GCDvoFJOqsp/aY2mowPfS8W7wfrQ/bOUuggnNyVWR0YcNguxzP4pQ1uRm92iJ5mx3DEw7bnSGZrgArG2ke6pHzRsHpzy+Ml5gXNh5IUbfUGY4A/KgRfje6pQTPHv2r0/Vo0MHdbvPrZSlAj4D3CJXC2LaxBITpnd/u/YL1YfJQDMBsEGZ51dbIDdkK/4o7aCL2JMaf467P6mQh/P9sq2zSJBlCtSpJnll1bwH37anXGZHGh1/4hAlkvKIAx+r+3v2/rOmAEY03pYbTIhnNN/YRwINkxeHoPBysRvHA82eH8ZcsXxS777JoRDJ6YjBeGm+Aa6PaTCRi/FtrLGNz9eJ1usDuUjSyIPavjGNfUbVDjye/0np775HyDoKKQABzxiTfLjDJhO5zze+SeFTFhP369UDZeMNVxqqJxxTvFZeEIQD0wv6OU28kMQElkCGc3haRALfeq89sMFxtFQWyCLBK/7k2l2wqoedbrPyFvJkGwbW/9tIrvtqqb5rt9gfjolcmaLO2OgmZwfaH+5XEPJV3fFFej4LVmmWBqcT8Rw0BEbS81OphWXAVA+s1jtPb7DY/xvSpHA3thGx29ZYzD3BhEED8Ut3B+ZGSWIXAcuCTriSbr6euvl5RwOPBwMm/oYzE+MJSYRdGTp2O8ofXe7TFBMp2kBzuQuH/os5k5iIHJc2Mjw/HzelBgoT4ER+rjQd2+U1SSlSP62Nlj81Fc18rZ0aa7r+AEdGed2ZI0/x7l3+Ip6lHFRY68zOw9m3e2AplmZg9B1PgFgyytp8DnAQdAOoX+mcRTiu0fk8OeasJv/gtDnmT7vJXjf/hDY4CO0thVcWBY9TiAuXYQGudsGKRxO+S92efMzgRdlmrjls/LkVUCR20bkfypYuvZlRpLlTrZzLYNh4n7+RdJ28RQZtquQ803uI/Yumb4XtIZ9l8HCKMUkhrMPv73LrCz3OGZwWJvZ+S0pNb50tNZtEny675DJ8vBMuYjVqUvUSxK3G3EtEnBK5B0syS05PC+U6JFIwwaDk/oeuH+rW37By8BmTnSXdih/524l6J7i914OVp8ScGCwdUNTjFAZHzJQDhP8kreO4/xCbMpGJ5MgYewbTMhy/mjFXp2C/FVCnG0dtuW0TneH2j5CPtZuZR969jvKxfbRzsip5oH3pSQjrL9S8EXSefuVoIYaOQeRk3z15Asfar7qe3VrOgKhQBwtgMACoqtyYSdh093+VVkFQDIztYrxeNNjTsCThBBXUswmvjfzvU0oB3uvhFwtoNthkfQ10HbDmbgatk8tfJ6ZWWfz38166KPssLX/28nzjZ8WALxXGqsSIfA57KMsz+8KeLc5ktrUSRYLGUJ9If8PmNrpbKo9IHCcPY5d4tFskUsKU5LvjiUMU2LmIYcObPMOzV2VK/D10UQjOcOUW4OKCcH8QO8FIDBpzWl8pryr8yC8QeYgRLs23i1wf3JG+QAWgAX7gG6gFiAAAAAA='" loading="lazy"><strong class="apm-vision-device-fallback">APM</strong></div></div>
           </div>
         </section>
-        <!-- APM EDITORIAL FOUNDERS SHOWCASE — independent of marketplace theme -->
+        <!-- APM EDITORIAL FOUNDER SHOWCASE — independent of marketplace theme -->
         <section class="apm-editorial-team" aria-labelledby="apmTeamHeading">
           <div class="apm-team-header">
             <span class="apm-team-kicker"><span class="apm-team-sparkle" aria-hidden="true">✦</span> PEOPLE BEHIND THE PLATFORM</span>
-            <h2 id="apmTeamHeading">The minds behind <em>APM.</em></h2>
-            <p>Two Computer Science students. One shared vision for a better-connected AIMST campus.</p>
+            <h2 id="apmTeamHeading">The mind behind <em>APM.</em></h2>
+            <p>One Computer Science student. One shared vision for a better-connected AIMST campus.</p>
           </div>
           <div class="apm-team-panels">
             <article class="apm-team-person apm-team-founder apm-team-no-photo" aria-label="APM Founder Keventhiran Devandren">
@@ -5017,21 +5017,6 @@ body#appBodyTag#appBodyTag.apm-verified :is(
                 <p class="apm-team-bio">Turning a student idea into a working platform through product development, database design and security.</p>
                 <button class="apm-team-open" type="button" onclick="apmOpenTeamProfile('founder')"><i class="fa-solid fa-user"></i> View Full Profile</button>
                 <button class="apm-team-edit-button" data-apm-team-edit="founder" type="button" hidden>Edit Profile</button>
-              </div>
-            </article>
-            <article class="apm-team-person apm-team-cofounder apm-team-no-photo" aria-label="APM Co-Founder Taarisini Selvakumar">
-              <div class="apm-team-giant" aria-hidden="true">02</div>
-              <img class="apm-team-photo" hidden alt="Portrait of Taarisini Selvakumar, APM Co-Founder" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('apm-team-no-photo')">
-              <div class="apm-team-portrait-fallback" aria-hidden="true">T</div>
-              <span class="apm-team-top-label">02 / THE CO-FOUNDER</span>
-              <div class="apm-team-person-caption">
-                <p class="apm-team-person-role">THE EXPERIENCE &amp; COMMUNITY</p>
-                <h3>Taarisini<br>Selvakumar</h3>
-                <p class="apm-team-title">Co-Founder · Project Partner</p>
-                <p class="apm-team-degree">Bachelor of Computer Science (Hons.) · AIMST University</p>
-                <p class="apm-team-bio">Supporting the student experience, interface ideas and the growth of an accessible campus community.</p>
-                <button class="apm-team-open" type="button" onclick="apmOpenTeamProfile('cofounder')"><i class="fa-solid fa-user"></i> View Full Profile</button>
-                <button class="apm-team-edit-button" data-apm-team-edit="cofounder" type="button" hidden>Edit Profile</button>
               </div>
             </article>
           </div>
@@ -5067,9 +5052,9 @@ body#appBodyTag#appBodyTag.apm-verified :is(
           <span class="apm-founder-idea-glow" aria-hidden="true"></span>
           <div class="apm-founder-idea-content">
             <span class="apm-founder-idea-kicker"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> GOT A FEATURE IDEA OR SUGGESTION?</span>
-            <h3 id="apmFounderIdeaHeading">Wanna Share an Idea?<br><em>Contact Our Founders!</em></h3>
-            <p>Have a brilliant concept to enhance AIMST Prestige Market or want to collaborate? Reach out directly to Founder Keven and Co-Founder Taarisini via WhatsApp!</p>
-            <a href="https://wa.me/60126384757?text=Hi%20Founders%20Keven%20and%20Taarisini,%20I%20have%20an%20idea%20for%20AIMST%20Prestige%20Market:" target="_blank" rel="noopener noreferrer" class="apm-founder-idea-action"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Chat with Founders</span></a>
+            <h3 id="apmFounderIdeaHeading">Wanna Share an Idea?<br><em>Contact Our Founder!</em></h3>
+            <p>Have a brilliant concept to enhance AIMST Prestige Market or want to collaborate? Reach out directly to Founder Keven via WhatsApp!</p>
+            <a href="https://wa.me/60126384757?text=Hi%20Founder%20Keven,%20I%20have%20an%20idea%20for%20AIMST%20Prestige%20Market:" target="_blank" rel="noopener noreferrer" class="apm-founder-idea-action"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Chat with Founder</span></a>
           </div>
         </section>
       </div>
@@ -8784,7 +8769,7 @@ window.apmRequestAccountDeletion=function(){
     }
 
 
-    // APM Team profiles: founders are built-in; future members saved in public team_members.
+    // APM Founder profile is built in; future members are saved in public team_members.
     // IMPORTANT: editing security MUST be enforced by Firestore custom-claim rules too.
     const apmFoundingTeam = [
       { id:'founder',name:'Keventhiran Devandren',role:'Founder · Lead Developer & System Architect',
@@ -8792,13 +8777,7 @@ window.apmRequestAccountDeletion=function(){
         photo:'founder1.jpg',
         bio:'Turning a student idea into an operational AIMST-focused marketplace through full-stack development, database design, seller verification, interface planning and security review.',
         skills:['Full-Stack Development','System Architecture','Firebase','Database Design'],
-        responsibilities:['APM product direction and development','Marketplace architecture, database and application maintenance','Seller-verification workflow and security testing','Planning future platform improvements'] },
-      { id:'cofounder',name:'Taarisini Selvakumar',role:'Co-Founder · Project Partner',
-        degree:'Bachelor of Computer Science (Hons.), AIMST University',
-        photo:'founder2.jpg',
-        bio:'Supporting APM through interface ideas, student perspective, project collaboration and efforts to build an accessible community-focused campus platform.',
-        skills:['Project Collaboration','User Experience','Student Community'],
-        responsibilities:['Contribute to APM planning and interface ideas','Represent student needs and user feedback','Support project presentation and outreach'] }
+        responsibilities:['APM product direction and development','Marketplace architecture, database and application maintenance','Seller-verification workflow and security testing','Planning future platform improvements'] }
     ];
     let apmTeamCurrentProfileId = null;
     let apmTeamFounderSubscription = null;
@@ -8847,10 +8826,10 @@ window.apmRequestAccountDeletion=function(){
       throw new Error('Profile photo remains too large after compression. Try a simpler or smaller image.');
     }
     // Founder portraits are shipped as GitHub Pages static assets at the site root.
-    const apmFounderStaticPhoto = id => ({founder:'founder1.jpg',cofounder:'founder2.jpg'})[id] || '';
+    const apmFounderStaticPhoto = id => id === 'founder' ? 'founder1.jpg' : '';
     function apmTeamSafePhoto(value){
       if(typeof value !== 'string') return '';
-      if(value === 'founder1.jpg' || value === 'founder2.jpg') return value;
+      if(value === 'founder1.jpg') return value;
       if(/^https:\/\//i.test(value)) return value;
       if(value.length <= 140000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(value)) return value;
       return '';
@@ -8858,7 +8837,7 @@ window.apmRequestAccountDeletion=function(){
     function apmTeamGetPerson(id){return [...apmFoundingTeam,...apmTeamFuture].find(x=>x.id===id);}
     function apmTeamUpdateFounderCards(){
       for(const p of apmFoundingTeam){
-        const panel=document.querySelector('#viewAbout .'+(p.id==='founder'?'apm-team-founder':'apm-team-cofounder'));
+        const panel=document.querySelector('#viewAbout .apm-team-founder');
         if(!panel)continue;
         const name=panel.querySelector('.apm-team-person-caption h3');
         const role=panel.querySelector('.apm-team-title');
@@ -8912,7 +8891,7 @@ window.apmRequestAccountDeletion=function(){
           }
         });
         apmTeamUpdateFounderCards();
-        if(apmTeamCurrentProfileId && ['founder','cofounder'].includes(apmTeamCurrentProfileId)
+        if(apmTeamCurrentProfileId === 'founder'
           && !document.getElementById('apmTeamDetailOverlay').hidden){window.apmOpenTeamProfile(apmTeamCurrentProfileId);}
       },err=>console.warn('APM founder profile read unavailable:',err.code||err.message));
     }
@@ -8968,7 +8947,8 @@ window.apmRequestAccountDeletion=function(){
         const url=apmValidSocialLink(p[kind]||'',kind);
         if(!url)return '';
         const label={linkedin:'LinkedIn',whatsapp:'WhatsApp',instagram:'Instagram'}[kind];
-        return '<a href="'+apmEsc(url)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
+        const icon={linkedin:'fa-linkedin-in',whatsapp:'fa-whatsapp',instagram:'fa-instagram'}[kind]||'fa-link';
+        return '<a href="'+apmEsc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+label+'" title="'+label+'"><i class="fa-brands '+icon+'" aria-hidden="true"></i></a>';
       }).filter(Boolean).join('');
       apmTeamElement('apmTeamDetailContent').innerHTML=
         '<div class="apm-team-detail-intro">'+safePortrait+'<div><h3 style="margin-top:0!important">About</h3><p>'+apmEsc(p.bio||'Part of the APM team.')+'</p><p style="margin-top:8px">'+apmEsc(p.degree||'')+'</p></div></div>'+
@@ -9044,10 +9024,10 @@ window.apmRequestAccountDeletion=function(){
       catch(err){status.textContent=err.message;return;}
       btn.disabled=true;status.textContent='Saving profile…';
       try{
-        // Founders use full-quality static JPGs; other team members retain existing upload behavior.
+        // The Founder uses the full-quality static JPG; other team members retain existing upload behavior.
         const photo=apmFounderStaticPhoto(id) || (file?await apmTeamUploadImage(file,id):p.photo||'');
         const data={name,role,degree,bio,photo,skills,responsibilities,...links,updatedAt:serverTimestamp()};
-        if(id==='founder'||id==='cofounder'){
+        if(id==='founder'){
           await setDoc(doc(db,'founder_profiles',id),data,{merge:true});
           Object.assign(p,{name,role,degree,bio,photo,skills,responsibilities,...links});
           apmTeamUpdateFounderCards();
@@ -11479,5 +11459,127 @@ Check Firestore Rules and your Founder account permissions.`);
     </div>
   </div>
 </div>
+
+<style id="apm-safe-responsive-prices-founder-social">
+  :root { --apm-price-orange: #C45A16; }
+
+  /* Keep the existing APM grid and card layout. Only align the price row itself. */
+  #listingsGrid .apm-openable-product-card .flex.items-end.justify-between.gap-2.mb-1 {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    column-gap: 8px !important;
+    row-gap: 3px !important;
+    min-width: 0 !important;
+  }
+  #listingsGrid .apm-openable-product-card .flex.items-baseline.space-x-1.min-w-0 {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+  }
+  #listingsGrid .apm-offer-price-tag {
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    align-items: baseline !important;
+    white-space: nowrap !important;
+    color: var(--apm-price-orange) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  #listingsGrid .apm-offer-price-tag .text-emerald-700,
+  #listingsGrid .apm-offer-price-tag .apm-sale-price,
+  #listingsGrid .apm-sale-price {
+    color: var(--apm-price-orange) !important;
+    white-space: nowrap !important;
+  }
+  #listingsGrid .apm-openable-product-card .text-\[9px\].text-slate-500.font-bold {
+    white-space: nowrap !important;
+    flex: 0 0 auto !important;
+  }
+  #listingsGrid .apm-openable-product-card .shrink-0.text-\[9px\].text-slate-400,
+  #listingsGrid .apm-openable-product-card .flex.items-center.space-x-1.shrink-0 {
+    white-space: nowrap !important;
+  }
+
+  /* Dark-orange prices throughout APM; old/discounted reference prices stay muted. */
+  html body:not(.apm-verified) .apm-offer-price-tag,
+  html body:not(.apm-verified) .apm-product-detail-price,
+  html body .apm-offer-price-tag .text-emerald-700,
+  html body .apm-sale-price,
+  html body #apmProductDetailPrice,
+  html body #sponsoredCarousel .apm-offer-price-tag,
+  html body .boosted-card .apm-offer-price-tag {
+    color: var(--apm-price-orange) !important;
+  }
+
+  /* Single founder card stays portrait-shaped on desktop and mobile. */
+  #viewAbout .apm-team-panels {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    min-height: 0 !important;
+    padding: clamp(14px, 3vw, 30px) !important;
+  }
+  #viewAbout .apm-team-founder {
+    width: min(100%, 480px) !important;
+    max-width: 480px !important;
+    min-height: 0 !important;
+    aspect-ratio: 3 / 4 !important;
+    margin-inline: auto !important;
+    border-radius: 24px !important;
+    overflow: hidden !important;
+  }
+  #viewAbout .apm-team-founder .apm-team-photo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 18% !important;
+  }
+  #viewAbout .apm-team-founder .apm-team-person-caption {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    padding: 20px clamp(16px, 4vw, 28px) 22px !important;
+  }
+
+  @media (max-width: 640px) {
+    #listingsGrid .apm-openable-product-card .flex.items-end.justify-between.gap-2.mb-1 {
+      column-gap: 5px !important;
+      row-gap: 4px !important;
+    }
+    #listingsGrid .apm-offer-price-tag,
+    #listingsGrid .apm-offer-price-tag .text-emerald-700,
+    #listingsGrid .apm-sale-price {
+      font-size: clamp(14px, 4vw, 17px) !important;
+      letter-spacing: -.035em !important;
+    }
+    #listingsGrid .apm-openable-product-card .text-\[9px\].text-slate-500.font-bold {
+      font-size: 9px !important;
+    }
+    #viewAbout .apm-team-panels { padding: 12px !important; }
+    #viewAbout .apm-team-founder {
+      width: min(100%, 360px) !important;
+      max-width: 360px !important;
+      aspect-ratio: 3 / 4 !important;
+      border-radius: 20px !important;
+    }
+    .apm-team-dialog {
+      width: calc(100vw - 20px) !important;
+      max-width: 560px !important;
+      max-height: 94dvh !important;
+      overflow-y: auto !important;
+    }
+    .apm-team-dialog .apm-team-social-links a {
+      width: 48px !important;
+      height: 48px !important;
+      min-width: 48px !important;
+      min-height: 48px !important;
+    }
+  }
+</style>
+
 </body>
 </html>
