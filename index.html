@@ -12185,14 +12185,518 @@ Check Firestore Rules and your Founder account permissions.`);
 
 </style>
 
+
+<style>
+  /* APM final polish — visual rules only. Existing controls and app behavior stay intact. */
+  :root {
+    --apm-signature-ivory: #f4f1ea;
+    --apm-signature-ink: #12352a;
+    --apm-signature-gold: #e8c47a;
+    --apm-signature-muted: #5c6b63;
+    --apm-signature-line: rgba(20, 34, 28, .08);
+  }
+
+  html,
+  body#appBodyTag,
+  body#appBodyTag.apm-guest,
+  body#appBodyTag.apm-verified {
+    background: #f4f1ea !important;
+    color: #14221c !important;
+  }
+
+  body#appBodyTag {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* A consistent 16 / 24 / 28px radius scale, without ornamental button shadows. */
+  body#appBodyTag button { box-shadow: none !important; }
+  body#appBodyTag :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+    border-radius: 16px !important;
+  }
+  body#appBodyTag main :is(.apm-settings-card, .apm-event-card, .apm-club-card, .apm-resource-card, .apm-deals-card, .apm-contact-card, .apm-people-section, .apm-usage-summary, .apm-overview-stat, .apm-guide-item, .apm-founder-shop-card, .apm-shop-carousel-shell, .apm-shop-info-card, .apm-variation-panel, .apm-variation-card) {
+    border-radius: 24px !important;
+  }
+
+  /* Quiet glass header and consistent 40px toolbar controls. */
+  body#appBodyTag > header.sticky {
+    background: rgba(250, 248, 243, .84) !important;
+    border-bottom: 1px solid rgba(20, 34, 28, .08) !important;
+    box-shadow: 0 5px 20px rgba(20, 34, 28, .045) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    backdrop-filter: blur(18px) saturate(135%);
+  }
+  body#appBodyTag > header.sticky > div {
+    min-height: 64px !important;
+    align-items: center !important;
+  }
+  body#appBodyTag > header.sticky > div > div:last-child {
+    align-items: center !important;
+  }
+  body#appBodyTag > header.sticky > div > div:last-child button {
+    height: 40px !important;
+    min-height: 40px !important;
+    align-self: center !important;
+    vertical-align: middle !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease !important;
+  }
+  #headerAuthBtn,
+  #apmOffersHeaderBtn,
+  #sellerManagerNavBtn,
+  #apmMoreButton,
+  #apmApprovalBell {
+    height: 40px !important;
+    min-height: 40px !important;
+    box-shadow: none !important;
+  }
+  #headerAuthBtn:hover,
+  #apmOffersHeaderBtn:hover,
+  #sellerManagerNavBtn:hover,
+  #apmMoreButton:hover,
+  #apmApprovalBell:hover {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  /* Realtime strip: only the connection dot gently breathes. */
+  #liveSyncBanner {
+    background: rgba(244, 241, 234, .94) !important;
+    color: #12352a !important;
+    border-color: rgba(18, 53, 42, .09) !important;
+    box-shadow: none !important;
+  }
+  #liveDotSpan {
+    animation: apmLiveDotOpacity 2.6s ease-in-out infinite !important;
+  }
+  @keyframes apmLiveDotOpacity {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .42; }
+  }
+
+  /* The home hero remains the first visual anchor; listings remain the main content. */
+  #viewHome #apmHomeHero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.08fr) minmax(230px, .72fr) !important;
+    align-items: center !important;
+    gap: clamp(12px, 2.5vw, 28px) !important;
+    min-height: 260px !important;
+    padding: clamp(28px, 4vw, 50px) !important;
+    border-radius: 28px !important;
+    background: linear-gradient(115deg, #12352a 0%, #173d30 63%, #102d24 100%) !important;
+    border: 1px solid rgba(232, 196, 122, .48) !important;
+    box-shadow: 0 15px 34px rgba(18, 53, 42, .12), inset 0 1px 0 rgba(255,255,255,.1) !important;
+    transform: none !important;
+  }
+  #viewHome #apmHomeHero > .absolute {
+    display: none !important;
+  }
+  #viewHome #apmHomeHero::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -105px;
+    top: -140px;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,196,122,.11), transparent 70%);
+    filter: none !important;
+  }
+  #viewHome #apmHomeHero > .relative.z-10 {
+    z-index: 2 !important;
+    max-width: 570px !important;
+  }
+  #viewHome #apmHomeHero h2 {
+    color: #fbf8ef !important;
+    font-size: clamp(28px, 3.25vw, 42px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.052em !important;
+    text-shadow: none !important;
+  }
+  #viewHome #apmHomeHero p {
+    max-width: 440px !important;
+    color: rgba(250, 248, 239, .78) !important;
+    line-height: 1.65 !important;
+  }
+  #viewHome #apmHomeHero .apm-hero-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  #viewHome #apmHomeHero .apm-hero-post-btn,
+  #viewHome #apmHomeHero .apm-hero-secondary-btn {
+    min-height: 48px !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease !important;
+  }
+  #viewHome #apmHomeHero .apm-hero-post-btn {
+    background: #e8c47a !important;
+    border: 1px solid #e8c47a !important;
+    color: #12352a !important;
+  }
+  #viewHome #apmHomeHero .apm-hero-post-btn :is(small, span) {
+    color: #12352a !important;
+    -webkit-text-fill-color: #12352a !important;
+  }
+  #viewHome #apmHomeHero .apm-hero-post-btn:hover {
+    background: #f0d69e !important;
+    border-color: #f0d69e !important;
+  }
+  #viewHome #apmHomeHero .apm-hero-secondary-btn {
+    color: #fbf8ef !important;
+    background: rgba(255,255,255,.07) !important;
+    border: 1px solid rgba(255,255,255,.25) !important;
+  }
+  #viewHome #apmHomeHero .apm-hero-secondary-btn:hover {
+    background: rgba(255,255,255,.13) !important;
+  }
+  .apm-hero-visual {
+    width: min(100%, 310px) !important;
+    aspect-ratio: 1 / 1 !important;
+    justify-self: end !important;
+    pointer-events: none !important;
+  }
+  .apm-hero-canvas {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .apm-hero-fallback {
+    pointer-events: none !important;
+  }
+  .apm-hero-fallback .apm-fallback-orbit,
+  .apm-hero-fallback .apm-fallback-core,
+  .apm-hero-fallback .apm-fallback-satellite {
+    animation: none !important;
+  }
+
+  /* Search: gold focus ring, fixed width and calm controls. */
+  #apmHomeProductSearch {
+    width: 100%;
+  }
+  #apmHomeProductSearch input {
+    min-height: 52px !important;
+    height: 52px !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(20, 34, 28, .14) !important;
+    background: #fffdf8 !important;
+    color: #14221c !important;
+    box-shadow: none !important;
+    transition: border-color .16s ease, box-shadow .16s ease !important;
+  }
+  #apmHomeProductSearch input:focus {
+    border-color: #e8c47a !important;
+    box-shadow: 0 0 0 3px rgba(232, 196, 122, .2) !important;
+  }
+
+  /* Six equal category controls, with a quiet ink-green active state. */
+  #apmHomeCategories {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #apmHomeCategories .category-btn {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 104px !important;
+    min-height: 104px !important;
+    padding: 10px 7px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    border: 1px solid rgba(20, 34, 28, .09) !important;
+    border-radius: 16px !important;
+    background: #fffdf8 !important;
+    color: #14221c !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease !important;
+  }
+  #apmHomeCategories .category-btn .apm-cute-3d-icon {
+    display: grid !important;
+    place-items: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    flex: 0 0 42px !important;
+    border-radius: 13px !important;
+    background: #f0ede5 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+    font-size: 23px !important;
+  }
+  #apmHomeCategories .category-btn > span:last-child {
+    display: -webkit-box !important;
+    min-height: 2.35em !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    text-overflow: ellipsis !important;
+    color: #5c6b63 !important;
+    font-size: 10px !important;
+    font-weight: 750 !important;
+    line-height: 1.18 !important;
+  }
+  #apmHomeCategories .category-btn[data-active="true"] {
+    background: #12352a !important;
+    border-color: #12352a !important;
+    color: #fffdf8 !important;
+  }
+  #apmHomeCategories .category-btn[data-active="true"] > span:last-child {
+    color: #fffdf8 !important;
+  }
+  #apmHomeCategories .category-btn[data-active="true"] .apm-cute-3d-icon {
+    background: rgba(232,196,122,.16) !important;
+  }
+  #apmHomeCategories .category-btn:hover,
+  #apmHomeCategories .category-btn:active {
+    transform: none !important;
+  }
+
+  /* Cards: consistent 1:1 images, one-line prices, restrained hover lift. */
+  #listingsGrid .apm-openable-product-card {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    border-radius: 24px !important;
+    border: 1px solid rgba(20, 34, 28, .08) !important;
+    background: #fffdf8 !important;
+    box-shadow: 0 8px 22px rgba(20, 34, 28, .065) !important;
+    transform: translateY(0) !important;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+  }
+  #listingsGrid .apm-openable-product-card > div:first-child > div:first-child {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    overflow: hidden !important;
+  }
+  #listingsGrid .apm-openable-product-card > div:first-child > div:first-child img,
+  #listingsGrid .apm-openable-product-card img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  #listingsGrid .apm-openable-product-card .flex.items-end.justify-between.gap-2.mb-1 {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    min-width: 0 !important;
+    gap: 6px !important;
+  }
+  #listingsGrid .apm-offer-price-tag,
+  #listingsGrid .apm-sale-price,
+  #listingsGrid .apm-openable-product-card .flex.items-end.justify-between.gap-2.mb-1 {
+    white-space: nowrap !important;
+  }
+  #listingsGrid .apm-offer-price-tag,
+  #listingsGrid .apm-offer-price-tag .apm-sale-price,
+  #listingsGrid .apm-sale-price {
+    color: #C45A16 !important;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #listingsGrid .apm-openable-product-card:hover {
+      transform: translateY(-4px) !important;
+      border-color: rgba(18, 53, 42, .16) !important;
+      box-shadow: 0 14px 30px rgba(20, 34, 28, .11) !important;
+    }
+  }
+  #listingsGrid .apm-openable-product-card:active {
+    transform: scale(.98) !important;
+    transition: transform .12s ease !important;
+  }
+
+  /* Floating glass navigation; the active state fades instead of shifting layout. */
+  #apmBottomNav {
+    position: fixed !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    width: min(610px, calc(100% - 32px)) !important;
+    max-width: 610px !important;
+    padding: 7px !important;
+    border: 1px solid rgba(20, 34, 28, .1) !important;
+    border-radius: 24px !important;
+    background: rgba(250, 248, 243, .88) !important;
+    box-shadow: 0 12px 32px rgba(18, 53, 42, .12), inset 0 1px 0 rgba(255,255,255,.9) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+    backdrop-filter: blur(18px) saturate(140%) !important;
+    transform: translateX(-50%) !important;
+  }
+  #apmBottomNav .apm-clean-bottom-nav {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 5px !important;
+  }
+  #apmBottomNav .nav-bottom-btn {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 52px !important;
+    border-radius: 16px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: #5c6b63 !important;
+    box-shadow: none !important;
+    transition: background-color .24s ease, color .24s ease, border-color .24s ease !important;
+  }
+  #apmBottomNav .nav-bottom-btn.active-tab {
+    background: #12352a !important;
+    border-color: #12352a !important;
+    color: #fffdf8 !important;
+    box-shadow: none !important;
+  }
+  #apmBottomNav .nav-bottom-btn span:last-child {
+    color: inherit !important;
+    font-size: 10px !important;
+    font-weight: 750 !important;
+  }
+  #apmBottomNav .nav-bottom-btn .apm-cute-3d-icon {
+    filter: none !important;
+    animation: none !important;
+  }
+  #floatingPostBtn {
+    border-radius: 16px !important;
+    background: #e8c47a !important;
+    color: #12352a !important;
+    box-shadow: none !important;
+    transition: background-color .18s ease, color .18s ease !important;
+  }
+
+  /* Login and registration: unchanged forms, tabs, errors and field IDs. */
+  #authModal {
+    background: rgba(7, 16, 13, .62) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  #authModal .apm-auth-shell {
+    border-radius: 28px !important;
+    overflow: auto !important;
+    box-shadow: 0 28px 78px rgba(7, 16, 13, .28) !important;
+  }
+  #authModal:not(.hidden) .apm-auth-shell {
+    animation: apmAuthFadeRise420 .42s cubic-bezier(.16, 1, .3, 1) both !important;
+  }
+  @keyframes apmAuthFadeRise420 {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #authModal .apm-auth-form-pane :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    border-radius: 16px !important;
+  }
+
+  /* View changes are a short opacity fade only. */
+  main > .tab-view-page {
+    animation: apmViewOpacity160 .16s ease both !important;
+  }
+  @keyframes apmViewOpacity160 {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 860px) {
+    #viewHome #apmHomeHero {
+      display: block !important;
+      min-height: 0 !important;
+      padding: 28px 26px !important;
+    }
+    .apm-hero-visual {
+      display: none !important;
+    }
+    #apmHomeCategories {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (max-width: 700px) {
+    #apmBottomNav {
+      width: calc(100% - 22px) !important;
+      bottom: calc(9px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    #apmBottomNav .nav-bottom-btn {
+      min-height: 50px !important;
+      padding-inline: 3px !important;
+    }
+    #apmBottomNav .nav-bottom-btn span:last-child {
+      font-size: 9px !important;
+    }
+    #apmHomeCategories {
+      gap: 8px !important;
+    }
+    #apmHomeCategories .category-btn {
+      height: 98px !important;
+      min-height: 98px !important;
+    }
+    #floatingPostBtnContainer {
+      bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+      right: 13px !important;
+    }
+    #authModal .apm-auth-shell {
+      border-radius: 28px !important;
+      max-height: 94vh !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    #liveDotSpan { animation: none !important; }
+    #authModal:not(.hidden) .apm-auth-shell,
+    main > .tab-view-page {
+      animation: none !important;
+    }
+    #listingsGrid .apm-openable-product-card,
+    #listingsGrid .apm-openable-product-card:hover,
+    #listingsGrid .apm-openable-product-card:active,
+    #apmHomeCategories .category-btn,
+    #apmHomeCategories .category-btn:hover,
+    #apmHomeCategories .category-btn:active,
+    #apmBottomNav .nav-bottom-btn,
+    #apmHomeProductSearch input {
+      transition: none !important;
+      transform: none !important;
+    }
+    #listingsGrid .apm-openable-product-card:hover {
+      box-shadow: 0 8px 22px rgba(20, 34, 28, .065) !important;
+    }
+    .apm-hero-fallback * { animation: none !important; }
+  }
+</style>
+
 <script id="apm-signature-hero-webgl">
 (() => {
   const wrapper = document.querySelector('.apm-hero-visual');
   const canvas = wrapper && wrapper.querySelector('.apm-hero-canvas');
   if (!wrapper || !canvas) return;
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Keep the CSS-rendered object visible when motion is reduced or WebGL is unavailable.
+  if (reducedMotion) return;
+
   let gl;
-  try { gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false }); } catch (_) { return; }
+  try {
+    gl = canvas.getContext('webgl', {
+      alpha: true,
+      antialias: true,
+      premultipliedAlpha: false
+    });
+  } catch (_) {
+    return;
+  }
   if (!gl) return;
 
   const vertexSource = `
@@ -12203,20 +12707,24 @@ Check Firestore Rules and your Founder account permissions.`);
       gl_Position = vec4(a_position, 0.0, 1.0);
     }
   `;
+
   const fragmentSource = `
     precision highp float;
     uniform vec2 u_resolution;
     uniform float u_time;
     varying vec2 v_uv;
-    float sdTorus(vec3 p, vec2 t) { return length(vec2(length(p.xy) - t.x, p.z)) - t.y; }
-    float sdSphere(vec3 p, float r) { return length(p) - r; }
+    float sdTorus(vec3 p, vec2 t) {
+      return length(vec2(length(p.xy) - t.x, p.z)) - t.y;
+    }
+    float sdSphere(vec3 p, float r) {
+      return length(p) - r;
+    }
     vec2 scene(vec3 p) {
-      float a = u_time * 0.17;
-      float ca = cos(a), sa = sin(a);
-      p.xz = mat2(ca, -sa, sa, ca) * p.xz;
-      float b = 0.19 * sin(u_time * 0.33);
-      float cb = cos(b), sb = sin(b);
-      p.yz = mat2(cb, -sb, sb, cb) * p.yz;
+      // A single gold-and-green solid, turning gently around its Y axis.
+      float angle = u_time * 0.17;
+      float c = cos(angle);
+      float s = sin(angle);
+      p.xz = mat2(c, -s, s, c) * p.xz;
       float ring = sdTorus(p, vec2(0.61, 0.145));
       float core = sdSphere(p, 0.345);
       return ring < core ? vec2(ring, 0.0) : vec2(core, 1.0);
@@ -12233,18 +12741,25 @@ Check Firestore Rules and your Founder account permissions.`);
       vec2 uv = (gl_FragCoord.xy - 0.5 * u_resolution) / u_resolution.y;
       vec3 ro = vec3(0.0, 0.0, 3.15);
       vec3 rd = normalize(vec3(uv * 1.32, -1.75));
-      float t = 0.0;
+      float distanceTravelled = 0.0;
       float material = 0.0;
       bool hit = false;
       for (int i = 0; i < 72; i++) {
-        vec3 p = ro + rd * t;
-        vec2 h = scene(p);
-        if (h.x < 0.0018) { material = h.y; hit = true; break; }
-        t += h.x * 0.82;
-        if (t > 6.0) break;
+        vec3 p = ro + rd * distanceTravelled;
+        vec2 sampleHit = scene(p);
+        if (sampleHit.x < 0.0018) {
+          material = sampleHit.y;
+          hit = true;
+          break;
+        }
+        distanceTravelled += sampleHit.x * 0.82;
+        if (distanceTravelled > 6.0) break;
       }
-      if (!hit) { gl_FragColor = vec4(0.0); return; }
-      vec3 p = ro + rd * t;
+      if (!hit) {
+        gl_FragColor = vec4(0.0);
+        return;
+      }
+      vec3 p = ro + rd * distanceTravelled;
       vec3 n = normalAt(p);
       vec3 lightDir = normalize(vec3(-0.55, 0.78, 1.15));
       vec3 viewDir = normalize(ro - p);
@@ -12255,40 +12770,47 @@ Check Firestore Rules and your Founder account permissions.`);
       vec3 base = material < 0.5 ? vec3(0.78, 0.55, 0.24) : vec3(0.075, 0.30, 0.205);
       vec3 color = base * (0.28 + 0.72 * diffuse);
       color += vec3(1.0, 0.82, 0.49) * specular * 0.95;
-      color += (material < 0.5 ? vec3(0.72,0.46,0.18) : vec3(0.13,0.48,0.31)) * rim * 0.5;
+      color += (material < 0.5 ? vec3(0.72, 0.46, 0.18) : vec3(0.13, 0.48, 0.31)) * rim * 0.5;
       float edge = smoothstep(0.0, 0.12, 1.0 - length(uv) * 0.38);
       gl_FragColor = vec4(color, edge);
     }
   `;
 
-  const compile = (type, source) => {
+  const compileShader = (type, source) => {
     const shader = gl.createShader(type);
+    if (!shader) throw new Error('Unable to create WebGL shader');
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
       gl.deleteShader(shader);
-      throw new Error('WebGL shader compile failed');
+      throw new Error('WebGL shader compilation failed');
     }
     return shader;
   };
+
   let program;
   try {
-    const vertex = compile(gl.VERTEX_SHADER, vertexSource);
-    const fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
+    const vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
+    const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
     program = gl.createProgram();
-    gl.attachShader(program, vertex);
-    gl.attachShader(program, fragment);
+    if (!program) throw new Error('Unable to create WebGL program');
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
     gl.linkProgram(program);
-    gl.deleteShader(vertex);
-    gl.deleteShader(fragment);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('WebGL program link failed');
+    gl.deleteShader(vertexShader);
+    gl.deleteShader(fragmentShader);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      gl.deleteProgram(program);
+      throw new Error('WebGL program linking failed');
+    }
   } catch (_) {
     return;
   }
 
   const buffer = gl.createBuffer();
+  if (!buffer) return;
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   gl.useProgram(program);
   const position = gl.getAttribLocation(program, 'a_position');
   gl.enableVertexAttribArray(position);
@@ -12297,12 +12819,16 @@ Check Firestore Rules and your Founder account permissions.`);
   const time = gl.getUniformLocation(program, 'u_time');
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-  wrapper.classList.add('apm-webgl-active');
 
   let frame = 0;
+  let isIntersecting = !('IntersectionObserver' in window);
+  let contextAvailable = true;
+
   const resize = () => {
+    if (!contextAvailable) return;
     const rect = wrapper.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const width = Math.max(1, Math.round(rect.width * dpr));
     const height = Math.max(1, Math.round(rect.height * dpr));
     if (canvas.width !== width || canvas.height !== height) {
@@ -12312,27 +12838,67 @@ Check Firestore Rules and your Founder account permissions.`);
     gl.viewport(0, 0, width, height);
     gl.uniform2f(resolution, width, height);
   };
+
   const render = (timestamp) => {
+    frame = 0;
+    if (!contextAvailable || document.hidden || !isIntersecting) return;
     resize();
-    gl.uniform1f(time, reducedMotion ? 0.0 : timestamp * 0.00016);
+    // Shader angle = u_time * .17, giving .0006 radians per millisecond.
+    gl.uniform1f(time, timestamp * 0.0035294117647);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    if (!reducedMotion && !document.hidden) frame = window.requestAnimationFrame(render);
-  };
-  if ('ResizeObserver' in window) {
-    const observer = new ResizeObserver(resize);
-    observer.observe(wrapper);
-  } else {
-    window.addEventListener('resize', resize, { passive: true });
-  }
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && frame) {
-      window.cancelAnimationFrame(frame);
-      frame = 0;
-    } else if (!document.hidden && !reducedMotion && !frame) {
+    if (!document.hidden && isIntersecting) {
       frame = window.requestAnimationFrame(render);
     }
+  };
+
+  const stopRendering = () => {
+    if (frame) {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  };
+
+  const startRendering = () => {
+    if (!contextAvailable || document.hidden || !isIntersecting || frame) return;
+    frame = window.requestAnimationFrame(render);
+  };
+
+  try {
+    if ('ResizeObserver' in window) {
+      const resizeObserver = new ResizeObserver(resize);
+      resizeObserver.observe(wrapper);
+    } else {
+      window.addEventListener('resize', resize, { passive: true });
+    }
+  } catch (_) {
+    window.addEventListener('resize', resize, { passive: true });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const visibilityObserver = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      isIntersecting = !!(entry && entry.isIntersecting && entry.intersectionRatio > 0);
+      if (isIntersecting) startRendering();
+      else stopRendering();
+    }, { threshold: 0.01 });
+    visibilityObserver.observe(document.querySelector('#apmHomeHero') || wrapper);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopRendering();
+    else startRendering();
   });
-  render(0);
+
+  canvas.addEventListener('webglcontextlost', (event) => {
+    event.preventDefault();
+    contextAvailable = false;
+    stopRendering();
+    wrapper.classList.remove('apm-webgl-active');
+  }, false);
+
+  resize();
+  wrapper.classList.add('apm-webgl-active');
+  startRendering();
 })();
 </script>
 
